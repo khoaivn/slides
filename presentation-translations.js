@@ -3,8 +3,6 @@
 const presentationTranslations = {
   "en": {
     "Bài thuyết trình": "Presentation",
-    "Chuyên đề 2": "Research Topic 2",
-    "Chưa có nội dung và ghi chú cho bài thuyết trình này.": "This presentation has no content or speaker notes yet.",
     "Ngôn ngữ lập trình": "Programming language",
     "Nội dung môn học": "Course topics",
     "Toán tử": "Operators",

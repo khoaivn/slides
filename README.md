@@ -1,7 +1,7 @@
 # Thư viện bài thuyết trình
 
 - `index.html`: trang chọn bài.
-- `NCS-csonet2026.html`: bài CSONET gốc, 12 trang.
+- `NCS-Csonet2026.html`: bài CSONET gốc, 12 trang.
 - `NCS-CD2.html`: Chuyên đề 2, hiện có 1 trang tiêu đề, chưa có nội dung chuyên đề.
 - `LTC-introduction.html`: bài giới thiệu lập trình C/C++, 26 trang giữ nguyên nội dung PowerPoint, trình bày theo style chung của thư viện.
 - `dsa-sort.html`: bài thuật toán sắp xếp, 67 trang từ PowerPoint, dùng theme CSONET; 7 trang cuối giữ nội dung mẫu của tệp nguồn.
@@ -67,6 +67,6 @@ See [REMOTE-SETUP.md](REMOTE-SETUP.md) for Firebase setup and Internet control. 
 
 Remote access requires Google sign-in as the owner account. Firebase Authentication Web config is in `firebase-config.js`; publish the matching `firebase.rules.json` to enforce access server-side. See REMOTE-SETUP.md for setup.
 
-Tên file trong liên kết có thể nhập hoa/thường nhờ `404.html` tự chuyển về tên chuẩn. Ví dụ `ncs-csonet2026.html`, `NCS-CSONET2026.HTML` đều chuyển về `NCS-csonet2026.html`; tham số và số trang sau dấu # được giữ nguyên. Cần bật JavaScript trên trình duyệt.
+Tên file trong liên kết có thể nhập hoa/thường nhờ `404.html` tự chuyển về tên chuẩn. Ví dụ `ncs-csonet2026.html`, `NCS-CSONET2026.HTML` đều chuyển về `NCS-Csonet2026.html`; tham số và số trang sau dấu # được giữ nguyên. Cần bật JavaScript trên trình duyệt.
 
 Đường dẫn không tồn tại hoặc nhập sai được `404.html` tự chuyển về `index.html`, là danh sách các bài thuyết trình.

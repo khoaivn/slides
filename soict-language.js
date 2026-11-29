@@ -45,6 +45,7 @@
     toggle.title = isVietnamese ? 'Switch to English' : 'Chuyển sang tiếng Việt';
     toggle.setAttribute('aria-label', toggle.title);
     toggle.href = languageUrl(target);
+    document.dispatchEvent(new Event('presentationlanguagechange'));
   }
 
   function syncLanguageLink() {
@@ -60,5 +61,8 @@
     history.replaceState(history.state, '', languageUrl(target));
     setLanguage(target);
   });
+  window.deckRemote.setLanguage = language => {
+    if (['en', 'vi'].includes(language) && document.documentElement.lang !== language) setLanguage(language);
+  };
   setLanguage(new URLSearchParams(location.search).get('lang') === 'vi' ? 'vi' : 'en');
 }

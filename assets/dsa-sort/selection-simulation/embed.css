@@ -122,3 +122,7 @@ main{min-height:100vh;display:flex;flex-direction:column}
 .heap-simulation .heap-scroll{padding:0}
 .heap-simulation #heap-tree{max-height:280px}
 .heap-simulation .heap-output{margin-top:10px}
+
+#pushup-indices{color:var(--muted);text-align:center;margin:0}
+body:has(#pushup-indices:not([hidden])) #code .code-line,
+body:has(#pushup-indices:not([hidden])) #code .code-line span{font-family:Georgia,serif}

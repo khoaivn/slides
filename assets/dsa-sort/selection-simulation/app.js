@@ -1,10 +1,11 @@
 const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
 const showSelectionIndices=new URLSearchParams(location.search).has('selection-indices');
 const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
-const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
+const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','pushup','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
 document.body.classList.toggle('hoare-partition',initialAlgorithm==='hoarePartition');
-document.body.classList.toggle('heap-simulation',initialAlgorithm==='heap');
-if(initialAlgorithm==='heap')document.querySelector('.lab').insertBefore(document.getElementById('heap-view'),document.getElementById('chart'));
+const usesHeapTree=algorithm=>algorithm==='heap'||algorithm==='pushup';
+document.body.classList.toggle('heap-simulation',usesHeapTree(initialAlgorithm));
+if(usesHeapTree(initialAlgorithm))document.querySelector('.lab').insertBefore(document.getElementById('heap-view'),document.getElementById('chart'));
 // Biến thể mã giả dành riêng cho slide sao chép.
 const selectionOptions=new URLSearchParams(location.search).get('selection-code-end')==='2'?{selectionEnd:2}:{};
 if(selectionOptions.selectionEnd===2)algorithms.selection.code[0]='for i = 0 đến 2';
@@ -19,8 +20,11 @@ if(showBubbleIndices||selectionOptions.bubblePasses===3){
  }
 }
 function renderHeap(s){
-  $('heap-view').hidden=type!=='heap';
-  if(type!=='heap')return;
+  $('heap-view').hidden=!usesHeapTree(type);
+  if(!usesHeapTree(type))return;
+  $('heap-view').querySelector('.heap-output').hidden=type==='pushup';
+  $('pushup-indices').hidden=type!=='pushup';
+  if(type==='pushup')$('pushup-indices').textContent=`max_index = ${s.a.length-1}   ·   par = ${Math.floor((s.a.length-2)/2)}`;
   const size=s.a.length-s.done.length;
   const svg=$('heap-tree'),ns='http://www.w3.org/2000/svg';
   svg.replaceChildren();
@@ -29,7 +33,7 @@ function renderHeap(s){
   const points=Array.from({length:size},(_,i)=>{const level=Math.floor(Math.log2(i+1)),offset=i-(Math.pow(2,level)-1);return {x:(offset+.5)*width/Math.pow(2,level),y:36+level*80}});
   function add(tag,attrs,text,parent=svg){const el=document.createElementNS(ns,tag);for(const [key,value]of Object.entries(attrs))el.setAttribute(key,value);if(text!==undefined)el.textContent=text;parent.append(el);return el}
   for(let i=1;i<size;i++){const parent=Math.floor((i-1)/2);add('line',{x1:points[parent].x,y1:points[parent].y,x2:points[i].x,y2:points[i].y,class:'heap-edge'+(s.active.includes(i)&&s.active.includes(parent)?' highlighted':'')})}
-  points.forEach((point,i)=>{const group=add('g',{class:'heap-node'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?' active':''),'aria-label':`Nút ${i}, giá trị ${s.a[i]}`});add('title',{},`A[${i}] = ${s.a[i]}`,group);add('circle',{cx:point.x,cy:point.y,r:22},undefined,group);add('text',{x:point.x,y:point.y+5,'text-anchor':'middle',class:'heap-value'},s.a[i],group);add('text',{x:point.x,y:point.y+36,'text-anchor':'middle',class:'heap-index'},i,group)});
+  points.forEach((point,i)=>{const group=add('g',{class:'heap-node'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?' active':''),'aria-label':`Nút ${i}, giá trị ${s.a[i]}`});add('title',{},`A[${i}] = ${s.a[i]}`,group);add('circle',{cx:point.x,cy:point.y,r:22},undefined,group);add('text',{x:point.x,y:point.y+5,'text-anchor':'middle',class:'heap-value'},s.a[i],group);add('text',{x:point.x,y:point.y+36,'text-anchor':'middle',class:'heap-index'},s.arrayIndices?.i===i?`i = ${i}`:s.arrayIndices?.tmp===i?`tmp = ${i}`:i,group)});
   if(!size)add('text',{x:width/2,y:48,'text-anchor':'middle',class:'heap-empty'},'Heap đã rỗng — mảng đã có thứ tự.');
   $('heap-sorted').replaceChildren(...s.a.slice(size).map((value,k)=>{const el=document.createElement('span');el.className='heap-chip';el.textContent=value;el.title=`A[${size+k}]`;return el}));
   if(!s.done.length)$('heap-sorted').textContent='Chưa có phần tử';
@@ -82,7 +86,7 @@ function pseudocodeSource(type,code){
  const lines=code.map((text,sourceLine)=>({text:(signature?'  ':'')+text,sourceLine}));
  return signature?[{text:signature,sourceLine:-2},...lines]:lines;
 }
-function setup(){pause();position=0;steps=category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return (type==='lomutoPartition'?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);el.append(n,...highlightPseudocode(text));return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
+function setup(){pause();position=0;steps=category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return (['lomutoPartition','pushup'].includes(type)?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);el.append(n,...highlightPseudocode(text));return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
 function tick(){if(position<steps.length-1){position++;render()}if(position===steps.length-1){pause();return}timer=setTimeout(tick,650/Number($('speed').value))}
 function play(){if(timer){pause();return}if(position===steps.length-1)position=0;setPlayIcon('pause');$('state').textContent='Đang chạy';timer=setTimeout(tick,650/Number($('speed').value));render()}
 function move(delta){pause();position=Math.max(0,Math.min(steps.length-1,position+delta));render();pause()}
@@ -101,6 +105,8 @@ function updateCategoryUI(){
  document.querySelector('.legend .active').parentElement.lastChild.textContent='Đang xét';
  if(type==='quickDivide'){$('legend-pivot').textContent='Phần lớn hơn';}
  if(type==='lomutoPartition')$('legend-done').textContent='Nhỏ hơn pivot';
+ if(type==='pushup')$('legend-pivot').textContent='Con đã chọn';
+ $('legend-done').parentElement.hidden=type==='pushup';
  $('property-label').textContent=searching?'THỨ TỰ MẢNG':'ỔN ĐỊNH';
  document.querySelectorAll('[data-category]').forEach(b=>{const selected=b.dataset.category===category;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected)});
  document.querySelectorAll('#algos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.algo===type));

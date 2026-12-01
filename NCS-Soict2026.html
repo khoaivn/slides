@@ -173,34 +173,6 @@
       margin: 12px 0 0
     }
 
-    .soict-gaussian-reduction {
-      margin-bottom: 22px;
-    }
-
-    .soict-gaussian-reduction > div {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .soict-gaussian-reduction h3,
-    .soict-gaussian-reduction p {
-      margin: 0;
-    }
-
-    .soict-gaussian-reduction .soict-equation {
-      display: grid;
-      place-items: center;
-      min-height: 84px;
-      margin-top: auto;
-      padding: 12px 0;
-      text-align: center;
-    }
-
-    .soict-reduction-summary {
-      text-wrap: balance;
-    }
-
     .soict-problem-layout {
       column-gap: 60px;
     }
@@ -550,7 +522,7 @@
           <p><span data-vi="Các phần tử của tập nền">Items from the ground set</span> <span data-tex="V">V</span> <span data-vi="xuất hiện lần lượt trong một luồng theo thứ tự ngẫu nhiên, mỗi phần tử đúng một lần.">arrive one at a time in random order, each exactly once.</span></p>
           <div>
             <h3><span data-vi="Chi phí ngẫu nhiên">Random costs</span></h3>
-            <p><span data-vi="Mỗi chi phí">Each cost</span> <span data-tex="W_e\sim\mathcal{N}(\mu_e,\sigma_e^2)">Wₑ ∼ 𝒩(μₑ, σₑ²)</span>.</p>
+            <p><span data-vi="Mỗi chi phí">Each cost</span> <span data-tex="W_e\sim\mathcal{N}(\mu_e,\sigma_e^2)">Wₑ ∼ 𝒩(μₑ, σₑ²)</span><span data-vi=", độc lập với các chi phí khác, với">, independent of the other costs, with</span> <span data-tex="\mu_e\ge0,\ \sigma_e^2&gt;0">μₑ ≥ 0, σₑ² &gt; 0</span>.</p>
           </div>
           <div>
             <h3><span data-vi="Hàm lợi ích">Utility function</span></h3>
@@ -678,27 +650,19 @@
       <span class="slide-page-number" aria-label="Slide 4">4</span>
       <aside class="speaker-notes"><span data-vi="Trên đường cong, μ là chi phí kỳ vọng, còn σ đo độ phân tán. Khoảng từ μ trừ σ đến μ cộng σ chứa khoảng 68,27% xác suất. Để kiểm soát việc vượt ngân sách, ta sẽ xét phần đuôi bên phải.">On the curve, μ is the expected cost and σ measures spread. About 68.27% of the probability lies within one standard deviation of the mean. To control the risk of going over budget, we’ll look at the right tail.</span></aside>
     </section>
-    <section class="slide" data-title="From Gaussian risk to additive knapsacks" data-time="2:20" data-section="problem">
-      <h2><span data-vi="Từ ràng buộc Gaussian đến bài toán ba lô">From Gaussian risk to additive knapsacks</span></h2>
-      <div class="soict-columns soict-gaussian-reduction">
-        <div>
-          <h3><span data-vi="Ràng buộc xác suất Gaussian">Gaussian chance constraint</span></h3>
-          <p><span data-vi="Các chi phí Gaussian độc lập có">Independent Gaussian costs have</span> <span data-tex="\mu_e\ge0">μₑ ≥ 0</span> <span data-vi="và">and</span> <span data-tex="\sigma_e^2&gt;0">σₑ² &gt; 0</span>.</p>
-          <p><span data-tex="\mu(S)=\sum_{e\in S}\mu_e,\quad v(S)=\sum_{e\in S}\sigma_e^2">μ(S) = ∑ μₑ, v(S) = ∑ σₑ²</span></p>
-          <p><span data-tex="z_\alpha=\Phi^{-1}(1-\alpha),\quad 0&lt;\alpha&lt;1/2">zα = Φ⁻¹(1 − α), 0 &lt; α &lt; ½</span></p>
-          <p class="soict-equation"><span data-tex="g(S)=\mu(S)+z_\alpha\sqrt{v(S)}\le B">g(S) = μ(S) + zα√v(S) ≤ B</span></p>
-        </div>
-        <div>
-          <h3><span data-vi="Ba lô theo tiếp tuyến">Tangent knapsack</span></h3>
-          <p><span data-tex="\sqrt{x}=\min_{\theta&gt;0}\left(\frac{x}{2\theta}+\frac{\theta}{2}\right),\quad x&gt;0">√x = min (x/(2θ) + θ/2), x &gt; 0</span></p>
-          <p><span data-vi="Với mỗi">For each</span> <span data-tex="\theta&gt;0">θ &gt; 0</span><span data-vi=", chi phí và dung lượng là">, the item cost and capacity are</span></p>
-          <p><span data-tex="c_\theta(e)=\mu_e+\frac{z_\alpha\sigma_e^2}{2\theta},\quad C_\theta=B-\frac{z_\alpha\theta}{2}">cθ(e) = μₑ + zασₑ²/(2θ), Cθ = B − zαθ/2</span></p>
-          <p class="soict-equation"><span data-tex="\sum_{e\in S} c_\theta(e)\le C_\theta">∑ cθ(e) ≤ Cθ</span></p>
-        </div>
-      </div>
-      <p class="soict-reduction-summary"><span data-vi="Mọi tập vừa ba lô đều thỏa ràng buộc xác suất. Với mỗi tập khả thi khác rỗng, hai điều kiện khớp chính xác tại">Every set that fits the knapsack satisfies the chance constraint. For each nonempty feasible set, the two conditions agree at</span> <span data-tex="\theta=\sqrt{v(S)}">θ = √v(S)</span>.</p>
+    <section class="slide" data-title="Challenges" data-time="2:20" data-section="problem">
+      <h2><span data-vi="Thách thức">Challenges</span></h2>
+      <ul class="soict-steps">
+        <li><strong><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></strong> <span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></li>
+        <li><strong><span data-vi="Lợi ích biên có thể âm.">Marginal gains can be negative.</span></strong> <span data-vi="Một phần tử có giá trị khi đứng riêng vẫn có thể làm giảm lợi ích của tập đang chọn.">An item with positive value on its own can reduce the utility of the current set.</span></li>
+        <li><strong><span data-vi="Chỉ đọc luồng một lượt.">Only one pass over the stream.</span></strong> <span data-vi="Phải quyết định giữ gì khi chưa thấy các phần tử tiếp theo. Phần tử đã bỏ qua sẽ không xuất hiện lại.">We decide what to retain before seeing later arrivals. Discarded items do not return.</span></li>
+      </ul>
+      <p class="soict-equation"><span data-tex="g(S)=\mu(S)+z_\alpha\sqrt{v(S)}\le B,\qquad z_\alpha=\Phi^{-1}(1-\alpha)">g(S) = μ(S) + zα√v(S) ≤ B, zα = Φ⁻¹(1 − α)</span></p>
+      <p><span data-tex="\mu(S)=\sum_{e\in S}\mu_e,\qquad v(S)=\sum_{e\in S}\sigma_e^2">μ(S) = ∑ μₑ, v(S) = ∑ σₑ²</span></p>
+      <p><span data-vi="Chặn trên căn bậc hai bằng tiếp tuyến tại">A tangent bound on the square root at</span> <span data-tex="v=\theta^2">v = θ²</span> <span data-vi="cho ba lô dạng cộng. Tập vừa ba lô thỏa ngân sách Gaussian. Cận khớp tại">gives an additive knapsack. Any set that fits meets the Gaussian budget. The bound is exact at</span> <span data-tex="\theta=\sqrt{v(S)}">θ = √v(S)</span>.</p>
+      <p><span data-tex="c_\theta(e)=\mu_e+\frac{z_\alpha\sigma_e^2}{2\theta},\qquad C_\theta=B-\frac{z_\alpha\theta}{2}">cθ(e) = μₑ + zασₑ²/(2θ), Cθ = B − zαθ/2</span></p>
       <span class="slide-page-number" aria-label="Slide 5">5</span>
-      <aside class="speaker-notes"><span data-vi="Tổng chi phí Gaussian độc lập vẫn là Gaussian. Bên trái, g(S) cộng kỳ vọng với khoản dự phòng zα√v(S). Bên phải, cố định θ để chặn trên căn bậc hai và thu được ba lô dạng cộng. Cận này khớp đúng khi θ bằng độ lệch chuẩn của tổng.">The sum of independent Gaussian costs is still Gaussian. On the left, g(S) adds the allowance zα√v(S) to the mean. On the right, fixing θ gives a tangent bound and an additive knapsack. The bound is exact when θ equals the total cost’s standard deviation.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Thêm một phần tử làm thay đổi cả khoản dự phòng rủi ro lẫn lợi ích, vốn có thể giảm. Ta phải quyết định giữ gì khi chỉ đọc luồng một lượt. Để xử lý ngân sách, ta dùng tiếp tuyến để đưa chi phí về dạng cộng.">Adding an item changes the risk allowance and can lower utility. We have to decide what to retain in one pass. To handle the budget, we use a tangent bound to turn the Gaussian constraint into an additive knapsack.</span></aside>
     </section>
     <section class="slide" data-title="A geometric grid preserves half the value" data-time="1:20" data-section="algorithm">
       <h2><span data-vi="Lưới hình học giữ ít nhất nửa giá trị">A geometric grid preserves half the value</span></h2>

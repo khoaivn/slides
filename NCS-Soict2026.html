@@ -161,6 +161,16 @@
       padding-left: 30px
     }
 
+    .soict-challenge-columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 48px
+    }
+
+    .soict-challenge-columns h3 {
+      min-height: 2.5em
+    }
+
     .soict-equation {
       margin: 24px 0;
       padding: 16px 0;
@@ -652,11 +662,20 @@
     </section>
     <section class="slide" data-title="Challenges" data-time="0:50" data-section="problem">
       <h2><span data-vi="Thách thức">Challenges</span></h2>
-      <ul class="soict-steps">
-        <li><strong><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></strong> <span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></li>
-        <li><strong><span data-vi="Lợi ích biên có thể âm.">Marginal gains can be negative.</span></strong> <span data-vi="Một phần tử có giá trị khi đứng riêng vẫn có thể làm giảm lợi ích của tập đang chọn.">An item with positive value on its own can reduce the utility of the current set.</span></li>
-        <li><strong><span data-vi="Chỉ đọc luồng một lượt.">Only one pass over the stream.</span></strong> <span data-vi="Phải quyết định giữ gì khi chưa thấy các phần tử tiếp theo. Phần tử đã bỏ qua sẽ không xuất hiện lại.">We decide what to retain before seeing later arrivals. Discarded items do not return.</span></li>
-      </ul>
+      <div class="soict-columns soict-challenge-columns">
+        <div>
+          <h3><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></h3>
+          <p><span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></p>
+        </div>
+        <div>
+          <h3><span data-vi="Lợi ích biên có thể âm.">Marginal gains can be negative.</span></h3>
+          <p><span data-vi="Một phần tử có giá trị khi đứng riêng vẫn có thể làm giảm lợi ích của tập đang chọn.">An item with positive value on its own can reduce the utility of the current set.</span></p>
+        </div>
+        <div>
+          <h3><span data-vi="Chỉ đọc luồng một lượt.">Only one pass over the stream.</span></h3>
+          <p><span data-vi="Phải quyết định giữ gì khi chưa thấy các phần tử tiếp theo. Phần tử đã bỏ qua sẽ không xuất hiện lại.">We decide what to retain before seeing later arrivals. Discarded items do not return.</span></p>
+        </div>
+      </div>
       <span class="slide-page-number" aria-label="Slide 5">5</span>
       <aside class="speaker-notes"><span data-vi="Điểm khó là chi phí và lợi ích khi thêm một phần tử đều phụ thuộc vào tập đang có. Lợi ích thậm chí có thể giảm. Ta phải quyết định giữ gì ngay khi đọc luồng, vì các phần tử đã bỏ qua sẽ không quay lại.">Both the cost and the gain from adding an item depend on the current set. The gain can even be negative. We have to decide what to keep as the stream arrives, because items we discard won’t come back.</span></aside>
     </section>

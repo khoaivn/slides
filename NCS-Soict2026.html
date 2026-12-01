@@ -176,6 +176,12 @@
       grid-template-rows: auto 1fr auto;
     }
 
+    @media screen {
+      .soict-challenge-columns > [aria-hidden="true"] {
+        visibility: hidden;
+      }
+    }
+
     .soict-challenge-demo {
       margin: 30px 0 0;
       border-top: 1px solid var(--line);
@@ -210,16 +216,16 @@
     }
 
     @media screen and (prefers-reduced-motion: no-preference) {
-      .slide.active .soict-demo-stage {
+      .slide.active .soict-challenge-columns > div:not([aria-hidden="true"]) .soict-demo-stage {
         animation: soict-demo-highlight 6s ease-in-out infinite;
       }
 
-      .slide.active .soict-demo-stage:nth-child(2),
-      .slide.active .soict-demo-stage:nth-child(3) {
+      .slide.active .soict-challenge-columns > div:not([aria-hidden="true"]) .soict-demo-stage:nth-child(2),
+      .slide.active .soict-challenge-columns > div:not([aria-hidden="true"]) .soict-demo-stage:nth-child(3) {
         animation-delay: 1.5s;
       }
 
-      .slide.active .soict-demo-stage:nth-child(5) {
+      .slide.active .soict-challenge-columns > div:not([aria-hidden="true"]) .soict-demo-stage:nth-child(5) {
         animation-delay: 3s;
       }
     }
@@ -910,6 +916,38 @@
         }
       }
     });
+
+    const challengeColumns = document.querySelector('.soict-challenge-columns');
+    const challengeSlide = challengeColumns.closest('.slide');
+    const challengeIndex = [...document.querySelectorAll('#deck .slide')].indexOf(challengeSlide);
+    const challengeParts = [...challengeColumns.children];
+    let challengeStep = 0;
+
+    function showChallengeStep(step) {
+      challengeStep = step;
+      challengeParts.forEach((part, index) => {
+        if (index > step) part.setAttribute('aria-hidden', 'true');
+        else part.removeAttribute('aria-hidden');
+      });
+    }
+
+    window.presentationStep = (from, to) => {
+      if (from !== challengeIndex || Math.abs(to - from) !== 1) return false;
+      const step = challengeStep + Math.sign(to - from);
+      if (step < 0 || step >= challengeParts.length) return false;
+      showChallengeStep(step);
+      return true;
+    };
+
+    challengeSlide.addEventListener('click', () => {
+      if (challengeStep < challengeParts.length - 1) window.deckRemote.go(challengeIndex + 1);
+    });
+
+    document.addEventListener('slidechange', () => {
+      if (!challengeSlide.classList.contains('active')) showChallengeStep(0);
+    });
+
+    showChallengeStep(0);
   </script>
   <script src="script.js?v=20261129-language"></script>
   <script defer src="soict-stream.js?v=highlight-and-pickup"></script>

@@ -1,9 +1,10 @@
 const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
 const showSelectionIndices=new URLSearchParams(location.search).has('selection-indices');
 const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
-const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','pushup','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
+const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','pushup','heapPushup','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
 document.body.classList.toggle('hoare-partition',initialAlgorithm==='hoarePartition');
-const usesHeapTree=algorithm=>algorithm==='heap'||algorithm==='pushup';
+const usesPushup=algorithm=>algorithm==='pushup'||algorithm==='heapPushup';
+const usesHeapTree=algorithm=>algorithm==='heap'||usesPushup(algorithm);
 document.body.classList.toggle('heap-simulation',usesHeapTree(initialAlgorithm));
 if(usesHeapTree(initialAlgorithm))document.querySelector('.lab').insertBefore(document.getElementById('heap-view'),document.getElementById('chart'));
 // Biến thể mã giả dành riêng cho slide sao chép.
@@ -22,16 +23,16 @@ if(showBubbleIndices||selectionOptions.bubblePasses===3){
 function renderHeap(s){
   $('heap-view').hidden=!usesHeapTree(type);
   if(!usesHeapTree(type))return;
-  $('heap-view').querySelector('.heap-output').hidden=type==='pushup';
+  $('heap-view').querySelector('.heap-output').hidden=usesPushup(type);
   const array=$('pushup-array');
-  array.hidden=type!=='pushup';
+  array.hidden=!usesPushup(type);
   if(!array.hidden)array.replaceChildren(...s.a.map((value,index)=>{
     const cell=document.createElement('li');
     const number=document.createElement('b');
-    number.className=s.pivot.includes(index)?'pivot':s.active.includes(index)?'active':'';
+    number.className=s.done.includes(index)?'done':s.pivot.includes(index)?'pivot':s.active.includes(index)?'active':'';
     number.textContent=value;
     const label=document.createElement('small');
-    label.textContent=index;
+    label.textContent=s.arrayIndices?.end===index?`i = ${index}`:index;
     cell.title=`A[${index}] = ${value}`;
     cell.append(number,label);
     return cell;
@@ -97,7 +98,7 @@ function pseudocodeSource(type,code){
  const lines=code.map((text,sourceLine)=>({text:(signature?'  ':'')+text,sourceLine}));
  return signature?[{text:signature,sourceLine:-2},...lines]:lines;
 }
-function setup(){$('code').classList.toggle('pushup-code',type==='pushup');pause();position=0;steps=category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return (['lomutoPartition','pushup'].includes(type)?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);if(type==='pushup'){const statement=document.createElement('span');statement.className='pushup-statement';statement.append(...tokens);el.append(n,statement)}else el.append(n,...tokens);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
+function setup(){$('code').classList.toggle('pushup-code',usesPushup(type));pause();position=0;steps=category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return (['lomutoPartition','pushup','heapPushup'].includes(type)?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);if(usesPushup(type)){const statement=document.createElement('span');statement.className='pushup-statement';statement.append(...tokens);el.append(n,statement)}else el.append(n,...tokens);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
 function tick(){if(position<steps.length-1){position++;render()}if(position===steps.length-1){pause();return}timer=setTimeout(tick,650/Number($('speed').value))}
 function play(){if(timer){pause();return}if(position===steps.length-1)position=0;setPlayIcon('pause');$('state').textContent='Đang chạy';timer=setTimeout(tick,650/Number($('speed').value));render()}
 function move(delta){pause();position=Math.max(0,Math.min(steps.length-1,position+delta));render();pause()}
@@ -116,7 +117,7 @@ function updateCategoryUI(){
  document.querySelector('.legend .active').parentElement.lastChild.textContent='Đang xét';
  if(type==='quickDivide'){$('legend-pivot').textContent='Phần lớn hơn';}
  if(type==='lomutoPartition')$('legend-done').textContent='Nhỏ hơn pivot';
- if(type==='pushup')$('legend-pivot').textContent='Con đã chọn';
+ if(usesPushup(type))$('legend-pivot').textContent='Con đã chọn';
  $('legend-done').parentElement.hidden=type==='pushup';
  $('property-label').textContent=searching?'THỨ TỰ MẢNG':'ỔN ĐỊNH';
  document.querySelectorAll('[data-category]').forEach(b=>{const selected=b.dataset.category===category;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected)});

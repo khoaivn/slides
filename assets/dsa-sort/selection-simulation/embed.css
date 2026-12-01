@@ -169,6 +169,7 @@ body:has(#code.pushup-code) #heap-tree{max-height:245px}
 
 #pushup-array b.active{background:var(--status-active)}
 #pushup-array b.pivot{background:var(--status-pivot)}
+#pushup-array b.done{background:var(--status-done)}
 #pushup-array small{color:var(--muted)}
 
 @media(max-width:720px){.data-row{grid-template-columns:minmax(0,1fr)}}

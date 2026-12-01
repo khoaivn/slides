@@ -161,13 +161,13 @@
       padding-left: 30px
     }
 
-    .soict-challenge-columns {
+    .soict-three-columns {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 28px;
       margin-top: 48px
     }
 
-    .soict-challenge-columns h3 {
+    .soict-three-columns h3 {
       min-height: 2.5em
     }
 
@@ -726,7 +726,7 @@
     </section>
     <section class="slide" data-title="Challenges" data-time="0:50" data-section="problem">
       <h2><span data-vi="Thách thức">Challenges</span></h2>
-      <div class="soict-columns soict-challenge-columns">
+      <div class="soict-columns soict-three-columns soict-challenge-columns">
         <div>
           <h3><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></h3>
           <p><span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></p>
@@ -770,12 +770,21 @@
     </section>
     <section class="slide" data-title="Key idea" data-time="1:00" data-section="key-idea">
       <h2><span data-vi="Ý tưởng chính">Key idea</span></h2>
-      <ol class="soict-steps">
-        <li><strong><span data-vi="Tiếp tuyến tạo ba lô dạng cộng.">Tangents give additive knapsacks.</span></strong> <span data-vi="Với mỗi">For each</span> <span data-tex="\theta&gt;0">θ &gt; 0</span><span data-vi=", cận trên của căn bậc hai cho chi phí riêng từng phần tử. Tập vừa ba lô thỏa giới hạn rủi ro ban đầu.">, the square-root bound gives a cost for each item. Any set that fits the knapsack meets the original risk limit.</span></li>
-        <li><strong><span data-vi="Lưới hình học chọn các tiếp tuyến đại diện.">A geometric grid picks representative tangents.</span></strong> <span data-vi="Một điểm lưới gần độ lệch chuẩn của nghiệm tối ưu hoặc một nghiệm một phần tử cho mốc so sánh đạt ít nhất nửa OPT.">A grid point near the optimal set’s standard deviation or a feasible singleton gives a benchmark worth at least half of OPT.</span></li>
-        <li><strong><span data-vi="Ước lượng giá trị được kích hoạt ngay trên luồng.">Value guesses activate during the stream.</span></strong> <span data-vi="Mật độ của các phần tử đã gặp quyết định khi nào mở trạng thái. Mỗi trạng thái giữ hai tập ứng viên theo ngưỡng lợi ích biên.">Observed item densities determine when to start each state. Each state uses a marginal-gain density threshold to maintain two candidate sets.</span></li>
-      </ol>
-      <p class="soict-equation"><span data-tex="\sqrt{v}\le\frac{v}{2\theta}+\frac{\theta}{2},\qquad \theta&gt;0">√v ≤ v/(2θ) + θ/2, θ &gt; 0</span></p>
+      <div class="soict-columns soict-three-columns">
+        <div>
+          <h3><span data-vi="Tiếp tuyến tạo ba lô dạng cộng.">Tangents give additive knapsacks.</span></h3>
+          <p><span data-vi="Với mỗi">For each</span> <span data-tex="\theta&gt;0">θ &gt; 0</span><span data-vi=", cận trên của căn bậc hai cho chi phí riêng từng phần tử. Tập vừa ba lô thỏa giới hạn rủi ro ban đầu.">, the square-root bound gives a cost for each item. Any set that fits the knapsack meets the original risk limit.</span></p>
+          <p class="soict-equation"><span data-tex="\sqrt{v}\le\frac{v}{2\theta}+\frac{\theta}{2}">√v ≤ v/(2θ) + θ/2</span></p>
+        </div>
+        <div>
+          <h3><span data-vi="Lưới hình học chọn các tiếp tuyến đại diện.">A geometric grid picks representative tangents.</span></h3>
+          <p><span data-vi="Một điểm lưới gần độ lệch chuẩn của nghiệm tối ưu hoặc một nghiệm một phần tử cho mốc so sánh đạt ít nhất nửa OPT.">A grid point near the optimal set’s standard deviation or a feasible singleton gives a benchmark worth at least half of OPT.</span></p>
+        </div>
+        <div>
+          <h3><span data-vi="Ước lượng giá trị được kích hoạt ngay trên luồng.">Value guesses activate during the stream.</span></h3>
+          <p><span data-vi="Mật độ của các phần tử đã gặp quyết định khi nào mở trạng thái. Mỗi trạng thái giữ hai tập ứng viên theo ngưỡng lợi ích biên.">Observed item densities determine when to start each state. Each state uses a marginal-gain density threshold to maintain two candidate sets.</span></p>
+        </div>
+      </div>
       <span class="slide-page-number" aria-label="Slide 6">6</span>
       <aside class="speaker-notes"><span data-vi="FOCUS dùng tiếp tuyến để đưa chi phí về dạng cộng. Vì chưa biết tiếp tuyến nào khớp với nghiệm tối ưu, ta xét một lưới hình học. Khi đọc luồng, mật độ của các phần tử đã gặp giúp ta quyết định lúc nào kích hoạt từng ước lượng.">FOCUS uses tangents to make costs additive. Since we don’t know which tangent matches the optimal set, we try a geometric grid. As the stream arrives, the densities of items we’ve seen tell us when to activate each value guess.</span></aside>
     </section>

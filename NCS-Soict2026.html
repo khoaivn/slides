@@ -471,21 +471,10 @@
       color: var(--teal)
     }
 
-    .soict-result {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 54px;
-      margin-top: 24px
-    }
-
-    .soict-result strong {
-      color: var(--teal);
-      font-size: 66px;
-      font-weight: 400
-    }
-
-    .soict-result p {
-      margin-top: 12px
+    .soict-results-note {
+      margin-top: 16px;
+      font-size: 20px;
+      color: var(--muted)
     }
 
     .soict-table {
@@ -950,53 +939,47 @@
       <span class="slide-page-number" aria-label="Slide 8">8</span>
       <aside class="speaker-notes"><span data-vi="Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.">We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</span></aside>
     </section>
-    <section class="slide" data-title="Influence maximization uses fewer oracle queries" data-time="0:55" data-section="experiment">
-      <h2><span data-vi="Tối đa hóa ảnh hưởng dùng ít truy vấn hơn">Influence maximization uses fewer oracle queries</span></h2>
-      <p class="soict-intro"><span data-vi="Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền từ 100 lần mô phỏng thác.">For Email-Eu-core, each query estimates spread from 100 cascade realizations.</span></p>
-      <div class="soict-result">
-        <div><strong data-vi="477,8">477.8</strong>
-          <p><span data-vi="Độ lan truyền trung bình của FOCUS tại B = 10">FOCUS mean spread at B = 10</span><br><span data-vi="tăng từ 291,7 tại B = 2">up from 291.7 at B = 2</span></p>
-        </div>
-        <div><strong data-vi="39,4 nghìn">39.4k</strong>
-          <p><span data-vi="Số truy vấn của FOCUS tại B = 10">FOCUS queries at B = 10</span><br><span data-vi="so với 103,3 nghìn của Offline-Greedy-CC">vs. 103.3k for Offline-Greedy-CC</span></p>
-        </div>
-      </div>
-      <span class="slide-page-number" aria-label="Slide 9">9</span>
-      <aside class="speaker-notes"><span data-vi="Ở ô trái, độ lan truyền trung bình của FOCUS tăng từ 291,7 lên 477,8 khi ngân sách tăng từ 2 lên 10. Ở ô phải, tại B=10, FOCUS dùng khoảng 39,4 nghìn truy vấn so với 103,3 nghìn của mốc ngoại tuyến. Mỗi truy vấn dùng 100 mô phỏng.">On the left, FOCUS’s mean spread rises from 291.7 to 477.8 as the budget goes from 2 to 10. On the right, at budget 10, FOCUS uses about 39,400 queries versus 103,300 for the offline baseline. Each query uses 100 simulations.</span>
-      </aside>
-    </section>
-    <section class="slide" data-title="Max-Cut trades retained memory for fewer queries" data-time="1:00" data-section="experiment">
-      <h2><span data-vi="Max-Cut dùng ít truy vấn hơn với nhiều bộ nhớ hơn">Max-Cut trades retained memory for fewer queries</span></h2>
-      <p class="soict-intro"><span data-vi="Bản triển khai FOCUS trong thực nghiệm giữ nhiều dữ liệu hơn trong bộ nhớ.">FOCUS uses more retained memory in the reported implementation.</span></p>
+    <section class="slide" data-title="Experimental results" data-time="1:55" data-section="experiment">
+      <h2><span data-vi="Kết quả thực nghiệm">Experimental results</span></h2>
       <table class="soict-table">
-        <caption><span data-vi="Kết quả trên ca-HepTh với ngân sách từ 50 đến 250">ca-HepTh results across budgets 50–250</span></caption>
         <thead>
           <tr>
             <th scope="col"><span data-vi="Chỉ số">Measure</span></th>
-            <th scope="col">FOCUS</th>
-            <th scope="col">Offline-Greedy-CC</th>
+            <th scope="col">Email-Eu-core <span data-vi="(Ảnh hưởng)">(Influence)</span></th>
+            <th scope="col">ca-HepTh (Max-Cut)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><span data-vi="Số truy vấn">Oracle queries</span></th>
+            <th scope="row"><span data-vi="Ngân sách">Budget</span></th>
+            <td>2–10</td>
+            <td>50–250</td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-vi="Giá trị của FOCUS">FOCUS objective</span></th>
+            <td><span data-vi="Độ lan truyền TB: 291,7 → 477,8">Mean spread: 291.7 → 477.8</span></td>
+            <td><span data-vi="84,2–94,2% giá trị mốc">84.2–94.2% of baseline</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-vi="Truy vấn của FOCUS">FOCUS queries</span></th>
+            <td><span data-vi="39,4 nghìn">39.4k</span> (<span data-tex="B=10">B = 10</span>)</td>
             <td data-vi="126–413 nghìn">126–413k</td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-vi="Truy vấn của Offline-Greedy-CC">Offline-Greedy-CC queries</span></th>
+            <td><span data-vi="103,3 nghìn">103.3k</span> (<span data-tex="B=10">B = 10</span>)</td>
             <td data-vi="6,4–14,4 triệu">6.4–14.4M</td>
           </tr>
           <tr>
-            <th scope="row"><span data-vi="Giá trị mục tiêu so với mốc">Objective relative to baseline</span></th>
-            <td data-vi="84,2–94,2%">84.2–94.2%</td>
-            <td>100%</td>
-          </tr>
-          <tr>
-            <th scope="row"><span data-vi="Tỷ số chi phí Gaussian trên ngân sách">Normalized chance cost</span></th>
-            <td data-vi="0,740–0,952">0.740–0.952</td>
-            <td><span data-vi="≤ 1 theo thiết kế">≤ 1 by design</span></td>
+            <th scope="row"><span data-vi="Chi phí Gaussian / ngân sách">Gaussian cost / budget</span></th>
+            <td>—</td>
+            <td><span data-vi="FOCUS: 0,740–0,952">FOCUS: 0.740–0.952</span></td>
           </tr>
         </tbody>
       </table>
-      <span class="slide-page-number" aria-label="Slide 10">10</span>
-      <aside class="speaker-notes"><span data-vi="Bảng Max-Cut cho thấy FOCUS dùng ít truy vấn hơn và đạt 84,2% đến 94,2% giá trị của mốc ngoại tuyến. Tỷ số g(S) chia B nằm trong khoảng 0,740 đến 0,952, dưới ngưỡng 1. Đổi lại, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.">The Max-Cut table shows that FOCUS uses fewer queries and achieves 84.2% to 94.2% of the offline baseline’s value. The ratio g(S) divided by B ranges from 0.740 to 0.952, below one. The FOCUS implementation retains more data in memory.</span></aside>
+      <p class="soict-results-note"><span data-vi="Trên Max-Cut, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.">On Max-Cut, the FOCUS implementation retains more data in memory.</span></p>
+      <span class="slide-page-number" aria-label="Slide 9">9</span>
+      <aside class="speaker-notes"><span data-vi="Trên Email-Eu-core, độ lan truyền tăng khi ngân sách tăng. Mỗi truy vấn dùng 100 mô phỏng. FOCUS dùng ít truy vấn hơn trên hai bộ dữ liệu. Với Max-Cut, giá trị đạt 84,2–94,2% mốc ngoại tuyến, chi phí Gaussian dưới ngân sách và dùng nhiều bộ nhớ hơn.">On Email-Eu-core, spread rises with the budget. Each query uses 100 simulations. FOCUS makes fewer queries on both datasets. On Max-Cut, it reaches 84.2–94.2% of the offline baseline and stays within the Gaussian budget, while retaining more data in memory.</span></aside>
     </section>
     <section class="slide" data-title="Gaussian feasibility in a single pass" data-time="0:45" data-section="conclusion">
       <h2><span data-vi="Thỏa ràng buộc Gaussian trong một lượt">Gaussian feasibility in a single pass</span></h2>
@@ -1006,7 +989,7 @@
         <li><span data-vi="Cận bộ nhớ phụ thuộc vào dữ liệu. Trường hợp phương sai bằng 0 và bảo đảm với số học hữu hạn vẫn là các hướng nghiên cứu mở.">The memory bound depends on instance widths. Zero-variance items and finite-precision guarantees remain open for this analysis.</span></li>
       </ol>
       <p><strong><span data-vi="Câu hỏi?">Questions?</span></strong></p>
-      <span class="slide-page-number" aria-label="Slide 11">11</span>
+      <span class="slide-page-number" aria-label="Slide 10">10</span>
       <aside class="speaker-notes"><span data-vi="Tóm lại, FOCUS dùng tiếp tuyến để xử lý ngân sách Gaussian và cho bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn là hai hướng nghiên cứu tiếp. Xin cảm ơn quý vị.">To sum up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation in one pass. Memory still depends on the instance. Zero variance and finite-precision arithmetic remain open for this analysis. Thank you. I’m happy to take questions.</span>
       </aside>
     </section>
@@ -1034,7 +1017,7 @@
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#6" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
     <a href="#8" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#11" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#10" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

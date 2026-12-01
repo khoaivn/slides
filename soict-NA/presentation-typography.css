@@ -1,0 +1,80 @@
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("assets/fonts/latin-modern/lmsans10-regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("assets/fonts/latin-modern/lmsans10-bold.otf") format("opentype");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("assets/fonts/latin-modern/lmsans10-oblique.otf") format("opentype");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Sans";
+  src: url("assets/fonts/latin-modern/lmsans10-boldoblique.otf") format("opentype");
+  font-style: italic;
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Math";
+  src: url("assets/fonts/latin-modern/latinmodern-math.otf") format("opentype");
+  font-display: swap;
+}
+
+body[data-presentation],
+body[data-presentation] :is(
+  button, input, .slide, h1, h2, h3, p, li, th, td, .cover-event, .logo-csonet-lockup > span,
+  .formula, .constraints p, .constraints p > span:not(.math), .labels > div > span,
+  .tokens b, .index, .key-formula > span:not(.math), .quota-calculation,
+  .big-stat, .big-stat > span:not(.math), .rho strong, .network-name,
+  .conclusions li > span, .closing-bottom strong, .conflict b
+) {
+  font-family: "Latin Modern Sans", sans-serif;
+}
+
+body[data-presentation] .slide :is(h1, h2, h3) {
+  font-weight: 700;
+}
+
+body[data-presentation] .math {
+  letter-spacing: normal;
+  text-transform: none;
+  font-synthesis: none;
+}
+
+body[data-presentation] :is(
+  .math math, .soict-normal svg g text, .soict-normal svg text[text-anchor="end"]
+) {
+  font-family: "Latin Modern Math", math;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body[data-presentation] #deck .pseudocode,
+body[data-presentation] #deck .pseudocode :is(h1, h2, h3, p, li) {
+  font-family: Georgia, serif;
+}
+
+.pseudocode .katex {
+  font-family: KaTeX_Main, serif;
+}
+
+.pseudocode .katex :is(.mathnormal, .mathit) {
+  font-family: KaTeX_Math, serif;
+}
+
+.pseudocode .katex .text {
+  font-family: Georgia, serif;
+}

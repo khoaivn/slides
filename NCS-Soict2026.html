@@ -913,19 +913,40 @@
       <span class="slide-page-number" aria-label="Slide 7">7</span>
       <aside class="speaker-notes"><span data-vi="Mỗi phần tử đến sẽ cập nhật nghiệm một phần tử tốt nhất và các ước lượng phù hợp. Trạng thái thử đưa phần tử vào hai tập theo ngưỡng mật độ và dung lượng. Cuối luồng, FOCUS so sánh các ứng viên rồi trả về tập tốt nhất.">Each arrival updates the best feasible singleton and the relevant value guesses. Active states try the two candidate sets in order, checking density and capacity. After the stream, FOCUS compares the candidates and returns the best set.</span></aside>
     </section>
-    <section class="slide" data-title="The experiment compares two selection settings" data-time="0:55" data-section="experiment">
-      <h2><span data-vi="Hai bài toán trong thực nghiệm">The experiment compares two selection settings</span></h2>
-      <p class="soict-intro"><span data-vi="Mỗi mức ngân sách có mười lần chạy với">Ten runs per budget at</span> <span data-tex="\alpha=0.05">\alpha=0.05</span><span data-vi=". Mốc so sánh là thuật toán tham lam ngoại tuyến Offline-Greedy-CC.">. The baseline is the offline heuristic Offline-Greedy-CC.</span></p>
-      <div class="soict-columns">
-        <div>
-          <h3>Email-Eu-core</h3>
-          <p><span data-vi="Tối đa hóa ảnh hưởng theo mô hình thác độc lập. Hàm mục tiêu đơn điệu và độ lan truyền được ước lượng qua truy vấn.">Influence maximization with the independent-cascade model. The objective is monotone and the oracle estimates spread.</span></p>
-        </div>
-        <div>
-          <h3>ca-HepTh</h3>
-          <p><span data-vi="Max-Cut với trọng số đơn vị trên 9.877 đỉnh và 25.973 cạnh. Hàm mục tiêu không đơn điệu và mỗi truy vấn cho giá trị chính xác.">Unit-weight Max-Cut on 9,877 vertices and 25,973 edges. The objective is non-monotone and the oracle is exact.</span></p>
-        </div>
-      </div>
+    <section class="slide" data-title="Experimental setup" data-time="0:55" data-section="experiment">
+      <h2><span data-vi="Thiết lập thực nghiệm">Experimental setup</span></h2>
+      <table class="soict-table">
+        <caption><span data-vi="10 lượt mỗi mức ngân sách">10 runs per budget</span> · <span data-tex="\alpha=0.05">α = 0.05</span> · <span data-vi="Mốc so sánh">Baseline</span> Offline-Greedy-CC</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span data-vi="Tiêu chí">Aspect</span></th>
+            <th scope="col">Email-Eu-core</th>
+            <th scope="col">ca-HepTh<br><small data-vi="9.877 đỉnh · 25.973 cạnh">9,877 vertices · 25,973 edges</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span data-vi="Bài toán">Task</span></th>
+            <td><span data-vi="Tối đa hóa ảnh hưởng">Influence maximization</span></td>
+            <td>Max-Cut</td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-vi="Mô hình">Model</span></th>
+            <td><span data-vi="Thác độc lập">Independent cascade</span></td>
+            <td><span data-vi="Trọng số đơn vị">Unit weights</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-vi="Hàm mục tiêu">Objective</span></th>
+            <td><span data-vi="Đơn điệu">Monotone</span></td>
+            <td><span data-vi="Không đơn điệu">Non-monotone</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span data-vi="Truy vấn giá trị">Value query</span></th>
+            <td><span data-vi="Ước lượng độ lan truyền">Estimated spread</span></td>
+            <td><span data-vi="Số cạnh cắt chính xác">Exact cut size</span></td>
+          </tr>
+        </tbody>
+      </table>
       <span class="slide-page-number" aria-label="Slide 8">8</span>
       <aside class="speaker-notes"><span data-vi="Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.">We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</span></aside>
     </section>

@@ -47,6 +47,19 @@ algorithms.pushdown={
   '      break'
  ]
 };
+algorithms.heapPushdown={
+ name:'HeapSort',time:'O(n log n)',space:'O(1)',stable:'Không',
+ about:'Tạo max-heap từ dưới lên bằng PushDown. Đưa giá trị lớn nhất về cuối đoạn còn lại, rồi vun đống từ gốc.',
+ code:[
+  'HeapSort(A, n)',
+  '  par = (n - 2) / 2',
+  '  for (i = par; i >= 0; i--)',
+  '    pushDown(A, i, n - 1)',
+  '  for (i = n - 1; i > 0; i--)',
+  '    swap(A[0], A[i])',
+  '    pushDown(A, 0, i - 1)'
+ ]
+};
 algorithms.bubbleBasic={name:'Bubble Sort (không dừng sớm)',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh và đổi chỗ các phần tử liền kề. Luôn thực hiện đủ n − 1 lượt, kể cả khi mảng đã có thứ tự; không dùng biến kiểm tra đổi chỗ.',code:['for end = n − 1 xuống 1','  for j = 0 đến end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])']};
 algorithms.quickHoare={name:'Quick Sort (Hoare)',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn giá trị giữa đoạn làm pivot. Hai con trỏ đi từ hai đầu, dừng ở các giá trị sai phía và đổi chỗ. Khi hai con trỏ gặp hoặc vượt nhau, chia tại j và đệ quy [left..j], [j+1..right]. Điểm chia không nhất thiết là vị trí cuối cùng của pivot. *Trung bình; xấu nhất O(n²) thời gian và O(n) bộ nhớ.',code:['quickSort(left, right)','  if left ≥ right: return','  pivot = A[(left + right) / 2]','  i = left − 1; j = right + 1','  while true','    do i++ while A[i] < pivot','    do j-- while A[j] > pivot','    if i ≥ j: break','    swap(A[i], A[j])','  quickSort(left, j)','  quickSort(j + 1, right)']};
 algorithms.quickDivide={name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn trung vị để chia đoạn thành phần nhỏ và phần lớn có số lượng bằng nhau hoặc chênh lệch một phần tử. Tiếp tục chia từng phần đến khi còn tối đa một phần tử. Các giá trị bằng nhau có thể nằm ở cả hai phía.',code:['quickSort(A, l, r)','  if (l < r)','    pi = partition(A, l, r)','    quickSort(A, l, pi)','    quickSort(A, pi + 1, r)']};
@@ -341,38 +354,59 @@ if(type==='heapPushup'){
   emit(`Đưa ${a[i]} về vị trí ${i}.`,3,[0],[],done,{end:i});
  }
 }
-if(type==='pushdown'){
- const maxIndex=n-1;
- let i=0;
- emit('PushDown(A, root, max_i)',0);
- emit('i = root',1,[i],[],[],{i});
+function pushdown(root,maxIndex,trace){
+ let i=root;
+ trace?.('i = root',1,[i],[],{i});
  while(true){
   const left=2*i+1,right=left+1;
-  emit('Kiểm tra nút đang xét có con trái.',2,[i],[],[],{i});
+  trace?.('Kiểm tra nút đang xét có con trái.',2,[i],[],{i});
   if(left>maxIndex)break;
   let tmp=left;
-  emit(`tmp = ${tmp}`,3,[i],[tmp],[],{i,tmp});
+  trace?.(`tmp = ${tmp}`,3,[i],[tmp],{i,tmp});
   const hasRight=right<=maxIndex;
   if(hasRight)comparisons++;
-  emit('Kiểm tra con phải.',4,hasRight?[i,right]:[i],[tmp],[],{i,tmp});
+  trace?.('Kiểm tra con phải.',4,hasRight?[i,right]:[i],[tmp],{i,tmp});
   if(hasRight&&a[tmp]<a[right]){
    tmp++;
-   emit(`tmp = ${tmp}`,5,[i],[tmp],[],{i,tmp});
+   trace?.(`tmp = ${tmp}`,5,[i],[tmp],{i,tmp});
   }
   comparisons++;
-  emit('So sánh nút đang xét với con đã chọn.',6,[i],[tmp],[],{i,tmp});
+  trace?.('So sánh nút đang xét với con đã chọn.',6,[i],[tmp],{i,tmp});
   if(a[i]<a[tmp]){
    swap(i,tmp);
-   emit('Đổi chỗ hai giá trị.',7,[i],[tmp],[],{i,tmp});
+   trace?.('Đổi chỗ hai giá trị.',7,[i],[tmp],{i,tmp});
    i=tmp;
-   emit(`i = ${i}`,8,[i],[],[],{i});
+   trace?.(`i = ${i}`,8,[i],[],{i});
   }else{
-   emit('Nút đang xét đã lớn hơn hoặc bằng con đã chọn.',9,[i],[tmp],[],{i,tmp});
-   emit('Dừng vòng lặp.',10,[i],[tmp],[],{i,tmp});
+   trace?.('Nút đang xét đã lớn hơn hoặc bằng con đã chọn.',9,[i],[tmp],{i,tmp});
+   trace?.('Dừng vòng lặp.',10,[i],[tmp],{i,tmp});
    break;
   }
  }
+}
+if(type==='pushdown'){
+ emit('PushDown(A, root, max_i)',0);
+ pushdown(0,n-1,(message,line,active,pivot,indices)=>emit(message,line,active,pivot,[],indices));
  emit('Đã hoàn thành PushDown.',-1);
+}
+if(type==='heapPushdown'){
+ const par=Math.floor((n-2)/2);
+ const done=[];
+ emit('HeapSort(A, n)',0);
+ emit(`par = ${par}`,1,[],[],done,{end:par});
+ for(let i=par;i>=0;i--){
+  emit(`i = ${i}`,2,[i],[],done,{end:i});
+  pushdown(i,n-1);
+  emit(`pushDown(A, ${i}, ${n-1})`,3,[i],[],done,{end:i});
+ }
+ for(let i=n-1;i>0;i--){
+  emit(`i = ${i}`,4,[0,i],[],done,{end:i});
+  swap(0,i);
+  done.push(i);
+  emit(`Đưa ${a[i]} về vị trí ${i}.`,5,[0],[],done,{end:i});
+  pushdown(0,i-1);
+  emit(`pushDown(A, 0, ${i-1})`,6,[0],[],done,{end:i});
+ }
 }
 if(type==='pushup'||type==='pushdown'||type==='lomutoPartition'||type==='hoarePartition'){
  // A single pass or partition does not mark the array as sorted.

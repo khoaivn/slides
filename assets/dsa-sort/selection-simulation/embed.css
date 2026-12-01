@@ -173,3 +173,9 @@ body:has(#code.pushup-code) #heap-tree{max-height:245px}
 #pushup-array small{color:var(--muted)}
 
 @media(max-width:720px){.data-row{grid-template-columns:minmax(0,1fr)}}
+
+#code.pushdown-code .code-line {
+  padding-block:3px;
+  font-size:17px;
+  line-height:1.35;
+}

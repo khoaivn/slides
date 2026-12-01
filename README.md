@@ -3,7 +3,7 @@
 - `index.html`: trang chọn bài.
 - `NCS-Csonet2026.html`: bài CSONET gốc, 12 trang.
 - `LTC-introduction.html`: bài giới thiệu lập trình C/C++, 26 trang giữ nguyên nội dung PowerPoint, trình bày theo style chung của thư viện.
-- `dsa-sort.html`: bài thuật toán sắp xếp, 40 slide với mô phỏng tương tác.
+- `dsa-sort.html`: bài thuật toán sắp xếp, 41 slide với mô phỏng tương tác.
 - `remote.html`: liên kết cố định điều khiển trên iPhone. Tự tải bài đang mở trên máy tính, dùng chung đăng nhập, vuốt, Laser/Pen và ghi chú.
 
 Đẩy tất cả file cập nhật và file mới lên GitHub Pages. **Publish lại firebase.rules.json** để cho phép trường nhận diện bài thuyết trình mới. Xem [REMOTE-SETUP.md](REMOTE-SETUP.md) để cấu hình đăng nhập riêng tư.

@@ -182,7 +182,7 @@
       }
     }
 
-    .soict-challenge-demo {
+    .soict-demo {
       margin: 30px 0 0;
       border-top: 1px solid var(--line);
       padding-top: 14px;
@@ -190,7 +190,7 @@
       color: var(--teal);
     }
 
-    .soict-challenge-demo figcaption {
+    .soict-demo figcaption {
       margin-bottom: 10px;
       color: var(--muted);
     }
@@ -209,6 +209,10 @@
       padding: 4px 6px;
       text-align: center;
       background: #edf5f3;
+    }
+
+    .soict-demo-selected {
+      background: #b8dcd9;
     }
 
     .soict-demo-stage small {
@@ -730,7 +734,7 @@
         <div>
           <h3><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></h3>
           <p><span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></p>
-          <figure class="soict-challenge-demo">
+          <figure class="soict-demo">
             <figcaption><span data-vi="Cùng mức tăng phương sai">Same variance increase</span> <span data-tex="+1">+1</span></figcaption>
             <div class="soict-demo-stages">
               <span class="soict-demo-stage"><span data-tex="\sqrt{0}\to\sqrt{1}">√0 → √1</span><small data-vi="Tăng 1">Up by 1</small></span>
@@ -741,7 +745,7 @@
         <div>
           <h3><span data-vi="Lợi ích biên có thể âm.">Marginal gains can be negative.</span></h3>
           <p><span data-vi="Một phần tử có giá trị khi đứng riêng vẫn có thể làm giảm lợi ích của tập đang chọn.">An item with positive value on its own can reduce the utility of the current set.</span></p>
-          <figure class="soict-challenge-demo">
+          <figure class="soict-demo">
             <figcaption><span data-vi="Thêm phần tử">Add item</span> <span data-tex="e,\quad f(\{e\})=3">e, f({e}) = 3</span></figcaption>
             <div class="soict-demo-stages">
               <span class="soict-demo-stage" data-tex="f(S)=8">f(S) = 8</span>
@@ -753,7 +757,7 @@
         <div>
           <h3><span data-vi="Chỉ đọc luồng một lượt.">Only one pass over the stream.</span></h3>
           <p><span data-vi="Phải quyết định giữ gì khi chưa thấy các phần tử tiếp theo. Phần tử đã bỏ qua sẽ không xuất hiện lại.">We decide what to retain before seeing later arrivals. Discarded items do not return.</span></p>
-          <figure class="soict-challenge-demo">
+          <figure class="soict-demo">
             <figcaption><span data-vi="Thứ tự đến">Arrival order</span></figcaption>
             <div class="soict-demo-stages">
               <span class="soict-demo-stage"><span data-tex="e_1">e₁</span><small data-vi="Giữ">Keep</small></span>
@@ -779,10 +783,29 @@
         <div>
           <h3><span data-vi="Lưới hình học chọn các tiếp tuyến đại diện.">A geometric grid picks representative tangents.</span></h3>
           <p><span data-vi="Một điểm lưới gần độ lệch chuẩn của nghiệm tối ưu hoặc một nghiệm một phần tử cho mốc so sánh đạt ít nhất nửa OPT.">A grid point near the optimal set’s standard deviation or a feasible singleton gives a benchmark worth at least half of OPT.</span></p>
+          <figure class="soict-demo">
+            <figcaption><span data-vi="Nếu">If</span> <span data-tex="\sqrt{v(S^*)}=8">√v(S*) = 8</span><span data-vi=", xét điểm ngay dưới.">, use the grid point just below.</span></figcaption>
+            <div class="soict-demo-stages">
+              <span class="soict-demo-stage" data-tex="4">4</span>
+              <span class="soict-demo-stage soict-demo-selected" data-tex="6">6</span>
+              <span class="soict-demo-stage" data-tex="9">9</span>
+              <span class="soict-demo-stage" data-tex="13.5">13.5</span>
+            </div>
+          </figure>
         </div>
         <div>
           <h3><span data-vi="Ước lượng giá trị được kích hoạt ngay trên luồng.">Value guesses activate during the stream.</span></h3>
           <p><span data-vi="Mật độ của các phần tử đã gặp quyết định khi nào mở trạng thái. Mỗi trạng thái giữ hai tập ứng viên theo ngưỡng lợi ích biên.">Observed item densities determine when to start each state. Each state uses a marginal-gain density threshold to maintain two candidate sets.</span></p>
+          <figure class="soict-demo">
+            <figcaption><span data-vi="Ngưỡng kích hoạt">Activation threshold</span> <span data-tex="u/4=2">u/4 = 2</span></figcaption>
+            <div class="soict-demo-stages">
+              <span class="soict-demo-stage"><span data-tex="D_j=1">Dⱼ = 1</span><small data-vi="Chờ">Wait</small></span>
+              <span aria-hidden="true">→</span>
+              <span class="soict-demo-stage soict-demo-selected"><span data-tex="D_j=2">Dⱼ = 2</span><small data-vi="Kích hoạt">Activate</small></span>
+              <span aria-hidden="true">→</span>
+              <span class="soict-demo-stage"><span data-tex="D_j=3">Dⱼ = 3</span><small data-vi="Đang chạy">Active</small></span>
+            </div>
+          </figure>
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 6">6</span>

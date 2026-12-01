@@ -650,19 +650,36 @@
       <span class="slide-page-number" aria-label="Slide 4">4</span>
       <aside class="speaker-notes"><span data-vi="Trên đường cong, μ là chi phí kỳ vọng, còn σ đo độ phân tán. Khoảng từ μ trừ σ đến μ cộng σ chứa khoảng 68,27% xác suất. Để kiểm soát việc vượt ngân sách, ta sẽ xét phần đuôi bên phải.">On the curve, μ is the expected cost and σ measures spread. About 68.27% of the probability lies within one standard deviation of the mean. To control the risk of going over budget, we’ll look at the right tail.</span></aside>
     </section>
-    <section class="slide" data-title="Challenges" data-time="2:20" data-section="problem">
+    <section class="slide" data-title="Challenges" data-time="0:50" data-section="problem">
       <h2><span data-vi="Thách thức">Challenges</span></h2>
       <ul class="soict-steps">
         <li><strong><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></strong> <span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></li>
         <li><strong><span data-vi="Lợi ích biên có thể âm.">Marginal gains can be negative.</span></strong> <span data-vi="Một phần tử có giá trị khi đứng riêng vẫn có thể làm giảm lợi ích của tập đang chọn.">An item with positive value on its own can reduce the utility of the current set.</span></li>
         <li><strong><span data-vi="Chỉ đọc luồng một lượt.">Only one pass over the stream.</span></strong> <span data-vi="Phải quyết định giữ gì khi chưa thấy các phần tử tiếp theo. Phần tử đã bỏ qua sẽ không xuất hiện lại.">We decide what to retain before seeing later arrivals. Discarded items do not return.</span></li>
       </ul>
-      <p class="soict-equation"><span data-tex="g(S)=\mu(S)+z_\alpha\sqrt{v(S)}\le B,\qquad z_\alpha=\Phi^{-1}(1-\alpha)">g(S) = μ(S) + zα√v(S) ≤ B, zα = Φ⁻¹(1 − α)</span></p>
-      <p><span data-tex="\mu(S)=\sum_{e\in S}\mu_e,\qquad v(S)=\sum_{e\in S}\sigma_e^2">μ(S) = ∑ μₑ, v(S) = ∑ σₑ²</span></p>
-      <p><span data-vi="Chặn trên căn bậc hai bằng tiếp tuyến tại">A tangent bound on the square root at</span> <span data-tex="v=\theta^2">v = θ²</span> <span data-vi="cho ba lô dạng cộng. Tập vừa ba lô thỏa ngân sách Gaussian. Cận khớp tại">gives an additive knapsack. Any set that fits meets the Gaussian budget. The bound is exact at</span> <span data-tex="\theta=\sqrt{v(S)}">θ = √v(S)</span>.</p>
-      <p><span data-tex="c_\theta(e)=\mu_e+\frac{z_\alpha\sigma_e^2}{2\theta},\qquad C_\theta=B-\frac{z_\alpha\theta}{2}">cθ(e) = μₑ + zασₑ²/(2θ), Cθ = B − zαθ/2</span></p>
       <span class="slide-page-number" aria-label="Slide 5">5</span>
-      <aside class="speaker-notes"><span data-vi="Thêm một phần tử làm thay đổi cả khoản dự phòng rủi ro lẫn lợi ích, vốn có thể giảm. Ta phải quyết định giữ gì khi chỉ đọc luồng một lượt. Để xử lý ngân sách, ta dùng tiếp tuyến để đưa chi phí về dạng cộng.">Adding an item changes the risk allowance and can lower utility. We have to decide what to retain in one pass. To handle the budget, we use a tangent bound to turn the Gaussian constraint into an additive knapsack.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Điểm khó là chi phí và lợi ích khi thêm một phần tử đều phụ thuộc vào tập đang có. Lợi ích thậm chí có thể giảm. Ta phải quyết định giữ gì ngay khi đọc luồng, vì các phần tử đã bỏ qua sẽ không quay lại.">Both the cost and the gain from adding an item depend on the current set. The gain can even be negative. We have to decide what to keep as the stream arrives, because items we discard won’t come back.</span></aside>
+    </section>
+    <section class="slide" data-title="Key idea" data-time="1:30" data-section="algorithm">
+      <h2><span data-vi="Ý tưởng chính">Key idea</span></h2>
+      <div class="soict-columns">
+        <div>
+          <h3><span data-vi="Ngân sách Gaussian">Gaussian budget</span></h3>
+          <p><span data-tex="\mu(S)=\sum_{e\in S}\mu_e,\quad v(S)=\sum_{e\in S}\sigma_e^2">μ(S) = ∑ μₑ, v(S) = ∑ σₑ²</span></p>
+          <p><span data-tex="z_\alpha=\Phi^{-1}(1-\alpha)">zα = Φ⁻¹(1 − α)</span></p>
+          <p class="soict-equation"><span data-tex="g(S)=\mu(S)+z_\alpha\sqrt{v(S)}\le B">g(S) = μ(S) + zα√v(S) ≤ B</span></p>
+        </div>
+        <div>
+          <h3><span data-vi="Ba lô theo tiếp tuyến">Tangent knapsack</span></h3>
+          <p><span data-vi="Với">For</span> <span data-tex="\theta&gt;0">θ &gt; 0</span><span data-vi=", chặn trên căn bậc hai bằng tiếp tuyến.">, upper-bound the square root by its tangent.</span></p>
+          <p><span data-tex="\sqrt{v}\le\frac{v}{2\theta}+\frac{\theta}{2}">√v ≤ v/(2θ) + θ/2</span></p>
+          <p><span data-tex="c_\theta(e)=\mu_e+\frac{z_\alpha\sigma_e^2}{2\theta},\quad C_\theta=B-\frac{z_\alpha\theta}{2}">cθ(e) = μₑ + zασₑ²/(2θ), Cθ = B − zαθ/2</span></p>
+          <p class="soict-equation"><span data-tex="\sum_{e\in S}c_\theta(e)\le C_\theta">∑ cθ(e) ≤ Cθ</span></p>
+        </div>
+      </div>
+      <p><span data-vi="Tập vừa ba lô thỏa ràng buộc Gaussian. Với tập khác rỗng, cận khớp tại">Every set that fits satisfies the Gaussian constraint. For a nonempty set, the bound is exact at</span> <span data-tex="\theta=\sqrt{v(S)}">θ = √v(S)</span>.</p>
+      <span class="slide-page-number" aria-label="Slide 6">6</span>
+      <aside class="speaker-notes"><span data-vi="Bên trái, ngân sách gồm kỳ vọng và khoản dự phòng. Bên phải, cố định θ để chặn trên căn bậc hai và đưa chi phí về dạng cộng. Tập vừa ba lô thỏa giới hạn rủi ro. Vì chưa biết θ của nghiệm tối ưu, ta dùng lưới.">On the left, the budget covers the mean plus a risk allowance. On the right, fixing θ gives a tangent bound and additive costs. Any set that fits the knapsack meets the risk limit. Since we don’t know θ for the optimum, we use a grid.</span></aside>
     </section>
     <section class="slide" data-title="A geometric grid preserves half the value" data-time="1:20" data-section="algorithm">
       <h2><span data-vi="Lưới hình học giữ ít nhất nửa giá trị">A geometric grid preserves half the value</span></h2>
@@ -682,7 +699,7 @@
           <p><span data-vi="Chia thành hai tập thỏa ràng buộc theo tiếp tuyến, hoặc tách một phần tử tự nó thỏa ràng buộc xác suất và giữ phần còn lại trong ba lô.">Split it into two tangent-feasible sets, or separate one chance-feasible singleton from the tangent-feasible remainder.</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 6">6</span>
+      <span class="slide-page-number" aria-label="Slide 7">7</span>
       <aside class="speaker-notes"><span data-vi="Ở điểm lưới ngay dưới độ lệch chuẩn của nghiệm tối ưu, chi phí tối đa bằng 9/8 dung lượng. Ta chia nghiệm thành hai phần vừa ba lô, hoặc tách riêng một phần tử thỏa ràng buộc gốc. Nhờ tính dưới môđun, một phần đạt ít nhất nửa OPT.">At the grid point just below the optimum’s standard deviation, its cost is at most nine eighths of capacity. We split it into two pieces that fit or set aside a singleton that satisfies the original constraint. By submodularity, one piece has at least half the optimal value.</span></aside>
     </section>
     <section class="slide" data-title="Two candidate sets per active state" data-time="1:30" data-section="algorithm">
@@ -693,7 +710,7 @@
         <li><strong><span data-vi="Các tập ứng viên.">Candidate sets.</span></strong> <span data-vi="Thử tập thứ nhất, rồi thử tập thứ hai nếu cần. Chỉ thêm phần tử nếu còn đủ dung lượng và mật độ lợi ích biên ít nhất">Test the first set, then the second if needed. Add the item only if it fits and its marginal density is at least</span> <span data-tex="u/4">u/4</span>.</li>
         <li><strong><span data-vi="Xử lý cuối luồng.">Postprocessing.</span></strong> <span data-vi="Chạy thuật toán tất định xấp xỉ ½ cho bài toán tối đa hóa dưới môđun không ràng buộc trên tập thứ nhất. So sánh tập con thu được, hai tập ứng viên và nghiệm một phần tử khả thi tốt nhất hiện có.">Run deterministic ½-approximate unconstrained submodular maximization on the first set. Compare that subset, both candidates, and the feasible singleton incumbent.</span></li>
       </ol>
-      <span class="slide-page-number" aria-label="Slide 7">7</span>
+      <span class="slide-page-number" aria-label="Slide 8">8</span>
       <aside class="speaker-notes"><span data-vi="Với ước lượng u, trạng thái dừng nếu gặp phần tử chiếm ít nhất nửa dung lượng và đạt mật độ u/4. Nếu tiếp tục, ta thử từng tập, kiểm tra dung lượng và mật độ biên. Cuối luồng, ta xét thêm một tập con của tập thứ nhất.">For a guess u, the state stops if an eligible item takes at least half the capacity and reaches density u/4. Otherwise, we test the two sets in order for capacity and marginal density. After the stream, we also consider a subset of the first set.</span></aside>
     </section>
     <section class="slide" data-title="Objective guesses activate during the stream" data-time="1:10" data-section="algorithm">
@@ -714,7 +731,7 @@
           <p><span data-vi="Cập nhật các thống kê và tạo trạng thái trước khi xét phần tử vừa đến.">Update the statistics and create the state before testing the arriving item.</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 8">8</span>
+      <span class="slide-page-number" aria-label="Slide 9">9</span>
       <aside class="speaker-notes"><span data-vi="Cận dưới lấy từ giá trị lớn nhất Mⱼ, cận trên bằng 4Dⱼ. Khi mật độ lớn nhất Dⱼ chạm u/4, ta tạo trạng thái trước khi xét phần tử vừa đến. Các phần tử trước đều trượt ngưỡng, nên trạng thái mục tiêu cập nhật như chạy từ đầu.">The lower bound comes from the best singleton value Mⱼ, and the upper bound is 4Dⱼ. When the maximum density Dⱼ reaches u/4, we create the state before testing that item. Earlier items all fail the threshold, so the target state behaves as if it had run from the start.</span>
       </aside>
     </section>
@@ -740,7 +757,7 @@
               K\varepsilon+K^2\right)</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 9">9</span>
+      <span class="slide-page-number" aria-label="Slide 10">10</span>
       <aside class="speaker-notes"><span data-vi="Ghép hệ số 1/2 của lưới tiếp tuyến, 1/(1+16ε) của ước lượng và 1/8 của trạng thái, ta được tỷ lệ xấp xỉ ít nhất 1/16 trừ ε. Nghiệm thỏa ràng buộc xác suất với mọi thứ tự luồng. Hai cận bên dưới cho số truy vấn và bộ nhớ.">Multiplying the tangent grid’s factor of 1/2, the guess’s 1/(1+16ε), and the state’s 1/8 gives a ratio of at least 1/16 minus ε. The result satisfies the chance constraint for every stream order. The two bounds below give the query count and memory.</span></aside>
     </section>
     <section class="slide" data-title="The experiment compares two selection settings" data-time="0:55" data-section="experiment">
@@ -756,7 +773,7 @@
           <p><span data-vi="Max-Cut với trọng số đơn vị trên 9.877 đỉnh và 25.973 cạnh. Hàm mục tiêu không đơn điệu và mỗi truy vấn cho giá trị chính xác.">Unit-weight Max-Cut on 9,877 vertices and 25,973 edges. The objective is non-monotone and the oracle is exact.</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 10">10</span>
+      <span class="slide-page-number" aria-label="Slide 11">11</span>
       <aside class="speaker-notes"><span data-vi="Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.">We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</span></aside>
     </section>
     <section class="slide" data-title="Influence maximization uses fewer oracle queries" data-time="0:55" data-section="experiment">
@@ -770,7 +787,7 @@
           <p><span data-vi="Số truy vấn của FOCUS tại B = 10">FOCUS queries at B = 10</span><br><span data-vi="so với 103,3 nghìn của Offline-Greedy-CC">vs. 103.3k for Offline-Greedy-CC</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 11">11</span>
+      <span class="slide-page-number" aria-label="Slide 12">12</span>
       <aside class="speaker-notes"><span data-vi="Ở ô trái, độ lan truyền trung bình của FOCUS tăng từ 291,7 lên 477,8 khi ngân sách tăng từ 2 lên 10. Ở ô phải, tại B=10, FOCUS dùng khoảng 39,4 nghìn truy vấn so với 103,3 nghìn của mốc ngoại tuyến. Mỗi truy vấn dùng 100 mô phỏng.">On the left, FOCUS’s mean spread rises from 291.7 to 477.8 as the budget goes from 2 to 10. On the right, at budget 10, FOCUS uses about 39,400 queries versus 103,300 for the offline baseline. Each query uses 100 simulations.</span>
       </aside>
     </section>
@@ -804,7 +821,7 @@
           </tr>
         </tbody>
       </table>
-      <span class="slide-page-number" aria-label="Slide 12">12</span>
+      <span class="slide-page-number" aria-label="Slide 13">13</span>
       <aside class="speaker-notes"><span data-vi="Bảng Max-Cut cho thấy FOCUS dùng ít truy vấn hơn và đạt 84,2% đến 94,2% giá trị của mốc ngoại tuyến. Tỷ số g(S) chia B nằm trong khoảng 0,740 đến 0,952, dưới ngưỡng 1. Đổi lại, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.">The Max-Cut table shows that FOCUS uses fewer queries and achieves 84.2% to 94.2% of the offline baseline’s value. The ratio g(S) divided by B ranges from 0.740 to 0.952, below one. The FOCUS implementation retains more data in memory.</span></aside>
     </section>
     <section class="slide" data-title="Gaussian feasibility in a single pass" data-time="0:45" data-section="conclusion">
@@ -815,7 +832,7 @@
         <li><span data-vi="Cận bộ nhớ phụ thuộc vào dữ liệu. Trường hợp phương sai bằng 0 và bảo đảm với số học hữu hạn vẫn là các hướng nghiên cứu mở.">The memory bound depends on instance widths. Zero-variance items and finite-precision guarantees remain open for this analysis.</span></li>
       </ol>
       <p><strong><span data-vi="Câu hỏi?">Questions?</span></strong></p>
-      <span class="slide-page-number" aria-label="Slide 13">13</span>
+      <span class="slide-page-number" aria-label="Slide 14">14</span>
       <aside class="speaker-notes"><span data-vi="Tóm lại, FOCUS dùng tiếp tuyến để xử lý ngân sách Gaussian và cho bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn là hai hướng nghiên cứu tiếp. Xin cảm ơn quý vị.">To sum up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation in one pass. Memory still depends on the instance. Zero variance and finite-precision arithmetic remain open for this analysis. Thank you. I’m happy to take questions.</span>
       </aside>
     </section>
@@ -842,8 +859,8 @@
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#6" data-section="algorithm" data-vi="Thuật toán">Algorithm</a>
-    <a href="#10" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#13" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#11" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#14" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

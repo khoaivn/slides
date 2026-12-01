@@ -239,6 +239,56 @@
       12%, 20% { background: #b8dcd9; }
     }
 
+    .soict-algorithm-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .soict-algorithm-code {
+      border-block: 1px solid var(--ink);
+      padding-block: 6px;
+      font-size: 15px;
+      line-height: 1.36;
+    }
+
+    .soict-algorithm-code .katex {
+      font-size: 1em;
+    }
+
+    .soict-algorithm-lines {
+      margin: 4px 0 0;
+      padding-left: 28px;
+    }
+
+    .soict-algorithm-lines li {
+      padding-left: calc(var(--indent) * 12px + 4px);
+      white-space: nowrap;
+    }
+
+    .soict-algorithm-lines li::marker {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .soict-algorithm-explanation {
+      border-left: 2px solid var(--teal);
+      padding-left: 22px;
+    }
+
+    .soict-algorithm-explanation h3 {
+      font-size: 21px;
+      margin-bottom: 4px;
+      color: var(--teal);
+    }
+
+    .soict-algorithm-explanation p {
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
     .soict-equation {
       margin: 24px 0;
       padding: 16px 0;
@@ -811,6 +861,50 @@
       <span class="slide-page-number" aria-label="Slide 6">6</span>
       <aside class="speaker-notes"><span data-vi="FOCUS dùng tiếp tuyến để đưa chi phí về dạng cộng. Vì chưa biết tiếp tuyến nào khớp với nghiệm tối ưu, ta xét một lưới hình học. Khi đọc luồng, mật độ của các phần tử đã gặp giúp ta quyết định lúc nào kích hoạt từng ước lượng.">FOCUS uses tangents to make costs additive. Since we don’t know which tangent matches the optimal set, we try a geometric grid. As the stream arrives, the densities of items we’ve seen tell us when to activate each value guess.</span></aside>
     </section>
+    <section class="slide" data-title="FOCUS algorithm" data-time="1:30" data-section="key-idea">
+      <h2><span data-vi="Thuật toán FOCUS">FOCUS algorithm</span></h2>
+      <div class="soict-algorithm-layout">
+        <div class="soict-algorithm-code pseudocode">
+          <div><strong><span data-vi="Thuật toán 1">Algorithm 1</span></strong> FOCUS</div>
+          <div><b><span data-vi="Đầu vào">Input</span></b> <span data-tex="B,\alpha,z_\alpha,\epsilon">B,\alpha,z_\alpha,\epsilon</span>, <span data-vi="hàm truy vấn giá trị chính xác">exact value oracle</span> <span data-tex="f">f</span>, <span data-vi="luồng">stream</span></div>
+          <div><b><span data-vi="Đầu ra">Output</span></b> <span data-tex="S_{\rm alg}\in\mathcal F">S_{\rm alg}\in\mathcal F</span></div>
+          <ol class="soict-algorithm-lines">
+            <li style="--indent:0"><span data-tex="q\gets3/2,\quad \delta\gets16\epsilon,\quad S_{\mathrm{best}}\gets\varnothing">q\gets3/2,\quad \delta\gets16\epsilon,\quad S_{\mathrm{best}}\gets\varnothing</span></li>
+            <li style="--indent:0"><span data-tex="J\gets\varnothing,\quad\mathcal A\gets\varnothing">J\gets\varnothing,\quad\mathcal A\gets\varnothing</span></li>
+            <li style="--indent:0"><b><span data-vi="với mỗi">for</span></b> <span data-tex="(e,\mu_e,\sigma_e^2)\gets\operatorname{next}(\mathrm{stream})">(e,\mu_e,\sigma_e^2)\gets\operatorname{next}(\mathrm{stream})</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:1"><span data-tex="f_e\gets f(\{e\}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}\cap\mathcal F} f(S)">f_e\gets f(\{e\}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}\cap\mathcal F} f(S)</span></li>
+            <li style="--indent:1"><b><span data-vi="nếu">if</span></b> <span data-tex="\{e\}\in\mathcal F">\{e\}\in\mathcal F</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:2"><span data-tex="I_e\gets[t_e^-,t_e^+]\cap(0,B/z_\alpha],\quad J_e\gets\{j\in\mathbb Z_{\ge0}:\theta_j\in I_e\}\setminus J,\quad J\gets J\cup J_e">I_e\gets[t_e^-,t_e^+]\cap(0,B/z_\alpha],\quad J_e\gets\{j\in\mathbb Z_{\ge0}:\theta_j\in I_e\}\setminus J,\quad J\gets J\cup J_e</span></li>
+            <li style="--indent:2"><b><span data-vi="với mỗi">for</span></b> <span data-tex="j\in J_e">j\in J_e</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:3"><span data-tex="M_j\gets0,\quad D_j\gets0">M_j\gets0,\quad D_j\gets0</span></li>
+            <li style="--indent:2"><b><span data-vi="với mỗi">for</span></b> <span data-tex="j\in J:\theta_j\in I_e">j\in J:\theta_j\in I_e</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:3"><span data-tex="M_j\gets\max\{M_j,f_e\},\quad D_j\gets\max\{D_j,f_e/a_{\theta_j}(e)\}">M_j\gets\max\{M_j,f_e\},\quad D_j\gets\max\{D_j,f_e/a_{\theta_j}(e)\}</span></li>
+            <li style="--indent:3"><span data-tex="V_j\gets\{(1+\delta)^k:k\in\mathbb Z,\ M_j/(1+\delta)\le(1+\delta)^k\le4D_j\}">V_j\gets\{(1+\delta)^k:k\in\mathbb Z,\ M_j/(1+\delta)\le(1+\delta)^k\le4D_j\}</span></li>
+            <li style="--indent:3"><span data-tex="\mathcal A_{\rm new}\gets\{(j,v):v\in V_j\}\setminus\mathcal A,\quad \mathcal A\gets\mathcal A\cup\mathcal A_{\rm new}">\mathcal A_{\rm new}\gets\{(j,v):v\in V_j\}\setminus\mathcal A,\quad \mathcal A\gets\mathcal A\cup\mathcal A_{\rm new}</span></li>
+            <li style="--indent:3"><span data-tex="(S_1^{j,v},S_2^{j,v})\gets(\varnothing,\varnothing)\quad\forall(j,v)\in\mathcal A_{\rm new}">(S_1^{j,v},S_2^{j,v})\gets(\varnothing,\varnothing)\quad\forall(j,v)\in\mathcal A_{\rm new}</span></li>
+            <li style="--indent:2"><span data-tex="\mathcal A\gets\{(j,v)\in\mathcal A:v\ge M_j/(1+\delta)\}">\mathcal A\gets\{(j,v)\in\mathcal A:v\ge M_j/(1+\delta)\}</span></li>
+            <li style="--indent:1"><b><span data-vi="với mỗi">for</span></b> <span data-tex="(j,v)\in\mathcal A:\theta_j\in I_e">(j,v)\in\mathcal A:\theta_j\in I_e</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:2"><b><span data-vi="nếu">if</span></b> <span data-tex="a_{\theta_j}(e)\ge1/2\ \land\ f_e/a_{\theta_j}(e)\ge v/4">a_{\theta_j}(e)\ge1/2\ \land\ f_e/a_{\theta_j}(e)\ge v/4</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:3"><span data-tex="S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}} f(S),\quad \mathcal A\gets\mathcal A\setminus\{(j,v)\}">S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}} f(S),\quad \mathcal A\gets\mathcal A\setminus\{(j,v)\}</span></li>
+            <li style="--indent:2"><b><span data-vi="nếu không, nếu">else if</span></b> <span data-tex="f(e\mid S_1^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_1^{j,v})+a_{\theta_j}(e)\le1">f(e\mid S_1^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_1^{j,v})+a_{\theta_j}(e)\le1</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:3"><span data-tex="S_1^{j,v}\gets S_1^{j,v}\cup\{e\}">S_1^{j,v}\gets S_1^{j,v}\cup\{e\}</span></li>
+            <li style="--indent:2"><b><span data-vi="nếu không, nếu">else if</span></b> <span data-tex="f(e\mid S_2^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_2^{j,v})+a_{\theta_j}(e)\le1">f(e\mid S_2^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_2^{j,v})+a_{\theta_j}(e)\le1</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:3"><span data-tex="S_2^{j,v}\gets S_2^{j,v}\cup\{e\}">S_2^{j,v}\gets S_2^{j,v}\cup\{e\}</span></li>
+            <li style="--indent:0"><b><span data-vi="với mỗi">for</span></b> <span data-tex="(j,v)\in\mathcal A">(j,v)\in\mathcal A</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:1"><span data-tex="S_3^{j,v}\gets\text{BF-USM}_{1/2}(S_1^{j,v}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},S_1^{j,v},S_2^{j,v},S_3^{j,v}\}}f(S)">S_3^{j,v}\gets\text{BF-USM}_{1/2}(S_1^{j,v}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},S_1^{j,v},S_2^{j,v},S_3^{j,v}\}}f(S)</span></li>
+            <li style="--indent:0"><span data-tex="S_{\rm alg}\gets S_{\rm best}">S_{\rm alg}\gets S_{\rm best}</span> · <b><span data-vi="trả về">return</span></b> <span data-tex="S_{\rm alg}">S_{\rm alg}</span></li>
+          </ol>
+        </div>
+        <div class="soict-algorithm-explanation">
+          <div><h3>1–8 · <span data-vi="Đọc phần tử">Read the item</span></h3><p><span data-vi="Cập nhật nghiệm một phần tử khả thi tốt nhất và xác định các tiếp tuyến mà phần tử hiện tại vừa ba lô.">Update the best feasible singleton and identify tangents where the current item fits.</span></p></div>
+          <div><h3>9–14 · <span data-vi="Kích hoạt ước lượng">Activate value guesses</span></h3><p><span data-vi="Theo dõi giá trị và mật độ đơn lớn nhất theo mỗi tiếp tuyến phù hợp. Mở trạng thái mới và bỏ ước lượng dưới cận dưới.">Track the best singleton value and density for each eligible tangent. Start new states and drop guesses below the lower bound.</span></p></div>
+          <div><h3>15–21 · <span data-vi="Cập nhật tập ứng viên">Update candidate sets</span></h3><p><span data-vi="Xét riêng phần tử lớn có mật độ cao. Với các phần tử còn lại, thử lần lượt hai tập theo mật độ lợi ích biên và dung lượng còn lại.">Handle large, dense items separately. Otherwise test the two sets in order for marginal density and remaining capacity.</span></p></div>
+          <div><h3>22–24 · <span data-vi="Trả về tập tốt nhất">Return the best set</span></h3><p><span data-vi="Tìm tập con có giá trị cao của tập thứ nhất rồi so sánh với các ứng viên và nghiệm một phần tử khả thi tốt nhất.">Find a high-value subset of the first set and compare it with the retained candidates and the best feasible singleton.</span></p></div>
+        </div>
+      </div>
+      <span class="slide-page-number" aria-label="Slide 7">7</span>
+      <aside class="speaker-notes"><span data-vi="Mỗi phần tử đến sẽ cập nhật nghiệm một phần tử tốt nhất và các ước lượng phù hợp. Trạng thái thử đưa phần tử vào hai tập theo ngưỡng mật độ và dung lượng. Cuối luồng, FOCUS so sánh các ứng viên rồi trả về tập tốt nhất.">Each arrival updates the best feasible singleton and the relevant value guesses. Active states try the two candidate sets in order, checking density and capacity. After the stream, FOCUS compares the candidates and returns the best set.</span></aside>
+    </section>
     <section class="slide" data-title="The experiment compares two selection settings" data-time="0:55" data-section="experiment">
       <h2><span data-vi="Hai bài toán trong thực nghiệm">The experiment compares two selection settings</span></h2>
       <p class="soict-intro"><span data-vi="Mỗi mức ngân sách có mười lần chạy với">Ten runs per budget at</span> <span data-tex="\alpha=0.05">\alpha=0.05</span><span data-vi=". Mốc so sánh là thuật toán tham lam ngoại tuyến Offline-Greedy-CC.">. The baseline is the offline heuristic Offline-Greedy-CC.</span></p>
@@ -824,7 +918,7 @@
           <p><span data-vi="Max-Cut với trọng số đơn vị trên 9.877 đỉnh và 25.973 cạnh. Hàm mục tiêu không đơn điệu và mỗi truy vấn cho giá trị chính xác.">Unit-weight Max-Cut on 9,877 vertices and 25,973 edges. The objective is non-monotone and the oracle is exact.</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 7">7</span>
+      <span class="slide-page-number" aria-label="Slide 8">8</span>
       <aside class="speaker-notes"><span data-vi="Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.">We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</span></aside>
     </section>
     <section class="slide" data-title="Influence maximization uses fewer oracle queries" data-time="0:55" data-section="experiment">
@@ -838,7 +932,7 @@
           <p><span data-vi="Số truy vấn của FOCUS tại B = 10">FOCUS queries at B = 10</span><br><span data-vi="so với 103,3 nghìn của Offline-Greedy-CC">vs. 103.3k for Offline-Greedy-CC</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 8">8</span>
+      <span class="slide-page-number" aria-label="Slide 9">9</span>
       <aside class="speaker-notes"><span data-vi="Ở ô trái, độ lan truyền trung bình của FOCUS tăng từ 291,7 lên 477,8 khi ngân sách tăng từ 2 lên 10. Ở ô phải, tại B=10, FOCUS dùng khoảng 39,4 nghìn truy vấn so với 103,3 nghìn của mốc ngoại tuyến. Mỗi truy vấn dùng 100 mô phỏng.">On the left, FOCUS’s mean spread rises from 291.7 to 477.8 as the budget goes from 2 to 10. On the right, at budget 10, FOCUS uses about 39,400 queries versus 103,300 for the offline baseline. Each query uses 100 simulations.</span>
       </aside>
     </section>
@@ -872,7 +966,7 @@
           </tr>
         </tbody>
       </table>
-      <span class="slide-page-number" aria-label="Slide 9">9</span>
+      <span class="slide-page-number" aria-label="Slide 10">10</span>
       <aside class="speaker-notes"><span data-vi="Bảng Max-Cut cho thấy FOCUS dùng ít truy vấn hơn và đạt 84,2% đến 94,2% giá trị của mốc ngoại tuyến. Tỷ số g(S) chia B nằm trong khoảng 0,740 đến 0,952, dưới ngưỡng 1. Đổi lại, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.">The Max-Cut table shows that FOCUS uses fewer queries and achieves 84.2% to 94.2% of the offline baseline’s value. The ratio g(S) divided by B ranges from 0.740 to 0.952, below one. The FOCUS implementation retains more data in memory.</span></aside>
     </section>
     <section class="slide" data-title="Gaussian feasibility in a single pass" data-time="0:45" data-section="conclusion">
@@ -883,7 +977,7 @@
         <li><span data-vi="Cận bộ nhớ phụ thuộc vào dữ liệu. Trường hợp phương sai bằng 0 và bảo đảm với số học hữu hạn vẫn là các hướng nghiên cứu mở.">The memory bound depends on instance widths. Zero-variance items and finite-precision guarantees remain open for this analysis.</span></li>
       </ol>
       <p><strong><span data-vi="Câu hỏi?">Questions?</span></strong></p>
-      <span class="slide-page-number" aria-label="Slide 10">10</span>
+      <span class="slide-page-number" aria-label="Slide 11">11</span>
       <aside class="speaker-notes"><span data-vi="Tóm lại, FOCUS dùng tiếp tuyến để xử lý ngân sách Gaussian và cho bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn là hai hướng nghiên cứu tiếp. Xin cảm ơn quý vị.">To sum up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation in one pass. Memory still depends on the instance. Zero variance and finite-precision arithmetic remain open for this analysis. Thank you. I’m happy to take questions.</span>
       </aside>
     </section>
@@ -910,8 +1004,8 @@
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#6" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
-    <a href="#7" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#10" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#8" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#11" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

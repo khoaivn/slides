@@ -11,35 +11,72 @@ algorithms.quickHoare={name:'Quick Sort (Hoare)',time:'O(n log n)',space:'O(log 
 algorithms.quickDivide={name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn trung vị để chia đoạn thành phần nhỏ và phần lớn có số lượng bằng nhau hoặc chênh lệch một phần tử. Tiếp tục chia từng phần đến khi còn tối đa một phần tử. Các giá trị bằng nhau có thể nằm ở cả hai phía.',code:['quickSort(A, l, r)','  if (l < r)','    pi = partition(A, l, r)','    quickSort(A, l, pi)','    quickSort(A, pi + 1, r)']};
 algorithms.lomutoPartition={name:'Lomuto Partition',time:'O(n)',space:'O(1)',stable:'Không',about:'Chọn phần tử cuối làm pivot. Sau phân hoạch, các phần tử bên trái nhỏ hơn pivot, các phần tử bên phải lớn hơn hoặc bằng pivot.',code:['lomutoPartition(A, l, r)','  pivot = A[r]','  i = l - 1','  for (j = l; j < r; j++)','    if (A[j] < pivot)','      i++','      swap(A[i], A[j])','  swap(A[i + 1], A[r])','  return i + 1']};
 algorithms.quickLomuto={name:'Quick Sort (Lomuto)',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Dùng Lomuto để đưa pivot về đúng vị trí, rồi sắp xếp hai đoạn không chứa pivot.',code:['quickSort(A, l, r)','  if (l < r)','    pi = lomutoPartition(A, l, r)','    quickSort(A, l, pi - 1)','    quickSort(A, pi + 1, r)']};
-algorithms.hoarePartition={name:'Hoare Partition',time:'O(n)',space:'O(1)',stable:'Không',about:'Chọn phần tử đầu làm mốc. Hai con trỏ đi từ hai đầu, đổi chỗ các phần tử sai phía và trả về ranh giới khi gặp nhau.',code:['hoarePartition(A, l, r)','  pivot = A[l]','  i = l - 1','  u = r + 1','  while (true)','    do','      i++','    while (A[i] < pivot)','    do','      u--','    while (A[u] > pivot)','    if (i >= u)','      return u','    swap(A[i], A[u])']};
+algorithms.hoarePartition={name:'Hoare Partition',time:'O(n)',space:'O(1)',stable:'Không',about:'Chọn phần tử đầu làm mốc. Hai con trỏ đi từ hai đầu, đổi chỗ các phần tử sai phía và trả về ranh giới khi gặp nhau.',code:['hoarePartition(A, l, r)','  pivot = A[l]','  i = l - 1','  j = r + 1','  while (true)','    do','      i++','    while (A[i] < pivot)','    do','      j--','    while (A[j] > pivot)','    if (i >= j)','      return j','    swap(A[i], A[j])']};
 algorithms.quickHoareSort={name:'Quick Sort (Hoare)',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Dùng Hoare chọn phần tử đầu làm mốc để chia đoạn, rồi đệ quy hai phần tại ranh giới trả về.',code:['quickSort(A, l, r)','  if (l < r)','    pi = hoarePartition(A, l, r)','    quickSort(A, l, pi)','    quickSort(A, pi + 1, r)']};
-function generateSteps(input,type,options={}){const a=[...input],steps=[];let comparisons=0,writes=0,heldKey=null;const emit=(message,line,active=[],pivot=[],done=[],insertionIndices=null)=>steps.push({a:[...a],message,line,active:[...active],pivot:[...pivot],done:[...done],comparisons,writes,heldKey:heldKey?{...heldKey}:null,insertionIndices});const swap=(i,j)=>{if(i!==j){[a[i],a[j]]=[a[j],a[i]];writes++}};const range=(l,r)=>Array.from({length:Math.max(0,r-l)},(_,i)=>l+i);const n=a.length;emit('Mảng đã sẵn sàng. Nhấn Chạy mô phỏng hoặc đi từng bước.',-1);
-if(type==='bubble'){let done=[];for(let end=n-1;end>0;end--){let changed=false;for(let j=0;j<end;j++){comparisons++;emit(`So sánh ${a[j]} và ${a[j+1]}.`,3,[j,j+1],[],done);if(a[j]>a[j+1]){swap(j,j+1);changed=true;emit('Đổi chỗ hai phần tử liền kề.',4,[],[j,j+1],done)}}done.push(end);emit(`${a[end]} đã ở đúng vị trí.`,0,[],[],done);if(!changed){emit('Không có đổi chỗ trong lượt này. Mảng đã có thứ tự.',6,[],[],range(0,n));break}}}
-if(type==='bubbleBasic'){const done=[];const lastEnd=options.bubblePasses===3?Math.max(1,n-3):1;for(let end=n-1;end>=lastEnd;end--){emit(`Bắt đầu lượt với end = ${end}; luôn thực hiện đủ các lượt.`,0,[],[],done);for(let j=0;j<end;j++){comparisons++;emit(`So sánh ${a[j]} và ${a[j+1]}.`,2,[j,j+1],[],done);if(a[j]>a[j+1]){swap(j,j+1);emit('Đổi chỗ hai phần tử liền kề.',3,[j,j+1],[],done)}}done.push(end);emit(`${a[end]} đã ở đúng vị trí. Tiếp tục lượt kế tiếp nếu còn.`,0,[],[],done)}}
+function generateSteps(input,type,options={}){const a=[...input],steps=[];let comparisons=0,writes=0,heldKey=null;const emit=(message,line,active=[],pivot=[],done=[],arrayIndices=null)=>steps.push({a:[...a],message,line,active:[...active],pivot:[...pivot],done:[...done],comparisons,writes,heldKey:heldKey?{...heldKey}:null,arrayIndices});const swap=(i,j)=>{if(i!==j){[a[i],a[j]]=[a[j],a[i]];writes++}};const range=(l,r)=>Array.from({length:Math.max(0,r-l)},(_,i)=>l+i);const n=a.length;emit('Mảng đã sẵn sàng. Nhấn Chạy mô phỏng hoặc đi từng bước.',-1);
+if(type==='bubble'){
+ const done=[];
+ for(let i=n-1;i>0;i--){
+  let changed=false;
+  for(let j=0;j<i;j++){
+   comparisons++;
+   emit('So sánh '+a[j]+' và '+a[j+1]+'.',3,[j,j+1],[],done,{i,j});
+   if(a[j]>a[j+1]){
+    swap(j,j+1);
+    changed=true;
+    emit('Đổi chỗ hai phần tử liền kề.',4,[],[j,j+1],done,{i,j});
+   }
+  }
+  done.push(i);
+  emit(a[i]+' đã ở đúng vị trí.',0,[],[],done,{i});
+  if(!changed){
+   emit('Không có đổi chỗ trong lượt này. Mảng đã có thứ tự.',6,[],[],range(0,n),{i});
+   break;
+  }
+ }
+}
+if(type==='bubbleBasic'){
+ const done=[];
+ const last=options.bubblePasses===3?Math.max(1,n-3):1;
+ const outerName=options.bubbleUseI?'i':'end';
+ for(let i=n-1;i>=last;i--){
+  emit('Bắt đầu lượt với '+outerName+' = '+i+'; luôn thực hiện đủ các lượt.',0,[],[],done,{i});
+  for(let j=0;j<i;j++){
+   comparisons++;
+   emit('So sánh '+a[j]+' và '+a[j+1]+'.',2,[j,j+1],[],done,{i,j});
+   if(a[j]>a[j+1]){
+    swap(j,j+1);
+    emit('Đổi chỗ hai phần tử liền kề.',3,[j,j+1],[],done,{i,j});
+   }
+  }
+  done.push(i);
+  emit(a[i]+' đã ở đúng vị trí. Tiếp tục lượt kế tiếp nếu còn.',0,[],[],done,{i});
+ }
+}
 // Show each complete partition, then recurse on its two parts.
 if(type==='hoarePartition'){
  if(n){
-  const l=0,r=n-1,pivot=a[l];let pivotIndex=l,i=l-1,u=r+1;
+  const l=0,r=n-1,pivot=a[l];let pivotIndex=l,i=l-1,j=r+1;
   emit(`hoarePartition(A, ${l}, ${r})`,0,range(l,r+1));
   emit(`Chọn pivot = A[${l}] = ${pivot}.`,1,[],[pivotIndex]);
-  emit(`i = ${i}.`,2,[],[pivotIndex]);
-  emit(`u = ${u}.`,3,[],[pivotIndex]);
+  emit(`i = ${i}.`,2,[],[pivotIndex],[],{i});
+  emit(`j = ${j}.`,3,[],[pivotIndex],[],{i,j});
   while(true){
-   emit('Bắt đầu một lượt quét từ hai đầu.',4,[],[pivotIndex]);
+   emit('Bắt đầu một lượt quét từ hai đầu.',4,[],[pivotIndex],[],{i,j});
    do{
-    emit('Dịch con trỏ i sang phải ít nhất một lần.',5,[],[pivotIndex]);
-    i++;emit(`Tăng i lên ${i}.`,6,[i],[pivotIndex]);
-    comparisons++;emit(`A[${i}] = ${a[i]} < pivot ${pivot}: ${a[i]<pivot?'đúng, tiếp tục':'sai, dừng i'}.`,7,[i],[pivotIndex]);
+    emit('Dịch con trỏ i sang phải ít nhất một lần.',5,[],[pivotIndex],[],{i,j});
+    i++;emit(`Tăng i lên ${i}.`,6,[i],[pivotIndex],[],{i,j});
+    comparisons++;emit(`A[${i}] = ${a[i]} < pivot ${pivot}: ${a[i]<pivot?'đúng, tiếp tục':'sai, dừng i'}.`,7,[i],[pivotIndex],[],{i,j});
    }while(a[i]<pivot);
    do{
-    emit('Dịch con trỏ u sang trái ít nhất một lần.',8,[i],[pivotIndex]);
-    u--;emit(`Giảm u xuống ${u}.`,9,[i,u],[pivotIndex]);
-    comparisons++;emit(`A[${u}] = ${a[u]} > pivot ${pivot}: ${a[u]>pivot?'đúng, tiếp tục':'sai, dừng u'}.`,10,[i,u],[pivotIndex]);
-   }while(a[u]>pivot);
-   emit(`i = ${i}, u = ${u}: i ≥ u là ${i>=u?'đúng':'sai'}.`,11,[i,u],[pivotIndex]);
-   if(i>=u){emit(`Trả về u = ${u}. Phần trái [${l}…${u}] ≤ ${pivot}, phần phải [${u+1}…${r}] ≥ ${pivot}. Đây là ranh giới chia, không phải vị trí cố định của pivot.`,12,range(l,u+1),range(u+1,r+1));break}
-   swap(i,u);if(pivotIndex===i)pivotIndex=u;else if(pivotIndex===u)pivotIndex=i;
-   emit(`Đổi chỗ A[${i}] và A[${u}]. Giá trị pivot vẫn là ${pivot}.`,13,[i,u],[pivotIndex]);
+    emit('Dịch con trỏ j sang trái ít nhất một lần.',8,[i],[pivotIndex],[],{i,j});
+    j--;emit(`Giảm j xuống ${j}.`,9,[i,j],[pivotIndex],[],{i,j});
+    comparisons++;emit(`A[${j}] = ${a[j]} > pivot ${pivot}: ${a[j]>pivot?'đúng, tiếp tục':'sai, dừng j'}.`,10,[i,j],[pivotIndex],[],{i,j});
+   }while(a[j]>pivot);
+   emit(`i = ${i}, j = ${j}: i ≥ j là ${i>=j?'đúng':'sai'}.`,11,[i,j],[pivotIndex],[],{i,j});
+   if(i>=j){emit(`Trả về j = ${j}. Phần trái [${l}…${j}] ≤ ${pivot}, phần phải [${j+1}…${r}] ≥ ${pivot}. Đây là ranh giới chia, không phải vị trí cố định của pivot.`,12,range(l,j+1),range(j+1,r+1),[],{i,j});break}
+   swap(i,j);if(pivotIndex===i)pivotIndex=j;else if(pivotIndex===j)pivotIndex=i;
+   emit(`Đổi chỗ A[${i}] và A[${j}]. Giá trị pivot vẫn là ${pivot}.`,13,[i,j],[pivotIndex],[],{i,j});
   }
  }
 }
@@ -49,19 +86,19 @@ if(type==='lomutoPartition'){
  if(n){
   const pivot=a[right];let i=left-1;
   emit(`Chọn pivot = A[${right}] = ${pivot}.`,1,[],[right]);
-  emit(`Khởi tạo i = ${i}.`,2,[],[right]);
+  emit(`Khởi tạo i = ${i}.`,2,[],[right],[],{i});
   for(let j=left;j<right;j++){
-   emit(`j = ${j}: xét A[${j}] = ${a[j]}.`,3,[j],[right]);
+   emit(`j = ${j}: xét A[${j}] = ${a[j]}.`,3,[j],[right],range(left,i+1),{i,j});
    comparisons++;
-   emit(`${a[j]} < ${pivot}: ${a[j]<pivot?'đúng':'sai'}.`,4,[j],[right]);
+   emit(`${a[j]} < ${pivot}: ${a[j]<pivot?'đúng':'sai'}.`,4,[j],[right],range(left,i+1),{i,j});
    if(a[j]<pivot){
-    i++;emit(`Tăng i lên ${i}.`,5,[i,j],[right]);
-    swap(i,j);emit(`Đổi chỗ A[${i}] và A[${j}].`,6,[i,j],[right]);
+    i++;emit(`Tăng i lên ${i}.`,5,[i,j],[right],range(left,i),{i,j});
+    swap(i,j);emit(`Đổi chỗ A[${i}] và A[${j}].`,6,i===j?[]:[j],[right],range(left,i+1),{i,j});
    }
   }
   swap(i+1,right);
-  emit(`Đưa pivot ${pivot} về vị trí ${i+1}.`,7,[],[i+1]);
-  emit(`Trả về ${i+1}. Bên trái < ${pivot}, bên phải ≥ ${pivot}.`,8,range(left,i+1),[i+1]);
+  emit(`Đưa pivot ${pivot} về vị trí ${i+1}.`,7,[],[i+1],range(left,i+1),{i});
+  emit(`Trả về ${i+1}. Bên trái < ${pivot}, bên phải ≥ ${pivot}.`,8,[],[i+1],range(left,i+1),{i});
  }
 }
 if(type==='quickHoareSort'){
@@ -113,13 +150,15 @@ if(type==='quickLomuto'){
 if(type==='quickDivide'){
  const done=[];
  const sort=(left,right)=>{
-  emit(`quickSort(A, ${left}, ${right})`,0,range(left,right+1),[],done);
-  emit(left<right?`Đoạn [${left}…${right}] cần chia tiếp.`:`Đoạn [${left}…${right}] có tối đa một phần tử, dừng.`,1,range(left,right+1),[],done);
+  const bounds={l:left,r:right};
+  emit(`quickSort(A, ${left}, ${right})`,0,range(left,right+1),[],done,bounds);
+  emit(left<right?`Đoạn [${left}…${right}] cần chia tiếp.`:`Đoạn [${left}…${right}] có tối đa một phần tử, dừng.`,1,range(left,right+1),[],done,bounds);
   if(left>=right){if(left===right)done.push(left);return}
   // Partition by rank while preserving the input order within each half.
   const pi=Math.floor((left+right)/2);
   const values=a.slice(left,right+1);
   const leftSize=pi-left+1;
+  const partitionIndices={...bounds,pi};
   // Find the boundary value without sorting the displayed segment.
   let boundary;
   for(const value of values){
@@ -143,16 +182,33 @@ if(type==='quickDivide'){
    if(a[left+offset]!==partitioned[offset])writes++;
    a[left+offset]=partitioned[offset];
   }
-  emit(`Chia đều theo số lượng: phần nhỏ [${left}…${pi}] có ${pi-left+1} phần tử, phần lớn [${pi+1}…${right}] có ${right-pi} phần tử. Giá trị bằng nhau có thể ở cả hai phần.`,2,range(left,pi+1),range(pi+1,right+1),done);
-  emit(`Tiếp tục chia phần trái [${left}…${pi}].`,3,range(left,pi+1),[],done);
+  emit(`Chia đều theo số lượng: phần nhỏ [${left}…${pi}] có ${pi-left+1} phần tử, phần lớn [${pi+1}…${right}] có ${right-pi} phần tử. Giá trị bằng nhau có thể ở cả hai phần.`,2,range(left,pi+1),range(pi+1,right+1),done,partitionIndices);
+  emit(`Tiếp tục chia phần trái [${left}…${pi}].`,3,range(left,pi+1),[],done,partitionIndices);
   sort(left,pi);
-  emit(`Tiếp tục chia phần phải [${pi+1}…${right}].`,4,range(pi+1,right+1),[],done);
+  emit(`Tiếp tục chia phần phải [${pi+1}…${right}].`,4,range(pi+1,right+1),[],done,partitionIndices);
   sort(pi+1,right);
  };
  sort(0,n-1);
 }
 if(type==='quickHoare'){const done=[];const sort=(l,r)=>{if(l>r)return;if(l===r){done.push(l);emit(`Đoạn một phần tử tại ${l} đã có thứ tự.`,1,[],[],done);return}const mid=Math.floor((l+r)/2),pivot=a[mid];let pivotIndex=mid,i=l-1,j=r+1;emit(`Đoạn [${l}…${r}]: chọn pivot = ${pivot} tại ${mid}.`,2,[],[pivotIndex],done);emit(`Khởi tạo i = ${i}, j = ${j}.`,3,[],[pivotIndex],done);while(true){do{i++;comparisons++;emit(`i = ${i}: so sánh ${a[i]} < pivot ${pivot}.`,5,[i],[pivotIndex],done)}while(a[i]<pivot);do{j--;comparisons++;emit(`j = ${j}: so sánh ${a[j]} > pivot ${pivot}.`,6,[j],[pivotIndex],done)}while(a[j]>pivot);emit(`Kiểm tra i = ${i}, j = ${j}: ${i>=j?'dừng phân hoạch':'tiếp tục đổi chỗ'}.`,7,[i,j],[pivotIndex],done);if(i>=j)break;swap(i,j);if(pivotIndex===i)pivotIndex=j;else if(pivotIndex===j)pivotIndex=i;emit(`Đổi chỗ A[${i}] và A[${j}]; pivot vẫn là ${pivot}.`,8,[i,j],[pivotIndex],done)}emit(`Chia tại j = ${j}: [${l}…${j}] và [${j+1}…${r}]. Điểm chia chưa phải vị trí cố định của pivot.`,9,[j,j+1],[pivotIndex],done);sort(l,j);emit(`Sắp xếp đoạn phải [${j+1}…${r}].`,10,range(j+1,r+1),[],done);sort(j+1,r)};sort(0,n-1)}
-if(type==='selection'){for(let i=0;i<Math.min(n,options.selectionEnd===undefined?n-1:options.selectionEnd+1);i++){let min=i;emit(`Tìm giá trị nhỏ nhất từ vị trí ${i}.`,1,[],[min],range(0,i));for(let j=i+1;j<n;j++){comparisons++;emit(`So sánh ${a[j]} với giá trị nhỏ nhất hiện tại ${a[min]}.`,3,[j],[min],range(0,i));if(a[j]<a[min]){min=j;emit(`Giá trị nhỏ nhất mới là ${a[min]}.`,3,[],[min],range(0,i))}}swap(i,min);emit(`Đưa ${a[i]} về vị trí ${i}.`,4,[],[i,min],range(0,i+1))}}
+if(type==='selection'){
+ const end=options.selectionEnd===undefined?n-1:options.selectionEnd+1;
+ for(let i=0;i<Math.min(n,end);i++){
+  let min=i;
+  const done=range(0,i);
+  emit(`Tìm giá trị nhỏ nhất từ vị trí ${i}.`,1,[],[min],done,{i,min});
+  for(let j=i+1;j<n;j++){
+   comparisons++;
+   emit(`So sánh ${a[j]} với giá trị nhỏ nhất hiện tại ${a[min]}.`,3,[j],[min],done,{i,j,min});
+   if(a[j]<a[min]){
+    min=j;
+    emit(`Giá trị nhỏ nhất mới là ${a[min]}.`,3,[],[min],done,{i,j,min});
+   }
+  }
+  swap(i,min);
+  emit(`Đưa ${a[i]} về vị trí ${i}.`,4,[],[i,min],range(0,i+1),{i,min});
+ }
+}
 if(type==='insertion'){
  for(let i=1;i<n;i++){
   const key=a[i];
@@ -178,14 +234,15 @@ if(type==='insertion'){
 }
 if(type==='merge'){
  const sort=(l,r)=>{
-  emit(`MergeSort(A, ${l}, ${r})`,0,range(l,r+1));
-  emit(l<r?`l < r: tiếp tục chia đoạn [${l}…${r}].`:`l < r sai: đoạn có tối đa một phần tử, dừng.`,1,range(l,r+1));
+  emit(`MergeSort(A, ${l}, ${r})`,0,range(l,r+1),[],[],{l,r});
+  emit(l<r?`l < r: tiếp tục chia đoạn [${l}…${r}].`:`l < r sai: đoạn có tối đa một phần tử, dừng.`,1,range(l,r+1),[],[],{l,r});
   if(l>=r)return;
   const m=Math.floor((l+r)/2);
-  emit(`mid = ⌊(${l} + ${r}) / 2⌋ = ${m}.`,2,range(l,m+1),range(m+1,r+1));
-  emit(`Sắp xếp đoạn trái [${l}…${m}].`,3,range(l,m+1));
+  const indices={l,r,mid:m};
+  emit(`mid = ⌊(${l} + ${r}) / 2⌋ = ${m}.`,2,range(l,m+1),range(m+1,r+1),[],indices);
+  emit(`Sắp xếp đoạn trái [${l}…${m}].`,3,range(l,m+1),[],[],indices);
   sort(l,m);
-  emit(`Sắp xếp đoạn phải [${m+1}…${r}].`,4,range(m+1,r+1));
+  emit(`Sắp xếp đoạn phải [${m+1}…${r}].`,4,range(m+1,r+1),[],[],indices);
   sort(m+1,r);
   const left=a.slice(l,m+1),right=a.slice(m+1,r+1),buffer=[];
   let i=0,j=0;
@@ -197,7 +254,7 @@ if(type==='merge'){
   for(let k=0;k<buffer.length;k++){
    a[l+k]=buffer[k];writes++;
   }
-  emit(`Merge(A, ${l}, ${m}, ${r}): đoạn [${l}…${r}] đã được trộn có thứ tự.`,5,range(l,r+1));
+  emit(`Merge(A, ${l}, ${m}, ${r}): đoạn [${l}…${r}] đã được trộn có thứ tự.`,5,range(l,r+1),[],[],indices);
  };
  sort(0,n-1);
 }

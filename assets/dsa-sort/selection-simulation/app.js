@@ -1,4 +1,6 @@
 const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
+const showSelectionIndices=new URLSearchParams(location.search).has('selection-indices');
+const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
 const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
 document.body.classList.toggle('hoare-partition',initialAlgorithm==='hoarePartition');
 document.body.classList.toggle('heap-simulation',initialAlgorithm==='heap');
@@ -9,6 +11,12 @@ if(selectionOptions.selectionEnd===2)algorithms.selection.code[0]='for i = 0 đ�
 if(new URLSearchParams(location.search).get('bubble-passes')==='3'){
  selectionOptions.bubblePasses=3;
  algorithms.bubbleBasic.code[0]='for end = n − 1 đến n - 3';
+}
+if(showBubbleIndices||selectionOptions.bubblePasses===3){
+ selectionOptions.bubbleUseI=true;
+ for(const variant of [algorithms.bubbleBasic,algorithms.bubble]){
+  variant.code=variant.code.map(line=>line.replace(/\bend\b/g,'i'));
+ }
 }
 function renderHeap(s){
   $('heap-view').hidden=type!=='heap';
@@ -30,23 +38,32 @@ const $=id=>document.getElementById(id);let category='sorting',target=54,lastTyp
 function pause(){clearTimeout(timer);timer=null;setPlayIcon(position===steps.length-1?'replay':'play');$('state').textContent=position===steps.length-1?'Hoàn thành':position?'Tạm dừng':'Sẵn sàng'}
 function renderArrayIndex(position,indices){
  const index=document.createElement('small');index.textContent=position;
- if(indices?.i===position||indices?.j===position){
-  const marker=document.createElement('span');
-  const isOuterIndex=indices.i===position;
-  marker.className=isOuterIndex?'insertion-index':'insertion-index insertion-index-j';
-  marker.textContent=isOuterIndex?'i':'j';
-  index.append(marker);
+ const labels=Object.keys(indices??{}).filter(name=>indices[name]===position);
+ if(labels.length){
+  const markers=document.createElement('span');
+  markers.className='array-index-markers';
+  for(const name of labels){
+   const marker=document.createElement('span');
+   marker.className=`array-index-${name}`;
+   marker.textContent=name;
+   markers.append(marker);
+  }
+  index.append(markers);
  }
  return index;
 }
-function render(){const s=steps[position],max=Math.max(...input);renderHeap(s);renderBST(s);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,s.insertionIndices);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
-if(type==='insertion'){
+function renderBoundaryIndex(position,indices){
  const boundary=document.createElement('div');
- boundary.className='bar insertion-boundary';
- boundary.setAttribute('aria-label','Chỉ số -1, ngoài mảng');
- boundary.append(renderArrayIndex(-1,s.insertionIndices));
- bars.unshift(boundary);
+ boundary.className='bar array-index-boundary';
+ boundary.setAttribute('aria-label','Chỉ số '+position+', ngoài mảng');
+ boundary.append(renderArrayIndex(position,indices));
+ return boundary;
 }
+function render(){const s=steps[position],max=Math.max(...input);renderHeap(s);renderBST(s);const showPassIndices=(type==='selection'&&showSelectionIndices)||(showBubbleIndices&&(type==='bubbleBasic'||type==='bubble'))||type==='quickDivide'||type==='lomutoPartition'||type==='hoarePartition'||type==='merge';$('chart').classList.toggle('with-pass-indices',showPassIndices);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,type==='insertion'||showPassIndices?s.arrayIndices:null);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
+if(type==='insertion'||type==='lomutoPartition'||type==='hoarePartition'){
+ bars.unshift(renderBoundaryIndex(-1,s.arrayIndices));
+}
+if(type==='hoarePartition')bars.push(renderBoundaryIndex(s.a.length,s.arrayIndices));
 $('chart').replaceChildren(...bars);
 $('comparisons').textContent=s.comparisons;$('writes').textContent=s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;$('timeline').value=position;$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line))}
 // Add a function heading while retaining the generator's source-line mapping.
@@ -83,6 +100,7 @@ function updateCategoryUI(){
  smallerLegend.hidden=type!=='quickDivide';
  document.querySelector('.legend .active').parentElement.lastChild.textContent='Đang xét';
  if(type==='quickDivide'){$('legend-pivot').textContent='Phần lớn hơn';}
+ if(type==='lomutoPartition')$('legend-done').textContent='Nhỏ hơn pivot';
  $('property-label').textContent=searching?'THỨ TỰ MẢNG':'ỔN ĐỊNH';
  document.querySelectorAll('[data-category]').forEach(b=>{const selected=b.dataset.category===category;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected)});
  document.querySelectorAll('#algos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.algo===type));
@@ -106,8 +124,14 @@ function changeSpeed(delta){
  slider.dispatchEvent(new Event('input',{bubbles:true}));
 }
 document.addEventListener('keydown',e=>{
- if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&
-    (e.target.matches('input,textarea,select')||e.target.isContentEditable))return;
+ const editable=e.target.matches('input,textarea,select')||e.target.isContentEditable;
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&editable)return;
+ if(e.key.toLowerCase()==='p'){
+  if(editable||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+  e.preventDefault();
+  if(!e.repeat)$('pseudocodeToggle').click();
+  return;
+ }
  // Delegate shortcuts to the same handler used outside this iframe.
  if(window.parent!==window){
   try{if(window.parent.handlePresentationKey){window.parent.handlePresentationKey(e);return;}}catch{}

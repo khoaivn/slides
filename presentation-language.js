@@ -110,6 +110,9 @@
     history.replaceState(history.state, '', languageUrl(target));
     setLanguage(target);
   });
+  window.deckRemote.setLanguage = language => {
+    if ((language === 'en' || language === 'vi') && document.documentElement.lang !== language) setLanguage(language);
+  };
   const requested = new URLSearchParams(location.search).get('lang');
   setLanguage(requested === 'en' || requested === 'vi' ? requested : defaultLanguage);
 }

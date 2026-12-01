@@ -20,14 +20,14 @@ Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc
 
 - Máy tính: mở trang slide và đăng nhập Google bằng đúng tài khoản trên. Trình duyệt nhớ đăng nhập; khi mở lại trang, remote tự kết nối, không cần nút Bật điều khiển.
 - iPhone: mở link cố định bằng Safari, đăng nhập cùng tài khoản. Có thể lưu dấu trang hoặc thêm vào Màn hình chính. Nếu chưa mở trang slide trên máy tính, điện thoại sẽ chờ.
-- Slide và ghi chú chia hai phần. Dọc: trên/dưới. Ngang: cạnh nhau.
-- Icon bàn tay: vuốt trái để tiếp, vuốt phải để lùi trên phần slide. Laser/Pen: chạm và kéo trên slide, đồng bộ lên máy tính. Chọn lại bàn tay để vuốt chuyển trang. Nút xóa trên điện thoại xóa nét tạo từ điện thoại trên slide hiện tại.
+- Slide và ghi chú chia hai phần. Với bài SOICT, remote theo ngôn ngữ Anh hoặc Việt đang chọn trên máy chiếu. Dọc: trên/dưới. Ngang: cạnh nhau.
+- Icon bàn tay: vuốt trái để tiếp, vuốt phải để lùi trên phần slide. Laser/Pen: chạm và kéo trên slide. Laser và nét bút trên máy chiếu cũng xuất hiện trên remote. Cần Publish Rules mới để cho phép trường `presenterAnnotation`. Chọn lại bàn tay để vuốt chuyển trang. Nút xóa trên điện thoại xóa nét tạo từ điện thoại trên slide hiện tại.
 - Nút Đăng xuất ngắt kết nối thiết bị. Trang slide công khai vẫn hoạt động bình thường khi chưa đăng nhập.
 - Máy tính phải giữ trang slide mở, có Internet và không ngủ. Phiên có hiệu lực 4 giờ. Mở phiên mới sẽ thay thế phiên cũ, iPhone vẫn dùng cùng link.
 
 ## Kiểm tra quyền sau triển khai
 
-1. Đăng nhập đúng tài khoản trên máy tính và iPhone: chuyển slide, thử Laser/Pen.
+1. Đăng nhập đúng tài khoản trên máy tính và iPhone: chuyển slide, đổi ngôn ngữ trên SOICT và thử Laser/Pen từ cả hai thiết bị.
 2. Mở link remote trong cửa sổ riêng tư: phải yêu cầu đăng nhập và không điều khiển được.
 3. Đăng nhập một tài khoản Google khác: phải báo không có quyền.
 4. Đọc trực tiếp URL phòng Firebase khi không có token đăng nhập: phải bị Permission denied, kể cả biết mã phòng.

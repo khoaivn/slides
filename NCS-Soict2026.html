@@ -240,13 +240,16 @@
     }
 
     .soict-algorithm-layout {
+      position: absolute;
+      inset: 5% 66px;
       display: grid;
       grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
       gap: 32px;
-      align-items: start;
     }
 
     .soict-algorithm-code {
+      display: flex;
+      flex-direction: column;
       border-block: 1px solid var(--ink);
       padding-block: 6px;
       font-size: 15px;
@@ -258,6 +261,10 @@
     }
 
     .soict-algorithm-lines {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
       margin: 4px 0 0;
       padding-left: 28px;
     }
@@ -273,6 +280,9 @@
     }
 
     .soict-algorithm-explanation {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       border-left: 2px solid var(--teal);
       padding-left: 22px;
     }
@@ -286,7 +296,6 @@
     .soict-algorithm-explanation p {
       font-size: 18px;
       line-height: 1.35;
-      margin-bottom: 14px;
     }
 
     .soict-equation {

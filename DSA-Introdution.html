@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
+<title>DSA-Introdution</title>
+<link rel="stylesheet" href="styles.css?v=20261029-beamer24">
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=0.19.1">
+<script defer src="assets/katex/katex.min.js?v=0.19.1"></script>
+<script defer src="math.js?v=20261125-typography"></script>
+<link rel="stylesheet" href="dsa-sort.css?v=20261111-bottom-half">
+<link rel="stylesheet" href="presentation-typography.css?v=20261125">
+<link rel="stylesheet" href="dsa-introdution.css">
+</head>
+<body data-presentation="dsa-introdution" data-math-output="mathml">
+<script>if(new URLSearchParams(location.search).has("preview"))document.body.classList.add("preview");</script>
+<header class="toolbar"><a class="brand" href="#1" aria-label="First slide">DSA <span>Cấu trúc dữ liệu và giải thuật</span></a><div class="tools"><a class="library-link" href="index.html" title="Chọn bài thuyết trình" aria-label="Chọn bài thuyết trình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></path></svg></a><button id="laserBtn" title="Laser pointer (L)" aria-pressed="false" aria-label="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></path></svg></button><button id="penBtn" title="Pen" aria-pressed="false" aria-label="Pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4M4 16l4 4"/></path></svg></button><button id="clearInkBtn" title="Clear drawing on this slide (C)" aria-label="Clear drawing on this slide (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 9-10a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-7 8H9l-6-6a1 1 0 0 1 0-1Zm4-4 10 9M14 21h8"/></path></svg></button><button id="overviewBtn" title="Slide overview (O)" aria-label="Slide overview (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/></rect><rect x="14" y="3" width="7" height="7" rx="1"/></rect><rect x="3" y="14" width="7" height="7" rx="1"/></rect><rect x="14" y="14" width="7" height="7" rx="1"/></rect></svg></button><button id="notesBtn" title="Speaker notes (N)" aria-pressed="false" aria-label="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v14l-5 4H4V3Zm11 18v-5h5M8 7h8M8 11h8M8 15h3"/></path></svg></button><button id="fullBtn" title="Fullscreen (F)" aria-label="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></path></svg></button></div></header>
+<main id="deck" tabindex="-1" aria-label="DSA — Cấu trúc dữ liệu và giải thuật">
+<section class="slide sort-slide cover" data-title="Cấu trúc dữ liệu và giải thuật" data-time="—" data-original-slide="1">
+  <h1>Cấu trúc dữ liệu và giải thuật</h1>
+  <p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 1.</aside>
+</section>
+<section class="slide sort-slide" data-title="DSA" data-time="—" data-original-slide="2">
+  <h2>DSA</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>30 tiết lý thuyết, được nghỉ 20%</li><li>30 tiết thực hành</li><li>01 bài kiểm tra giữa phần.</li><li>Hình thức thi cuối phần là “Tự luận và trắc nghiệm trên máy”. Thực tế là nộp code lên máy chấm.</li><li>Không có cơ chế học bù.</li></ul></div></div>
+    <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="480 135 400 245" role="img" aria-label="Minh họa dãy ô, danh sách liên kết, cây và ngăn xếp">
+      <path d="M 554.70,258.28 L 591.00,306.70" fill="none" stroke="#405b67" stroke-width="1.22" transform="translate(572.85 282.49) rotate(0) scale(-1 1) translate(-572.85 -282.49)"/>
+      <path d="M 591.00,258.28 L 627.33,306.70" fill="none" stroke="#405b67" stroke-width="1.22" transform="translate(609.17 282.49) rotate(0) scale(1 1) translate(-609.17 -282.49)"/>
+      <path d="M 530.52,306.70 L 554.70,355.12" fill="none" stroke="#405b67" stroke-width="1.22" transform="translate(542.61 330.91) rotate(0) scale(-1 1) translate(-542.61 -330.91)"/>
+      <path d="M 554.70,306.70 L 578.88,355.12" fill="none" stroke="#405b67" stroke-width="1.22" transform="translate(566.79 330.91) rotate(0) scale(1 1) translate(-566.79 -330.91)"/>
+      <path d="M 603.14,306.70 L 627.32,355.12" fill="none" stroke="#405b67" stroke-width="1.22" transform="translate(615.23 330.91) rotate(0) scale(-1 1) translate(-615.23 -330.91)"/>
+      <path d="M 627.32,306.70 L 651.50,355.12" fill="none" stroke="#405b67" stroke-width="1.22" transform="translate(639.41 330.91) rotate(0) scale(1 1) translate(-639.41 -330.91)"/>
+      <path d="M 736.53,173.76 L 783.96,173.76" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(760.25 173.76) rotate(0) scale(1 1) translate(-760.25 -173.76)"/>
+      <path d="M 802.93,173.76 L 850.36,173.76" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(826.65 173.76) rotate(0) scale(1 1) translate(-826.65 -173.76)"/>
+      <rect x="497.74" y="146.07" width="42.93" height="57.27" rx="5.15" fill="#A2C4C9" stroke="#405b67" stroke-width="1.44"/>
+      <rect x="546.41" y="146.07" width="42.93" height="57.27" rx="5.15" fill="#A2C4C9" stroke="#405b67" stroke-width="1.44"/>
+      <rect x="595.08" y="146.07" width="42.93" height="57.27" rx="5.15" fill="#A2C4C9" stroke="#405b67" stroke-width="1.44"/>
+      <rect x="643.75" y="146.07" width="42.93" height="57.27" rx="5.15" fill="#A2C4C9" stroke="#405b67" stroke-width="1.44"/>
+      <ellipse cx="729.90" cy="174.71" rx="14.23" ry="16.12" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <ellipse cx="786.81" cy="174.71" rx="14.23" ry="16.12" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <ellipse cx="843.73" cy="174.71" rx="14.23" ry="16.12" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <ellipse cx="592.21" cy="244.98" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <ellipse cx="555.90" cy="303.07" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <ellipse cx="628.52" cy="303.07" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <ellipse cx="531.69" cy="351.49" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <ellipse cx="580.11" cy="351.49" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <ellipse cx="604.31" cy="351.49" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <ellipse cx="652.73" cy="351.49" rx="18.15" ry="20.58" fill="#A2C4C9" stroke="#405b67" stroke-width="1.22"/>
+      <rect x="750.75" y="265.56" width="91.08" height="17.07" rx="2.05" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      <rect x="750.75" y="292.12" width="91.08" height="17.07" rx="2.05" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      <rect x="750.75" y="318.68" width="91.08" height="17.07" rx="2.05" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      </svg></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 2.</aside>
+</section>
+<section class="slide sort-slide" data-title="COMPUTER" data-time="—" data-original-slide="3">
+  <h2>COMPUTER</h2>
+  <div class="intro-computer"><span role="img" aria-label="Máy tính xách tay">💻</span><span role="img" aria-label="Bàn tính">🧮</span><img src="assets/dsa-introdution/image1.png" alt="Hình minh họa máy tính trong PowerPoint" class="intro-reveal"></div>
+  <p class="intro-computer-formula intro-reveal"><span data-tex="1+1=2">1 + 1 = 2</span></p>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 3.</aside>
+</section>
+<section class="slide sort-slide" data-title="Bài toán" data-time="—" data-original-slide="4">
+  <h2>Bài toán</h2>
+  <div class="sort-body">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Quản lý danh sách lớp</li><li>Quản lý cây gia phả</li><li>Tìm kiếm</li></ul></div></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 4.</aside>
+</section>
+<section class="slide sort-slide" data-title="Cấu trúc dữ liệu" data-time="—" data-original-slide="5">
+  <h2>Cấu trúc dữ liệu</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><p>Cấu trúc dữ liệu là một cách thức tổ chức và quản lý dữ liệu trong máy tính để dữ liệu có thể được sử dụng hiệu quả và dễ dàng</p></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image2.jpg" alt="Hình minh họa cách tổ chức dữ liệu"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 5.</aside>
+</section>
+<section class="slide sort-slide" data-title="Bộ nhớ máy tính (RAM)" data-time="—" data-original-slide="6">
+  <h2>Bộ nhớ máy tính (RAM)</h2>
+  <div class="sort-body intro-ram"><svg class="sort-diagram intro-diagram" viewBox="55 95 840 410" role="img" aria-label="Minh họa một bit, một byte và một số nguyên trong bộ nhớ">
+      <g transform="translate(382.52 107.17) scale(1.0000 1.0000) translate(-373.66 -28.20)">
+      <text x="446.60" y="85.16" text-anchor="start" dominant-baseline="middle">1 bit là đơn vị lưu trữ nhỏ nhất, có giá trị là 0 hoặc 1</text>
+      <rect x="373.66" y="68.60" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      </g>
+      <g class="intro-reveal" transform="translate(93.77 181.27) scale(1.0000 1.0000) translate(-86.72 -133.40)">
+      <rect x="86.72" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="127.71" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="168.70" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="209.69" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="250.69" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="291.68" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="332.67" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="373.66" y="173.79" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <text x="449.54" y="190.36" text-anchor="start" dominant-baseline="middle">1 byte</text>
+      </g>
+      <g class="intro-reveal" transform="translate(93.77 306.30) scale(1.0000 1.0000) translate(-86.72 -278.99)">
+      <rect x="86.72" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="127.71" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="168.70" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="209.69" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="250.69" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="291.68" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="332.67" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="373.66" y="327.90" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="86.72" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="127.71" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="168.70" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="209.69" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="250.69" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="291.68" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="332.67" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="373.66" y="376.81" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="86.72" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="127.71" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="168.70" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="209.69" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="250.69" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="291.68" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="332.67" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="373.66" y="425.72" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="86.72" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="127.71" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="168.70" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="209.69" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="250.69" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="291.68" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="332.67" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <rect x="373.66" y="278.99" width="33.12" height="33.12" rx="3.97" fill="#EA9999" stroke="#EA9999" stroke-width="0.95"/>
+      <text x="463.65" y="374.59" text-anchor="start" dominant-baseline="middle">1 int</text>
+      </g>
+      </svg></div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 6.</aside>
+</section>
+<section class="slide sort-slide" data-title="Array" data-time="—" data-original-slide="7">
+  <h2>Array</h2>
+  <div class="intro-stacked"><div class="sort-prose"><p>là một cấu trúc dữ liệu gồm nhiều phần tử có cùng kiểu dữ liệu, được lưu trữ tại các vị trí nhớ liên tiếp nhau và được truy cập thông qua chỉ số (index).</p></div><div class="sort-visual"><img src="assets/dsa-introdution/image3.png" alt="Minh họa các phần tử và chỉ số của mảng"></div></div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 7.</aside>
+</section>
+<section class="slide sort-slide" data-title="Chèn phần tử" data-time="—" data-original-slide="8">
+  <h2>Chèn phần tử</h2>
+  <div class="sort-body with-visual intro-procedure">
+    <div class="sort-text"><pre class="sort-code pseudocode"><code>Algorithm <span data-tex="\operatorname{INSERT}(A,n,x,\mathrm{pos})">INSERT(A, n, x, pos)</span>
+    for <span data-tex="i\gets n-1">i ← n − 1</span> downto <span data-tex="\mathrm{pos}">pos</span> do
+        <span data-tex="A[i+1]\gets A[i]">A[i + 1] ← A[i]</span>
+    end for
+    <span data-tex="A[\mathrm{pos}]\gets x">A[pos] ← x</span>
+End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int n, int x, int pos){
+   for (int i = n - 1; i &gt;= pos; i--)
+       A[i + 1] = A[i];
+   A[pos] = x;
+}</code></pre></div>
+    <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="495 20 410 500" role="img" aria-label="Lưu đồ: Chèn phần tử">
+      <defs>
+      <marker id="intro-arrow-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#405b67"/>
+      </marker>
+      </defs>
+      <rect x="538.32" y="32.24" width="132.80" height="51.22" rx="25.61" fill="#A2C4C9" stroke="#405b67" stroke-width="0.95"/>
+      <text x="604.72" y="57.85" text-anchor="middle" dominant-baseline="middle">Start</text>
+      <rect x="538.32" y="117.43" width="132.80" height="51.23" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="604.72" y="143.04" text-anchor="middle" dominant-baseline="middle">i = n − 1</text>
+      <polygon points="604.72,251.00 699.58,293.69 604.72,336.37 509.87,293.69" fill="#FFE599" stroke="#405b67" stroke-width="0.95"/>
+      <text x="604.72" y="293.69" text-anchor="middle" dominant-baseline="middle">i ≥ pos?</text>
+      <rect x="734.17" y="259.72" width="167.94" height="64.65" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="818.14" y="292.05" text-anchor="middle" dominant-baseline="middle">A[i+1] = A[i]</text>
+      <rect x="734.17" y="177.37" width="167.94" height="51.23" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="818.14" y="202.98" text-anchor="middle" dominant-baseline="middle">i = i − 1</text>
+      <rect x="520.75" y="376.35" width="167.94" height="51.23" rx="0.00" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      <text x="604.72" y="401.96" text-anchor="middle" dominant-baseline="middle">A[pos] = x</text>
+      <rect x="549.71" y="456.96" width="110.03" height="51.22" rx="25.61" fill="#A2C4C9" stroke="#405b67" stroke-width="0.95"/>
+      <text x="604.73" y="482.57" text-anchor="middle" dominant-baseline="middle">End</text>
+      <path d="M 604.72,83.46 L 604.72,117.42" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(604.72 100.44) rotate(0) scale(1 1) translate(-604.72 -100.44)" marker-end="url(#intro-arrow-8)"/>
+      <path d="M 604.72,168.66 L 604.72,251.01" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(604.72 209.83) rotate(0) scale(1 1) translate(-604.72 -209.83)" marker-end="url(#intro-arrow-8)"/>
+      <path d="M 699.58,292.04 L 734.17,293.69" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(716.87 292.86) rotate(180) scale(-1 1) translate(-716.87 -292.86)" marker-end="url(#intro-arrow-8)"/>
+      <path d="M 818.14,228.58 L 818.14,259.72" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(818.14 244.15) rotate(180) scale(1 1) translate(-818.14 -244.15)" marker-end="url(#intro-arrow-8)"/>
+      <path d="M 604.93,202.62 L 734.17,202.98" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(669.55 202.80) rotate(180) scale(1 1) translate(-669.55 -202.80)" marker-end="url(#intro-arrow-8)"/>
+      <path d="M 604.72,336.37 L 604.72,376.36" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(604.72 356.37) rotate(0) scale(1 1) translate(-604.72 -356.37)" marker-end="url(#intro-arrow-8)"/>
+      <path d="M 604.72,427.57 L 604.72,456.97" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(604.72 442.27) rotate(0) scale(1 1) translate(-604.72 -442.27)" marker-end="url(#intro-arrow-8)"/>
+      <text x="705.99" y="280.26" text-anchor="middle" dominant-baseline="middle">T</text>
+      <text x="597.42" y="353.98" text-anchor="middle" dominant-baseline="middle">F</text>
+      </svg></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 8.</aside>
+</section>
+<section class="slide sort-slide" data-title="Xoá phần tử" data-time="—" data-original-slide="9">
+  <h2>Xoá phần tử</h2>
+  <div class="sort-body with-visual intro-procedure">
+    <div class="sort-text"><pre class="sort-code"><code>void delete(int A[], int n, int pos){
+   for (int i = pos; i &lt; n - 1; i++)
+       A[i] = A[i + 1];
+}</code></pre></div>
+    <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="485 13 395 435" role="img" aria-label="Lưu đồ: Xoá phần tử">
+      <defs>
+      <marker id="intro-arrow-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#405b67"/>
+      </marker>
+      </defs>
+      <rect x="533.36" y="28.43" width="103.45" height="51.73" rx="25.86" fill="#A2C4C9" stroke="#405b67" stroke-width="0.86"/>
+      <text x="585.09" y="54.29" text-anchor="middle" dominant-baseline="middle">Start</text>
+      <rect x="533.36" y="111.19" width="103.45" height="47.80" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.86"/>
+      <text x="585.09" y="135.09" text-anchor="middle" dominant-baseline="middle">i = pos</text>
+      <polygon points="585.09,249.13 673.18,292.23 585.09,335.34 496.99,292.23" fill="#FFE599" stroke="#405b67" stroke-width="0.86"/>
+      <text x="585.09" y="292.23" text-anchor="middle" dominant-baseline="middle">i &lt; n − 1?</text>
+      <rect x="711.28" y="268.33" width="154.45" height="47.80" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.86"/>
+      <text x="788.51" y="292.23" text-anchor="middle" dominant-baseline="middle">A[i] = A[i + 1]</text>
+      <rect x="714.40" y="175.84" width="148.20" height="47.80" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.86"/>
+      <text x="788.51" y="199.75" text-anchor="middle" dominant-baseline="middle">i = i + 1</text>
+      <rect x="533.36" y="378.45" width="103.45" height="51.73" rx="25.86" fill="#A2C4C9" stroke="#405b67" stroke-width="0.86"/>
+      <text x="585.09" y="404.31" text-anchor="middle" dominant-baseline="middle">End</text>
+      <path d="M 585.09,80.17 L 585.09,111.19" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(585.09 95.68) rotate(0) scale(1 1) translate(-585.09 -95.68)" marker-end="url(#intro-arrow-9)"/>
+      <path d="M 585.09,158.99 L 585.09,249.14" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(585.09 204.06) rotate(0) scale(1 1) translate(-585.09 -204.06)" marker-end="url(#intro-arrow-9)"/>
+      <path d="M 673.18,292.23 L 711.28,292.23" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(692.23 292.23) rotate(0) scale(1 1) translate(-692.23 -292.23)" marker-end="url(#intro-arrow-9)"/>
+      <path d="M 788.51,223.63 L 788.51,268.33" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(788.51 245.98) rotate(180) scale(1 1) translate(-788.51 -245.98)" marker-end="url(#intro-arrow-9)"/>
+      <path d="M 585.08,199.75 L 714.41,199.75" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(649.74 199.75) rotate(180) scale(1 1) translate(-649.74 -199.75)" marker-end="url(#intro-arrow-9)"/>
+      <path d="M 585.09,335.34 L 585.09,378.45" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(585.09 356.89) rotate(0) scale(1 1) translate(-585.09 -356.89)" marker-end="url(#intro-arrow-9)"/>
+      <text x="706.48" y="278.16" text-anchor="middle" dominant-baseline="middle">T</text>
+      <text x="585.09" y="356.89" text-anchor="middle" dominant-baseline="middle">F</text>
+      </svg></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 9.</aside>
+</section>
+<section class="slide sort-slide" data-title="Duyệt" data-time="—" data-original-slide="10">
+  <h2>Duyệt</h2>
+  <div class="sort-body with-visual intro-procedure">
+    <div class="sort-text"><pre class="sort-code"><code>void visit(int A[], int n){
+   for (int i = 0; i &lt; n; i++)
+       printf(&quot;%d &quot;, A[i]);
+}</code></pre></div>
+    <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="500 25 400 485" role="img" aria-label="Lưu đồ: Duyệt">
+      <defs>
+      <marker id="intro-arrow-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#405b67"/>
+      </marker>
+      </defs>
+      <rect x="535.63" y="42.23" width="104.34" height="56.91" rx="28.46" fill="#A2C4C9" stroke="#405b67" stroke-width="0.95"/>
+      <text x="587.80" y="70.69" text-anchor="middle" dominant-baseline="middle">Start</text>
+      <rect x="530.89" y="132.67" width="113.83" height="56.91" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="587.80" y="161.12" text-anchor="middle" dominant-baseline="middle">i = 0</text>
+      <polygon points="587.80,289.13 663.69,334.66 587.80,380.19 511.92,334.66" fill="#FFE599" stroke="#405b67" stroke-width="0.95"/>
+      <text x="587.80" y="334.66" text-anchor="middle" dominant-baseline="middle">i &lt; n?</text>
+      <polygon points="724.49,302.34 887.16,302.34 856.17,366.99 693.50,366.99" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      <text x="790.33" y="334.66" text-anchor="middle" dominant-baseline="middle">Xuất A[i]</text>
+      <rect x="723.93" y="207.62" width="132.79" height="64.65" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="790.33" y="239.94" text-anchor="middle" dominant-baseline="middle">i = i + 1</text>
+      <rect x="521.40" y="429.82" width="132.80" height="64.65" rx="32.32" fill="#A2C4C9" stroke="#405b67" stroke-width="0.95"/>
+      <text x="587.80" y="462.15" text-anchor="middle" dominant-baseline="middle">End</text>
+      <path d="M 587.80,99.14 L 587.80,132.68" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(587.80 115.91) rotate(0) scale(1 1) translate(-587.80 -115.91)" marker-end="url(#intro-arrow-10)"/>
+      <path d="M 587.80,189.58 L 587.80,289.12" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(587.80 239.35) rotate(0) scale(1 1) translate(-587.80 -239.35)" marker-end="url(#intro-arrow-10)"/>
+      <path d="M 790.33,272.27 L 790.33,302.33" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(790.33 287.30) rotate(0) scale(1 1) translate(-790.33 -287.30)" marker-start="url(#intro-arrow-10)"/>
+      <path d="M 586.80,239.94 L 723.93,240.51" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(655.37 240.23) rotate(0) scale(-1 1) translate(-655.37 -240.23)" marker-end="url(#intro-arrow-10)"/>
+      <path d="M 663.70,334.66 L 712.87,334.66" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(688.28 334.66) rotate(180) scale(1 1) translate(-688.28 -334.66)"/>
+      <path d="M 587.80,380.19 L 587.80,429.81" fill="none" stroke="#405b67" stroke-width="0.95" transform="translate(587.80 405.00) rotate(0) scale(1 1) translate(-587.80 -405.00)" marker-end="url(#intro-arrow-10)"/>
+      <text x="691.13" y="312.20" text-anchor="middle" dominant-baseline="middle">T</text>
+      <text x="619.53" y="404.40" text-anchor="middle" dominant-baseline="middle">F</text>
+      </svg></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 10.</aside>
+</section>
+<section class="slide sort-slide" data-title="Tìm kiếm" data-time="—" data-original-slide="11">
+  <h2>Tìm kiếm</h2>
+  <div class="sort-body with-visual intro-procedure">
+    <div class="sort-text"><pre class="sort-code"><code>int search(int A[], int n, int x){
+   for (int i = 0; i &lt; n; i++)
+       if (A[i] == x)
+           return i;
+   return -1;
+}</code></pre></div>
+    <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="475 15 425 490" role="img" aria-label="Lưu đồ: Tìm kiếm">
+      <defs>
+      <marker id="intro-arrow-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#405b67"/>
+      </marker>
+      </defs>
+      <rect x="505.51" y="27.59" width="102.49" height="41.57" rx="20.78" fill="#A2C4C9" stroke="#405b67" stroke-width="0.95"/>
+      <text x="556.76" y="48.37" text-anchor="middle" dominant-baseline="middle">Start</text>
+      <rect x="501.94" y="106.91" width="109.62" height="41.57" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="556.76" y="127.69" text-anchor="middle" dominant-baseline="middle">i = 0</text>
+      <polygon points="556.76,245.06 625.97,286.39 556.76,327.72 487.54,286.39" fill="#FFE599" stroke="#405b67" stroke-width="0.95"/>
+      <text x="556.76" y="286.39" text-anchor="middle" dominant-baseline="middle">i &lt; n?</text>
+      <polygon points="803.43,245.06 891.18,286.39 803.43,327.72 715.68,286.39" fill="#FFE599" stroke="#405b67" stroke-width="0.95"/>
+      <text x="803.43" y="286.39" text-anchor="middle" dominant-baseline="middle">A[i] == x?</text>
+      <rect x="497.21" y="364.25" width="119.10" height="47.37" rx="23.68" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      <text x="556.76" y="387.93" text-anchor="middle" dominant-baseline="middle">return −1</text>
+      <rect x="739.44" y="364.25" width="127.99" height="47.37" rx="23.68" fill="#B6D7A8" stroke="#405b67" stroke-width="0.95"/>
+      <text x="803.43" y="387.93" text-anchor="middle" dominant-baseline="middle">return i</text>
+      <rect x="739.44" y="166.97" width="127.98" height="41.57" rx="0.00" fill="#A4C2F4" stroke="#405b67" stroke-width="0.95"/>
+      <text x="803.43" y="187.75" text-anchor="middle" dominant-baseline="middle">i = i + 1</text>
+      <path d="M 556.76,69.16 L 556.76,106.90" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(556.76 88.03) rotate(0) scale(1 1) translate(-556.76 -88.03)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 556.76,148.47 L 556.76,245.07" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(556.76 196.77) rotate(0) scale(1 1) translate(-556.76 -196.77)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 556.76,327.72 L 556.76,364.26" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(556.76 345.99) rotate(0) scale(1 1) translate(-556.76 -345.99)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 625.97,286.39 L 715.67,286.39" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(670.82 286.39) rotate(0) scale(1 1) translate(-670.82 -286.39)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 803.43,327.72 L 803.43,364.26" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(803.43 345.99) rotate(0) scale(1 1) translate(-803.43 -345.99)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 803.43,208.53 L 803.43,245.07" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(803.43 226.80) rotate(0) scale(1 1) translate(-803.43 -226.80)" marker-start="url(#intro-arrow-11)"/>
+      <rect x="505.51" y="448.14" width="102.49" height="41.57" rx="20.78" fill="#A2C4C9" stroke="#405b67" stroke-width="0.95"/>
+      <text x="556.76" y="468.92" text-anchor="middle" dominant-baseline="middle">End</text>
+      <path d="M 558.12,186.22 L 739.44,187.75" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(648.78 186.98) rotate(180) scale(1 1) translate(-648.78 -186.98)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 556.76,411.61 L 556.76,448.15" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(556.76 429.88) rotate(0) scale(1 1) translate(-556.76 -429.88)" marker-end="url(#intro-arrow-11)"/>
+      <path d="M 677.07,342.55 H 734.37 V 537.97" fill="none" stroke="#405b67" stroke-width="1.91" transform="translate(705.72 440.26) rotate(90) scale(1 1) translate(-705.72 -440.26)" marker-end="url(#intro-arrow-11)"/>
+      <text x="670.83" y="263.31" text-anchor="middle" dominant-baseline="middle">T</text>
+      <text x="575.97" y="341.16" text-anchor="middle" dominant-baseline="middle">F</text>
+      <text x="821.28" y="345.99" text-anchor="middle" dominant-baseline="middle">T</text>
+      <text x="821.28" y="231.62" text-anchor="middle" dominant-baseline="middle">F</text>
+      </svg></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 11.</aside>
+</section>
+<section class="slide sort-slide" data-title="Pointer" data-time="—" data-original-slide="12">
+  <h2>Pointer</h2>
+  <div class="intro-stacked"><div class="sort-prose"><p>Là biến lưu địa chỉ của một ô nhớ trong máy tính</p></div><div class="sort-visual"><img src="assets/dsa-introdution/image4.png" alt="Minh họa biến con trỏ và địa chỉ ô nhớ" class="intro-pointer"></div></div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 12.</aside>
+</section>
+<section class="slide sort-slide" data-title="Thuật toán" data-time="—" data-original-slide="13">
+  <h2>Thuật toán</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><p>Thuật toán là một tập hợp các bước hoặc quy trình cụ thể được thiết kế để giải quyết một vấn đề hoặc thực hiện một nhiệm vụ cụ thể trên máy tính</p></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image5.png" alt="Hình minh họa thuật toán trong PowerPoint"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 13.</aside>
+</section>
+<section class="slide sort-slide" data-title="Chip máy tính" data-time="—" data-original-slide="14">
+  <h2>Chip máy tính</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><p>Kết hợp transistor → tạo ra cổng logic:</p><p>AND: chỉ bật khi cả hai đầu vào bật.</p><p>OR: bật nếu ít nhất một đầu vào bật.</p><p>NOT: đảo trạng thái.</p><p>Tạo ra các mạnh thực hiện các phép toán: cộng, trừ, nhân, logic … và các phép copy, so sách …</p></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image6.png" alt="Hình minh họa các cổng logic và chip máy tính"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 14.</aside>
+</section>
+<section class="slide sort-slide" data-title="Mối quan hệ" data-time="—" data-original-slide="15">
+  <h2>Mối quan hệ</h2>
+  <div class="intro-flow"><div><h3>INPUT</h3><p><span data-tex="\mathrm{Array}=\{6,9,3,5\}">Array = {6, 9, 3, 5}</span></p></div><div><h3>Thuật toán Selection Sort</h3><p class="intro-arrow" aria-hidden="true">⟶</p></div><div><h3>OUTPUT</h3><p><span data-tex="\mathrm{Array}=\{3,5,6,9\}">Array = {3, 5, 6, 9}</span></p></div></div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 15.</aside>
+</section>
+<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="16">
+  <h2>Các tính chất của thuật toán</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác: đảm bảo ra được bao nhiêu % output đúng.</li><li>Máy chấm sẽ hiện đúng bao nhiêu %</li></ul></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image7.jpg" alt="Minh họa tính chất thuật toán từ slide gốc"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 16.</aside>
+</section>
+<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="17">
+  <h2>Các tính chất của thuật toán</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác  đảm bảo ra được bao nhiêu % output đúng</li><li>Tính hữu hạn: thuật toán hoàn thành sau một số bước hữu hạn.</li><li>Máy chấm giới hạn thời gian chạy thuật toán.</li></ul></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image8.png" alt="Minh họa tính chất thuật toán từ slide gốc"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 17.</aside>
+</section>
+<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="18">
+  <h2>Các tính chất của thuật toán</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác: đảm bảo ra được bao nhiêu % output đúng</li><li>Tính hữu hạn: một số bước hữu hạn không vô hạn</li><li>Tính đơn trị: tại mỗi bước và trạng thái của thuật toán, chỉ có duy nhất một đường đi được xác định</li></ul></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image9.png" alt="Minh họa tính chất thuật toán từ slide gốc"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 18.</aside>
+</section>
+<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="19">
+  <h2>Các tính chất của thuật toán</h2>
+  <div class="sort-body with-visual">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác: đảm bảo ra được bao nhiêu % output đúng</li><li>Tính hữu hạn: một số bước hữu hạn không vô hạn</li><li>Tính đơn trị: một input chỉ cho một output</li><li>Tính tổng quát: áp dụng được cho một lớp input nhất định không phải một hai input.</li><li>Máy chấm giới hạn bài toán một lớp input nhất định.</li></ul></div></div>
+    <div class="sort-visual"><img src="assets/dsa-introdution/image7.jpg" alt="Minh họa tính chất thuật toán từ slide gốc"></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 19.</aside>
+</section>
+<section class="slide sort-slide" data-title="Học DSA để làm gì?" data-time="—" data-original-slide="20">
+  <h2>Học DSA để làm gì?</h2>
+  <div class="sort-body">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Ra được kết quả đúng</li><li>Ra được kết quả nhanh hơn</li><li>Để hiểu cách máy tính làm việc</li></ul></div></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 20.</aside>
+</section>
+<section class="slide sort-slide" data-title="Chuẩn bị gì" data-time="—" data-original-slide="21">
+  <h2>Chuẩn bị gì</h2>
+  <div class="sort-body">
+    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Công cụ có thể code C/C++</li><li>Tài khoản PUOJ</li><li>Một kế hoạch học tập</li><li>Tinh thần không ngại code</li><li>Không dùng thư viện danh sách liên kết, stack, queue, tree, search, sort, hash khi làm bài</li></ul></div></div>
+  </div>
+  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 21.</aside>
+</section>
+</main>
+<aside id="notesPanel" hidden aria-label="Speaker notes"><div class="notes-header"><strong>Speaker notes</strong><span id="slideTime"></span><button id="closeNotes" aria-label="Close notes">×</button></div><p id="noteText"></p></aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-label="Slide overview"><div class="overview-head"><h2>Slide overview</h2><button id="closeOverview">Close ×</button></div><div id="overviewGrid"></div></div>
+<footer class="controls"><span id="sectionLabel"></span><div><button id="prevBtn" aria-label="Previous slide">←</button><span id="counter" aria-live="polite"></span><button id="nextBtn" aria-label="Next slide">→</button></div><span class="keyboard-hint">← → navigate <span>·</span> N notes <span>·</span> F fullscreen</span></footer>
+<div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+<canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
+<script src="script.js?v=20261201-merge"></script><script src="dsa-introdution.js"></script>
+</body>
+</html>

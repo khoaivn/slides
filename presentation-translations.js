@@ -214,6 +214,7 @@ const presentationTranslations = {
     "Mô phỏng Heap Sort trên cây nhị phân và mảng": "Heap Sort simulation using a binary tree and an array",
     "Mô phỏng PushUP trên cây nhị phân": "PushUP simulation on a binary tree",
     "Con đã chọn": "Selected child",
+    "Mảng A": "Array A",
     "Duyệt các nút cha từ nút cha cuối cùng về gốc. Chọn con lớn hơn và đổi chỗ tối đa một lần tại mỗi nút cha.": "Visit parents from the last parent back to the root. Choose the larger child and swap at most once per parent.",
     "Selection Sort · Mô phỏng": "Selection Sort · Simulation",
     "▶ Chạy mô phỏng": "▶ Play simulation",

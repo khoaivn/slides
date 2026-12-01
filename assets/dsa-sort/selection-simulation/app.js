@@ -23,6 +23,19 @@ function renderHeap(s){
   $('heap-view').hidden=!usesHeapTree(type);
   if(!usesHeapTree(type))return;
   $('heap-view').querySelector('.heap-output').hidden=type==='pushup';
+  const array=$('pushup-array');
+  array.hidden=type!=='pushup';
+  if(!array.hidden)array.replaceChildren(...s.a.map((value,index)=>{
+    const cell=document.createElement('li');
+    const number=document.createElement('b');
+    number.className=s.pivot.includes(index)?'pivot':s.active.includes(index)?'active':'';
+    number.textContent=value;
+    const label=document.createElement('small');
+    label.textContent=index;
+    cell.title=`A[${index}] = ${value}`;
+    cell.append(number,label);
+    return cell;
+  }));
   const size=s.a.length-s.done.length;
   const svg=$('heap-tree'),ns='http://www.w3.org/2000/svg';
   svg.replaceChildren();

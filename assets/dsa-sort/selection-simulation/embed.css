@@ -146,3 +146,31 @@ body:has(#code.pushup-code) #heap-view .heap-scroll{background:transparent}
 #code .pushup-statement .syntax-function {
   font-family:Georgia,serif;
 }
+
+body:has(#code.pushup-code) #heap-tree{max-height:245px}
+
+#pushup-array {
+  display:flex;
+  gap:5px;
+  margin:6px 0 0;
+  padding:0 0 3px;
+  overflow-x:auto;
+  list-style:none;
+}
+
+#pushup-array li {
+  flex:1 0 34px;
+  text-align:center;
+}
+
+#pushup-array b {
+  display:block;
+  padding:4px;
+  background:var(--status-neutral);
+  color:white;
+  border-radius:4px;
+}
+
+#pushup-array b.active{background:var(--status-active)}
+#pushup-array b.pivot{background:var(--status-pivot)}
+#pushup-array small{color:var(--muted)}

@@ -8,3 +8,21 @@
 .line.active{background:#e6f3ed;box-shadow:inset 3px 0 #087f81;color:inherit}
 
 main:has(> #code[hidden]){grid-template-columns:minmax(0,1fr)}
+
+.merge-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+
+.merge-controls > header,
+.merge-controls > .merge-data {
+  min-width:0;
+  padding:12px;
+  border:1px solid #d9dfdf;
+  border-radius:4px;
+}
+
+@media(max-width:720px) {
+  .merge-controls {grid-template-columns:minmax(0,1fr)}
+}

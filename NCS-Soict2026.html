@@ -171,6 +171,64 @@
       min-height: 2.5em
     }
 
+    .soict-challenge-columns > div {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .soict-challenge-demo {
+      margin: 30px 0 0;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      font-size: 18px;
+      color: var(--teal);
+    }
+
+    .soict-challenge-demo figcaption {
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .soict-demo-stages {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .soict-demo-stage {
+      display: inline-grid;
+      flex: 1;
+      place-items: center;
+      min-height: 64px;
+      padding: 4px 6px;
+      text-align: center;
+      background: #edf5f3;
+    }
+
+    .soict-demo-stage small {
+      color: var(--muted);
+    }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .slide.active .soict-demo-stage {
+        animation: soict-demo-highlight 6s ease-in-out infinite;
+      }
+
+      .slide.active .soict-demo-stage:nth-child(2),
+      .slide.active .soict-demo-stage:nth-child(3) {
+        animation-delay: 1.5s;
+      }
+
+      .slide.active .soict-demo-stage:nth-child(5) {
+        animation-delay: 3s;
+      }
+    }
+
+    @keyframes soict-demo-highlight {
+      0%, 30%, 100% { background: #edf5f3; }
+      12%, 20% { background: #b8dcd9; }
+    }
+
     .soict-equation {
       margin: 24px 0;
       padding: 16px 0;
@@ -666,14 +724,39 @@
         <div>
           <h3><span data-vi="Rủi ro phụ thuộc vào cả tập.">Risk depends on the whole set.</span></h3>
           <p><span data-vi="Khoản dự phòng tăng theo căn bậc hai của tổng phương sai, nên chi phí khi thêm một phần tử phụ thuộc vào tập hiện tại.">The risk allowance grows with the square root of total variance, so the cost of adding an item depends on the current set.</span></p>
+          <figure class="soict-challenge-demo">
+            <figcaption><span data-vi="Cùng mức tăng phương sai">Same variance increase</span> <span data-tex="+1">+1</span></figcaption>
+            <div class="soict-demo-stages">
+              <span class="soict-demo-stage"><span data-tex="\sqrt{0}\to\sqrt{1}">√0 → √1</span><small data-vi="Tăng 1">Up by 1</small></span>
+              <span class="soict-demo-stage"><span data-tex="\sqrt{9}\to\sqrt{10}">√9 → √10</span><small data-vi="Tăng khoảng 0,16">Up by about 0.16</small></span>
+            </div>
+          </figure>
         </div>
         <div>
           <h3><span data-vi="Lợi ích biên có thể âm.">Marginal gains can be negative.</span></h3>
           <p><span data-vi="Một phần tử có giá trị khi đứng riêng vẫn có thể làm giảm lợi ích của tập đang chọn.">An item with positive value on its own can reduce the utility of the current set.</span></p>
+          <figure class="soict-challenge-demo">
+            <figcaption><span data-vi="Thêm phần tử">Add item</span> <span data-tex="e,\quad f(\{e\})=3">e, f({e}) = 3</span></figcaption>
+            <div class="soict-demo-stages">
+              <span class="soict-demo-stage" data-tex="f(S)=8">f(S) = 8</span>
+              <span aria-hidden="true">→</span>
+              <span class="soict-demo-stage" data-tex="f(S\cup\{e\})=6">f(S ∪ {e}) = 6</span>
+            </div>
+          </figure>
         </div>
         <div>
           <h3><span data-vi="Chỉ đọc luồng một lượt.">Only one pass over the stream.</span></h3>
           <p><span data-vi="Phải quyết định giữ gì khi chưa thấy các phần tử tiếp theo. Phần tử đã bỏ qua sẽ không xuất hiện lại.">We decide what to retain before seeing later arrivals. Discarded items do not return.</span></p>
+          <figure class="soict-challenge-demo">
+            <figcaption><span data-vi="Thứ tự đến">Arrival order</span></figcaption>
+            <div class="soict-demo-stages">
+              <span class="soict-demo-stage"><span data-tex="e_1">e₁</span><small data-vi="Giữ">Keep</small></span>
+              <span aria-hidden="true">→</span>
+              <span class="soict-demo-stage"><span data-tex="e_2">e₂</span><small data-vi="Bỏ">Discard</small></span>
+              <span aria-hidden="true">→</span>
+              <span class="soict-demo-stage"><span data-tex="e_3">e₃</span><small data-vi="Giữ">Keep</small></span>
+            </div>
+          </figure>
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 5">5</span>

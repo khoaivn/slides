@@ -128,23 +128,19 @@ body:has(#code.pushup-code) #heap-view .heap-scroll{background:transparent}
   display:grid;
   grid-template-columns: 2ch minmax(0,1fr);
   column-gap:12px;
-  font:16px/1.5 Georgia,serif;
+  font-size:18px;
+  line-height:1.5;
 }
 
 #code .pushup-statement {
-  font:inherit;
   color:var(--ink);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
 
-#code .pushup-statement span {
-  font-family:KaTeX_Main,Georgia,serif;
-}
-
-#code .pushup-statement .syntax-keyword,
-#code .pushup-statement .syntax-function {
-  font-family:Georgia,serif;
+#code.pushup-code [data-source-line="4"] .pushup-statement {
+  padding-inline-start:4ch;
+  text-indent:-4ch;
 }
 
 body:has(#code.pushup-code) #heap-tree{max-height:245px}

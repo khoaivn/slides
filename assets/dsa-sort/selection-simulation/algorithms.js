@@ -286,24 +286,24 @@ if(type==='quick'){const done=[];const sort=(l,r)=>{if(l>r)return;if(l===r){done
 if(type==='heap'){let done=[];const heapify=(size,root)=>{let largest=root;for(const child of [2*root+1,2*root+2])if(child<size){comparisons++;emit(`So sánh con ${a[child]} với ${a[largest]}.`,5,[largest,child],[],done);if(a[child]>a[largest])largest=child}if(largest!==root){swap(root,largest);emit('Đổi chỗ để khôi phục max-heap.',6,[],[root,largest],done);heapify(size,largest)}};for(let i=Math.floor(n/2)-1;i>=0;i--)heapify(n,i);emit('Max-heap đã được xây dựng.',0);for(let end=n-1;end>0;end--){swap(0,end);done.push(end);emit(`Đưa giá trị lớn nhất ${a[end]} về cuối.`,2,[],[0],done);heapify(end,0)}}
 function pushup(maxIndex,trace){
  const par=Math.floor((maxIndex-1)/2);
- trace(`par = ${par}`,1,par<0?[]:[par]);
+ trace?.(`par = ${par}`,1,par<0?[]:[par]);
  for(let i=par;i>=0;i--){
   const right=2*i+2;
   let tmp=2*i+1;
-  trace(`i = ${i}`,2,[i],[],{i});
-  trace(`tmp = ${tmp}`,3,[i],[tmp],{i,tmp});
+  trace?.(`i = ${i}`,2,[i],[],{i});
+  trace?.(`tmp = ${tmp}`,3,[i],[tmp],{i,tmp});
   const hasRight=right<=maxIndex;
   if(hasRight)comparisons++;
-  trace('Kiểm tra con phải.',4,hasRight?[i,right]:[i],[tmp],{i,tmp});
+  trace?.('Kiểm tra con phải.',4,hasRight?[i,right]:[i],[tmp],{i,tmp});
   if(hasRight&&a[tmp]<a[right]){
    tmp=right;
-   trace(`tmp = ${tmp}`,5,[i],[tmp],{i,tmp});
+   trace?.(`tmp = ${tmp}`,5,[i],[tmp],{i,tmp});
   }
   comparisons++;
-  trace('So sánh nút cha với con đã chọn.',6,[i],[tmp],{i,tmp});
+  trace?.('So sánh nút cha với con đã chọn.',6,[i],[tmp],{i,tmp});
   if(a[tmp]>a[i]){
    swap(tmp,i);
-   trace('Đổi chỗ hai giá trị.',7,[i],[tmp],{i,tmp});
+   trace?.('Đổi chỗ hai giá trị.',7,[i],[tmp],{i,tmp});
   }
  }
 }
@@ -317,7 +317,8 @@ if(type==='heapPushup'){
  emit('HeapSort(A, n)',0);
  for(let i=n-1;i>0;i--){
   emit(`i = ${i}`,1,[0,i],[],done,{end:i});
-  pushup(i,(message,line,active,pivot,indices)=>emit(message,2,active,pivot,done,{end:i,tmp:indices?.tmp}));
+  pushup(i);
+  emit(`PushUP(A, ${i})`,2,[],[0],done,{end:i});
   swap(0,i);
   done.push(i);
   emit(`Đưa ${a[i]} về vị trí ${i}.`,3,[0],[],done,{end:i});

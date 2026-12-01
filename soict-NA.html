@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>soict-NA</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="presentation-typography.css">
+  <style>
+    #deck .slide { padding: 0 }
+    .reference-page { display: block; width: 100%; height: 100%; object-fit: contain }
+
+    @media screen {
+      #deck {
+        width: min(100vw, calc((100dvh - 4px) * 16 / 9));
+        height: min(calc(100vw * 9 / 16), calc(100dvh - 4px));
+        margin-inline: auto;
+      }
+
+      body[data-presentation="soict-na"] {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      #counter {
+        align-self: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body data-presentation="soict-na" data-math-output="mathml">
+  <header class="toolbar" aria-label="Presentation tools">
+    <div class="tools">
+      <a class="library-link" href="index.html" title="Slide library" aria-label="Slide library">⌂</a>
+      <button id="prevBtn" type="button" aria-label="Previous slide">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="nextBtn" type="button" aria-label="Next slide">→</button>
+      <button id="overviewBtn" type="button" title="Overview (O)" aria-label="Slide overview">▦</button>
+      <button id="notesBtn" type="button" title="Notes (N)" aria-label="Speaker notes" aria-pressed="false">☰</button>
+      <button id="fullBtn" type="button" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+      <button id="laserBtn" type="button" title="Laser (L)" aria-label="Laser pointer" aria-pressed="false">◉</button>
+      <button id="penBtn" type="button" title="Pen (P)" aria-label="Pen" aria-pressed="false">✎</button>
+      <button id="clearInkBtn" type="button" title="Clear drawing (C)" aria-label="Clear drawing">⌫</button>
+    </div>
+  </header>
+  <main id="deck" aria-label="soict-NA presentation">
+    <section class="slide" data-title="On the Budgeted Weighted Nash Social Welfare Maximization with Few Agents or Few Item Types" data-time="—" aria-label="Slide 1">
+      <img class="reference-page" src="assets/soict-na/slide-01.png" alt="On the Budgeted Weighted Nash Social Welfare Maximization with Few Agents or Few Item Types" draggable="false">
+      <aside class="speaker-notes">Thi Ngoc Anh Vu and Trung Thanh Nguyen present approximation, hardness, and exact algorithm results for Budget-WNSW.</aside>
+    </section>
+    <section class="slide" data-title="A bundle has to be valuable and affordable" data-time="—" aria-label="Slide 2">
+      <img class="reference-page" src="assets/soict-na/slide-02.png" alt="A bundle has to be valuable and affordable" draggable="false">
+      <aside class="speaker-notes">Course credits and computing resources illustrate why the cost of an item and its value to an agent are separate.</aside>
+    </section>
+    <section class="slide" data-title="The problem: Budget-WNSW" data-time="—" aria-label="Slide 3">
+      <img class="reference-page" src="assets/soict-na/slide-03.png" alt="The problem: Budget-WNSW" draggable="false">
+      <aside class="speaker-notes">Choose disjoint bundles that maximize weighted Nash social welfare while satisfying each agent’s budget. Items can remain unallocated.</aside>
+    </section>
+    <section class="slide" data-title="What was known: NSW maximization without budgets" data-time="—" aria-label="Slide 4">
+      <img class="reference-page" src="assets/soict-na/slide-04.png" alt="What was known: NSW maximization without budgets" draggable="false">
+      <aside class="speaker-notes">The reference table compares known results without budgets, including the tractable regimes with few agents or few item types.</aside>
+    </section>
+    <section class="slide" data-title="Why this is not a small change" data-time="—" aria-label="Slide 5">
+      <img class="reference-page" src="assets/soict-na/slide-05.png" alt="Why this is not a small change" draggable="false">
+      <aside class="speaker-notes">Allocations with similar utilities may leave very different residual budgets, so bucketing by utility alone can discard a useful state.</aside>
+    </section>
+    <section class="slide" data-title="Contribution: three results for Budget-WNSW" data-time="—" aria-label="Slide 6">
+      <img class="reference-page" src="assets/soict-na/slide-06.png" alt="Contribution: three results for Budget-WNSW" draggable="false">
+      <aside class="speaker-notes">For a fixed number of agents, there is a PTAS and no FPTAS unless P equals NP. For a fixed number of item types, the deck presents an exact algorithm.</aside>
+    </section>
+    <section class="slide" data-title="Why no FPTAS can exist" data-time="—" aria-label="Slide 7">
+      <img class="reference-page" src="assets/soict-na/slide-07.png" alt="Why no FPTAS can exist" draggable="false">
+      <aside class="speaker-notes">A reduction from Equal Cardinality Partition separates the case where both agents receive the same number of goods from cases with lower welfare.</aside>
+    </section>
+    <section class="slide" data-title="The PTAS: guess, discretize, relax, round down" data-time="—" aria-label="Slide 8">
+      <img class="reference-page" src="assets/soict-na/slide-08.png" alt="The PTAS: guess, discretize, relax, round down" draggable="false">
+      <aside class="speaker-notes">Guess the most valuable items, discretize the remaining value profile, solve the linear relaxation, then round fractional entries down to preserve budget feasibility.</aside>
+    </section>
+    <section class="slide" data-title="Many copies, few types: solved exactly" data-time="—" aria-label="Slide 9">
+      <img class="reference-page" src="assets/soict-na/slide-09.png" alt="Many copies, few types: solved exactly" draggable="false">
+      <aside class="speaker-notes">The dynamic program tracks available copies of each type and uses each agent’s affordable count vectors as transitions.</aside>
+    </section>
+    <section class="slide" data-title="Budgets fit, at a price" data-time="—" aria-label="Slide 10">
+      <img class="reference-page" src="assets/soict-na/slide-10.png" alt="Budgets fit, at a price" draggable="false">
+      <aside class="speaker-notes">The closing slide summarizes the two tractable regimes and asks about unbounded agents, weaker assumptions, and other parameterizations.</aside>
+    </section>
+  </main>
+  <span id="sectionLabel" hidden></span>
+  <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+  <aside id="notesPanel" hidden aria-label="Speaker notes">
+    <div class="notes-header">
+      <strong>Speaker notes</strong>
+      <span id="slideTime" hidden></span>
+      <button id="closeNotes" type="button" aria-label="Close notes">×</button>
+    </div>
+    <p id="noteText"></p>
+  </aside>
+  <div id="overview" hidden role="dialog" aria-modal="true" aria-label="Slide overview">
+    <div class="overview-head">
+      <h2>Slide overview</h2>
+      <button id="closeOverview" type="button">Close</button>
+    </div>
+    <div id="overviewGrid"></div>
+  </div>
+  <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
+  <div id="laserPointer" hidden aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>

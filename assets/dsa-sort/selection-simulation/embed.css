@@ -124,5 +124,25 @@ main{min-height:100vh;display:flex;flex-direction:column}
 .heap-simulation .heap-output{margin-top:10px}
 
 #pushup-indices{color:var(--muted);text-align:center;margin:0}
-body:has(#pushup-indices:not([hidden])) #code .code-line,
-body:has(#pushup-indices:not([hidden])) #code .code-line span{font-family:Georgia,serif}
+body:has(#pushup-indices:not([hidden])) #code .code-line {
+  display:grid;
+  grid-template-columns: 2ch minmax(0,1fr);
+  column-gap:12px;
+  font:16px/1.5 Georgia,serif;
+}
+
+#code .pushup-statement {
+  font:inherit;
+  color:var(--ink);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+#code .pushup-statement span {
+  font-family:KaTeX_Main,Georgia,serif;
+}
+
+#code .pushup-statement .syntax-keyword,
+#code .pushup-statement .syntax-function {
+  font-family:Georgia,serif;
+}

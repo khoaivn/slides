@@ -14,8 +14,8 @@ h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}.time{font-size:1
 <header>
 <a class="back" href="NCS-Soict2026.html">Mở bài thuyết trình</a>
 <h1>SOICT 2026 · Ghi chú thuyết trình</h1>
-<p>Lời thoại tiếng Việt và tiếng Anh cho 9 slide · 7 phút</p>
-<nav aria-label="Chọn slide"><a href="#slide-1">1</a><a href="#slide-2">2</a><a href="#slide-3">3</a><a href="#slide-4">4</a><a href="#slide-5">5</a><a href="#slide-6">6</a><a href="#slide-7">7</a><a href="#slide-8">8</a><a href="#slide-9">9</a></nav>
+<p>Lời thoại tiếng Việt và tiếng Anh cho 10 slide · 8 phút</p>
+<nav aria-label="Chọn slide"><a href="#slide-1">1</a><a href="#slide-2">2</a><a href="#slide-3">3</a><a href="#slide-4">4</a><a href="#slide-5">5</a><a href="#slide-6">6</a><a href="#slide-7">7</a><a href="#slide-8">8</a><a href="#slide-9">9</a><a href="#slide-10">10</a></nav>
 </header>
 <section id="slide-1">
 <h2><a href="NCS-Soict2026.html#1" aria-label="Mở slide 1">Slide 1</a><span class="time">0:35</span></h2>
@@ -27,8 +27,8 @@ h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}.time{font-size:1
 <section id="slide-2">
 <h2><a href="NCS-Soict2026.html#2" aria-label="Mở slide 2">Slide 2</a><span class="time">0:15</span></h2>
 <div class="languages">
-<article lang="vi"><h3>Bố cục bài trình bày</h3><span class="language">Tiếng Việt</span><p>Tôi sẽ giới thiệu bài toán và những khó khăn khi chọn tập trên luồng. Sau đó, chúng ta sẽ xem kết quả của FOCUS trên hai bộ dữ liệu.</p></article>
-<article lang="en"><h3>Outline</h3><span class="language">English</span><p>I’ll introduce the problem and explain what makes selection from a stream difficult. Then we’ll look at the results for FOCUS on two datasets.</p></article>
+<article lang="vi"><h3>Bố cục bài trình bày</h3><span class="language">Tiếng Việt</span><p>Tôi sẽ giới thiệu bài toán và những khó khăn khi chọn tập trên luồng, sau đó trình bày ý tưởng chính của FOCUS và kết quả trên hai bộ dữ liệu.</p></article>
+<article lang="en"><h3>Outline</h3><span class="language">English</span><p>I’ll introduce the problem and what makes stream selection difficult, then explain the idea behind FOCUS and present results on two datasets.</p></article>
 </div>
 </section>
 <section id="slide-3">
@@ -53,28 +53,35 @@ h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}.time{font-size:1
 </div>
 </section>
 <section id="slide-6">
-<h2><a href="NCS-Soict2026.html#6" aria-label="Mở slide 6">Slide 6</a><span class="time">0:55</span></h2>
+<h2><a href="NCS-Soict2026.html#6" aria-label="Mở slide 6">Slide 6</a><span class="time">1:00</span></h2>
 <div class="languages">
-<article lang="vi"><h3>Thiết lập thực nghiệm</h3><span class="language">Tiếng Việt</span><p>Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.</p></article>
-<article lang="en"><h3>The experiment compares two selection settings</h3><span class="language">English</span><p>We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</p></article>
+<article lang="vi"><h3>Ý tưởng chính</h3><span class="language">Tiếng Việt</span><p>FOCUS dùng tiếp tuyến để đưa chi phí về dạng cộng. Vì chưa biết tiếp tuyến nào khớp với nghiệm tối ưu, ta xét một lưới hình học. Khi đọc luồng, mật độ của các phần tử đã gặp giúp ta quyết định lúc nào kích hoạt từng ước lượng.</p></article>
+<article lang="en"><h3>Key idea</h3><span class="language">English</span><p>FOCUS uses tangents to make costs additive. Since we don’t know which tangent matches the optimal set, we try a geometric grid. As the stream arrives, the densities of items we’ve seen tell us when to activate each value guess.</p></article>
 </div>
 </section>
 <section id="slide-7">
 <h2><a href="NCS-Soict2026.html#7" aria-label="Mở slide 7">Slide 7</a><span class="time">0:55</span></h2>
 <div class="languages">
+<article lang="vi"><h3>Thiết lập thực nghiệm</h3><span class="language">Tiếng Việt</span><p>Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.</p></article>
+<article lang="en"><h3>The experiment compares two selection settings</h3><span class="language">English</span><p>We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</p></article>
+</div>
+</section>
+<section id="slide-8">
+<h2><a href="NCS-Soict2026.html#8" aria-label="Mở slide 8">Slide 8</a><span class="time">0:55</span></h2>
+<div class="languages">
 <article lang="vi"><h3>Kết quả lan truyền trên Email-Eu-core</h3><span class="language">Tiếng Việt</span><p>Ở ô trái, độ lan truyền trung bình của FOCUS tăng từ 291,7 lên 477,8 khi ngân sách tăng từ 2 lên 10. Ở ô phải, tại B=10, FOCUS dùng khoảng 39,4 nghìn truy vấn so với 103,3 nghìn của mốc ngoại tuyến. Mỗi truy vấn dùng 100 mô phỏng.</p></article>
 <article lang="en"><h3>Influence maximization uses fewer oracle queries</h3><span class="language">English</span><p>On the left, FOCUS’s mean spread rises from 291.7 to 477.8 as the budget goes from 2 to 10. On the right, at budget 10, FOCUS uses about 39,400 queries versus 103,300 for the offline baseline. Each query uses 100 simulations.</p></article>
 </div>
 </section>
-<section id="slide-8">
-<h2><a href="NCS-Soict2026.html#8" aria-label="Mở slide 8">Slide 8</a><span class="time">1:00</span></h2>
+<section id="slide-9">
+<h2><a href="NCS-Soict2026.html#9" aria-label="Mở slide 9">Slide 9</a><span class="time">1:00</span></h2>
 <div class="languages">
 <article lang="vi"><h3>Kết quả Max-Cut trên ca-HepTh</h3><span class="language">Tiếng Việt</span><p>Bảng Max-Cut cho thấy FOCUS dùng ít truy vấn hơn và đạt 84,2% đến 94,2% giá trị của mốc ngoại tuyến. Tỷ số g(S) chia B nằm trong khoảng 0,740 đến 0,952, dưới ngưỡng 1. Đổi lại, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.</p></article>
 <article lang="en"><h3>Max-Cut trades retained memory for fewer queries</h3><span class="language">English</span><p>The Max-Cut table shows that FOCUS uses fewer queries and achieves 84.2% to 94.2% of the offline baseline’s value. The ratio g(S) divided by B ranges from 0.740 to 0.952, below one. The FOCUS implementation retains more data in memory.</p></article>
 </div>
 </section>
-<section id="slide-9">
-<h2><a href="NCS-Soict2026.html#9" aria-label="Mở slide 9">Slide 9</a><span class="time">0:45</span></h2>
+<section id="slide-10">
+<h2><a href="NCS-Soict2026.html#10" aria-label="Mở slide 10">Slide 10</a><span class="time">0:45</span></h2>
 <div class="languages">
 <article lang="vi"><h3>Kết luận</h3><span class="language">Tiếng Việt</span><p>Tóm lại, FOCUS dùng tiếp tuyến để xử lý ngân sách Gaussian và cho bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn là hai hướng nghiên cứu tiếp. Xin cảm ơn quý vị.</p></article>
 <article lang="en"><h3>Gaussian feasibility in a single pass</h3><span class="language">English</span><p>To sum up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation in one pass. Memory still depends on the instance. Zero variance and finite-precision arithmetic remain open for this analysis. Thank you. I’m happy to take questions.</p></article>

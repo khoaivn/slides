@@ -33,7 +33,7 @@
     .soict-sections {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       height: var(--section-bar-height);
       background: white;
       color: #175455;
@@ -508,11 +508,12 @@
       <h2><span data-vi="Bố cục">Outline</span></h2>
       <ul class="talk-overview" role="list">
         <li><span data-vi="Bài toán">Problem</span></li>
+        <li><span data-vi="Ý tưởng chính">Key idea</span></li>
         <li><span data-vi="Thực nghiệm">Experiment</span></li>
         <li><span data-vi="Kết luận">Conclusion</span></li>
       </ul>
       <span class="slide-page-number" aria-label="Slide 2">2</span>
-      <aside class="speaker-notes"><span data-vi="Tôi sẽ giới thiệu bài toán và những khó khăn khi chọn tập trên luồng. Sau đó, chúng ta sẽ xem kết quả của FOCUS trên hai bộ dữ liệu.">I’ll introduce the problem and explain what makes selection from a stream difficult. Then we’ll look at the results for FOCUS on two datasets.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Tôi sẽ giới thiệu bài toán và những khó khăn khi chọn tập trên luồng, sau đó trình bày ý tưởng chính của FOCUS và kết quả trên hai bộ dữ liệu.">I’ll introduce the problem and what makes stream selection difficult, then explain the idea behind FOCUS and present results on two datasets.</span></aside>
     </section>
     <section class="slide" data-title="Problem" data-time="1:00" data-section="problem">
       <h2><span data-vi="Bài toán">Problem</span></h2>
@@ -659,6 +660,17 @@
       <span class="slide-page-number" aria-label="Slide 5">5</span>
       <aside class="speaker-notes"><span data-vi="Điểm khó là chi phí và lợi ích khi thêm một phần tử đều phụ thuộc vào tập đang có. Lợi ích thậm chí có thể giảm. Ta phải quyết định giữ gì ngay khi đọc luồng, vì các phần tử đã bỏ qua sẽ không quay lại.">Both the cost and the gain from adding an item depend on the current set. The gain can even be negative. We have to decide what to keep as the stream arrives, because items we discard won’t come back.</span></aside>
     </section>
+    <section class="slide" data-title="Key idea" data-time="1:00" data-section="key-idea">
+      <h2><span data-vi="Ý tưởng chính">Key idea</span></h2>
+      <ol class="soict-steps">
+        <li><strong><span data-vi="Tiếp tuyến tạo ba lô dạng cộng.">Tangents give additive knapsacks.</span></strong> <span data-vi="Với mỗi">For each</span> <span data-tex="\theta&gt;0">θ &gt; 0</span><span data-vi=", cận trên của căn bậc hai cho chi phí riêng từng phần tử. Tập vừa ba lô thỏa giới hạn rủi ro ban đầu.">, the square-root bound gives a cost for each item. Any set that fits the knapsack meets the original risk limit.</span></li>
+        <li><strong><span data-vi="Lưới hình học chọn các tiếp tuyến đại diện.">A geometric grid picks representative tangents.</span></strong> <span data-vi="Một điểm lưới gần độ lệch chuẩn của nghiệm tối ưu hoặc một nghiệm một phần tử cho mốc so sánh đạt ít nhất nửa OPT.">A grid point near the optimal set’s standard deviation or a feasible singleton gives a benchmark worth at least half of OPT.</span></li>
+        <li><strong><span data-vi="Ước lượng giá trị được kích hoạt ngay trên luồng.">Value guesses activate during the stream.</span></strong> <span data-vi="Mật độ của các phần tử đã gặp quyết định khi nào mở trạng thái. Mỗi trạng thái giữ hai tập ứng viên theo ngưỡng lợi ích biên.">Observed item densities determine when to start each state. Each state uses a marginal-gain density threshold to maintain two candidate sets.</span></li>
+      </ol>
+      <p class="soict-equation"><span data-tex="\sqrt{v}\le\frac{v}{2\theta}+\frac{\theta}{2},\qquad \theta&gt;0">√v ≤ v/(2θ) + θ/2, θ &gt; 0</span></p>
+      <span class="slide-page-number" aria-label="Slide 6">6</span>
+      <aside class="speaker-notes"><span data-vi="FOCUS dùng tiếp tuyến để đưa chi phí về dạng cộng. Vì chưa biết tiếp tuyến nào khớp với nghiệm tối ưu, ta xét một lưới hình học. Khi đọc luồng, mật độ của các phần tử đã gặp giúp ta quyết định lúc nào kích hoạt từng ước lượng.">FOCUS uses tangents to make costs additive. Since we don’t know which tangent matches the optimal set, we try a geometric grid. As the stream arrives, the densities of items we’ve seen tell us when to activate each value guess.</span></aside>
+    </section>
     <section class="slide" data-title="The experiment compares two selection settings" data-time="0:55" data-section="experiment">
       <h2><span data-vi="Hai bài toán trong thực nghiệm">The experiment compares two selection settings</span></h2>
       <p class="soict-intro"><span data-vi="Mỗi mức ngân sách có mười lần chạy với">Ten runs per budget at</span> <span data-tex="\alpha=0.05">\alpha=0.05</span><span data-vi=". Mốc so sánh là thuật toán tham lam ngoại tuyến Offline-Greedy-CC.">. The baseline is the offline heuristic Offline-Greedy-CC.</span></p>
@@ -672,7 +684,7 @@
           <p><span data-vi="Max-Cut với trọng số đơn vị trên 9.877 đỉnh và 25.973 cạnh. Hàm mục tiêu không đơn điệu và mỗi truy vấn cho giá trị chính xác.">Unit-weight Max-Cut on 9,877 vertices and 25,973 edges. The objective is non-monotone and the oracle is exact.</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 6">6</span>
+      <span class="slide-page-number" aria-label="Slide 7">7</span>
       <aside class="speaker-notes"><span data-vi="Mỗi ngân sách chạy mười lần với α bằng 0,05. Mốc là Offline-Greedy-CC. Trên Email-Eu-core, mỗi truy vấn ước lượng độ lan truyền bằng mô phỏng. Với Max-Cut trên ca-HepTh, mỗi truy vấn đếm chính xác số cạnh cắt. Thêm đỉnh có thể làm số cạnh cắt giảm.">We run ten trials per budget with α set to 0.05 and compare against Offline-Greedy-CC. On Email-Eu-core, each query estimates spread by simulation. For Max-Cut on ca-HepTh, each query counts crossing edges exactly. Adding a vertex can reduce that count.</span></aside>
     </section>
     <section class="slide" data-title="Influence maximization uses fewer oracle queries" data-time="0:55" data-section="experiment">
@@ -686,7 +698,7 @@
           <p><span data-vi="Số truy vấn của FOCUS tại B = 10">FOCUS queries at B = 10</span><br><span data-vi="so với 103,3 nghìn của Offline-Greedy-CC">vs. 103.3k for Offline-Greedy-CC</span></p>
         </div>
       </div>
-      <span class="slide-page-number" aria-label="Slide 7">7</span>
+      <span class="slide-page-number" aria-label="Slide 8">8</span>
       <aside class="speaker-notes"><span data-vi="Ở ô trái, độ lan truyền trung bình của FOCUS tăng từ 291,7 lên 477,8 khi ngân sách tăng từ 2 lên 10. Ở ô phải, tại B=10, FOCUS dùng khoảng 39,4 nghìn truy vấn so với 103,3 nghìn của mốc ngoại tuyến. Mỗi truy vấn dùng 100 mô phỏng.">On the left, FOCUS’s mean spread rises from 291.7 to 477.8 as the budget goes from 2 to 10. On the right, at budget 10, FOCUS uses about 39,400 queries versus 103,300 for the offline baseline. Each query uses 100 simulations.</span>
       </aside>
     </section>
@@ -720,7 +732,7 @@
           </tr>
         </tbody>
       </table>
-      <span class="slide-page-number" aria-label="Slide 8">8</span>
+      <span class="slide-page-number" aria-label="Slide 9">9</span>
       <aside class="speaker-notes"><span data-vi="Bảng Max-Cut cho thấy FOCUS dùng ít truy vấn hơn và đạt 84,2% đến 94,2% giá trị của mốc ngoại tuyến. Tỷ số g(S) chia B nằm trong khoảng 0,740 đến 0,952, dưới ngưỡng 1. Đổi lại, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.">The Max-Cut table shows that FOCUS uses fewer queries and achieves 84.2% to 94.2% of the offline baseline’s value. The ratio g(S) divided by B ranges from 0.740 to 0.952, below one. The FOCUS implementation retains more data in memory.</span></aside>
     </section>
     <section class="slide" data-title="Gaussian feasibility in a single pass" data-time="0:45" data-section="conclusion">
@@ -731,7 +743,7 @@
         <li><span data-vi="Cận bộ nhớ phụ thuộc vào dữ liệu. Trường hợp phương sai bằng 0 và bảo đảm với số học hữu hạn vẫn là các hướng nghiên cứu mở.">The memory bound depends on instance widths. Zero-variance items and finite-precision guarantees remain open for this analysis.</span></li>
       </ol>
       <p><strong><span data-vi="Câu hỏi?">Questions?</span></strong></p>
-      <span class="slide-page-number" aria-label="Slide 9">9</span>
+      <span class="slide-page-number" aria-label="Slide 10">10</span>
       <aside class="speaker-notes"><span data-vi="Tóm lại, FOCUS dùng tiếp tuyến để xử lý ngân sách Gaussian và cho bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn là hai hướng nghiên cứu tiếp. Xin cảm ơn quý vị.">To sum up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation in one pass. Memory still depends on the instance. Zero variance and finite-precision arithmetic remain open for this analysis. Thank you. I’m happy to take questions.</span>
       </aside>
     </section>
@@ -757,8 +769,9 @@
     <div id="progressFill" aria-hidden="true"></div>
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
-    <a href="#6" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#9" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#6" data-section="key-idea" data-vi="Ý tưởng chính">Key idea</a>
+    <a href="#7" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#10" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

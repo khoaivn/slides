@@ -184,6 +184,7 @@ const presentationTranslations = {
     "Vun đống đệ quy cần O(log n) bộ nhớ ngăn xếp. Khi chuyển vun đống sang vòng lặp, bộ nhớ phụ là O(1). Mỗi lần lấy phần tử lớn nhất cần tối đa O(log n).": "Recursive sift-down uses O(log n) stack space. Iterative sift-down reduces auxiliary space to O(1). Extracting the maximum takes at most O(log n) time.",
     "Counting Sort dùng tần suất của các khóa nguyên để tính vị trí của từng phần tử.": "Counting Sort uses integer key frequencies to compute each element’s position.",
     "Counting Sort · Tư tưởng": "Counting Sort · Main idea",
+    "Ví dụ": "Example",
     "1. Đếm số lần xuất hiện của từng giá trị trong dãy.": "1. Count how many times each value appears in the array.",
     "Khóa": "Key",
     "Tần suất": "Frequency",

@@ -897,6 +897,7 @@ function initCountingSimulation() {
     count[value]++;
     record(3, i, null, value);
   }
+  const frequencies = [...count];
   if (cumulative) {
     for (let i = 1; i <= k + 1; i++) {
       record(4, i, null, i <= k ? i : null);
@@ -980,10 +981,12 @@ function initCountingSimulation() {
     const reading = step.line === 2 || step.line === 3 ||
       (cumulative && step.line >= 6 && step.line <= 9);
     renderCells(byId('input'), input, reading ? step.i : null);
-    renderCells(byId('frequencies'), step.count, step.value);
+    const accumulating = cumulative && (step.line === 4 || step.line === 5);
+    renderCells(byId('frequencies'), accumulating ? frequencies : step.count, accumulating ? null : step.value);
     if (cumulative) {
-      const emptyCount = Array(k + 1).fill(null);
-      renderCells(byId('count-after'), position >= afterCumulative ? steps[afterCumulative].count : emptyCount);
+      const cumulativeCount = accumulating ? step.count : steps[afterCumulative].count;
+      const visibleCount = accumulating || position >= afterCumulative ? cumulativeCount : Array(k + 1).fill(null);
+      renderCells(byId('count-after'), visibleCount, accumulating ? step.value : null);
     }
     renderCells(byId('output'), step.output, step.outputCell, true);
     const positionLabel = cumulative ? 'C[j]' : 'index';

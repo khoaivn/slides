@@ -18,11 +18,11 @@
 </header>
 <main id="deck">
   <section>
-    <h3 id="input-label">input</h3>
+    <h3 id="input-label">A</h3>
     <div id="input" class="cells"></div>
     <div class="count-arrays">
       <div>
-        <h3 id="frequencies-label">count</h3>
+        <h3 id="frequencies-label">C</h3>
         <div id="frequencies" class="cells"></div>
       </div>
       <div id="count-after-snapshot" hidden>
@@ -30,20 +30,20 @@
         <div id="count-after" class="cells"></div>
       </div>
     </div>
-    <h3 id="output-label">output</h3>
+    <h3 id="output-label">B</h3>
     <div id="output" class="cells"></div>
     <p id="vars" aria-live="polite"></p>
   </section>
   <aside id="code" class="pseudocode" aria-label="Mã giả Counting Sort">
-    <div class="line"><span class="number">1</span><span class="code-text">countingSort(input, k)</span></div>
-    <div class="line"><span class="number">2</span><span class="code-text">  for (i = 0; i &lt; length(input); i++)</span></div>
-    <div class="line"><span class="number">3</span><span class="code-text">    count[input[i]]++</span></div>
+    <div class="line"><span class="number">1</span><span class="code-text">countingSort(A, k)</span></div>
+    <div class="line"><span class="number">2</span><span class="code-text">  for (i = 0; i &lt; length(A); i++)</span></div>
+    <div class="line"><span class="number">3</span><span class="code-text">    C[A[i]]++</span></div>
     <div class="line"><span class="number">4</span><span class="code-text">  index = 0</span></div>
     <div class="line"><span class="number">5</span><span class="code-text">  for (i = 0; i &lt;= k; i++)</span></div>
-    <div class="line"><span class="number">6</span><span class="code-text">    for (j = 0; j &lt; count[i]; j++)</span></div>
-    <div class="line"><span class="number">7</span><span class="code-text">      output[index] = i</span></div>
+    <div class="line"><span class="number">6</span><span class="code-text">    for (j = 0; j &lt; C[i]; j++)</span></div>
+    <div class="line"><span class="number">7</span><span class="code-text">      B[index] = i</span></div>
     <div class="line"><span class="number">8</span><span class="code-text">      index++</span></div>
-    <div class="line"><span class="number">9</span><span class="code-text">  return output</span></div>
+    <div class="line"><span class="number">9</span><span class="code-text">  return B</span></div>
   </aside>
 </main>
 <template id="cumulative-code">
@@ -58,7 +58,7 @@
   <div class="line"><span class="number">9</span><span class="code-text">    B[C[j]] = j</span></div>
   <div class="line"><span class="number">10</span><span class="code-text">  return B</span></div>
 </template>
-<script src="../../../presentation-translations.js?v=counting-play-icon"></script>
-<script src="../../../DSA.js?v=counting-play-icon"></script>
+<script src="../../../presentation-translations.js?v=counting-array-names"></script>
+<script src="../../../DSA.js?v=counting-array-names"></script>
 </body>
 </html>

@@ -940,9 +940,6 @@ function initCountingSimulation() {
   const code = byId('code');
   if (cumulative) {
     code.replaceChildren(byId('cumulative-code').content.cloneNode(true));
-    byId('input-label').textContent = 'A';
-    byId('frequencies-label').textContent = 'C';
-    byId('output-label').textContent = 'B';
     byId('count-after-snapshot').hidden = false;
   }
   const lines = [...code.querySelectorAll('.line')];

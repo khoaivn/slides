@@ -738,7 +738,7 @@ function initSelectionSimulation() {
   $('play').onclick=play;$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);$('reset').onclick=()=>{pause();position=0;render();pause()};$('timeline').oninput=()=>{pause();position=Number($('timeline').value);render();pause()};$('speed').oninput=()=>{$('speed-value').textContent=$('speed').value+'×'};
   $('apply').onclick=()=>{const raw=$('array').value.trim(),tokens=raw.split(/[\s,;]+/);if(!raw||tokens.length<2||tokens.length>40||tokens.some(x=>!/^\d+$/.test(x)||Number(x)<1||Number(x)>999)){$('error').textContent='Nhập 2–40 số nguyên từ 1 đến 999, cách nhau bằng dấu phẩy hoặc khoảng trắng.';return}if(category==='searching'&&!readTarget())return;input=tokens.map(Number);$('error').textContent='';setup()};
   $('random-array').onclick=()=>{
-   const raw=type==='selection'?String(input.length):$('array-count').value.trim(),count=Number(raw);
+   const raw=$('array-count').value.trim(),count=Number(raw);
    if(!/^\d+$/.test(raw)||count<2||count>40){$('error').textContent='Số lượng phải là số nguyên từ 2 đến 40.';$('array-count').focus();return}
    if(category==='searching'&&!readTarget())return;
    input=Array.from({length:count},()=>Math.floor(Math.random()*99)+1);

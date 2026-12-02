@@ -509,8 +509,13 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   #random-array .random-icon,
-  .layout > .data-row .array-generator :is(label, #array-count, .random-label) {
+  .layout > .data-row .array-generator :is(label, .random-label) {
     display: none;
+  }
+
+  .layout > .data-row .array-generator {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 
   .layout > .data-row #random-array .random-icon {

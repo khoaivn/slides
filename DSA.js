@@ -692,11 +692,17 @@ function initSelectionSimulation() {
   const controls = document.querySelector('.data-row');
   const layout = document.querySelector('.layout');
   const simulation = layout.querySelector('.lab');
+  const labHead = simulation.querySelector('.lab-head');
+  const legend = simulation.querySelector('.legend');
   function placeControls() {
-   if(type==='selection'){
-    if(controls.parentElement!==simulation)simulation.append(controls);
-   }else if(controls.parentElement===simulation){
+   const selection = type==='selection';
+   $('state').hidden = selection;
+   if(selection && controls.parentElement!==simulation){
+    labHead.append(legend);
+    simulation.append(controls);
+   }else if(!selection && controls.parentElement===simulation){
     layout.before(controls);
+    simulation.append(legend);
    }
   }
   function setup(){placeControls();$('code').classList.toggle('pushup-code',usesIndexedTree(type));$('code').classList.toggle('pushdown-code',type==='pushdown');pause();position=0;steps=category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return ((type==='lomutoPartition'||usesIndexedTree(type))?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);if(usesIndexedTree(type)){const statement=document.createElement('span');statement.className='pushup-statement';statement.append(...tokens);el.append(n,statement)}else el.append(n,...tokens);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}

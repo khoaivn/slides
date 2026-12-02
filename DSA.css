@@ -457,6 +457,11 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   .layout{flex:1}
   .layout>aside>.panel{min-height:100%}
 
+  .lab-head > .legend {
+    margin: 0;
+    justify-content: flex-end;
+  }
+
   .lab > .data-row {
     margin: 12px 0 0;
   }

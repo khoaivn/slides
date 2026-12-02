@@ -10,7 +10,7 @@
 <script defer src="assets/katex/katex.min.js?v=0.19.1"></script>
 <script defer src="math.js?v=20261125-typography"></script>
 <link rel="stylesheet" href="presentation-typography.css?v=20261125">
-<link rel="stylesheet" href="DSA.css?v=dsa-soict-font">
+<link rel="stylesheet" href="DSA.css?v=counting-sort">
 </head>
 <body data-presentation="dsa-sort" data-math-output="mathml">
 <script src="DSA.js?v=20261202"></script>
@@ -129,6 +129,44 @@
 <section class="slide sort-slide sort-simulation-slide" data-title="Heap Sort · Dùng PushDown" data-time="—"><h2>Heap Sort · Dùng PushDown</h2><iframe id="heapPushdownSimulation" class="sort-simulation" src="assets/dsa-sort/selection-simulation/index.html?v=dsa-soict-font&amp;algorithm=heapPushdown&amp;pseudocode=open" aria-label="Mô phỏng HeapSort dùng PushDown" loading="lazy"></iframe><aside class="speaker-notes">Nửa đầu dựng max-heap bằng cách gọi pushDown từ nút cha cuối về gốc. Nửa sau đưa phần tử lớn nhất về cuối đoạn, thu nhỏ cây rồi gọi pushDown ở gốc. Mỗi lời gọi hàm được mô phỏng trong một bước.</aside></section>
 <section class="slide sort-slide" data-title="Heap Sort · Tư tưởng" data-time="—" data-recap-for="heapSimulation"><h2>Heap Sort · Tư tưởng</h2><div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Xây dựng max-heap từ dãy ban đầu, vun đống từ nút cha cuối cùng về gốc</p><p>Đổi chỗ phần tử ở gốc với phần tử cuối heap để đưa phần tử lớn nhất về đúng vị trí</p><p>Thu hẹp heap đi một phần tử, rồi vun đống lại từ gốc</p><p>Lặp lại cho đến khi heap chỉ còn một phần tử</p></div></div></div><aside class="speaker-notes">Phần cuối mảng đã có thứ tự tăng dần và không tham gia các lần vun đống tiếp theo. Phần đầu mảng còn lại duy trì cấu trúc max-heap sau mỗi lần khôi phục.</aside></section>
 <section class="slide sort-slide" data-title="Heap Sort · Đặc điểm" data-time="—"><h2>Heap Sort · Đặc điểm</h2><div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Độ phức tạp trung bình và xấu nhất: <span data-tex="O(n\log n)">O(n log n)</span></p><p>Xây dựng max-heap từ dưới lên mất <span data-tex="O(n)">O(n)</span></p><p>Không ổn định: các phần tử bằng nhau có thể thay đổi thứ tự</p><p>Có thể sắp xếp tại chỗ với <span data-tex="O(1)">O(1)</span> bộ nhớ phụ khi vun đống bằng vòng lặp</p><p>Không cần mảng phụ để trộn như Merge Sort</p></div></div></div><aside class="speaker-notes">Vun đống đệ quy cần O(log n) bộ nhớ ngăn xếp. Khi chuyển vun đống sang vòng lặp, bộ nhớ phụ là O(1). Mỗi lần lấy phần tử lớn nhất cần tối đa O(log n).</aside></section>
+
+<section class="slide sort-slide sort-section" data-title="Counting Sort" data-time="—">
+  <h1>Counting Sort</h1>
+  <aside class="speaker-notes">Counting Sort dùng tần suất của các khóa nguyên để tính vị trí của từng phần tử.</aside>
+</section>
+<section class="slide sort-slide" data-title="Counting Sort · Ví dụ" data-time="—">
+  <h2>Counting Sort · Ví dụ</h2>
+  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Dãy đầu vào <span data-tex="A=[3_a,0,2,3_b,0]">A=[3_a,0,2,3_b,0]</span></p><p>Đếm số lần xuất hiện, rồi cộng dồn từ khóa nhỏ nhất.</p></div>
+    <table class="sort-table counting-table">
+      <thead><tr><th scope="col">Khóa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tần suất</th><td>2</td><td>0</td><td>1</td><td>2</td></tr>
+        <tr><th scope="row">Tần suất cộng dồn</th><td>2</td><td>2</td><td>3</td><td>5</td></tr>
+      </tbody>
+    </table>
+    <div class="sort-prose"><p>Duyệt từ phải sang trái để điền mảng kết quả <span data-tex="B=[0,0,2,3_a,3_b]">B=[0,0,2,3_a,3_b]</span></p></div></div></div>
+  <aside class="speaker-notes">Tần suất cộng dồn tại khóa 3 là 5, nên đặt 3_b vào B[4] rồi giảm tần suất cộng dồn của khóa 3 xuống 4. Khi gặp 3_a, đặt vào B[3]. Hai phần tử khóa 3 giữ nguyên thứ tự tương đối.</aside>
+</section>
+<section class="slide sort-slide" data-title="Counting Sort · Mã giả" data-time="—">
+  <h2>Counting Sort · Mã giả</h2>
+  <div class="sort-body"><div class="sort-text"><div class="sort-code pseudocode counting-code"><span data-tex="\operatorname{CountingSort}(A)">\operatorname{CountingSort}(A)</span>
+<span data-tex="\quad\text{if } |A|=0 \text{ then return } []">\quad\text{if } |A|=0 \text{ then return } []</span>
+<span data-tex="\quad m\gets\min(\operatorname{key}(A)),\quad k\gets\max(\operatorname{key}(A))-m+1">\quad m\gets\min(\operatorname{key}(A)),\quad k\gets\max(\operatorname{key}(A))-m+1</span>
+<span data-tex="\quad C[0\ldots k-1]\gets 0;\quad \text{allocate } B[0\ldots |A|-1]">\quad C[0\ldots k-1]\gets 0;\quad \text{allocate } B[0\ldots |A|-1]</span>
+<span data-tex="\quad\text{for each } x\in A\colon\quad C[\operatorname{key}(x)-m]\gets C[\operatorname{key}(x)-m]+1">\quad\text{for each } x\in A\colon\quad C[\operatorname{key}(x)-m]\gets C[\operatorname{key}(x)-m]+1</span>
+<span data-tex="\quad\text{for } j=1\text{ to } k-1\colon\quad C[j]\gets C[j]+C[j-1]">\quad\text{for } j=1\text{ to } k-1\colon\quad C[j]\gets C[j]+C[j-1]</span>
+<span data-tex="\quad\text{for } i=|A|-1\text{ down to }0">\quad\text{for } i=|A|-1\text{ down to }0</span>
+<span data-tex="\qquad j\gets\operatorname{key}(A[i])-m">\qquad j\gets\operatorname{key}(A[i])-m</span>
+<span data-tex="\qquad C[j]\gets C[j]-1">\qquad C[j]\gets C[j]-1</span>
+<span data-tex="\qquad B[C[j]]\gets A[i]">\qquad B[C[j]]\gets A[i]</span>
+<span data-tex="\quad\text{return } B">\quad\text{return } B</span></div></div></div>
+  <aside class="speaker-notes">key(A) là dãy khóa của các phần tử trong A. Trừ khóa nhỏ nhất m để dùng được cả khóa âm. Sau khi cộng dồn, C[j] là số phần tử có khóa không vượt quá m + j. Giảm C[j] trước khi ghi để lấy chỉ số bắt đầu từ 0.</aside>
+</section>
+<section class="slide sort-slide" data-title="Counting Sort · Đặc điểm" data-time="—">
+  <h2>Counting Sort · Đặc điểm</h2>
+  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Với dãy khác rỗng, <span data-tex="n">n</span> là số phần tử và <span data-tex="k=\max-\min+1">k=\max-\min+1</span> là số giá trị nguyên trong miền khóa.</p><p>Thời gian <span data-tex="\Theta(n+k)">Θ(n + k)</span>. Bộ nhớ phụ <span data-tex="\Theta(n+k)">Θ(n + k)</span> cho mảng đếm và mảng kết quả.</p><p>Ổn định vì các phần tử cùng khóa được lấy từ phải sang trái và điền vào các vị trí từ cuối nhóm về đầu nhóm.</p><p>Phù hợp khi miền khóa nguyên hẹp so với số phần tử.</p></div></div></div>
+  <aside class="speaker-notes">Thuật toán xác định vị trí từ số đếm. Khi miền khóa rất rộng, chi phí khởi tạo và duyệt mảng đếm có thể chiếm phần lớn thời gian.</aside>
+</section>
 </main>
 <aside id="notesPanel" hidden aria-label="Speaker notes"><div class="notes-header"><strong>Speaker notes</strong><span id="slideTime"></span><button id="closeNotes" aria-label="Close notes">×</button></div><p id="noteText"></p></aside>
 <div id="overview" hidden role="dialog" aria-modal="true" aria-label="Slide overview"><div class="overview-head"><h2>Slide overview</h2><button id="closeOverview">Close ×</button></div><div id="overviewGrid"></div></div>
@@ -139,7 +177,7 @@
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="script.js?v=20261201-merge"></script><script src="remote.js?v=20261201-merge"></script>
-<script src="presentation-translations.js?v=heap-pushdown"></script>
+<script src="presentation-translations.js?v=counting-sort"></script>
 <script src="presentation-language.js?v=20261201-merge"></script>
 </body>
 </html>

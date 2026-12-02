@@ -572,3 +572,30 @@ html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
 html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
+
+html[data-dsa-view="sort"] body[data-presentation] #deck .counting-code {
+  font: 20px/1.45 Georgia, serif;
+}
+
+html[data-dsa-view="sort"] #deck .counting-code .katex .mord {
+  font-family: KaTeX_Main, serif;
+}
+
+html[data-dsa-view="sort"] #deck .counting-code .katex :is(.mathnormal, .mathit) {
+  font-family: KaTeX_Math, serif;
+}
+
+html[data-dsa-view="sort"] #deck .counting-code .katex .text .mord {
+  font-family: Georgia, serif;
+}
+
+.counting-table th {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.sort-table.counting-table tbody td {
+  color: inherit;
+  font-weight: inherit;
+}

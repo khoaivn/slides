@@ -636,8 +636,15 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
     margin: 14px 0 8px;
   }
 
-  #frequencies {
-    max-width: 188px;
+  .count-arrays,
+  #count-snapshots:not([hidden]) {
+    display: flex;
+    gap: 16px;
+  }
+
+  .count-arrays > div:first-child,
+  #count-snapshots > div {
+    width: 188px;
   }
 
   #code .line {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Counting Sort</title>
   <link rel="stylesheet" href="../../../presentation-typography.css">
-  <link rel="stylesheet" href="../../../DSA.css?v=counting-pushdown-font">
+  <link rel="stylesheet" href="../../../DSA.css?v=counting-snapshots">
 </head>
 <body data-presentation="counting-simulation" data-math-output="mathml">
 <header aria-label="Điều khiển mô phỏng">
@@ -20,8 +20,22 @@
   <section>
     <h3 id="input-label">input</h3>
     <div id="input" class="cells"></div>
-    <h3 id="frequencies-label">count</h3>
-    <div id="frequencies" class="cells"></div>
+    <div class="count-arrays">
+      <div>
+        <h3 id="frequencies-label">count</h3>
+        <div id="frequencies" class="cells"></div>
+      </div>
+      <div id="count-snapshots" hidden>
+        <div>
+          <h3>C trước dòng 4–5</h3>
+          <div id="count-before" class="cells"></div>
+        </div>
+        <div>
+          <h3>C sau dòng 4–5</h3>
+          <div id="count-after" class="cells"></div>
+        </div>
+      </div>
+    </div>
     <h3 id="output-label">output</h3>
     <div id="output" class="cells"></div>
     <p id="vars" aria-live="polite"></p>
@@ -50,7 +64,7 @@
   <div class="line"><span class="number">9</span><span class="code-text">    B[C[j]] = j</span></div>
   <div class="line"><span class="number">10</span><span class="code-text">  return B</span></div>
 </template>
-<script src="../../../presentation-translations.js?v=counting-simulation"></script>
-<script src="../../../DSA.js?v=counting-cumulative"></script>
+<script src="../../../presentation-translations.js?v=counting-snapshots"></script>
+<script src="../../../DSA.js?v=counting-snapshots"></script>
 </body>
 </html>

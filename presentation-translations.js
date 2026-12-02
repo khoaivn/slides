@@ -194,6 +194,8 @@ const presentationTranslations = {
     "Mã giả Counting Sort": "Counting Sort pseudocode",
     "Counting Sort · Mô phỏng": "Counting Sort · Simulation",
     "Khởi tạo count gồm k + 1 ô bằng 0 và cấp phát output có cùng độ dài với input. Dùng ↑/↓ để xem từng bước, Space để chạy hoặc tạm dừng.": "Initialize count with k + 1 zeroes and allocate output with the same length as input. Use ↑/↓ to step through, and Space to play or pause.",
+    "C trước dòng 4–5": "C before lines 4–5",
+    "C sau dòng 4–5": "C after lines 4–5",
     "Counting Sort · Đếm cộng dồn": "Counting Sort · Cumulative counts",
     "Mô phỏng Counting Sort dùng đếm cộng dồn": "Counting Sort simulation using cumulative counts",
     "Khởi tạo C gồm k + 1 ô bằng 0. Sau khi cộng dồn, C[j] là số phần tử có giá trị không vượt quá j. Duyệt A từ phải sang trái, giảm C[j] rồi dùng C[j] làm chỉ số ghi vào B. Dùng ↑/↓ để xem từng bước, Space để chạy hoặc tạm dừng.": "Initialize C with k + 1 zeroes. After accumulation, C[j] is the number of elements with values at most j. Scan A from right to left, decrement C[j], then use it as the write index in B. Use ↑/↓ to step through, and Space to play or pause.",

@@ -4,12 +4,12 @@
 
 // Sorting and searching algorithms.
 const algorithms={
-bubble:{name:'Bubble Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh hai phần tử liền kề và đổi chỗ nếu chúng sai thứ tự. Sau mỗi lượt, phần tử lớn nhất còn lại sẽ “nổi” về cuối mảng. Dừng sớm khi một lượt không có đổi chỗ.',code:['for end = n − 1 xuống 1','  swapped = false','  for j = 0 đến end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])','      swapped = true','  if !swapped: break']},
-selection:{name:'Selection Sort',time:'O(n²)',space:'O(1)',stable:'Không',about:'Tìm phần tử nhỏ nhất trong phần chưa sắp xếp, rồi đưa nó về vị trí đầu của phần đó. Ranh giới giữa phần đã sắp xếp và chưa sắp xếp tiến dần sang phải.',code:['for i = 0 đến n − 2','  min = i','  for j = i + 1 đến n − 1','    if A[j] < A[min]','      min = j','  swap(A[i], A[min])']},
-insertion:{name:'Insertion Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'Giống như xếp những lá bài trên tay: lấy phần tử tiếp theo và chèn vào đúng vị trí trong phần đã sắp xếp. Các phần tử lớn hơn được dịch sang phải. Hiệu quả với mảng nhỏ hoặc gần có thứ tự.',code:['for i = 1 đến n − 1','  key = A[i]; j = i − 1','  while j ≥ 0 and A[j] > key','    A[j + 1] = A[j]; j = j − 1','  A[j + 1] = key']},
+bubble:{name:'Bubble Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh hai phần tử liền kề và đổi chỗ nếu chúng sai thứ tự. Sau mỗi lượt, phần tử lớn nhất còn lại sẽ “nổi” về cuối mảng. Dừng sớm khi một lượt không có đổi chỗ.',code:['for end = n − 1 downto 1','  swapped = false','  for j = 0 to end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])','      swapped = true','  if !swapped: break']},
+selection:{name:'Selection Sort',time:'O(n²)',space:'O(1)',stable:'Không',about:'Tìm phần tử nhỏ nhất trong phần chưa sắp xếp, rồi đưa nó về vị trí đầu của phần đó. Ranh giới giữa phần đã sắp xếp và chưa sắp xếp tiến dần sang phải.',code:['for i = 0 to n − 2','  min = i','  for j = i + 1 to n − 1','    if A[j] < A[min]','      min = j','  swap(A[i], A[min])']},
+insertion:{name:'Insertion Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'Giống như xếp những lá bài trên tay: lấy phần tử tiếp theo và chèn vào đúng vị trí trong phần đã sắp xếp. Các phần tử lớn hơn được dịch sang phải. Hiệu quả với mảng nhỏ hoặc gần có thứ tự.',code:['for i = 1 to n − 1','  key = A[i]; j = i − 1','  while j ≥ 0 and A[j] > key','    A[j + 1] = A[j]; j = j − 1','  A[j + 1] = key']},
 merge:{name:'Merge Sort',time:'O(n log n)',space:'O(n)',stable:'Có',about:'Chia mảng thành hai nửa cho đến khi mỗi phần chỉ có một phần tử. Sau đó trộn các phần đã có thứ tự bằng cách chọn phần tử nhỏ hơn ở đầu hai phần. Bộ đệm tạm được dùng khi trộn.',code:['MergeSort(A, l, r)','  if (l < r)','    mid = (l + r) / 2','    MergeSort(A, l, mid)','    MergeSort(A, mid + 1, r)','    Merge(A, l, mid, r)']},
-quick:{name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn phần tử cuối làm pivot (mốc), đưa các giá trị nhỏ hơn hoặc bằng pivot sang trái, rồi sắp xếp đệ quy hai phía. *Bộ nhớ trung bình; trường hợp xấu nhất có thời gian O(n²) và bộ nhớ O(n).',code:['quickSort(left, right)','  pivot = A[right]; i = left','  for j = left đến right − 1','    if A[j] ≤ pivot','      swap(A[i], A[j]); i++','  swap(A[i], A[right])','  quickSort hai phía của pivot']},
-heap:{name:'Heap Sort',time:'O(n log n)',space:'O(log n)',stable:'Không',about:'Xây dựng max-heap, trong đó mỗi cha lớn hơn hoặc bằng các con. Đưa phần tử lớn nhất ở gốc về cuối, thu nhỏ heap và khôi phục tính chất heap. Lặp lại cho đến khi mảng có thứ tự.',code:['xây dựng max-heap','for end = n − 1 xuống 1','  swap(A[0], A[end])','  heapify(0, end)','    chọn con lớn nhất','    so sánh cha với con','    swap và tiếp tục xuống dưới']}
+quick:{name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn phần tử cuối làm pivot (mốc), đưa các giá trị nhỏ hơn hoặc bằng pivot sang trái, rồi sắp xếp đệ quy hai phía. *Bộ nhớ trung bình; trường hợp xấu nhất có thời gian O(n²) và bộ nhớ O(n).',code:['quickSort(left, right)','  pivot = A[right]; i = left','  for j = left to right − 1','    if A[j] ≤ pivot','      swap(A[i], A[j]); i++','  swap(A[i], A[right])','  quickSort both partitions']},
+heap:{name:'Heap Sort',time:'O(n log n)',space:'O(log n)',stable:'Không',about:'Xây dựng max-heap, trong đó mỗi cha lớn hơn hoặc bằng các con. Đưa phần tử lớn nhất ở gốc về cuối, thu nhỏ heap và khôi phục tính chất heap. Lặp lại cho đến khi mảng có thứ tự.',code:['buildMaxHeap(A)','for end = n − 1 downto 1','  swap(A[0], A[end])','  heapify(0, end)','    choose the larger child','    compare the parent with that child','    swap and continue downward']}
 };
 algorithms.pushup={
  name:'PushUP',time:'O(n)',space:'O(1)',stable:'—',
@@ -65,7 +65,7 @@ algorithms.heapPushdown={
   '    pushDown(A, 0, i - 1)'
  ]
 };
-algorithms.bubbleBasic={name:'Bubble Sort (không dừng sớm)',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh và đổi chỗ các phần tử liền kề. Luôn thực hiện đủ n − 1 lượt, kể cả khi mảng đã có thứ tự; không dùng biến kiểm tra đổi chỗ.',code:['for end = n − 1 xuống 1','  for j = 0 đến end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])']};
+algorithms.bubbleBasic={name:'Bubble Sort (không dừng sớm)',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh và đổi chỗ các phần tử liền kề. Luôn thực hiện đủ n − 1 lượt, kể cả khi mảng đã có thứ tự; không dùng biến kiểm tra đổi chỗ.',code:['for end = n − 1 downto 1','  for j = 0 to end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])']};
 algorithms.quickHoare={name:'Quick Sort (Hoare)',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn giá trị giữa đoạn làm pivot. Hai con trỏ đi từ hai đầu, dừng ở các giá trị sai phía và đổi chỗ. Khi hai con trỏ gặp hoặc vượt nhau, chia tại j và đệ quy [left..j], [j+1..right]. Điểm chia không nhất thiết là vị trí cuối cùng của pivot. *Trung bình; xấu nhất O(n²) thời gian và O(n) bộ nhớ.',code:['quickSort(left, right)','  if left ≥ right: return','  pivot = A[(left + right) / 2]','  i = left − 1; j = right + 1','  while true','    do i++ while A[i] < pivot','    do j-- while A[j] > pivot','    if i ≥ j: break','    swap(A[i], A[j])','  quickSort(left, j)','  quickSort(j + 1, right)']};
 algorithms.quickDivide={name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn trung vị để chia đoạn thành phần nhỏ và phần lớn có số lượng bằng nhau hoặc chênh lệch một phần tử. Tiếp tục chia từng phần đến khi còn tối đa một phần tử. Các giá trị bằng nhau có thể nằm ở cả hai phía.',code:['quickSort(A, l, r)','  if (l < r)','    pi = partition(A, l, r)','    quickSort(A, l, pi)','    quickSort(A, pi + 1, r)']};
 algorithms.lomutoPartition={name:'Lomuto Partition',time:'O(n)',space:'O(1)',stable:'Không',about:'Chọn phần tử cuối làm pivot. Sau phân hoạch, các phần tử bên trái nhỏ hơn pivot, các phần tử bên phải lớn hơn hoặc bằng pivot.',code:['lomutoPartition(A, l, r)','  pivot = A[r]','  i = l - 1','  for (j = l; j < r; j++)','    if (A[j] < pivot)','      i++','      swap(A[i], A[j])','  swap(A[i + 1], A[r])','  return i + 1']};
@@ -430,7 +430,7 @@ if(type==='pushup'||type==='pushdown'||type==='lomutoPartition'||type==='hoarePa
  emit('Hoàn thành các lượt i = 0 đến '+options.selectionEnd+'. Các phần tử còn lại chưa được sắp xếp.',-1,[],[],range(0,Math.min(n,options.selectionEnd+1)));
 }else{emit('Hoàn thành! Mảng đã được sắp xếp tăng dần.',-1,[],[],range(0,n))}return steps}
 
-algorithms.linear={name:'Linear Search',time:'O(n)',space:'O(1)',stable:'Không cần',about:'Duyệt từ trái sang phải và so sánh từng phần tử với giá trị cần tìm. Dừng tại lần khớp đầu tiên hoặc khi hết mảng. Không yêu cầu mảng có thứ tự.',code:['for i = 0 đến n − 1','  if A[i] == target','    return i','return −1']};
+algorithms.linear={name:'Linear Search',time:'O(n)',space:'O(1)',stable:'Không cần',about:'Duyệt từ trái sang phải và so sánh từng phần tử với giá trị cần tìm. Dừng tại lần khớp đầu tiên hoặc khi hết mảng. Không yêu cầu mảng có thứ tự.',code:['for i = 0 to n − 1','  if A[i] == target','    return i','return −1']};
 algorithms.binary={name:'Binary Search',time:'O(log n)',space:'O(1)',stable:'Tăng dần',about:'Chỉ hoạt động trên mảng đã sắp xếp tăng dần. So sánh giá trị cần tìm với phần tử giữa, rồi loại bỏ một nửa phạm vi. Công cụ sắp xếp bản sao mảng trước khi tìm; các chỉ số hiển thị thuộc mảng đã sắp xếp. Khi trùng giá trị, có thể trả về bất kỳ vị trí khớp nào.',code:['left = 0; right = n − 1','while left ≤ right','  mid = (left + right) / 2','  if A[mid] == target: return mid','  if A[mid] < target: left = mid + 1','  else: right = mid − 1','return −1']};
 function generateSearchSteps(input,type,target){
  if(type==='bst')return generateBSTSteps(input,target);
@@ -617,10 +617,10 @@ function initSelectionSimulation() {
   if(usesHeapTree(initialAlgorithm))document.querySelector('.lab').insertBefore(document.getElementById('heap-view'),document.getElementById('chart'));
   // Biến thể mã giả dành riêng cho slide sao chép.
   const selectionOptions=new URLSearchParams(location.search).get('selection-code-end')==='2'?{selectionEnd:2}:{};
-  if(selectionOptions.selectionEnd===2)algorithms.selection.code[0]='for i = 0 đến 2';
+  if(selectionOptions.selectionEnd===2)algorithms.selection.code[0]='for i = 0 to 2';
   if(new URLSearchParams(location.search).get('bubble-passes')==='3'){
    selectionOptions.bubblePasses=3;
-   algorithms.bubbleBasic.code[0]='for end = n − 1 đến n - 3';
+   algorithms.bubbleBasic.code[0]='for end = n − 1 downto n − 3';
   }
   if(showBubbleIndices||selectionOptions.bubblePasses===3){
    selectionOptions.bubbleUseI=true;
@@ -846,7 +846,7 @@ function initSelectionSimulation() {
 }
 
 function highlightPseudocode(text){
- const keywords=new Set(['for','if','else','while','return','and','or','do','break','đến','xuống']);
+ const keywords=new Set(['for','if','else','while','return','and','or','do','break','to','downto']);
  const literals=new Set(['true','false','null']);
  return Array.from(text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|[<>=!≤≥≠+−*/]+|./gu),match=>{
   const token=match[0];

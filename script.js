@@ -42,6 +42,13 @@ window.handlePresentationKey = function(e) {
  const editable=e.target?.matches?.('input,textarea,select')||e.target?.isContentEditable;
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&editable)return false;
  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return false;
+ const key=e.key.toLowerCase();
+ if(key==='e'||key==='v'){
+  if(editable||!window.deckRemote?.setLanguage)return false;
+  e.preventDefault();e.stopImmediatePropagation();
+  window.deckRemote.setLanguage(key==='e'?'en':'vi',{updateUrl:true});
+  return true;
+ }
  if(!$('overview').hidden){
   if(e.key==='Escape'){e.preventDefault();overview(false);return true;}
   if(e.key==='Tab'){
@@ -51,7 +58,6 @@ window.handlePresentationKey = function(e) {
   }
   return false;
  }
- const key=e.key.toLowerCase();
  const frame=slides[current]?.querySelector('iframe.sort-simulation');
  if(key==='p'&&frame){
   if(editable)return false;

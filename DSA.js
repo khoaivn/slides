@@ -735,8 +735,9 @@ function initSelectionSimulation() {
   }
   document.addEventListener('keydown',e=>{
    const editable=e.target.matches('input,textarea,select')||e.target.isContentEditable;
-   if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&editable)return;
-   if(e.key.toLowerCase()==='p'){
+   const key=e.key.toLowerCase();
+   if(editable&&['arrowleft','arrowright','e','v'].includes(key))return;
+   if(key==='p'){
     if(editable||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
     if(!e.repeat)$('pseudocodeToggle').click();
@@ -745,7 +746,7 @@ function initSelectionSimulation() {
    // Delegate shortcuts to the same handler used outside this iframe.
    if(window.parent!==window){
     try{if(window.parent.handlePresentationKey){window.parent.handlePresentationKey(e);return;}}catch{}
-    if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.isComposing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','-','=',' ','n','o','f','l','p','c','Escape'].includes(e.key.length===1?e.key.toLowerCase():e.key)){
+    if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.isComposing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','-','=',' ','n','o','f','l','p','c','e','v','Escape'].includes(e.key.length===1?e.key.toLowerCase():e.key)){
      e.preventDefault();e.stopImmediatePropagation();
      window.parent.postMessage({type:'presentation-key',key:e.key,code:e.code,shiftKey:e.shiftKey},'*');
      return;
@@ -858,7 +859,7 @@ function initMergeSimulation() {
     if(!e.repeat)togglePseudocode();
     return;
    }
-   if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&window.parent!==window){
+   if(['arrowleft','arrowright','e','v'].includes(e.key.toLowerCase())&&window.parent!==window){
     if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
     const parentOrigin=location.protocol==='file:'||location.origin==='null'?'*':location.origin;
@@ -1060,7 +1061,7 @@ function initCountingSimulation() {
     if (key === 'arrowup' || key === 'arrowdown') jump(position + (key === 'arrowdown' ? 1 : -1));
     else if (key === ' ') play();
     else if (key === 'p' && !event.repeat) togglePseudocode();
-    else if (key === 'arrowleft' || key === 'arrowright') {
+    else if (['arrowleft', 'arrowright', 'e', 'v'].includes(key)) {
       if (parent === window) return;
       parent.postMessage({type: 'presentation-key', key: event.key}, parentOrigin);
     } else return;

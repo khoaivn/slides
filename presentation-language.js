@@ -106,12 +106,12 @@
   toggle.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const target = toggle.hreflang;
-    history.replaceState(history.state, '', languageUrl(target));
-    setLanguage(target);
+    window.deckRemote.setLanguage(toggle.hreflang, {updateUrl: true});
   });
-  window.deckRemote.setLanguage = language => {
-    if ((language === 'en' || language === 'vi') && document.documentElement.lang !== language) setLanguage(language);
+  window.deckRemote.setLanguage = (language, {updateUrl = false} = {}) => {
+    if (language !== 'en' && language !== 'vi') return;
+    if (updateUrl) history.replaceState(history.state, '', languageUrl(language));
+    if (document.documentElement.lang !== language) setLanguage(language);
   };
   const requested = new URLSearchParams(location.search).get('lang');
   setLanguage(requested === 'en' || requested === 'vi' ? requested : defaultLanguage);

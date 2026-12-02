@@ -1,11 +1,18 @@
 @font-face {
+  font-family:Roboto;
+  src:url("assets/fonts/roboto/Roboto.ttf") format("truetype");
+  font-weight:100 900;
+  font-display:swap;
+}
+
+@font-face {
   font-family:Inter;
   src:url("assets/fonts/inter/Inter.ttf") format("truetype");
   font-weight:100 900;
   font-display:swap;
 }
 
-html[data-dsa-view]{--dsa-text-font:"Segoe UI",Inter,Arial,sans-serif;--dsa-code-font:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+html[data-dsa-view]{--dsa-text-font:Roboto,"Segoe UI",Inter,Arial,sans-serif;--dsa-code-font:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
 
 /* Shared DSA slide layouts */
 @scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"]) {
@@ -41,7 +48,7 @@ html[data-dsa-view]{--dsa-text-font:"Segoe UI",Inter,Arial,sans-serif;--dsa-code
 
   body[data-presentation] #deck .slide :is(h1,h2,h3) {
     font-weight:700;
-    letter-spacing:-.025em;
+    letter-spacing:-.015em;
   }
 
   .sort-prose p, .sort-prose li {

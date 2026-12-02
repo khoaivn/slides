@@ -4,20 +4,12 @@
   <meta charset="utf-8">
   <title>Counting Sort</title>
   <link rel="stylesheet" href="../../../presentation-typography.css">
-  <link rel="stylesheet" href="../../../DSA.css?v=counting-play-width">
+  <link rel="stylesheet" href="../../../DSA.css?v=sort-simulation-layout">
 </head>
 <body data-presentation="counting-simulation" data-math-output="mathml">
-<header aria-label="Điều khiển mô phỏng">
-  <button id="reset" type="button" aria-label="Về đầu">↺</button>
-  <button id="prev" type="button" aria-label="Bước trước">↑</button>
-  <button id="play" type="button" aria-label="Chạy mô phỏng">▶</button>
-  <button id="next" type="button" aria-label="Bước tiếp theo">↓</button>
-  <label>Tốc độ <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-  <span id="count"></span>
-  <input id="timeline" type="range" min="0" value="0" aria-label="Bước mô phỏng">
-</header>
 <main id="deck">
-  <section>
+  <section class="array-simulation">
+    <input id="timeline" type="range" min="0" value="0" aria-label="Bước mô phỏng">
     <h3 id="input-label">A</h3>
     <div id="input" class="cells"></div>
     <div class="count-arrays">
@@ -45,6 +37,16 @@
     <div class="line"><span class="number">8</span><span class="code-text">      index++</span></div>
     <div class="line"><span class="number">9</span><span class="code-text">  return B</span></div>
   </aside>
+  <div class="array-controls">
+    <header aria-label="Điều khiển mô phỏng">
+      <button id="reset" type="button" aria-label="Về đầu">↺</button>
+      <button id="prev" type="button" aria-label="Bước trước">↑</button>
+      <button id="play" type="button" aria-label="Chạy mô phỏng">▶</button>
+      <button id="next" type="button" aria-label="Bước tiếp theo">↓</button>
+      <label>Tốc độ <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      <span id="count"></span>
+    </header>
+  </div>
 </main>
 <template id="cumulative-code">
   <div class="line"><span class="number">1</span><span class="code-text">countingSort(A, k)</span></div>
@@ -59,6 +61,6 @@
   <div class="line"><span class="number">10</span><span class="code-text">  return B</span></div>
 </template>
 <script src="../../../presentation-translations.js?v=counting-array-names"></script>
-<script src="../../../DSA.js?v=language-shortcuts"></script>
+<script src="../../../DSA.js?v=sort-simulation-layout"></script>
 </body>
 </html>

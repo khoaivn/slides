@@ -1,5 +1,46 @@
-<!doctype html><html lang="vi" data-dsa-view="merge"><meta charset="utf-8"><title>Merge · Trộn hai đoạn</title><link rel="stylesheet" href="../../../presentation-typography.css?v=20261125"><link rel="stylesheet" href="../../../DSA.css?v=dsa-soict-font"><body>
-<div class="merge-controls"><header aria-label="Điều khiển mô phỏng"><button id="reset" aria-label="Về đầu">↺</button><button id="prev" aria-label="Bước trước">↑</button><button id="play">▶ Chạy mô phỏng</button><button id="next" aria-label="Bước tiếp theo">↓</button><label>Tốc độ <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select></label><span id="count"></span><input id="timeline" type="range" min="0" value="0" aria-label="Bước mô phỏng"></header>
-<section class="merge-data" aria-label="Nhập mảng"><div class="inputs"><label>Đoạn trái<input id="leftInput" value="2, 5, 8, 12"></label><label>Đoạn phải<input id="rightInput" value="1, 5, 7, 10"></label><button id="apply">Áp dụng</button></div><p id="error" role="alert"></p></section></div>
-<main><section><h3>A · Hai đoạn đã được sắp xếp</h3><div id="arr" class="cells"></div><p class="legend"><span class="left">Đoạn trái</span><span class="right">Đoạn phải</span></p><h3>C · Kết quả trộn</h3><div id="out" class="cells"></div><div id="vars"></div><p id="message" aria-live="polite"></p></section><aside id="code" aria-label="Mã giả Merge"></aside></main>
-<script src="../../../presentation-translations.js"></script><script src="../../../DSA.js?v=language-shortcuts"></script></body></html>
+<!doctype html>
+<html lang="vi" data-dsa-view="merge">
+<head>
+  <meta charset="utf-8">
+  <title>Merge · Trộn hai đoạn</title>
+  <link rel="stylesheet" href="../../../presentation-typography.css?v=20261125">
+  <link rel="stylesheet" href="../../../DSA.css?v=sort-simulation-layout">
+</head>
+<body>
+<main>
+  <section class="array-simulation">
+    <input id="timeline" type="range" min="0" value="0" aria-label="Bước mô phỏng">
+    <div class="array-heading">
+      <h3>A · Hai đoạn đã được sắp xếp</h3>
+      <p class="legend"><span class="left">Đoạn trái</span><span class="right">Đoạn phải</span></p>
+    </div>
+    <div id="arr" class="cells"></div>
+    <h3>C · Kết quả trộn</h3>
+    <div id="out" class="cells"></div>
+    <div id="vars"></div>
+    <p id="message" aria-live="polite"></p>
+  </section>
+  <aside id="code" aria-label="Mã giả Merge"></aside>
+  <div class="array-controls">
+    <header aria-label="Điều khiển mô phỏng">
+      <button id="reset" type="button" aria-label="Về đầu">↺</button>
+      <button id="prev" type="button" aria-label="Bước trước">↑</button>
+      <button id="play" type="button" aria-label="Chạy mô phỏng">▶</button>
+      <button id="next" type="button" aria-label="Bước tiếp theo">↓</button>
+      <label>Tốc độ <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+      <span id="count"></span>
+    </header>
+    <section class="merge-data" aria-label="Nhập mảng">
+      <div class="inputs">
+        <input id="leftInput" value="2, 5, 8, 12" aria-label="Đoạn trái" title="Đoạn trái">
+        <input id="rightInput" value="1, 5, 7, 10" aria-label="Đoạn phải" title="Đoạn phải">
+        <button id="apply" type="button" aria-label="Áp dụng mảng" title="Áp dụng mảng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+  </div>
+</main>
+<script src="../../../presentation-translations.js?v=sort-simulation-layout"></script>
+<script src="../../../DSA.js?v=sort-simulation-layout"></script>
+</body>
+</html>

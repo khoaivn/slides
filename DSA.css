@@ -603,6 +603,7 @@ html[data-dsa-view="sort"] #deck .counting-code .katex .text .mord {
 .counting-array {
   display: grid;
   grid-template-columns: repeat(15, 48px);
+  justify-content: center;
   gap: 5px;
 }
 

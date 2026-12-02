@@ -599,3 +599,19 @@ html[data-dsa-view="sort"] #deck .counting-code .katex .text .mord {
   color: inherit;
   font-weight: inherit;
 }
+
+.counting-array {
+  display: grid;
+  grid-template-columns: repeat(15, 48px);
+  gap: 5px;
+}
+
+.counting-array > span {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 1px solid var(--teal);
+  border-radius: 4px;
+  background: #edf1ef;
+  font-size: 25px;
+}

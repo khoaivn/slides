@@ -10,7 +10,7 @@
 <script defer src="assets/katex/katex.min.js?v=0.19.1"></script>
 <script defer src="math.js?v=20261125-typography"></script>
 <link rel="stylesheet" href="presentation-typography.css?v=20261125">
-<link rel="stylesheet" href="DSA.css?v=counting-sort">
+<link rel="stylesheet" href="DSA.css?v=counting-sort-cells">
 </head>
 <body data-presentation="dsa-sort" data-math-output="mathml">
 <script src="DSA.js?v=20261202"></script>
@@ -136,14 +136,26 @@
 </section>
 <section class="slide sort-slide" data-title="Counting Sort · Tư tưởng" data-time="—">
   <h2>Counting Sort · Tư tưởng</h2>
-  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Dãy đầu vào <span data-tex="A=[3,0,2,3,0,2,3,2,0,3,3,0,2,2,3]">A=[3,0,2,3,0,2,3,2,0,3,3,0,2,2,3]</span></p><p>1. Đếm số lần xuất hiện của từng giá trị trong dãy.</p></div>
+  <div class="sort-body"><div class="sort-text">
+    <div class="counting-array">
+      <span>3</span><span>0</span><span>2</span><span>3</span><span>0</span>
+      <span>2</span><span>3</span><span>2</span><span>0</span><span>3</span>
+      <span>3</span><span>0</span><span>2</span><span>2</span><span>3</span>
+    </div>
+    <div class="sort-prose"><p>1. Đếm số lần xuất hiện của từng giá trị trong dãy.</p></div>
     <table class="sort-table counting-table">
       <thead><tr><th scope="col">Khóa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
       <tbody>
         <tr><th scope="row">Tần suất</th><td>4</td><td>0</td><td>5</td><td>6</td></tr>
       </tbody>
     </table>
-    <div class="sort-prose"><p>2. Duyệt các giá trị từ nhỏ đến lớn. In mỗi giá trị đúng số lần đã đếm được.</p><p>Kết quả <span data-tex="B=[0,0,0,0,2,2,2,2,2,3,3,3,3,3,3]">B=[0,0,0,0,2,2,2,2,2,3,3,3,3,3,3]</span></p></div></div></div>
+    <div class="sort-prose"><p>2. Duyệt các giá trị từ nhỏ đến lớn. In mỗi giá trị đúng số lần đã đếm được.</p></div>
+    <div class="counting-array">
+      <span>0</span><span>0</span><span>0</span><span>0</span><span>2</span>
+      <span>2</span><span>2</span><span>2</span><span>2</span><span>3</span>
+      <span>3</span><span>3</span><span>3</span><span>3</span><span>3</span>
+    </div>
+  </div></div>
   <aside class="speaker-notes">Giá trị 1 xuất hiện 0 lần nên được bỏ qua. Slide tiếp theo dùng tần suất cộng dồn để sắp xếp ổn định các phần tử có khóa nguyên.</aside>
 </section>
 <section class="slide sort-slide" data-title="Counting Sort · Mã giả" data-time="—">
@@ -176,7 +188,7 @@
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="script.js?v=20261201-merge"></script><script src="remote.js?v=20261201-merge"></script>
-<script src="presentation-translations.js?v=counting-sort-idea"></script>
+<script src="presentation-translations.js?v=counting-sort-cells"></script>
 <script src="presentation-language.js?v=20261201-merge"></script>
 </body>
 </html>

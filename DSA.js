@@ -166,14 +166,19 @@ if(type==='quickHoareSort'){
   emit(`quickSort(A, ${l}, ${r})`,0,range(l,r+1),[],done);
   emit(l<r?`Đoạn [${l}…${r}] cần phân hoạch.`:`Đoạn [${l}…${r}] có tối đa một phần tử, dừng.`,1,range(l,r+1),[],done);
   if(l>=r){if(l===r)done.push(l);return}
-  const pivot=a[l];let pivotIndex=l,i=l-1,u=r+1;
-  emit(`Hoare: chọn pivot = A[${l}] = ${pivot}.`,2,[],[pivotIndex],done);
+  const pivot=a[l];
+  let i=l-1,u=r+1;
   while(true){
-   do{i++;comparisons++;emit(`i = ${i}: ${a[i]} < pivot ${pivot}: ${a[i]<pivot?'đúng, đi tiếp':'sai, dừng i'}.`,2,[i],[pivotIndex],done)}while(a[i]<pivot);
-   do{u--;comparisons++;emit(`u = ${u}: ${a[u]} > pivot ${pivot}: ${a[u]>pivot?'đúng, đi tiếp':'sai, dừng u'}.`,2,[i,u],[pivotIndex],done)}while(a[u]>pivot);
+   do{
+    i++;
+    comparisons++;
+   }while(a[i]<pivot);
+   do{
+    u--;
+    comparisons++;
+   }while(a[u]>pivot);
    if(i>=u)break;
-   swap(i,u);if(pivotIndex===i)pivotIndex=u;else if(pivotIndex===u)pivotIndex=i;
-   emit(`Đổi chỗ A[${i}] và A[${u}], tiếp tục quét hai đầu.`,2,[i,u],[pivotIndex],done);
+   swap(i,u);
   }
   const pi=u;
   emit(`Hoare trả về pi = ${pi}: phần trái ≤ ${pivot}, phần phải ≥ ${pivot}. pi là ranh giới chia, chưa phải vị trí cố định của pivot.`,2,range(l,pi+1),range(pi+1,r+1),done);

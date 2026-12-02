@@ -697,10 +697,10 @@ function initSelectionSimulation() {
   function placeControls() {
    const selection = type==='selection';
    $('state').hidden = selection;
-   if(selection && controls.parentElement!==simulation){
+   if(selection && controls.parentElement!==layout){
     labHead.append(legend);
-    simulation.append(controls);
-   }else if(!selection && controls.parentElement===simulation){
+    layout.append(controls);
+   }else if(!selection && controls.parentElement===layout){
     layout.before(controls);
     simulation.append(legend);
    }

@@ -462,6 +462,36 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     justify-content: flex-end;
   }
 
+  .lab > #timeline {
+    appearance: none;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    width: 100%;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to right,
+      var(--green) var(--simulation-progress, 0%),
+      #dce5e0 var(--simulation-progress, 0%)) top / 100% 4px no-repeat;
+  }
+
+  .lab > #timeline::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 14px;
+    background: transparent;
+  }
+
+  .lab > #timeline::-moz-range-thumb {
+    width: 1px;
+    height: 14px;
+    border: 0;
+    background: transparent;
+  }
+
   .layout:has(> .data-row) {
     grid-template-rows: 1fr auto;
     margin-bottom: 6px;

@@ -672,7 +672,7 @@ function initSelectionSimulation() {
   }
   if(type==='hoarePartition')bars.push(renderBoundaryIndex(s.a.length,s.arrayIndices));
   $('chart').replaceChildren(...bars);
-  $('comparisons').textContent=s.comparisons;$('writes').textContent=s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;$('timeline').value=position;$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line))}
+  $('comparisons').textContent=s.comparisons;$('writes').textContent=s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;timeline.value=position;if(type==='selection')timeline.style.setProperty('--simulation-progress', `${100*position/Math.max(1,steps.length-1)}%`);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line))}
   // Add a function heading while retaining the generator's source-line mapping.
   const pseudocodeFunctions={
    selection:'selectionSort(A, n)',
@@ -694,14 +694,17 @@ function initSelectionSimulation() {
   const simulation = layout.querySelector('.lab');
   const labHead = simulation.querySelector('.lab-head');
   const legend = simulation.querySelector('.legend');
+  const timeline = $('timeline');
   function placeControls() {
    const selection = type==='selection';
    $('state').hidden = selection;
    if(selection && controls.parentElement!==layout){
     labHead.append(legend);
+    simulation.prepend(timeline);
     layout.append(controls);
    }else if(!selection && controls.parentElement===layout){
     layout.before(controls);
+    controls.querySelector('.shortcuts').before(timeline);
     simulation.append(legend);
    }
   }

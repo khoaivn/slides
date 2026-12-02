@@ -1,3 +1,5 @@
+html[data-dsa-view]{--dsa-code-font:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+
 /* Shared DSA slide layouts */
 @scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"]) {
   .sort-slide .eyebrow{display:flex;justify-content:flex-end}.sort-slide h2{margin-bottom:28px}.sort-body{height:490px;display:grid;gap:32px}.sort-text{min-width:0;display:flex;flex-direction:column;gap:24px}.sort-prose p{font-size:27px;line-height:1.45;margin-bottom:18px}.sort-prose a{color:var(--teal);font-size:23px;text-underline-offset:5px}.sort-code{margin:0;padding:20px 24px;border-left:3px solid var(--teal);background:#edf1ef;font:20px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:3;max-width:100%;overflow:auto}.sort-code code{font:inherit}.with-visual{grid-template-columns:1.08fr 1fr;gap:28px}.with-visual .sort-code{font-size:15.5px;line-height:1.6;padding:16px 12px;tab-size:2}.with-visual .sort-prose p{font-size:24px}.sort-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-width:0;min-height:0}.sort-visual img{max-width:100%;max-height:440px;object-fit:contain}.sort-diagram{width:100%;height:100%;max-height:465px;overflow:visible;font-family:inherit}.two-code .sort-text{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.two-code .sort-code{font-size:17px;tab-size:2}.sort-table{width:100%;border-collapse:collapse;font-size:21px;line-height:1.3}.sort-table td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}.sort-table tr:first-child{color:var(--teal);font-weight:600}.sort-section h1{font-size:70px;color:var(--teal);margin-top:160px}.sort-slide.cover h1{font-size:64px;margin-top:115px}.sort-slide[data-source-slide="34"] .sort-code{font-size:17px;line-height:1.2;columns:2}.sort-slide[data-source-slide="26"] .sort-code{font-size:19px;line-height:1.4}.sort-slide[data-source-slide="41"] .sort-body{grid-template-columns:1fr}.sort-slide[data-source-slide="41"] .sort-code{font-size:17px;line-height:1.25}.sort-slide[data-source-slide="41"] .sort-visual{position:absolute;right:66px;top:170px;width:540px;height:440px}.sort-slide[data-source-slide="41"] .sort-text{max-width:550px}.sort-slide[data-source-slide="33"] .sort-table{font-size:17px}.sort-slide[data-source-slide="33"] .sort-prose p{font-size:21px;margin-bottom:8px}@media print{.sort-code{overflow:visible}}
@@ -310,7 +312,7 @@
   .intro-note>span,.complexity b{font-family:Helvetica,Arial,sans-serif}
 
   /* Font monospace cho mã giả, giữ nguyên cỡ chữ và bố cục. */
-  #code,.code-line,.code-line span{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-variant-ligatures:none}
+  #code,.code-line,.code-line span{font-family:var(--dsa-code-font);font-variant-ligatures:none}
 
   /* Tô màu cú pháp; giữ khoảng cách ký tự của mã giả. */
   .code-line span{margin-right:0}
@@ -377,7 +379,7 @@
   #chart .bar b{font-size:32px;line-height:1;top:auto;bottom:calc(100% + 6px);color:inherit}
   #chart{margin-top:44px}
 
-  #code,.code-line,.code-line span{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-variant-ligatures:none}
+  #code,.code-line,.code-line span{font-family:var(--dsa-code-font);font-variant-ligatures:none}
 
   /* Tô màu cú pháp; giữ khoảng cách ký tự của mã giả. */
   .code-line span{margin-right:0}
@@ -510,7 +512,7 @@
 
 /* Merge simulation */
 @scope (html[data-dsa-view="merge"]) {
-  *{box-sizing:border-box}body{margin:0;padding:8px;font-family:"Latin Modern Sans",sans-serif;color:#142b3b;background:white}header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #d9dfdf}button,select,input{font:inherit;border:1px solid #cbd5e1;border-radius:4px;padding:7px;background:white;color:inherit}button{cursor:pointer}#play{background:#087f81;color:white;min-width:155px}#timeline{width:100%;padding:0;accent-color:#087f81}#count{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding-top:8px}.inputs{display:flex;gap:10px;align-items:end}.inputs label{flex:1;min-width:0;font-size:13px}.inputs input{display:block;width:100%;margin-top:5px;font-size:16px}.inputs button{font-size:14px}h3{font-size:18px;margin:18px 0 30px}.cells{display:flex;gap:5px;min-height:68px}.cell{flex:1;min-width:0;text-align:center;position:relative}.value{border:2px solid #cbd5e1;border-radius:4px;padding:10px 0;font-size:22px;background:#f1f5f9}.cell.left .value{border-color:#9333ea;background:#faf5ff}.cell.right .value{border-color:#d97706;background:#fff7ed}.cell.current .value{background:#dbeafe;border-color:#2563eb}.index{font-size:12px;color:#64748b;margin-top:4px}.pointer{position:absolute;top:-23px;left:0;right:0;color:#2563eb;font-weight:bold;font-size:15px}.legend{display:flex;gap:18px;font-size:13px}.legend .left{color:#9333ea}.legend .right{color:#b45309}#vars{font-size:17px;margin-top:20px;word-spacing:12px}#message{font-size:17px;line-height:1.5;border-left:3px solid #087f81;padding:10px;background:#f0fdfa;min-height:72px}#error{color:#b91c1c;font-size:13px;margin:5px 0}#error:empty{display:none}#code{border-left:1px solid #d9dfdf;padding-left:12px}.line{font:15px/1.38 ui-monospace,monospace;white-space:pre;padding:1px 4px;border-radius:3px}.line.active{background:#dbeafe;color:#1e40af}.number{display:inline-block;width:26px;color:#64748b;font-size:12px}
+  *{box-sizing:border-box}body{margin:0;padding:8px;font-family:"Latin Modern Sans",sans-serif;color:#142b3b;background:white}header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #d9dfdf}button,select,input{font:inherit;border:1px solid #cbd5e1;border-radius:4px;padding:7px;background:white;color:inherit}button{cursor:pointer}#play{background:#087f81;color:white;min-width:155px}#timeline{width:100%;padding:0;accent-color:#087f81}#count{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding-top:8px}.inputs{display:flex;gap:10px;align-items:end}.inputs label{flex:1;min-width:0;font-size:13px}.inputs input{display:block;width:100%;margin-top:5px;font-size:16px}.inputs button{font-size:14px}h3{font-size:18px;margin:18px 0 30px}.cells{display:flex;gap:5px;min-height:68px}.cell{flex:1;min-width:0;text-align:center;position:relative}.value{border:2px solid #cbd5e1;border-radius:4px;padding:10px 0;font-size:22px;background:#f1f5f9}.cell.left .value{border-color:#9333ea;background:#faf5ff}.cell.right .value{border-color:#d97706;background:#fff7ed}.cell.current .value{background:#dbeafe;border-color:#2563eb}.index{font-size:12px;color:#64748b;margin-top:4px}.pointer{position:absolute;top:-23px;left:0;right:0;color:#2563eb;font-weight:bold;font-size:15px}.legend{display:flex;gap:18px;font-size:13px}.legend .left{color:#9333ea}.legend .right{color:#b45309}#vars{font-size:17px;margin-top:20px;word-spacing:12px}#message{font-size:17px;line-height:1.5;border-left:3px solid #087f81;padding:10px;background:#f0fdfa;min-height:72px}#error{color:#b91c1c;font-size:13px;margin:5px 0}#error:empty{display:none}#code{border-left:1px solid #d9dfdf;padding-left:12px}.line{font:15px/1.38 var(--dsa-code-font);white-space:pre;padding:1px 4px;border-radius:3px}.line.active{background:#dbeafe;color:#1e40af}.number{display:inline-block;width:26px;color:#64748b;font-size:12px}
 
   .line .syntax-keyword{color:#7c3aed;font-weight:700}
   .line .syntax-variable{color:#1e40af}
@@ -538,4 +540,15 @@
   @media(max-width:720px) {
     .merge-controls {grid-template-columns:minmax(0,1fr)}
   }
+}
+
+/* Keep pseudocode in the DSA decks consistent with the simulations. */
+html[data-dsa-view] body[data-presentation] #deck .pseudocode,
+html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
+  font-family:var(--dsa-code-font);
+  font-variant-ligatures:none;
+}
+
+html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+  font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }

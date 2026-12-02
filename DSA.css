@@ -475,7 +475,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   .layout > .data-row {
     grid-column: 1;
     grid-row: 2;
-    margin: 0 17px;
+    margin: 0;
   }
 
   .layout > .data-row .transport {

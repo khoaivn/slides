@@ -136,14 +136,14 @@
 </section>
 <section class="slide sort-slide" data-title="Counting Sort · Tư tưởng" data-time="—">
   <h2>Counting Sort · Tư tưởng</h2>
-  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Dãy đầu vào <span data-tex="A=[3,0,2,3,0]">A=[3,0,2,3,0]</span></p><p>1. Đếm số lần xuất hiện của từng giá trị trong dãy.</p></div>
+  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Dãy đầu vào <span data-tex="A=[3,0,2,3,0,2,3,2,0,3,3,0,2,2,3]">A=[3,0,2,3,0,2,3,2,0,3,3,0,2,2,3]</span></p><p>1. Đếm số lần xuất hiện của từng giá trị trong dãy.</p></div>
     <table class="sort-table counting-table">
       <thead><tr><th scope="col">Khóa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Tần suất</th><td>2</td><td>0</td><td>1</td><td>2</td></tr>
+        <tr><th scope="row">Tần suất</th><td>4</td><td>0</td><td>5</td><td>6</td></tr>
       </tbody>
     </table>
-    <div class="sort-prose"><p>2. Duyệt các giá trị từ nhỏ đến lớn. In mỗi giá trị đúng số lần đã đếm được.</p><p>Kết quả <span data-tex="B=[0,0,2,3,3]">B=[0,0,2,3,3]</span></p></div></div></div>
+    <div class="sort-prose"><p>2. Duyệt các giá trị từ nhỏ đến lớn. In mỗi giá trị đúng số lần đã đếm được.</p><p>Kết quả <span data-tex="B=[0,0,0,0,2,2,2,2,2,3,3,3,3,3,3]">B=[0,0,0,0,2,2,2,2,2,3,3,3,3,3,3]</span></p></div></div></div>
   <aside class="speaker-notes">Giá trị 1 xuất hiện 0 lần nên được bỏ qua. Slide tiếp theo dùng tần suất cộng dồn để sắp xếp ổn định các phần tử có khóa nguyên.</aside>
 </section>
 <section class="slide sort-slide" data-title="Counting Sort · Mã giả" data-time="—">

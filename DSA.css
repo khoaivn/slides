@@ -589,6 +589,33 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 
   body:has(#code.pushup-code) #heap-tree{max-height:245px}
 
+  .heap-pushup-simulation .lab,
+  .heap-pushup-simulation #heap-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .heap-pushup-simulation :is(#heap-view, .heap-scroll) {
+    flex: 1;
+  }
+
+  .heap-pushup-simulation .heap-scroll {
+    position: relative;
+    min-height: 0;
+  }
+
+  body.heap-pushup-simulation #heap-view #heap-tree {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+
+  .heap-pushup-simulation #pushup-array {
+    flex-shrink: 0;
+  }
+
   #pushup-array {
     display:flex;
     gap:5px;

@@ -606,6 +606,7 @@ function initSelectionSimulation() {
   const usesIndexedTree=algorithm=>['pushup','heapPushup','pushdown','heapPushdown'].includes(algorithm);
   const usesHeapTree=algorithm=>algorithm==='heap'||usesIndexedTree(algorithm);
   document.body.classList.toggle('heap-simulation',usesHeapTree(initialAlgorithm));
+  document.body.classList.toggle('heap-pushup-simulation',initialAlgorithm==='heapPushup');
   if(usesHeapTree(initialAlgorithm))document.querySelector('.lab').insertBefore(document.getElementById('heap-view'),document.getElementById('chart'));
   // Biến thể mã giả dành riêng cho slide sao chép.
   const selectionOptions=new URLSearchParams(location.search).get('selection-code-end')==='2'?{selectionEnd:2}:{};
@@ -641,7 +642,7 @@ function initSelectionSimulation() {
     const svg=$('heap-tree'),ns='http://www.w3.org/2000/svg';
     svg.replaceChildren();
     const levels=Math.max(1,Math.ceil(Math.log2(size+1))),width=Math.max(600,Math.pow(2,levels-1)*64),height=levels*80+24;
-    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.style.minWidth='0';svg.style.width='100%';svg.style.height='auto';svg.style.aspectRatio=width+' / '+height;svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.style.minWidth='0';svg.style.width='100%';svg.style.height=type==='heapPushup'?'100%':'auto';svg.style.aspectRatio=width+' / '+height;svg.setAttribute('preserveAspectRatio','xMidYMid meet');
     const points=Array.from({length:size},(_,i)=>{const level=Math.floor(Math.log2(i+1)),offset=i-(Math.pow(2,level)-1);return {x:(offset+.5)*width/Math.pow(2,level),y:36+level*80}});
     function add(tag,attrs,text,parent=svg){const el=document.createElementNS(ns,tag);for(const [key,value]of Object.entries(attrs))el.setAttribute(key,value);if(text!==undefined)el.textContent=text;parent.append(el);return el}
     for(let i=1;i<size;i++){const parent=Math.floor((i-1)/2);add('line',{x1:points[parent].x,y1:points[parent].y,x2:points[i].x,y2:points[i].y,class:'heap-edge'+(s.active.includes(i)&&s.active.includes(parent)?' highlighted':'')})}

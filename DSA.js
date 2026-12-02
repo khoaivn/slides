@@ -195,12 +195,14 @@ if(type==='quickLomuto'){
   emit(`quickSort(A, ${l}, ${r})`,0,range(l,r+1),[],done);
   emit(l<r?`Đoạn [${l}…${r}] cần phân hoạch.`:`Đoạn [${l}…${r}] có tối đa một phần tử, dừng.`,1,range(l,r+1),[],done);
   if(l>=r){if(l===r)done.push(l);return}
-  const pivot=a[r];let i=l-1;
-  emit(`Lomuto: chọn pivot = A[${r}] = ${pivot}, i = ${i}.`,2,[],[r],done);
+  const pivot=a[r];
+  let i=l-1;
   for(let j=l;j<r;j++){
    comparisons++;
-   emit(`A[${j}] = ${a[j]} < pivot ${pivot}: ${a[j]<pivot?'đúng':'sai'}.`,2,[j],[r],done);
-   if(a[j]<pivot){i++;swap(i,j);emit(`i = ${i}: đổi chỗ A[${i}] và A[${j}], đưa giá trị bé hơn pivot sang trái.`,2,[i,j],[r],done)}
+   if(a[j]<pivot){
+    i++;
+    swap(i,j);
+   }
   }
   const pi=i+1;swap(pi,r);done.push(pi);
   emit(`Lomuto trả về pi = ${pi}. Pivot ${pivot} đã đúng vị trí, bên trái < ${pivot}, bên phải ≥ ${pivot}.`,2,[],[pi],done);

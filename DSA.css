@@ -537,6 +537,20 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     grid-row: 1;
   }
 
+  .layout > .data-row :is(#array-count, #random-array) {
+    width: 43px;
+  }
+
+  .layout > .data-row #array-count {
+    padding-inline: 3px;
+  }
+
+  .layout > .data-row #random-array {
+    display: grid;
+    place-items: center;
+    padding-inline: 0;
+  }
+
   .layout > .data-row #random-array .random-icon {
     display: block;
   }

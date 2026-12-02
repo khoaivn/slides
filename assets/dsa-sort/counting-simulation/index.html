@@ -5,7 +5,7 @@
   <title>Counting Sort</title>
   <link rel="stylesheet" href="../../katex/katex.min.css">
   <link rel="stylesheet" href="../../../presentation-typography.css">
-  <link rel="stylesheet" href="../../../DSA.css?v=counting-simulation">
+  <link rel="stylesheet" href="../../../DSA.css?v=counting-pseudocode-font">
   <script defer src="../../katex/katex.min.js"></script>
   <script defer src="../../../math.js"></script>
 </head>
@@ -31,13 +31,13 @@
   </section>
   <aside id="code" class="pseudocode" aria-label="Mã giả Counting Sort">
     <div class="line"><span class="number">1</span><span data-tex="\operatorname{countingSort}(\mathrm{input},k)">countingSort(input, k)</span></div>
-    <div class="line"><span class="number">2</span><span data-tex="\quad\text{for }(i=0;\ i&lt;\operatorname{length}(\mathrm{input});\ i++)">for (i = 0; i &lt; length(input); i++)</span></div>
-    <div class="line"><span class="number">3</span><span data-tex="\qquad\mathrm{count}[\mathrm{input}[i]]++">count[input[i]]++</span></div>
+    <div class="line"><span class="number">2</span><span data-tex="\quad\text{for }(i=0;\ i&lt;\operatorname{length}(\mathrm{input});\ i\mathord{++})">for (i = 0; i &lt; length(input); i++)</span></div>
+    <div class="line"><span class="number">3</span><span data-tex="\qquad\mathrm{count}[\mathrm{input}[i]]\mathord{++}">count[input[i]]++</span></div>
     <div class="line"><span class="number">4</span><span data-tex="\quad\mathrm{index}=0">index = 0</span></div>
-    <div class="line"><span class="number">5</span><span data-tex="\quad\text{for }(i=0;\ i\le k;\ i++)">for (i = 0; i &lt;= k; i++)</span></div>
-    <div class="line"><span class="number">6</span><span data-tex="\qquad\text{for }(j=0;\ j&lt;\mathrm{count}[i];\ j++)">for (j = 0; j &lt; count[i]; j++)</span></div>
+    <div class="line"><span class="number">5</span><span data-tex="\quad\text{for }(i=0;\ i\le k;\ i\mathord{++})">for (i = 0; i &lt;= k; i++)</span></div>
+    <div class="line"><span class="number">6</span><span data-tex="\qquad\text{for }(j=0;\ j&lt;\mathrm{count}[i];\ j\mathord{++})">for (j = 0; j &lt; count[i]; j++)</span></div>
     <div class="line"><span class="number">7</span><span data-tex="\qquad\quad\mathrm{output}[\mathrm{index}]=i">output[index] = i</span></div>
-    <div class="line"><span class="number">8</span><span data-tex="\qquad\quad\mathrm{index}++">index++</span></div>
+    <div class="line"><span class="number">8</span><span data-tex="\qquad\quad\mathrm{index}\mathord{++}">index++</span></div>
     <div class="line"><span class="number">9</span><span data-tex="\quad\text{return }\mathrm{output}">return output</span></div>
   </aside>
 </main>

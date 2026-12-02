@@ -569,7 +569,7 @@ html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view]:not([data-dsa-view="counting"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 
@@ -637,6 +637,11 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
 
   #code .line {
     font: 17px/1.8 Georgia, serif;
+  }
+
+  #code .katex .text .mord {
+    font-family: Georgia, serif;
+    font-weight: bold;
   }
 
   .cell.filled .value {

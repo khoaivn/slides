@@ -165,8 +165,13 @@
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Counting Sort · Mô phỏng" data-time="—">
   <h2>Counting Sort · Mô phỏng</h2>
-  <iframe class="sort-simulation" src="assets/dsa-sort/counting-simulation/index.html?v=pushdown-font" aria-label="Mô phỏng Counting Sort" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-sort/counting-simulation/index.html?v=counting-cumulative" aria-label="Mô phỏng Counting Sort" loading="lazy"></iframe>
   <aside class="speaker-notes">Khởi tạo count gồm k + 1 ô bằng 0 và cấp phát output có cùng độ dài với input. Dùng ↑/↓ để xem từng bước, Space để chạy hoặc tạm dừng.</aside>
+</section>
+<section class="slide sort-slide sort-simulation-slide" data-title="Counting Sort · Đếm cộng dồn" data-time="—">
+  <h2>Counting Sort · Đếm cộng dồn</h2>
+  <iframe class="sort-simulation" src="assets/dsa-sort/counting-simulation/index.html?variant=cumulative&amp;v=counting-cumulative" aria-label="Mô phỏng Counting Sort dùng đếm cộng dồn" loading="lazy"></iframe>
+  <aside class="speaker-notes">Khởi tạo C gồm k + 1 ô bằng 0. Sau khi cộng dồn, C[j] là số phần tử có giá trị không vượt quá j. Duyệt A từ phải sang trái, giảm C[j] rồi dùng C[j] làm chỉ số ghi vào B. Dùng ↑/↓ để xem từng bước, Space để chạy hoặc tạm dừng.</aside>
 </section>
 <section class="slide sort-slide" data-title="Counting Sort · Đặc điểm" data-time="—">
   <h2>Counting Sort · Đặc điểm</h2>
@@ -183,7 +188,7 @@
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="script.js?v=20261201-merge"></script><script src="remote.js?v=20261201-merge"></script>
-<script src="presentation-translations.js?v=counting-simulation"></script>
+<script src="presentation-translations.js?v=counting-cumulative"></script>
 <script src="presentation-language.js?v=20261201-merge"></script>
 </body>
 </html>

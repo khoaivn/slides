@@ -18,11 +18,11 @@
 </header>
 <main id="deck">
   <section>
-    <h3>input</h3>
+    <h3 id="input-label">input</h3>
     <div id="input" class="cells"></div>
-    <h3>count</h3>
+    <h3 id="frequencies-label">count</h3>
     <div id="frequencies" class="cells"></div>
-    <h3>output</h3>
+    <h3 id="output-label">output</h3>
     <div id="output" class="cells"></div>
     <p id="vars" aria-live="polite"></p>
   </section>
@@ -38,7 +38,19 @@
     <div class="line"><span class="number">9</span><span class="code-text">  return output</span></div>
   </aside>
 </main>
+<template id="cumulative-code">
+  <div class="line"><span class="number">1</span><span class="code-text">countingSort(A, k)</span></div>
+  <div class="line"><span class="number">2</span><span class="code-text">  for (i = 0; i &lt; length(A); i++)</span></div>
+  <div class="line"><span class="number">3</span><span class="code-text">    C[A[i]]++</span></div>
+  <div class="line"><span class="number">4</span><span class="code-text">  for (i = 1; i &lt;= k; i++)</span></div>
+  <div class="line"><span class="number">5</span><span class="code-text">    C[i] = C[i] + C[i - 1]</span></div>
+  <div class="line"><span class="number">6</span><span class="code-text">  for (i = length(A) - 1; i &gt;= 0; i--)</span></div>
+  <div class="line"><span class="number">7</span><span class="code-text">    j = A[i]</span></div>
+  <div class="line"><span class="number">8</span><span class="code-text">    C[j]--</span></div>
+  <div class="line"><span class="number">9</span><span class="code-text">    B[C[j]] = j</span></div>
+  <div class="line"><span class="number">10</span><span class="code-text">  return B</span></div>
+</template>
 <script src="../../../presentation-translations.js?v=counting-simulation"></script>
-<script src="../../../DSA.js?v=counting-pushdown-font"></script>
+<script src="../../../DSA.js?v=counting-cumulative"></script>
 </body>
 </html>

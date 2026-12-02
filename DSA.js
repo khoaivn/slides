@@ -876,6 +876,7 @@ function initMergeSimulation() {
 
 // Counting Sort simulation.
 function initCountingSimulation() {
+  const cumulative = new URLSearchParams(location.search).get('variant') === 'cumulative';
   const input = [3, 0, 2, 3, 0, 2, 3, 2, 0, 3, 3, 0, 2, 2, 3];
   const k = Math.max(...input);
   const count = Array(k + 1).fill(0);
@@ -895,25 +896,51 @@ function initCountingSimulation() {
     count[value]++;
     record(3, i, null, value);
   }
-  index = 0;
-  record(4);
-  for (let i = 0; i <= k + 1; i++) {
-    record(5, i, null, i <= k ? i : null);
-    if (i > k) break;
-    for (let j = 0; j <= count[i]; j++) {
-      record(6, i, j, i);
-      if (j === count[i]) break;
-      const written = index;
-      output[index] = i;
-      record(7, i, j, i, written);
-      index++;
-      record(8, i, j, i, written);
+  if (cumulative) {
+    for (let i = 1; i <= k + 1; i++) {
+      record(4, i, null, i <= k ? i : null);
+      if (i > k) break;
+      count[i] += count[i - 1];
+      record(5, i, null, i);
     }
+    for (let i = input.length - 1; i >= -1; i--) {
+      record(6, i, null, input[i] ?? null);
+      if (i < 0) break;
+      const j = input[i];
+      record(7, i, j, j);
+      count[j]--;
+      record(8, i, j, j, count[j]);
+      output[count[j]] = j;
+      record(9, i, j, j, count[j]);
+    }
+    record(10);
+  } else {
+    index = 0;
+    record(4);
+    for (let i = 0; i <= k + 1; i++) {
+      record(5, i, null, i <= k ? i : null);
+      if (i > k) break;
+      for (let j = 0; j <= count[i]; j++) {
+        record(6, i, j, i);
+        if (j === count[i]) break;
+        const written = index;
+        output[index] = i;
+        record(7, i, j, i, written);
+        index++;
+        record(8, i, j, i, written);
+      }
+    }
+    record(9);
   }
-  record(9);
 
   const byId = id => document.getElementById(id);
   const code = byId('code');
+  if (cumulative) {
+    code.replaceChildren(byId('cumulative-code').content.cloneNode(true));
+    byId('input-label').textContent = 'A';
+    byId('frequencies-label').textContent = 'C';
+    byId('output-label').textContent = 'B';
+  }
   const lines = [...code.querySelectorAll('.line')];
   for (const line of lines) {
     const text = line.querySelector('.code-text');
@@ -947,12 +974,15 @@ function initCountingSimulation() {
 
   function render() {
     const step = steps[position];
-    const reading = step.line === 2 || step.line === 3;
+    const reading = step.line === 2 || step.line === 3 ||
+      (cumulative && step.line >= 6 && step.line <= 9);
     renderCells(byId('input'), input, reading ? step.i : null);
     renderCells(byId('frequencies'), step.count, step.value);
     renderCells(byId('output'), step.output, step.outputCell, true);
+    const positionLabel = cumulative ? 'C[j]' : 'index';
+    const positionValue = cumulative ? step.count[step.j] : step.index;
     byId('vars').textContent =
-      `k = ${k}   i = ${step.i ?? '—'}   j = ${step.j ?? '—'}   index = ${step.index ?? '—'}`;
+      `k = ${k}   i = ${step.i ?? '—'}   j = ${step.j ?? '—'}   ${positionLabel} = ${positionValue ?? '—'}`;
     byId('count').textContent = `${position + 1} / ${steps.length}`;
     timeline.value = position;
     previous.disabled = position === 0;

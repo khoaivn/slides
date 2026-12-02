@@ -134,18 +134,17 @@
   <h1>Counting Sort</h1>
   <aside class="speaker-notes">Counting Sort dùng tần suất của các khóa nguyên để tính vị trí của từng phần tử.</aside>
 </section>
-<section class="slide sort-slide" data-title="Counting Sort · Ví dụ" data-time="—">
-  <h2>Counting Sort · Ví dụ</h2>
-  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Dãy đầu vào <span data-tex="A=[3_a,0,2,3_b,0]">A=[3_a,0,2,3_b,0]</span></p><p>Đếm số lần xuất hiện, rồi cộng dồn từ khóa nhỏ nhất.</p></div>
+<section class="slide sort-slide" data-title="Counting Sort · Tư tưởng" data-time="—">
+  <h2>Counting Sort · Tư tưởng</h2>
+  <div class="sort-body"><div class="sort-text"><div class="sort-prose"><p>Dãy đầu vào <span data-tex="A=[3,0,2,3,0]">A=[3,0,2,3,0]</span></p><p>1. Đếm số lần xuất hiện của từng giá trị trong dãy.</p></div>
     <table class="sort-table counting-table">
       <thead><tr><th scope="col">Khóa</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
       <tbody>
         <tr><th scope="row">Tần suất</th><td>2</td><td>0</td><td>1</td><td>2</td></tr>
-        <tr><th scope="row">Tần suất cộng dồn</th><td>2</td><td>2</td><td>3</td><td>5</td></tr>
       </tbody>
     </table>
-    <div class="sort-prose"><p>Duyệt từ phải sang trái để điền mảng kết quả <span data-tex="B=[0,0,2,3_a,3_b]">B=[0,0,2,3_a,3_b]</span></p></div></div></div>
-  <aside class="speaker-notes">Tần suất cộng dồn tại khóa 3 là 5, nên đặt 3_b vào B[4] rồi giảm tần suất cộng dồn của khóa 3 xuống 4. Khi gặp 3_a, đặt vào B[3]. Hai phần tử khóa 3 giữ nguyên thứ tự tương đối.</aside>
+    <div class="sort-prose"><p>2. Duyệt các giá trị từ nhỏ đến lớn. In mỗi giá trị đúng số lần đã đếm được.</p><p>Kết quả <span data-tex="B=[0,0,2,3,3]">B=[0,0,2,3,3]</span></p></div></div></div>
+  <aside class="speaker-notes">Giá trị 1 xuất hiện 0 lần nên được bỏ qua. Slide tiếp theo dùng tần suất cộng dồn để sắp xếp ổn định các phần tử có khóa nguyên.</aside>
 </section>
 <section class="slide sort-slide" data-title="Counting Sort · Mã giả" data-time="—">
   <h2>Counting Sort · Mã giả</h2>
@@ -177,7 +176,7 @@
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="script.js?v=20261201-merge"></script><script src="remote.js?v=20261201-merge"></script>
-<script src="presentation-translations.js?v=counting-sort"></script>
+<script src="presentation-translations.js?v=counting-sort-idea"></script>
 <script src="presentation-language.js?v=20261201-merge"></script>
 </body>
 </html>

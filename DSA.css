@@ -5,7 +5,7 @@
   font-display:swap;
 }
 
-html[data-dsa-view]{--dsa-text-font:Inter,"Segoe UI",Arial,sans-serif;--dsa-code-font:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+html[data-dsa-view]{--dsa-text-font:"Segoe UI",Inter,Arial,sans-serif;--dsa-code-font:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
 
 /* Shared DSA slide layouts */
 @scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"]) {

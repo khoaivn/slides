@@ -617,15 +617,22 @@ html[data-dsa-view="sort"] #deck .counting-code .katex .text .mord {
   font-size: 25px;
 }
 
-.counting-steps p:last-child {
-  margin-bottom: 0;
+.counting-idea .sort-body {
+  height: 522px;
 }
 
-.counting-example {
+.counting-idea .sort-text {
   display: grid;
-  gap: 14px;
+  align-content: space-between;
+  gap: 16px;
 }
 
+.counting-steps,
+.counting-example {
+  display: contents;
+}
+
+.counting-idea .counting-steps p,
 .counting-example h3 {
   margin: 0;
 }

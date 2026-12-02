@@ -186,7 +186,7 @@ const presentationTranslations = {
     "Counting Sort · Tư tưởng": "Counting Sort · Main idea",
     "Ví dụ": "Example",
     "1. Đếm số lần xuất hiện của từng giá trị trong dãy.": "1. Count how many times each value appears in the array.",
-    "Khóa": "Key",
+    "Giá trị": "Value",
     "Tần suất": "Frequency",
     "2. Duyệt các giá trị từ nhỏ đến lớn. In mỗi giá trị đúng số lần đã đếm được.": "2. Visit the values in ascending order. Print each value as many times as it occurs.",
     "Giá trị 1 xuất hiện 0 lần nên được bỏ qua. Slide tiếp theo dùng tần suất cộng dồn để sắp xếp ổn định các phần tử có khóa nguyên.": "Skip 1 because it occurs zero times. The next slide uses cumulative counts to sort elements with integer keys stably.",

@@ -5,7 +5,7 @@
 // Sorting and searching algorithms.
 const algorithms={
 bubble:{name:'Bubble Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh hai phần tử liền kề và đổi chỗ nếu chúng sai thứ tự. Sau mỗi lượt, phần tử lớn nhất còn lại sẽ “nổi” về cuối mảng. Dừng sớm khi một lượt không có đổi chỗ.',code:['for end = n − 1 xuống 1','  swapped = false','  for j = 0 đến end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])','      swapped = true','  if !swapped: break']},
-selection:{name:'Selection Sort',time:'O(n²)',space:'O(1)',stable:'Không',about:'Tìm phần tử nhỏ nhất trong phần chưa sắp xếp, rồi đưa nó về vị trí đầu của phần đó. Ranh giới giữa phần đã sắp xếp và chưa sắp xếp tiến dần sang phải.',code:['for i = 0 đến n − 2','  min = i','  for j = i + 1 đến n − 1','    if A[j] < A[min]: min = j','  swap(A[i], A[min])']},
+selection:{name:'Selection Sort',time:'O(n²)',space:'O(1)',stable:'Không',about:'Tìm phần tử nhỏ nhất trong phần chưa sắp xếp, rồi đưa nó về vị trí đầu của phần đó. Ranh giới giữa phần đã sắp xếp và chưa sắp xếp tiến dần sang phải.',code:['for i = 0 đến n − 2','  min = i','  for j = i + 1 đến n − 1','    if A[j] < A[min]','      min = j','  swap(A[i], A[min])']},
 insertion:{name:'Insertion Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'Giống như xếp những lá bài trên tay: lấy phần tử tiếp theo và chèn vào đúng vị trí trong phần đã sắp xếp. Các phần tử lớn hơn được dịch sang phải. Hiệu quả với mảng nhỏ hoặc gần có thứ tự.',code:['for i = 1 đến n − 1','  key = A[i]; j = i − 1','  while j ≥ 0 and A[j] > key','    A[j + 1] = A[j]; j = j − 1','  A[j + 1] = key']},
 merge:{name:'Merge Sort',time:'O(n log n)',space:'O(n)',stable:'Có',about:'Chia mảng thành hai nửa cho đến khi mỗi phần chỉ có một phần tử. Sau đó trộn các phần đã có thứ tự bằng cách chọn phần tử nhỏ hơn ở đầu hai phần. Bộ đệm tạm được dùng khi trộn.',code:['MergeSort(A, l, r)','  if (l < r)','    mid = (l + r) / 2','    MergeSort(A, l, mid)','    MergeSort(A, mid + 1, r)','    Merge(A, l, mid, r)']},
 quick:{name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn phần tử cuối làm pivot (mốc), đưa các giá trị nhỏ hơn hoặc bằng pivot sang trái, rồi sắp xếp đệ quy hai phía. *Bộ nhớ trung bình; trường hợp xấu nhất có thời gian O(n²) và bộ nhớ O(n).',code:['quickSort(left, right)','  pivot = A[right]; i = left','  for j = left đến right − 1','    if A[j] ≤ pivot','      swap(A[i], A[j]); i++','  swap(A[i], A[right])','  quickSort hai phía của pivot']},
@@ -255,17 +255,19 @@ if(type==='selection'){
  for(let i=0;i<Math.min(n,end);i++){
   let min=i;
   const done=range(0,i);
+  emit(`Bắt đầu lượt i = ${i}.`,0,[],[],done,{i});
   emit(`Tìm giá trị nhỏ nhất từ vị trí ${i}.`,1,[],[min],done,{i,min});
   for(let j=i+1;j<n;j++){
+   emit(`Xét phần tử tại vị trí j = ${j}.`,2,[j],[min],done,{i,j,min});
    comparisons++;
    emit(`So sánh ${a[j]} với giá trị nhỏ nhất hiện tại ${a[min]}.`,3,[j],[min],done,{i,j,min});
    if(a[j]<a[min]){
     min=j;
-    emit(`Giá trị nhỏ nhất mới là ${a[min]}.`,3,[],[min],done,{i,j,min});
+    emit(`Giá trị nhỏ nhất mới là ${a[min]}.`,4,[],[min],done,{i,j,min});
    }
   }
   swap(i,min);
-  emit(`Đưa ${a[i]} về vị trí ${i}.`,4,[],[i,min],range(0,i+1),{i,min});
+  emit(`Đưa ${a[i]} về vị trí ${i}.`,5,[],[i,min],range(0,i+1),{i,min});
  }
 }
 if(type==='insertion'){

@@ -194,7 +194,6 @@ const presentationTranslations = {
     "Mã giả Counting Sort": "Counting Sort pseudocode",
     "Counting Sort · Mô phỏng": "Counting Sort · Simulation",
     "Khởi tạo count gồm k + 1 ô bằng 0 và cấp phát output có cùng độ dài với input. Dùng ↑/↓ để xem từng bước, Space để chạy hoặc tạm dừng.": "Initialize count with k + 1 zeroes and allocate output with the same length as input. Use ↑/↓ to step through, and Space to play or pause.",
-    "C trước dòng 4–5": "C before lines 4–5",
     "C sau dòng 4–5": "C after lines 4–5",
     "Counting Sort · Đếm cộng dồn": "Counting Sort · Cumulative counts",
     "Mô phỏng Counting Sort dùng đếm cộng dồn": "Counting Sort simulation using cumulative counts",

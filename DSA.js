@@ -883,7 +883,6 @@ function initCountingSimulation() {
   const output = Array(input.length).fill(null);
   const steps = [];
   let index = null;
-  let beforeCumulative;
   let afterCumulative;
 
   function record(line, i = null, j = null, value = null, outputCell = null) {
@@ -899,7 +898,6 @@ function initCountingSimulation() {
     record(3, i, null, value);
   }
   if (cumulative) {
-    beforeCumulative = steps.length;
     for (let i = 1; i <= k + 1; i++) {
       record(4, i, null, i <= k ? i : null);
       if (i > k) break;
@@ -944,7 +942,7 @@ function initCountingSimulation() {
     byId('input-label').textContent = 'A';
     byId('frequencies-label').textContent = 'C';
     byId('output-label').textContent = 'B';
-    byId('count-snapshots').hidden = false;
+    byId('count-after-snapshot').hidden = false;
   }
   const lines = [...code.querySelectorAll('.line')];
   for (const line of lines) {
@@ -985,7 +983,6 @@ function initCountingSimulation() {
     renderCells(byId('frequencies'), step.count, step.value);
     if (cumulative) {
       const emptyCount = Array(k + 1).fill(null);
-      renderCells(byId('count-before'), position >= beforeCumulative ? steps[beforeCumulative].count : emptyCount);
       renderCells(byId('count-after'), position >= afterCumulative ? steps[afterCumulative].count : emptyCount);
     }
     renderCells(byId('output'), step.output, step.outputCell, true);

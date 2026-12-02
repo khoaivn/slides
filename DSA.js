@@ -788,17 +788,6 @@ function initSelectionSimulation() {
    button.setAttribute('aria-label',labels[state]);button.title=labels[state];
   }
 
-  function highlightPseudocode(text){
-   const keywords=new Set(['for','if','else','while','return','and','or','do','break','đến','xuống']);
-   const literals=new Set(['true','false','null']);
-   return Array.from(text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|[<>=!≤≥≠+−*/]+|./gu),match=>{
-    const token=match[0];
-    let kind=keywords.has(token)?'keyword':literals.has(token)?'literal':/^\d/.test(token)?'number':/^[<>=!≤≥≠+−*/]+$/.test(token)?'operator':/^[\p{L}_]/u.test(token)?(text.slice(match.index+token.length).trimStart().startsWith('(')?'function':'variable'):null;
-    if(!kind)return document.createTextNode(token);
-    const span=document.createElement('span');span.className='syntax-'+kind;span.textContent=token;return span;
-   });
-  }
-
   // Stop playback when the containing presentation leaves this slide.
   window.addEventListener('message', event => {
     if (event.source === window.parent && event.data?.type === 'selection-pause') pause();
@@ -828,19 +817,19 @@ function initSelectionSimulation() {
   });
 }
 
+function highlightPseudocode(text){
+ const keywords=new Set(['for','if','else','while','return','and','or','do','break','đến','xuống']);
+ const literals=new Set(['true','false','null']);
+ return Array.from(text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|[<>=!≤≥≠+−*/]+|./gu),match=>{
+  const token=match[0];
+  let kind=keywords.has(token)?'keyword':literals.has(token)?'literal':/^\d/.test(token)?'number':/^[<>=!≤≥≠+−*/]+$/.test(token)?'operator':/^[\p{L}_]/u.test(token)?(text.slice(match.index+token.length).trimStart().startsWith('(')?'function':'variable'):null;
+  if(!kind)return document.createTextNode(token);
+  const span=document.createElement('span');span.className='syntax-'+kind;span.textContent=token;return span;
+ });
+}
+
 // Merge simulation.
 function initMergeSimulation() {
-  function highlightPseudocode(text){
-   const keywords=new Set(['for','if','else','while','return','and','or','do','break','đến','xuống']);
-   const literals=new Set(['true','false','null']);
-   return Array.from(text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|[<>=!≤≥≠+−*/]+|./gu),match=>{
-    const token=match[0];
-    let kind=keywords.has(token)?'keyword':literals.has(token)?'literal':/^\d/.test(token)?'number':/^[<>=!≤≥≠+−*/]+$/.test(token)?'operator':/^[\p{L}_]/u.test(token)?(text.slice(match.index+token.length).trimStart().startsWith('(')?'function':'variable'):null;
-    if(!kind)return document.createTextNode(token);
-    const span=document.createElement('span');span.className='syntax-'+kind;span.textContent=token;return span;
-   });
-  }
-
   const $=id=>document.getElementById(id);let arr=[],mid,steps=[],position=0,timer=null;
   mergeCode.forEach((text,i)=>{const row=document.createElement('div');row.className='line';const n=document.createElement('span');n.className='number';n.textContent=i+1;row.append(n,...highlightPseudocode(text));$('code').append(row);});
   function stop(){clearTimeout(timer);timer=null;$('play').textContent='▶ Chạy mô phỏng';}
@@ -926,6 +915,10 @@ function initCountingSimulation() {
   const byId = id => document.getElementById(id);
   const code = byId('code');
   const lines = [...code.querySelectorAll('.line')];
+  for (const line of lines) {
+    const text = line.querySelector('.code-text');
+    text.replaceChildren(...highlightPseudocode(text.textContent));
+  }
   const playButton = byId('play');
   const previous = byId('prev');
   const next = byId('next');

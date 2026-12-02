@@ -457,6 +457,31 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   .layout{flex:1}
   .layout>aside>.panel{min-height:100%}
 
+  .lab > .data-row {
+    margin: 12px 0 0;
+  }
+
+  .lab > .data-row .transport {
+    gap: 6px;
+  }
+
+  .lab > .data-row input[type="range"] {
+    margin-inline: 0;
+  }
+
+  .lab > .data-row .transport button {
+    padding-inline: 8px;
+  }
+
+  .lab > .data-row .transport #play {
+    flex: 1;
+    min-width: 38px;
+  }
+
+  .lab:has(> .data-row) #chart {
+    height: 220px;
+  }
+
   /* Giảm 50% đệm bên phải trong khung pseudocode. */
   .layout>aside>.panel{padding-right:8px}
   #code .code-line{padding-right:2px}

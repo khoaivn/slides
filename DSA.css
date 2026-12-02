@@ -632,10 +632,6 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
     padding-top: 24px;
   }
 
-  #play {
-    min-width: 40px;
-  }
-
   h3 {
     margin: 14px 0 8px;
   }

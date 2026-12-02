@@ -6,7 +6,7 @@
 const algorithms={
 bubble:{name:'Bubble Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'So sánh hai phần tử liền kề và đổi chỗ nếu chúng sai thứ tự. Sau mỗi lượt, phần tử lớn nhất còn lại sẽ “nổi” về cuối mảng. Dừng sớm khi một lượt không có đổi chỗ.',code:['for end = n − 1 downto 1','  swapped = false','  for j = 0 to end − 1','    if A[j] > A[j + 1]','      swap(A[j], A[j + 1])','      swapped = true','  if !swapped: break']},
 selection:{name:'Selection Sort',time:'O(n²)',space:'O(1)',stable:'Không',about:'Tìm phần tử nhỏ nhất trong phần chưa sắp xếp, rồi đưa nó về vị trí đầu của phần đó. Ranh giới giữa phần đã sắp xếp và chưa sắp xếp tiến dần sang phải.',code:['for i = 0 to n − 2','  min = i','  for j = i + 1 to n − 1','    if A[j] < A[min]','      min = j','  swap(A[i], A[min])']},
-insertion:{name:'Insertion Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'Giống như xếp những lá bài trên tay: lấy phần tử tiếp theo và chèn vào đúng vị trí trong phần đã sắp xếp. Các phần tử lớn hơn được dịch sang phải. Hiệu quả với mảng nhỏ hoặc gần có thứ tự.',code:['for i = 1 to n − 1','  key = A[i]; j = i − 1','  while j ≥ 0 and A[j] > key','    A[j + 1] = A[j]; j = j − 1','  A[j + 1] = key']},
+insertion:{name:'Insertion Sort',time:'O(n²)',space:'O(1)',stable:'Có',about:'Giống như xếp những lá bài trên tay: lấy phần tử tiếp theo và chèn vào đúng vị trí trong phần đã sắp xếp. Các phần tử lớn hơn được dịch sang phải. Hiệu quả với mảng nhỏ hoặc gần có thứ tự.',code:['for i = 1 to n − 1','  key = A[i]','  j = i − 1','  while j ≥ 0 and A[j] > key','    A[j + 1] = A[j]','    j = j − 1','  A[j + 1] = key']},
 merge:{name:'Merge Sort',time:'O(n log n)',space:'O(n)',stable:'Có',about:'Chia mảng thành hai nửa cho đến khi mỗi phần chỉ có một phần tử. Sau đó trộn các phần đã có thứ tự bằng cách chọn phần tử nhỏ hơn ở đầu hai phần. Bộ đệm tạm được dùng khi trộn.',code:['MergeSort(A, l, r)','  if (l < r)','    mid = (l + r) / 2','    MergeSort(A, l, mid)','    MergeSort(A, mid + 1, r)','    Merge(A, l, mid, r)']},
 quick:{name:'Quick Sort',time:'O(n log n)',space:'O(log n)*',stable:'Không',about:'Chọn phần tử cuối làm pivot (mốc), đưa các giá trị nhỏ hơn hoặc bằng pivot sang trái, rồi sắp xếp đệ quy hai phía. *Bộ nhớ trung bình; trường hợp xấu nhất có thời gian O(n²) và bộ nhớ O(n).',code:['quickSort(left, right)','  pivot = A[right]; i = left','  for j = left to right − 1','    if A[j] ≤ pivot','      swap(A[i], A[j]); i++','  swap(A[i], A[right])','  quickSort both partitions']},
 heap:{name:'Heap Sort',time:'O(n log n)',space:'O(log n)',stable:'Không',about:'Xây dựng max-heap, trong đó mỗi cha lớn hơn hoặc bằng các con. Đưa phần tử lớn nhất ở gốc về cuối, thu nhỏ heap và khôi phục tính chất heap. Lặp lại cho đến khi mảng có thứ tự.',code:['buildMaxHeap(A)','for end = n − 1 downto 1','  swap(A[0], A[end])','  heapify(0, end)','    choose the larger child','    compare the parent with that child','    swap and continue downward']}
@@ -279,25 +279,30 @@ if(type==='selection'){
 }
 if(type==='insertion'){
  for(let i=1;i<n;i++){
+  emit(`Bắt đầu lượt i = ${i}.`,0,[i],[],range(0,i),{i});
   const key=a[i];
-  let j=i-1;
   heldKey={value:key,index:i};
-  emit(`Giữ key = ${key}, tìm vị trí chèn.`,1,[i],[],range(0,i),{i,j});
-  while(j>=0){
-   comparisons++;
-   emit(`So sánh ${a[j]} với key = ${key}.`,2,[j],[j+1],range(0,j).concat(range(j+2,i+1)),{i,j});
-   if(a[j]<=key)break;
-   const shiftedIndex=j;
+  emit(`Giữ key = ${key}, tìm vị trí chèn.`,1,[i],[],range(0,i),{i});
+  let j=i-1;
+  emit(`Gán j = ${j}.`,2,[j],[i],range(0,j),{i,j});
+  while(true){
+   const hasPredecessor=j>=0;
+   if(hasPredecessor)comparisons++;
+   emit(hasPredecessor?`So sánh ${a[j]} với key = ${key}.`:'Đã đến đầu mảng.',3,
+    hasPredecessor?[j]:[],[j+1],range(0,j).concat(range(j+2,i+1)),{i,j});
+   if(!hasPredecessor||a[j]<=key)break;
    a[j+1]=a[j];
    writes++;
-   heldKey={value:key,index:shiftedIndex};
+   heldKey={value:key,index:j};
+   const sorted=range(0,j).concat(range(j+1,i+1));
+   emit(`Dịch ${a[j]} sang phải; key = ${key} đang được giữ riêng.`,4,[],[j+1],sorted,{i,j});
    j--;
-   emit(`Dịch ${a[shiftedIndex]} sang phải; key = ${key} đang được giữ riêng.`,3,[],[shiftedIndex],range(0,shiftedIndex).concat(range(shiftedIndex+1,i+1)),{i,j});
+   emit(`Giảm j xuống ${j}.`,5,[],[j+1],sorted,{i,j});
   }
   a[j+1]=key;
   writes++;
   heldKey=null;
-  emit(`Chèn ${key} tại vị trí ${j+1}.`,4,[],[j+1],range(0,i+1),{i,j});
+  emit(`Chèn ${key} tại vị trí ${j+1}.`,6,[],[j+1],range(0,i+1),{i,j});
  }
 }
 if(type==='merge'){

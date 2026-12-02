@@ -377,6 +377,7 @@ const presentationTranslations = {
     "Bước tiếp theo (↓)": "Next step (↓)",
     "Bước tiếp theo": "Next step",
     "Chọn bước mô phỏng": "Select simulation step",
+    "Dãy số": "Array values",
     "Sinh số ngẫu nhiên từ 1 đến 99, có thể trùng nhau": "Generate random integers from 1 to 99, allowing duplicates",
     "Áp dụng mảng": "Apply array",
     "Cây tìm kiếm nhị phân": "Binary search tree",

@@ -509,13 +509,32 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   #random-array .random-icon,
-  .layout > .data-row .array-generator :is(label, .random-label) {
+  .layout > .data-row :is(.array-field > label, .array-generator > label, .random-label) {
     display: none;
   }
 
+  .layout > .data-row .data-inputs {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-content: center;
+    align-items: center;
+  }
+
+  .layout > .data-row .array-field > textarea {
+    grid-column: 1;
+    grid-row: 1;
+    height: 43px;
+    white-space: pre;
+    resize: none;
+  }
+
+  .layout > .data-row .data-inputs #apply {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .layout > .data-row .array-generator {
-    grid-column: 1 / -1;
-    grid-row: 3;
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .layout > .data-row #random-array .random-icon {

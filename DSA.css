@@ -514,6 +514,8 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   .layout > .data-row .data-inputs {
+    padding: 0;
+    border: 0;
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-content: center;
     align-items: center;

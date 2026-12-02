@@ -573,10 +573,15 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 
-.counting-table th {
+.sort-table.counting-table {
+  width: 40%;
+  justify-self: center;
+}
+
+.sort-table.counting-table :is(th, td) {
   padding: 10px 14px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  border: 1px solid var(--line);
+  text-align: center;
 }
 
 .sort-table.counting-table tbody td {

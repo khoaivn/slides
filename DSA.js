@@ -1005,10 +1005,15 @@ function initCountingSimulation() {
     });
   }
 
+  function updatePlayButton(playing) {
+    playButton.textContent = playing ? 'Ⅱ' : '▶';
+    playButton.setAttribute('aria-label', playing ? 'Tạm dừng mô phỏng' : 'Chạy mô phỏng');
+  }
+
   function stop() {
     clearTimeout(timer);
     timer = null;
-    playButton.textContent = '▶ Chạy mô phỏng';
+    updatePlayButton(false);
   }
 
   function jump(value) {
@@ -1033,7 +1038,7 @@ function initCountingSimulation() {
       position = 0;
       render();
     }
-    playButton.textContent = 'Ⅱ Tạm dừng';
+    updatePlayButton(true);
     timer = setTimeout(tick, 550 / Number(speed.value));
   }
 

@@ -286,6 +286,7 @@ const presentationTranslations = {
     "Bước trước (↑)": "Previous step (↑)",
     "Bước trước": "Previous step",
     "Chạy mô phỏng": "Play simulation",
+    "Tạm dừng mô phỏng": "Pause simulation",
     "Bước tiếp theo (↓)": "Next step (↓)",
     "Bước tiếp theo": "Next step",
     "Chọn bước mô phỏng": "Select simulation step",

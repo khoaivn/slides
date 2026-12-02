@@ -539,6 +539,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 
   .layout > .data-row :is(#array-count, #random-array) {
     width: 43px;
+    height: 43px;
   }
 
   .layout > .data-row #array-count {

@@ -627,7 +627,7 @@
         <p class="authors">Dung T. Pham · Tan D. Tran · Canh V. Pham</p>
         <p class="affiliation" data-vi="ORLab, Trường Công nghệ Thông tin và Truyền thông, Đại học Phenikaa">ORLab, Phenikaa School of Computing</p>
       </div>
-      <aside class="speaker-notes"><span data-vi="Xin chào quý vị. Hôm nay tôi trình bày FOCUS. Nếu chỉ được đọc luồng một lần và chi phí từng phần tử còn bất định, làm sao chọn được một tập có lợi ích cao mà vẫn giữ xác suất vượt ngân sách trong giới hạn cho phép?">Hello, everyone. Today I’ll present FOCUS. If we can read a stream only once and each item has an uncertain cost, how do we select a high-value set while keeping the probability of going over budget within an acceptable limit?</span></aside>
+      <aside class="speaker-notes"><span data-vi="Kính chào quý vị. Chiều nay, tôi xin trình bày FOCUS. Câu hỏi chúng tôi đặt ra là làm sao chọn được một tập có lợi ích cao khi chỉ đọc dữ liệu một lượt, khi chi phí bất định và phải hạn chế rủi ro vượt ngân sách.">Good afternoon, everyone. Today I’ll present FOCUS. We asked whether we could select a high-value set in one pass through the data when item costs are uncertain and the risk of going over budget must stay low.</span></aside>
     </section>
     <section class="slide" data-title="Outline" data-time="0:15" data-section="introduction">
       <h2><span data-vi="Bố cục">Outline</span></h2>
@@ -638,7 +638,7 @@
         <li><span data-vi="Kết luận">Conclusion</span></li>
       </ul>
       <span class="slide-page-number" aria-label="Slide 2">2</span>
-      <aside class="speaker-notes"><span data-vi="Tôi sẽ trình bày bài toán, thuật toán FOCUS và kết quả thực nghiệm trên hai bộ dữ liệu, rồi tóm tắt các kết luận.">I’ll present the problem, explain the FOCUS algorithm, share the results on two datasets, and close with the conclusions.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Trước hết, tôi sẽ nói rõ bài toán và vì sao nó khó. Sau đó, tôi sẽ giải thích cách FOCUS xử lý ràng buộc ngân sách, rồi trình bày kết quả trên hai bộ dữ liệu và kết luận.">I’ll start with the problem and explain what makes it difficult. Then I’ll show how FOCUS handles the budget constraint, walk through the results on two datasets, and wrap up.</span></aside>
     </section>
     <section class="slide" data-title="Problem" data-time="1:00" data-section="problem">
       <h2><span data-vi="Bài toán">Problem</span></h2>
@@ -710,7 +710,7 @@
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 3">3</span>
-      <aside class="speaker-notes"><span data-vi="Nhìn luồng bên phải, mỗi phần tử đến đúng một lần và có chi phí Gaussian. Ta chọn tập S để tối đa hóa f(S). Lợi ích biên giảm dần và có thể âm. Tổng chi phí phải nằm trong ngân sách với xác suất ít nhất 1 trừ α.">Look at the stream on the right. Each item arrives once and has a Gaussian cost. We choose S to maximize f(S). Marginal gains diminish and can be negative. The total cost must stay within budget with probability at least one minus α.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Quý vị nhìn vào luồng bên phải. Mỗi phần tử đến đúng một lần và có chi phí Gaussian. Ta muốn chọn tập S có lợi ích cao nhất. Tập này phải nằm trong ngân sách với xác suất ít nhất một trừ alpha.">Take a look at the stream on the right. Each item arrives once and has a Gaussian cost. We want to select the set S with the highest utility while staying within budget with probability at least one minus alpha.</span></aside>
     </section>
     <section class="slide" data-title="The normal distribution" data-time="0:45" data-section="problem">
       <h2><span data-vi="Phân phối chuẩn">The normal distribution</span></h2>
@@ -773,7 +773,7 @@
         </dl>
       </div>
       <span class="slide-page-number" aria-label="Slide 4">4</span>
-      <aside class="speaker-notes"><span data-vi="Trên đường cong, μ là chi phí kỳ vọng, còn σ đo độ phân tán. Khoảng từ μ trừ σ đến μ cộng σ chứa khoảng 68,27% xác suất. Xác suất vượt ngân sách nằm ở phần đuôi bên phải của đường cong tổng chi phí.">On the curve, μ is the expected cost and σ measures spread. About 68.27% of the probability lies within one standard deviation of the mean. The right tail of the total cost distribution gives the probability of going over budget.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Trên đường cong này, mu là chi phí kỳ vọng, còn sigma cho biết chi phí phân tán đến mức nào. Khi xét tổng chi phí, phần diện tích bên phải ngưỡng ngân sách chính là xác suất vượt ngân sách.">On this curve, mu is the expected cost and sigma tells us how much the cost varies. For the total cost, the area to the right of the budget threshold is the probability of going over budget.</span></aside>
     </section>
     <section class="slide" data-title="Challenges" data-time="0:50" data-section="problem">
       <h2><span data-vi="Thách thức">Challenges</span></h2>
@@ -817,7 +817,7 @@
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 5">5</span>
-      <aside class="speaker-notes"><span data-vi="Điểm khó là chi phí và lợi ích khi thêm một phần tử đều phụ thuộc vào tập đang có. Lợi ích thậm chí có thể giảm. Ta phải quyết định giữ gì ngay khi đọc luồng, vì các phần tử đã bỏ qua sẽ không quay lại.">Both the cost and the gain from adding an item depend on the current set. The gain can even be negative. We have to decide what to keep as the stream arrives, because items we discard won’t come back.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Điểm khó là cả chi phí tăng thêm lẫn lợi ích biên đều phụ thuộc vào tập đang có. Thêm phần tử thậm chí có thể làm giảm lợi ích. Ta phải quyết định giữ gì khi đọc luồng, vì phần tử đã bỏ sẽ không quay lại.">The difficulty is that both the extra cost and the marginal gain depend on what we’ve already selected. Adding an item can even lower utility. We have to decide what to keep as the stream arrives, because discarded items won’t come back.</span></aside>
     </section>
     <section class="slide" data-title="Key idea" data-time="1:00" data-section="key-idea">
       <h2><span data-vi="Ý tưởng chính">Key idea</span></h2>
@@ -856,7 +856,7 @@
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 6">6</span>
-      <aside class="speaker-notes"><span data-vi="FOCUS dùng tiếp tuyến để đưa chi phí về dạng cộng. Vì chưa biết tiếp tuyến nào khớp với nghiệm tối ưu, ta xét một lưới hình học. Khi đọc luồng, mật độ của các phần tử đã gặp giúp ta quyết định lúc nào kích hoạt từng ước lượng.">FOCUS uses tangents to make costs additive. Since we don’t know which tangent matches the optimal set, we try a geometric grid. As the stream arrives, the densities of items we’ve seen tell us when to activate each value guess.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Vậy FOCUS xử lý thế nào? Ta dùng tiếp tuyến để chi phí cộng được theo từng phần tử. Vì chưa biết tiếp tuyến nào khớp với nghiệm tối ưu, ta dùng lưới hình học. Trong lúc đọc luồng, mật độ quyết định khi nào kích hoạt từng ước lượng.">So how does FOCUS handle this? We use tangents to make the costs additive. Since we don’t know which tangent matches the optimum, we use a geometric grid. As we read the stream, the observed density tells us when to activate each guess.</span></aside>
     </section>
     <section class="slide" data-title="FOCUS algorithm" data-time="1:30" data-section="key-idea">
       <div class="soict-algorithm-layout">
@@ -899,7 +899,7 @@
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 7">7</span>
-      <aside class="speaker-notes"><span data-vi="Mỗi phần tử đến sẽ cập nhật nghiệm một phần tử tốt nhất và các ước lượng phù hợp. Trạng thái thử đưa phần tử vào hai tập theo ngưỡng mật độ và dung lượng. Cuối luồng, FOCUS so sánh các ứng viên rồi trả về tập tốt nhất.">Each arrival updates the best feasible singleton and the relevant value guesses. Active states try the two candidate sets in order, checking density and capacity. After the stream, FOCUS compares the candidates and returns the best set.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Ở đây, quý vị có thể nhìn sang cột bên phải. Khi một phần tử đến, ta cập nhật nghiệm một phần tử và các ước lượng phù hợp. Mỗi trạng thái thử hai tập theo mật độ và dung lượng. Cuối luồng, ta lấy ứng viên tốt nhất.">You can follow the steps on the right. Each arrival updates the best feasible singleton and the relevant guesses. An active state tries its two sets, checking density and capacity. At the end of the stream, we return the best candidate.</span></aside>
     </section>
     <section class="slide" data-title="Experimental setup" data-time="0:55" data-section="experiment">
       <h2><span data-vi="Thiết lập thực nghiệm">Experimental setup</span></h2>
@@ -946,7 +946,7 @@
         </tbody>
       </table>
       <span class="slide-page-number" aria-label="Slide 8">8</span>
-      <aside class="speaker-notes"><span data-vi="Chúng tôi đã tiến hành thực nghiệm trên hai bộ dữ liệu, Email-Eu-core và ca-HepTh, với các thông số được trình bày trong bảng.">We ran experiments on two datasets, Email-Eu-core and ca-HepTh, using the settings shown in the table.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Sang phần thực nghiệm, chúng tôi đã chạy FOCUS trên hai bộ dữ liệu, Email-Eu-core và ca-HepTh, với các thông số được trình bày trong bảng.">Turning to the experiments, we ran FOCUS on two datasets, Email-Eu-core and ca-HepTh, using the settings shown in the table.</span></aside>
     </section>
     <section class="slide" data-title="Experimental results" data-time="1:55" data-section="experiment">
       <h2><span data-vi="Kết quả thực nghiệm">Experimental results</span></h2>
@@ -988,7 +988,7 @@
       </table>
       <p class="soict-results-note"><span data-vi="Trên Max-Cut, bản triển khai FOCUS giữ nhiều dữ liệu hơn trong bộ nhớ.">On Max-Cut, the FOCUS implementation retains more data in memory.</span></p>
       <span class="slide-page-number" aria-label="Slide 9">9</span>
-      <aside class="speaker-notes"><span data-vi="Kết quả thu được như sau. Độ lan truyền tăng theo ngân sách. FOCUS dùng ít truy vấn hơn trên hai bộ dữ liệu. Với Max-Cut, FOCUS đạt từ tám mươi tư phẩy hai đến chín mươi tư phẩy hai phần trăm giá trị mốc, nhưng tốn thêm bộ nhớ.">Here are the results. Spread rises with the budget. FOCUS makes fewer queries on both datasets. On Max-Cut, it reaches eighty-four point two to ninety-four point two percent of the baseline objective, while using more memory.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Kết quả thu được như sau. Độ lan truyền tăng theo ngân sách. FOCUS dùng ít truy vấn hơn trên hai bộ dữ liệu. Với Max-Cut, FOCUS đạt từ tám mươi tư phẩy hai đến chín mươi tư phẩy hai phần trăm giá trị mốc và tốn thêm bộ nhớ.">Here are the results. Spread increases with the budget. FOCUS uses fewer queries on both datasets. On Max-Cut, it reaches eighty-four point two to ninety-four point two percent of the baseline objective and uses more memory.</span></aside>
     </section>
     <section class="slide" data-title="Gaussian feasibility in a single pass" data-time="0:45" data-section="conclusion">
       <h2><span data-vi="Thỏa ràng buộc Gaussian trong một lượt">Gaussian feasibility in a single pass</span></h2>
@@ -998,7 +998,7 @@
         <li><span data-vi="Cận bộ nhớ phụ thuộc vào dữ liệu. Trường hợp phương sai bằng 0 và bảo đảm với số học hữu hạn vẫn là các hướng nghiên cứu mở.">The memory bound depends on instance widths. Zero-variance items and finite-precision guarantees remain open for this analysis.</span></li>
       </ol>
       <span class="slide-page-number" aria-label="Slide 10">10</span>
-      <aside class="speaker-notes"><span data-vi="Tóm lại, FOCUS dùng tiếp tuyến để xử lý ngân sách Gaussian và cho bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn là hai hướng nghiên cứu tiếp. Xin cảm ơn quý vị.">To sum up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation in one pass. Memory still depends on the instance. Zero variance and finite-precision arithmetic remain open for this analysis. Thank you. I’m happy to take questions.</span>
+      <aside class="speaker-notes"><span data-vi="Tóm lại, với tiếp tuyến, FOCUS xử lý được ngân sách Gaussian và có bảo đảm xấp xỉ tất định sau một lượt đọc. Bộ nhớ phụ thuộc dữ liệu. Phương sai bằng không và số học hữu hạn vẫn là bài toán mở. Xin cảm ơn quý vị.">To wrap up, FOCUS uses tangents to handle the Gaussian budget and gives a deterministic approximation guarantee in one pass. Memory depends on the instance. Zero variance and finite-precision arithmetic remain open in our analysis. Thank you for your attention.</span>
       </aside>
     </section>
   </main>

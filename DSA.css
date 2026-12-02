@@ -455,7 +455,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   main{min-height:100vh;display:flex;flex-direction:column}
   .data-row{flex-shrink:0}
   .layout{flex:1}
-  .layout>aside>.panel{min-height:100%}
+  .layout > aside {align-self: start}
 
   .lab-head:has(#legend-smaller:not([hidden])) {
     max-width: 50%;
@@ -554,7 +554,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   /* Giảm 50% đệm bên phải trong khung pseudocode. */
-  .layout>aside>.panel{padding-right:8px}
+  .layout>aside>.panel{width:100%;padding-right:8px}
   #code .code-line{padding-right:2px}
 
   /* Giữ đủ 14 dòng Hoare trong cùng khung mô phỏng. */
@@ -721,6 +721,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   main > #code {
+    align-self: start;
     grid-column: 2;
     grid-row: 1 / 3;
   }

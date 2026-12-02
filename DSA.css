@@ -508,6 +508,15 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     margin: 0;
   }
 
+  #random-array .random-icon,
+  .layout > .data-row .array-generator :is(label, #array-count, .random-label) {
+    display: none;
+  }
+
+  .layout > .data-row #random-array .random-icon {
+    display: block;
+  }
+
   .layout > .data-row .transport {
     gap: 6px;
   }

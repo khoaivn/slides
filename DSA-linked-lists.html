@@ -23,7 +23,7 @@
 </section>
 <section class="slide sort-slide" data-title="Danh sách liên kết" data-time="—" data-source-slide="2">
   <h2>Danh sách liên kết</h2>
-  <div class="sort-body with-visual"><div class="sort-text"><div class="sort-prose"><p>Danh sách liên kết là một tập hợp tuyến tính các phần tử dữ liệu.</p><p>Mỗi phần tử là một nút (node).</p><p>Mỗi nút chứa dữ liệu và con trỏ đến nút liền sau, nút liền trước hoặc cả hai, tùy loại danh sách.</p></div></div><div class="sort-visual"><img src="assets/dsa-linked-lists/definition.png" alt="Minh họa danh sách liên kết từ tài liệu nguồn"></div></div>
+  <div class="sort-body with-visual"><div class="sort-text"><div class="sort-prose"><p>Danh sách liên kết là một tập hợp tuyến tính các phần tử dữ liệu.</p><p>Mỗi phần tử là một nút (node).</p><p>Mỗi nút chứa dữ liệu và con trỏ đến nút liền sau, nút liền trước hoặc cả hai, tùy loại danh sách.</p></div></div><div class="sort-visual"><svg class="linked-diagram" viewBox="0 0 564 230" role="img" aria-label="Minh họa danh sách liên kết từ tài liệu nguồn"><defs><marker id="arrow-definition" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--teal)" d="M0 0L10 5 0 10z"/></marker></defs><text x="57" y="45">head</text><path class="link" d="M57 56V94" marker-end="url(#arrow-definition)"/><text x="180" y="82">data</text><text x="218" y="82">next</text><rect x="25" y="97" width="86" height="52" rx="5"/><path class="link" d="M83 97V149"/><text x="54" y="132">A</text><path class="link" d="M111 123H150" marker-end="url(#arrow-definition)"/><rect x="150" y="97" width="86" height="52" rx="5"/><path class="link" d="M208 97V149"/><text x="179" y="132">B</text><path class="link" d="M236 123H275" marker-end="url(#arrow-definition)"/><rect x="275" y="97" width="86" height="52" rx="5"/><path class="link" d="M333 97V149"/><text x="304" y="132">C</text><path class="link" d="M361 123H400" marker-end="url(#arrow-definition)"/><rect x="400" y="97" width="86" height="52" rx="5"/><path class="link" d="M458 97V149"/><text x="429" y="132">D</text><path class="link" d="M472 149V175" marker-end="url(#arrow-definition)"/><text x="472" y="204">NULL</text></svg></div></div>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 2.</aside>
 </section>
 <section class="slide sort-slide" data-title="Ứng dụng" data-time="—" data-source-slide="3">
@@ -52,32 +52,32 @@
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Định nghĩa một nút" data-time="—" data-source-slide="8">
   <h2>Định nghĩa một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-define" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-define" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 8.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Tạo một nút" data-time="—" data-source-slide="9">
   <h2>Tạo một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-create" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-create" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 9. Khai báo, cấp phát bộ nhớ và gán dữ liệu cùng con trỏ next.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Duyệt danh sách" data-time="—" data-source-slide="10">
   <h2>Duyệt danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-print" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-print" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 10. Đi từ head đến NULL và xử lý dữ liệu của từng nút.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Duyệt danh sách để tìm kiếm" data-time="—" data-source-slide="11">
   <h2>Duyệt danh sách để tìm kiếm</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-find" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-find" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 11. Vị trí bắt đầu từ 1. Trả về −1 khi không tìm thấy.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào đầu danh sách" data-time="—" data-source-slide="12">
   <h2>Thêm vào đầu danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-head-address" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-head-address" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 12. Chọn giữa hai cách gọi từ tài liệu nguồn. Một cách sửa head qua Node **, cách kia trả về head mới.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào cuối danh sách" data-time="—" data-source-slide="13">
   <h2>Thêm vào cuối danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 13. Tạo nút. Nếu head là NULL, gán head. Nếu danh sách có nút, tìm nút cuối và nối vào sau.</aside>
 </section>
 <section class="slide sort-slide" data-title="Thêm một phần tử vào giữa danh sách" data-time="—" data-source-slide="14">
@@ -87,37 +87,37 @@
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm một phần tử vào giữa danh sách" data-time="—" data-source-slide="15">
   <h2>Thêm một phần tử vào giữa danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-after-full" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-after-full" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 15.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Điều kiện tìm mốc chèn" data-time="—" data-source-slide="16">
   <h2>Điều kiện tìm mốc chèn</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-after-full&amp;explain=search" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-after-full&amp;explain=search" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 16. Điều kiện tmp-&gt;next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp-&gt;data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm một phần tử vào giữa danh sách" data-time="—" data-source-slide="17">
   <h2>Thêm một phần tử vào giữa danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 17.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa ở đầu danh sách" data-time="—" data-source-slide="18">
   <h2>Xóa ở đầu danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-delete-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-delete-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 18.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa ở cuối danh sách" data-time="—" data-source-slide="19">
   <h2>Xóa ở cuối danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-delete-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-delete-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 19.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa nút sau một nút cho trước" data-time="—" data-source-slide="20">
   <h2>Xóa nút sau một nút cho trước</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-delete-after-full" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-delete-after-full" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 20.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa nút sau một nút cho trước" data-time="—" data-source-slide="21">
   <h2>Xóa nút sau một nút cho trước</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=single-delete-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=single-delete-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 21. Sau khi tìm được mốc, xác nhận nút khớp và có nút sau trước khi cập nhật next.</aside>
 </section>
 <section class="slide sort-slide sort-section" data-title="Danh sách liên kết vòng" data-time="—" data-source-slide="22">
@@ -136,37 +136,37 @@
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Duyệt danh sách" data-time="—" data-source-slide="25">
   <h2>Duyệt danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-print" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-print" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 25. Vòng do–while dừng khi tmp trở lại head để mỗi nút được duyệt đúng một lần.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào đầu danh sách" data-time="—" data-source-slide="26">
   <h2>Thêm vào đầu danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 26.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào cuối danh sách" data-time="—" data-source-slide="27">
   <h2>Thêm vào cuối danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 27.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào sau một nút" data-time="—" data-source-slide="28">
   <h2>Thêm vào sau một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 28.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa ở đầu danh sách" data-time="—" data-source-slide="29">
   <h2>Xóa ở đầu danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-delete-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-delete-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 29.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa ở cuối danh sách" data-time="—" data-source-slide="30">
   <h2>Xóa ở cuối danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-delete-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-delete-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 30.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa nút sau một nút cho trước" data-time="—" data-source-slide="31">
   <h2>Xóa nút sau một nút cho trước</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=circular-delete-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=circular-delete-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 31. Nếu nút bị xóa là head, cập nhật head. Nếu danh sách chỉ có một nút khớp mốc, kết quả là danh sách rỗng.</aside>
 </section>
 <section class="slide sort-slide sort-section" data-title="Danh sách liên kết kép" data-time="—" data-source-slide="32">
@@ -180,57 +180,57 @@
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Định nghĩa một nút" data-time="—" data-source-slide="34">
   <h2>Định nghĩa một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-define" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-define" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 34.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Tạo một nút" data-time="—" data-source-slide="35">
   <h2>Tạo một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-create" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-create" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 35. Cấp phát nút, gán dữ liệu và khởi tạo cả next lẫn prev bằng NULL.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào đầu danh sách" data-time="—" data-source-slide="36">
   <h2>Thêm vào đầu danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 36.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào cuối danh sách" data-time="—" data-source-slide="37">
   <h2>Thêm vào cuối danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 37.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào sau một nút" data-time="—" data-source-slide="38">
   <h2>Thêm vào sau một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 38.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Điều kiện tìm mốc trong danh sách kép" data-time="—" data-source-slide="39">
   <h2>Điều kiện tìm mốc trong danh sách kép</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-after&amp;explain=search" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-after&amp;explain=search" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 39. Điều kiện tmp-&gt;next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp-&gt;data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Thêm vào trước một nút" data-time="—" data-source-slide="40">
   <h2>Thêm vào trước một nút</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-before" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-before" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 40.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa ở đầu danh sách" data-time="—" data-source-slide="41">
   <h2>Xóa ở đầu danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-delete-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-delete-head" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 41.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa ở cuối danh sách" data-time="—" data-source-slide="42">
   <h2>Xóa ở cuối danh sách</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-delete-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-delete-tail" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 42. Sau khi tìm nút áp cuối, đặt next của nó thành NULL.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Xóa nút sau một nút cho trước" data-time="—" data-source-slide="43">
   <h2>Xóa nút sau một nút cho trước</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-delete-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-delete-after" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 43. Nếu sau khi bỏ qua nút bị xóa vẫn còn nút kế tiếp, cập nhật prev của nút đó về tmp.</aside>
 </section>
 <section class="slide sort-slide sort-simulation-slide" data-title="Các trường hợp khi xóa sau mốc" data-time="—" data-source-slide="44">
   <h2>Các trường hợp khi xóa sau mốc</h2>
-  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?program=double-delete-after&amp;explain=delete" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
+  <iframe class="sort-simulation" src="assets/dsa-linked-lists/simulation.html?v=source-code&amp;program=double-delete-after&amp;explain=delete" aria-label="Mô phỏng danh sách liên kết" loading="lazy"></iframe>
   <aside class="speaker-notes">Nguồn: 2. slide Linked lists.pptx, trang 44. Điều kiện tmp-&gt;next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp-&gt;data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.</aside>
 </section>
 </main>

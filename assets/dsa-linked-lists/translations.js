@@ -1,6 +1,11 @@
 'use strict';
 
 Object.assign(presentationTranslations.en, {
+  "Cho tmp dừng ở nút cuối nếu danh sách không có giá trị flag.": "Stop tmp at the tail if the list does not contain flag.",
+  "Cho tmp dừng khi gặp nút có giá trị bằng flag.": "Stop tmp when it reaches a node whose value equals flag.",
+  "Flag ở nút cuối: (1) sai và (2) sai.": "Flag is at the tail. (1) is false and (2) is false.",
+  "Flag ở một nút trước nút cuối: (1) đúng và (2) sai.": "Flag is before the tail. (1) is true and (2) is false.",
+  "Không có flag trong danh sách: (1) sai và (2) đúng.": "Flag is absent. (1) is false and (2) is true.",
   "Lưu đồ thêm một phần tử vào giữa danh sách": "Flowchart for inserting into a linked list",
   "Bắt đầu": "Start",
   "Tạo nút mới": "Create a new node",
@@ -62,7 +67,6 @@ Object.assign(presentationTranslations.en, {
   "Thêm một phần tử vào giữa danh sách": "Insert into the List",
   "Nguồn: 2. slide Linked lists.pptx, trang 14.": "Source: 2. slide Linked lists.pptx, slide 14.",
   "Nguồn: 2. slide Linked lists.pptx, trang 15.": "Source: 2. slide Linked lists.pptx, slide 15.",
-  "Điều kiện tìm mốc chèn": "Insertion Search Conditions",
   "Nguồn: 2. slide Linked lists.pptx, trang 16. Điều kiện tmp->next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp->data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.": "Source: 2. slide Linked lists.pptx, slide 16. The condition tmp->next != NULL stops tmp at the tail. The condition tmp->data != flag stops the search at a match. Both are false at a matching tail. Only the second is false at an earlier match. Only the first is false when the target is absent.",
   "Nguồn: 2. slide Linked lists.pptx, trang 17.": "Source: 2. slide Linked lists.pptx, slide 17.",
   "Xóa ở đầu danh sách": "Delete the Head",

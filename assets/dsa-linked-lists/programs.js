@@ -84,13 +84,13 @@ const linkedListPrograms = (() => {
 
   add('single-print', 'single', [
     start('void printList(Node *head)'),
-    op('temp = head', s => { s.tmp = s.head; }),
-    loop('while temp != NULL', s => s.tmp !== null, [
-      op('printf("%d -> ", temp->data)', s => { s.output.push(s.tmp.data); }),
-      op('temp = temp->next', advance.run)
+    op('tmp = head', s => { s.tmp = s.head; }),
+    loop('while tmp != NULL', s => s.tmp !== null, [
+      op('printf("%d -> ", tmp->data)', s => { s.output.push(s.tmp.data); }),
+      op('tmp = tmp->next', advance.run)
     ]),
     op('printf("NULL\\n")', s => { s.output.push('NULL'); })
-  ], {output: true, pointer: 'temp'});
+  ], {output: true});
   add('single-find', 'single', [
     start('find(head, val)'),
     tmpHead,

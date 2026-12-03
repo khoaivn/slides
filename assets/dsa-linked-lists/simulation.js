@@ -188,8 +188,10 @@ function initLinkedListSimulation() {
       drawNode(x, y, width, nodeState, doubled);
       appendSvg('text', {x, y:y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`}, node.data ?? '—');
       if (step.tmp === node.id) {
-        appendSvg('text', {x, y:y-halfHeight-55, class:'pointer scan-pointer'}, program.pointer ?? 'tmp');
-        drawLink(`M${x} ${y-halfHeight-46} V${y-halfHeight-2}`, 'scan-pointer');
+        const right = x + width / 2;
+        const originY = y - halfHeight - 80;
+        appendSvg('text', {x:right+34, y:originY-13, class:'pointer pointer-right scan-pointer'}, 'tmp');
+        drawLink(`M${right+34} ${originY} L${right+2} ${y-halfHeight+10}`, 'scan-pointer');
       }
     }
 
@@ -271,7 +273,7 @@ function initLinkedListSimulation() {
     const vars = [];
     if (program.flag) vars.push(`flag = ${step.flag}`);
     if (step.index !== undefined) vars.push(`index = ${step.index}`);
-    if (step.tmp === null) vars.push(`${program.pointer ?? 'tmp'} = NULL`);
+    if (step.tmp === null) vars.push('tmp = NULL');
     if (step.condition !== null) vars.push(String(step.condition));
     $('vars').hidden = vars.length === 0 || alternate;
     $('vars').textContent = vars.join('    ');

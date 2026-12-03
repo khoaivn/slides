@@ -28,10 +28,10 @@ const linkedListSourceCode = {
     "language": "c",
     "lines": [
       "void printList(Node* head) {",
-      "   Node *temp = head;",
-      "   while (temp != NULL) {",
-      "       printf(\"%d -> \", temp->data);",
-      "       temp = temp->next;",
+      "   Node *tmp = head;",
+      "   while (tmp != NULL) {",
+      "       printf(\"%d -> \", tmp->data);",
+      "       tmp = tmp->next;",
       "   }",
       "   printf(\"NULL\\n\");",
       "}"

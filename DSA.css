@@ -889,3 +889,7 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
     border-color: #2563eb;
   }
 }
+
+body[data-presentation="dsa-linked-lists"] .sort-code {
+  border-left: 0;
+}

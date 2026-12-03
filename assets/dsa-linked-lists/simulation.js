@@ -199,7 +199,7 @@ function initLinkedListSimulation() {
       ].filter(Boolean);
       const nodeState = step.tmp === node.id ? 'active-node' : step.fresh === node.id ? 'new-node' : '';
       drawNode(x, y, width, nodeState, doubled);
-      appendSvg('text', {x, y:y-halfHeight/2}, node.data ?? '—');
+      appendSvg('text', {x, y:y-halfHeight/2, class:'node-value'}, node.data ?? '—');
       const spacing = Math.min(58, width / Math.max(pointers.length - 1, 1));
       pointers.forEach(({label,color}, i) => {
         const pointerX = x + (i - (pointers.length - 1) / 2) * spacing;

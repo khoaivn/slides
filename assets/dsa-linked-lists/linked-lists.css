@@ -68,6 +68,8 @@
     dominant-baseline: middle;
   }
 
+  #graph .node-value {dominant-baseline: central}
+
   #graph :is(.pointer, .pointer-null) {
     font-size: 14px;
   }

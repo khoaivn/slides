@@ -108,7 +108,7 @@ const linkedListPrograms = (() => {
     create,
     op('newNode->next = *head', linkNext.run),
     op('*head = newNode', setHead.run)
-  ], {value: true, head: '*head'});
+  ], {value: true});
   add('single-head-return', 'single', [
     start('Node *addAtHead(Node *head, int val)'),
     create, linkNext, setHead,

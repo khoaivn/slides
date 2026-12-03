@@ -175,18 +175,21 @@ function initLinkedListSimulation() {
     if (alternate) {
       const original = step.nodes.filter(node => node.id !== step.fresh).map(node => node.id);
       place(original, 117);
-      if (step.fresh !== undefined) place([step.fresh], original.length ? 250 : 151);
+      if (step.fresh !== undefined) {
+        const firstNode = positions.get(original[0]);
+        positions.set(step.fresh, firstNode ? {...firstNode, y:250} : {x:360, y:151, width:144});
+      }
     } else {
       place(linked, 117);
       place(unattached.map(node => node.id), program.standalone ? 151 : 250);
     }
 
-    if (!linked.length && !program.standalone) appendSvg('text', {x:360, y:117}, 'head → NULL');
+    if (!alternate && !linked.length && !program.standalone) appendSvg('text', {x:360, y:117}, 'head → NULL');
 
     for (const node of step.nodes) {
       const {x, y, width} = positions.get(node.id);
       const pointers = [
-        step.head === node.id && {label:program.head ?? 'head', color:'head-pointer'},
+        !alternate && step.head === node.id && {label:'head', color:'head-pointer'},
         step.tmp === node.id && {label:program.pointer ?? 'tmp', color:'scan-pointer'},
         step.fresh === node.id && {label:'newNode', color:'fresh-pointer'}
       ].filter(Boolean);
@@ -199,6 +202,23 @@ function initLinkedListSimulation() {
         appendSvg('text', {x:pointerX, y:y-halfHeight-33, class:`pointer ${color}`}, label);
         drawLink(`M${pointerX} ${y-halfHeight-24} V${y-halfHeight-2}`, color);
       });
+    }
+
+    if (alternate) {
+      const firstNode = positions.get(0);
+      const originX = firstNode?.x ?? 360;
+      const originY = 49;
+      const target = positions.get(step.head);
+      appendSvg('text', {x:originX, y:40, class:'pointer head-pointer'}, 'head');
+      if (!target) {
+        drawLink(`M${originX} ${originY} V101`, 'head-pointer');
+        appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
+      } else if (target.y === 250) {
+        const left = target.x - target.width / 2;
+        drawLink(`M${originX} ${originY} H${left-18} V${target.y} H${left-2}`, 'head-pointer');
+      } else {
+        drawLink(`M${originX} ${originY} V${target.y-halfHeight-2}`, 'head-pointer');
+      }
     }
 
     for (const node of step.nodes) {
@@ -215,7 +235,10 @@ function initLinkedListSimulation() {
           continue;
         }
         const target = positions.get(node[edge]);
-        if (target === from) {
+        if (alternate && next && from.x === target.x && from.y > target.y) {
+          const right = target.x + target.width / 2;
+          drawLink(`M${startX} ${startY} H${right+18} V${target.y} H${right+2}`, edge);
+        } else if (target === from) {
           drawLink(`M${startX} ${startY} C${from.x+from.width*.7} ${from.y+61} ${from.x-from.width*.7} ${from.y+61} ${from.x-from.width/2} ${from.y+halfHeight+1}`, edge);
         } else if (program.kind === 'circular' && next && from.y === target.y && target.x < from.x) {
           drawLink(`M${startX} ${startY} V${from.y+halfHeight+29} H${target.x} V${target.y+halfHeight+2}`, edge);

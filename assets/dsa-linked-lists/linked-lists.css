@@ -1,6 +1,6 @@
 @scope (html[data-dsa-view="linked-lists-simulation"]) {
   main {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   }
 
   main:has(.linked-code-panel #code[hidden]) {

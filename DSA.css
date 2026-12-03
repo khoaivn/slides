@@ -242,10 +242,6 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
    .data-row>.simulation-controls,.data-row>.data-inputs{flex-basis:100%}
   }
 
-  /* Chia chiều ngang mô phỏng và mã giả theo tỷ lệ 60:40. */
-  @media(min-width:1201px){
-   .layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-  }
   .lab{width:100%}
   .layout>aside{min-width:0}
 
@@ -345,7 +341,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   /* Separate the smaller partition from the segment currently being examined. */
   .bar.smaller,.legend .smaller{background:#9333ea;color:#9333ea}
 
-  :scope{--bg:#fff;--ink:#17242e;--muted:#526472;--green:#147672;--line:#e1e7ea}body{font-family:var(--dsa-text-font)}main{max-width:none;padding:0 2px}.algorithm-menu,.explain,footer,.shortcuts{display:none}.data-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin:0 0 6px;padding:0;gap:8px}.layout{grid-template-columns:minmax(0,1fr) 456px;gap:8px}.lab{padding:16px;border-radius:4px}.panel{border-radius:4px;padding:16px}.lab-head{float:right}.stats{margin-top:0;gap:32px}.stats b{font:24px var(--dsa-text-font)}.stats span{font-size:10px}#chart{height:245px;margin:24px 0 20px}.bar b{font:16px var(--dsa-text-font)}.bar small{font-size:11px}.legend{font-size:12px}.transport button{font-family:var(--dsa-text-font);font-size:13px}.code-line{font-size:19.2px;line-height:1.5;padding:7px 4px;white-space:pre-wrap}.code-line span{margin-right:9px}.tiny{display:none}.code-head .eyebrow{font-size:12px}textarea{font-family:var(--dsa-text-font)}#timeline{margin-top:8px}.data-inputs{gap:8px!important}.presets{display:none!important}.array-field label{font-size:11px}.speed{width:95px}#error:empty{display:none}button{font-family:var(--dsa-text-font)}body{overflow:auto}
+  :scope{--bg:#fff;--ink:#17242e;--muted:#526472;--green:#147672;--line:#e1e7ea}body{font-family:var(--dsa-text-font)}main{max-width:none;padding:0 2px}.algorithm-menu,.explain,footer,.shortcuts{display:none}.data-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin:0 0 6px;padding:0;gap:8px}.layout{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:8px}.lab{padding:16px;border-radius:4px}.panel{border-radius:4px;padding:16px}.lab-head{float:right}.stats{margin-top:0;gap:32px}.stats b{font:24px var(--dsa-text-font)}.stats span{font-size:10px}#chart{height:245px;margin:24px 0 20px}.bar b{font:16px var(--dsa-text-font)}.bar small{font-size:11px}.legend{font-size:12px}.transport button{font-family:var(--dsa-text-font);font-size:13px}.code-line{font-size:19.2px;line-height:1.5;padding:7px 4px;white-space:pre-wrap}.code-line span{margin-right:9px}.tiny{display:none}.code-head .eyebrow{font-size:12px}textarea{font-family:var(--dsa-text-font)}#timeline{margin-top:8px}.data-inputs{gap:8px!important}.presets{display:none!important}.array-field label{font-size:11px}.speed{width:95px}#error:empty{display:none}button{font-family:var(--dsa-text-font)}body{overflow:auto}
 
   .data-row>.simulation-controls,.data-row>.data-inputs{min-width:0;padding:12px;border:1px solid var(--line);border-radius:4px}.data-inputs{display:grid;grid-template-columns:minmax(0,1fr) auto}.data-inputs .array-field>textarea{grid-column:1 / -1}.data-row #apply{padding:7px 10px}.simulation-controls{border-bottom:0;padding-bottom:0}.data-inputs .array-field>label{white-space:nowrap}
 
@@ -650,7 +646,13 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   #pushup-array b.done{background:var(--status-done)}
   #pushup-array small{color:var(--muted)}
 
-  @media(max-width:720px){.data-row{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width: 720px) {
+    .data-row, .layout {grid-template-columns: minmax(0, 1fr)}
+    .layout:has(> .data-row) > aside {
+      grid-column: 1;
+      grid-row: 3;
+    }
+  }
 
   #code.pushdown-code .code-line {
     padding-block:3px;
@@ -691,7 +693,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 
 /* Array simulations */
 @scope (html[data-dsa-view="merge"], html[data-dsa-view="counting"], html[data-dsa-view="linked-lists-simulation"]) {
-  *{box-sizing:border-box}body{margin:0;padding:8px;font-family:var(--dsa-text-font);color:#142b3b;background:white}header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #d9dfdf}button,select,input{font:inherit;border:1px solid #cbd5e1;border-radius:4px;padding:7px;background:white;color:inherit}button{cursor:pointer}#play{background:#087f81;color:white;min-width:155px}#timeline{width:100%;padding:0;accent-color:#087f81}#count{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding-top:8px}.inputs{display:flex;gap:10px;align-items:end}.inputs input{display:block;font-size:16px}.inputs button{font-size:14px}h3{font-size:18px;margin:18px 0 30px}.cells{display:flex;gap:5px;min-height:68px}.cell{flex:1;min-width:0;text-align:center;position:relative}.value{border:2px solid #cbd5e1;border-radius:4px;padding:10px 0;font-size:22px;background:#f1f5f9}.cell.left .value{border-color:#9333ea;background:#faf5ff}.cell.right .value{border-color:#d97706;background:#fff7ed}.cell.current .value{background:#dbeafe;border-color:#2563eb}.index{font-size:12px;color:#64748b;margin-top:4px}.pointer{position:absolute;top:-23px;left:0;right:0;color:#2563eb;font-weight:bold;font-size:15px}.legend{display:flex;gap:18px;font-size:13px}.legend .left{color:#9333ea}.legend .right{color:#b45309}#vars{font-size:17px;margin-top:20px;word-spacing:12px}#message{font-size:17px;line-height:1.5;border-left:3px solid #087f81;padding:10px;background:#f0fdfa;min-height:72px}#error{color:#b91c1c;font-size:13px;margin:5px 0}#error:empty{display:none}#code{border-left:1px solid #d9dfdf;padding-left:12px}.line{font:15px/1.38 var(--dsa-code-font);white-space:pre;padding:1px 4px;border-radius:3px}.line.active{background:#dbeafe;color:#1e40af}.number{display:inline-block;width:26px;color:#64748b;font-size:12px}
+  *{box-sizing:border-box}body{margin:0;padding:8px;font-family:var(--dsa-text-font);color:#142b3b;background:white}header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #d9dfdf}button,select,input{font:inherit;border:1px solid #cbd5e1;border-radius:4px;padding:7px;background:white;color:inherit}button{cursor:pointer}#play{background:#087f81;color:white;min-width:155px}#timeline{width:100%;padding:0;accent-color:#087f81}#count{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;padding-top:8px}.inputs{display:flex;gap:10px;align-items:end}.inputs input{display:block;font-size:16px}.inputs button{font-size:14px}h3{font-size:18px;margin:18px 0 30px}.cells{display:flex;gap:5px;min-height:68px}.cell{flex:1;min-width:0;text-align:center;position:relative}.value{border:2px solid #cbd5e1;border-radius:4px;padding:10px 0;font-size:22px;background:#f1f5f9}.cell.left .value{border-color:#9333ea;background:#faf5ff}.cell.right .value{border-color:#d97706;background:#fff7ed}.cell.current .value{background:#dbeafe;border-color:#2563eb}.index{font-size:12px;color:#64748b;margin-top:4px}.pointer{position:absolute;top:-23px;left:0;right:0;color:#2563eb;font-weight:bold;font-size:15px}.legend{display:flex;gap:18px;font-size:13px}.legend .left{color:#9333ea}.legend .right{color:#b45309}#vars{font-size:17px;margin-top:20px;word-spacing:12px}#message{font-size:17px;line-height:1.5;border-left:3px solid #087f81;padding:10px;background:#f0fdfa;min-height:72px}#error{color:#b91c1c;font-size:13px;margin:5px 0}#error:empty{display:none}#code{border-left:1px solid #d9dfdf;padding-left:12px}.line{font:15px/1.38 var(--dsa-code-font);white-space:pre;padding:1px 4px;border-radius:3px}.line.active{background:#dbeafe;color:#1e40af}.number{display:inline-block;width:26px;color:#64748b;font-size:12px}
 
   .line .syntax-keyword{color:#7c3aed}
   .line .syntax-variable{color:#1e40af}
@@ -872,14 +874,6 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
 }
 
 @scope (html[data-dsa-view="counting"]) {
-  main {
-    grid-template-columns: minmax(0, 1fr) 480px;
-  }
-
-  @media(max-width:720px) {
-    main {grid-template-columns: minmax(0, 1fr)}
-  }
-
   h3 {
     margin: 14px 0 8px;
   }

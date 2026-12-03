@@ -63,7 +63,7 @@ function initLinkedListSimulation() {
   const svg = $('graph');
   if (alternate) {
     svg.classList.add('head-insertion-graph');
-    svg.setAttribute('viewBox', '0 0 720 354');
+    svg.setAttribute('viewBox', '-54 -32 774 420');
   }
   let program = first;
   let sourceCode = linkedListSourceCode[programId];
@@ -203,17 +203,17 @@ function initLinkedListSimulation() {
       const spacing = Math.min(58, width / Math.max(pointers.length - 1, 1));
       pointers.forEach(({label,color}, i) => {
         const pointerX = x + (i - (pointers.length - 1) / 2) * spacing;
-        appendSvg('text', {x:pointerX, y:y-halfHeight-33, class:`pointer ${color}`}, label);
-        drawLink(`M${pointerX} ${y-halfHeight-24} V${y-halfHeight-2}`, color);
+        appendSvg('text', {x:pointerX, y:y-halfHeight-55, class:`pointer ${color}`}, label);
+        drawLink(`M${pointerX} ${y-halfHeight-46} V${y-halfHeight-2}`, color);
       });
     }
 
     if (alternate) {
       const firstNode = positions.get(0);
-      const originX = firstNode ? firstNode.x - firstNode.width / 2 - 18 : 270;
-      const originY = 38;
+      const originX = firstNode ? firstNode.x - firstNode.width / 2 - 34 : 254;
+      const originY = -7;
       const target = positions.get(step.head);
-      appendSvg('text', {x:originX, y:25, class:'pointer pointer-left head-pointer'}, 'head');
+      appendSvg('text', {x:originX, y:originY-13, class:'pointer pointer-left head-pointer'}, 'head');
       if (!target) {
         drawLink(`M${originX} ${originY} L330 109`, 'head-pointer');
         appendSvg('text', {x:360, y:114, class:'pointer-null'}, 'NULL');
@@ -228,8 +228,8 @@ function initLinkedListSimulation() {
       if (fresh) {
         const left = fresh.x - fresh.width / 2;
         const bottom = fresh.y + halfHeight;
-        appendSvg('text', {x:left-30, y:bottom+43, class:'pointer pointer-left fresh-pointer'}, 'newNode');
-        drawLink(`M${left-30} ${bottom+31} L${left+12} ${bottom+2}`, 'fresh-pointer');
+        appendSvg('text', {x:left-72, y:bottom+72, class:'pointer pointer-left fresh-pointer'}, 'newNode');
+        drawLink(`M${left-72} ${bottom+60} L${left+12} ${bottom+2}`, 'fresh-pointer');
       }
     }
 
@@ -242,7 +242,7 @@ function initLinkedListSimulation() {
         if (node[edge] === undefined) continue;
         appendSvg('circle', {cx:startX, cy:startY, r:3.5, class:`pointer-dot ${edge}`});
         if (node[edge] === null) {
-          const endY = from.y + halfHeight + (alternate ? 20 : 11);
+          const endY = startY + 2 * (halfHeight / 2 + (alternate ? 20 : 11));
           drawLink(`M${startX} ${startY} V${endY}`, edge);
           appendSvg('text', {x:startX, y:endY + (alternate ? 15 : 11), class:'pointer-null'}, 'NULL');
           continue;

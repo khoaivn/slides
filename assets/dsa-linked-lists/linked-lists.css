@@ -85,9 +85,6 @@
     font-weight: 700;
   }
 
-  #graph .pointer-left {text-anchor: start}
-  #graph .pointer-right {text-anchor: end}
-
   #graph :is(.head-pointer, .scan-pointer, .fresh-pointer, .pointer-null) {
     font-size: 20px;
   }

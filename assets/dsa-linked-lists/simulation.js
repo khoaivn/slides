@@ -190,7 +190,7 @@ function initLinkedListSimulation() {
       if (step.tmp === node.id) {
         const right = x + width / 2;
         const originY = y - halfHeight - 80;
-        appendSvg('text', {x:right+34, y:originY-13, class:'pointer pointer-right scan-pointer'}, 'tmp');
+        appendSvg('text', {x:right+34, y:originY-13, class:'pointer scan-pointer'}, 'tmp');
         drawLink(`M${right+34} ${originY} L${right+2} ${y-halfHeight+10}`, 'scan-pointer');
       }
     }
@@ -199,7 +199,7 @@ function initLinkedListSimulation() {
       const originX = firstNode ? firstNode.x - firstNode.width / 2 - 34 : 254;
       const originY = -7;
       const target = positions.get(step.head);
-      appendSvg('text', {x:originX, y:originY-13, class:'pointer pointer-left head-pointer'}, 'head');
+      appendSvg('text', {x:originX, y:originY-13, class:'pointer head-pointer'}, 'head');
       if (!target) {
         drawLink(`M${originX} ${originY} V98`, 'head-pointer');
         appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
@@ -217,7 +217,7 @@ function initLinkedListSimulation() {
       const fresh = positions.get(step.fresh);
       const left = fresh.x - fresh.width / 2;
       const bottom = fresh.y + halfHeight;
-      appendSvg('text', {x:left-72, y:bottom+72, class:'pointer pointer-left fresh-pointer'}, 'newNode');
+      appendSvg('text', {x:left-72, y:bottom+72, class:'pointer fresh-pointer'}, 'newNode');
       drawLink(`M${left-72} ${bottom+60} L${left+12} ${bottom+2}`, 'fresh-pointer');
     }
 

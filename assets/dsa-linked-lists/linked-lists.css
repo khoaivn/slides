@@ -14,7 +14,7 @@
     min-width: 0;
     border: 1px solid #d9dfdf;
     border-radius: 4px;
-    padding: 12px;
+    padding: 12px 5px 12px 12px;
   }
 
   #code {

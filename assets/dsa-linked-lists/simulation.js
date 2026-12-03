@@ -200,7 +200,7 @@ function initLinkedListSimulation() {
       appendSvg('text', {x:originX, y:originY-13, class:'pointer pointer-left head-pointer'}, 'head');
       if (!target) {
         drawLink(`M${originX} ${originY} V98`, 'head-pointer');
-        appendSvg('text', {x:originX, y:114, class:'pointer-null pointer-left'}, 'NULL');
+        appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
       } else if (target.y === 250) {
         const left = target.x - target.width / 2;
         drawLink(`M${originX} ${originY} V${target.y} H${left-2}`, 'head-pointer');
@@ -230,8 +230,12 @@ function initLinkedListSimulation() {
         appendSvg('circle', {cx:startX, cy:startY, r:3.5, class:`pointer-dot ${edge}`});
         if (node[edge] === null) {
           const endY = startY + 2 * (halfHeight / 2 + 20);
-          drawLink(`M${startX} ${startY} V${endY}`, edge);
-          appendSvg('text', {x:startX, y:endY + 15, class:'pointer-null'}, 'NULL');
+          const lower = positions.get(step.fresh);
+          const blocked = lower && lower.x === from.x && lower.y > from.y;
+          const labelX = blocked ? from.x + (next ? 1 : -1) * (from.width / 2 + 30) : startX;
+          const exit = blocked ? `H${labelX}` : '';
+          drawLink(`M${startX} ${startY} ${exit} V${endY}`, edge);
+          appendSvg('text', {x:labelX, y:endY + 15, class:'pointer-null'}, 'NULL');
           continue;
         }
         const target = positions.get(node[edge]);

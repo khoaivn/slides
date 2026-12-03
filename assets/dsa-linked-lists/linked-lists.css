@@ -173,7 +173,7 @@
   width: min(880px, 100%);
 }
 
-.linked-definition .pointer-field {
+.linked-diagram .pointer-field {
   fill: #cfe6e3;
 }
 
@@ -186,4 +186,12 @@
 
 .linked-types li::marker {
   color: var(--teal);
+}
+
+.linked-single {
+  width: min(1060px, 100%);
+}
+
+.linked-single text {
+  font-size: 31px;
 }

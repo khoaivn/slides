@@ -172,8 +172,14 @@ function initLinkedListSimulation() {
       const width = Math.min(144, gap - 24);
       ids.forEach((id, i) => positions.set(id, {x:360 + (i - (ids.length - 1) / 2) * gap, y, width}));
     };
-    place(linked, 117);
-    place(unattached.map(node => node.id), program.standalone ? 151 : 250);
+    if (alternate) {
+      const original = step.nodes.filter(node => node.id !== step.fresh).map(node => node.id);
+      place(original, 117);
+      if (step.fresh !== undefined) place([step.fresh], original.length ? 250 : 151);
+    } else {
+      place(linked, 117);
+      place(unattached.map(node => node.id), program.standalone ? 151 : 250);
+    }
 
     if (!linked.length && !program.standalone) appendSvg('text', {x:360, y:117}, 'head → NULL');
 

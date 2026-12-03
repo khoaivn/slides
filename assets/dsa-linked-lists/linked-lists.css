@@ -168,3 +168,11 @@
   stroke: var(--teal);
   stroke-width: 2;
 }
+
+.linked-definition {
+  width: min(880px, 100%);
+}
+
+.linked-definition .pointer-field {
+  fill: #cfe6e3;
+}

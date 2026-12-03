@@ -70,6 +70,12 @@
 
   #graph .node-value {dominant-baseline: central}
 
+  #graph rect.removed-node,
+  #graph rect.removed-node + .pointer-field,
+  #graph .removed-value {
+    opacity: .35;
+  }
+
   #graph :is(.pointer, .pointer-null) {
     font-size: 14px;
   }
@@ -81,7 +87,7 @@
 
   #graph .pointer-left {text-anchor: start}
 
-  #graph.head-insertion-graph :is(.head-pointer, .fresh-pointer, .pointer-null) {
+  #graph :is(.head-pointer, .fresh-pointer, .pointer-null) {
     font-size: 20px;
   }
 

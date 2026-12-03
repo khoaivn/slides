@@ -79,6 +79,10 @@
 
   #graph .pointer-left {text-anchor: start}
 
+  #graph.head-insertion-graph :is(.head-pointer, .fresh-pointer, .pointer-null) {
+    font-size: 20px;
+  }
+
   #graph .pointer-null {
     fill: #526472;
   }

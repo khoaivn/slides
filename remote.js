@@ -5,7 +5,7 @@
  const {slidePoint}=await import('./remote-coordinates.mjs?v=20261028-coordinates8');
  const DEFAULT_DATABASE='https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app';
  const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSONET'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
- let loadedPresentation=null;
+ let loadedPresentation=null,loadedPreviewUrl='';
  const FIXED_ROOM='464f25357d6c0340eca766a44c6824ce';
  const controller = document.body.dataset.remote === 'controller';
  if(!controller){
@@ -27,12 +27,15 @@
  let previewReady=false,previewLanguage='',presenterAnnotation=null,presentedAnnotation=null;
  let streamGeneration=0;
  const phoneAnnotations=new Map();
- function loadPresentation(id){
+ function loadPresentation(id,sessionId){
   if(!PRESENTATIONS[id])throw Error('Bài thuyết trình chưa được hỗ trợ. Tải lại website để cập nhật.');
-  if(loadedPresentation===id)return;
+  const url=new URL(PRESENTATIONS[id].path,location.href);
+  url.searchParams.set('preview','1');
+  url.searchParams.set('v',sessionId);
+  if(loadedPreviewUrl===url.href)return;
   showSlideName('');
-  loadedPresentation=id;previewSlide=-1;previewReady=false;previewLanguage='';
-  $('remotePreview').src=PRESENTATIONS[id].path+'?preview=1&v=20261201-merge';
+  loadedPresentation=id;loadedPreviewUrl=url.href;previewSlide=-1;previewReady=false;previewLanguage='';
+  $('remotePreview').src=loadedPreviewUrl;
  }
  function preview(){return previewReady?$('remotePreview').contentWindow.deckRemote:null;}
  function currentAnnotation(){const index=session?.state?.slide??0;return {slide:index,ink:JSON.stringify(phoneInk.get(index)||[]),laser:!!laser,x:laser?.x||0,y:laser?.y||0,at:Date.now()};}
@@ -234,7 +237,7 @@
    session=value;
    if(!controller)window.deckRemote.background(value.background||'#ffffff');
    if(controller) {
-    loadPresentation(value.presentation||'csonet');
+    loadPresentation(value.presentation||'csonet',value.sessionId||'remote-preview-sync');
     if(!annotationStream)startAnnotationStream().catch(error=>status(error.message));
     receivePhoneAnnotation(value.annotation);
     if(value.presenterAnnotation&&(!presenterAnnotation||value.presenterAnnotation.at>presenterAnnotation.at))presenterAnnotation=value.presenterAnnotation;
@@ -318,7 +321,8 @@
     setupTools();
     $('remotePreview').addEventListener('load',()=>{
      const frame=$('remotePreview').contentDocument;
-     previewReady=frame?.body?.dataset.presentation===loadedPresentation;
+     if(frame?.URL!==loadedPreviewUrl||frame.body?.dataset.presentation!==loadedPresentation)return;
+     previewReady=!!$('remotePreview').contentWindow.deckRemote;
      if(previewReady&&session)showState(session.state);
     });
     poll();
@@ -340,6 +344,8 @@
    if(session&&!disposed)request('/annotation','PUT',{...window.deckRemote.annotationSnapshot(),ink:'[]',laser:false}).catch(error=>status(error.message));
   });
   for(const event of ['slidechange','presentationstepchange','presentationlanguagechange'])document.addEventListener(event,()=>{if(session&&!disposed)publishState().catch(error=>status(error.message));});
+  // Restore the host when browser history brings back a suspended presentation.
+  window.addEventListener('pageshow',event=>{if(event.persisted)startHost(true);});
   // Opening the presentation is sufficient; preview iframes return above.
   startHost(true);
  }

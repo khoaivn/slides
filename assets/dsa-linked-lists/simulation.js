@@ -71,7 +71,7 @@ function initLinkedListSimulation() {
     vi: {mode:'Cách gọi hàm', address:'Truyền địa chỉ head', resultHead:'Trả về head',
       array:'Dãy số', value:'Giá trị', flag:'Mốc', speed:'Tốc độ', play:'Chạy mô phỏng',
       pause:'Tạm dừng mô phỏng', reset:'Về đầu', previous:'Bước trước', next:'Bước tiếp theo',
-      apply:'Áp dụng', timeline:'Bước mô phỏng', code:'Mã giả', graph:'Sơ đồ nút và con trỏ',
+      apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ',
       search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
       delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
       output:'Đầu ra', result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
@@ -79,7 +79,7 @@ function initLinkedListSimulation() {
     en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
       array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
       pause:'Pause simulation', reset:'Reset', previous:'Previous step', next:'Next step',
-      apply:'Apply', timeline:'Simulation step', code:'Pseudocode', graph:'Nodes and pointers',
+      apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers',
       search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
       delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',
       output:'Output', result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
@@ -283,8 +283,6 @@ function initLinkedListSimulation() {
   }
 
   function renderCode() {
-    const toggle = $('toggle-code');
-    toggle.hidden = sourceCode.language === 'c';
     code.classList.toggle('long-program', sourceCode.lines.length > 14);
     code.classList.toggle('pseudocode', sourceCode.language === 'pseudocode');
     code.replaceChildren(...sourceCode.lines.map((source, line) => {
@@ -363,9 +361,7 @@ function initLinkedListSimulation() {
   timeline.oninput = () => seek(Number(timeline.value));
   const toggleCode = () => {
     code.hidden = !code.hidden;
-    $('toggle-code').setAttribute('aria-expanded', String(!code.hidden));
   };
-  $('toggle-code').onclick = toggleCode;
 
   const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
   document.addEventListener('keydown', event => {

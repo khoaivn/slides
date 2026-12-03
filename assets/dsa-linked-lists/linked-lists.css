@@ -13,25 +13,12 @@
     padding: 12px;
   }
 
-  #toggle-code {
-    padding: 0;
-    border: 0;
-    color: #147672;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
   #code {
-    margin-top: 9px;
     padding-left: 0;
     border: 0;
   }
 
-  #toggle-code[hidden] + #code {
-    margin-top: 0;
-  }
-
-  .linked-code-panel:has(#toggle-code[hidden] + #code[hidden]) {
+  .linked-code-panel:has(#code[hidden]) {
     display: none;
   }
 

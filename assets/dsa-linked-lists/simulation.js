@@ -282,7 +282,6 @@ function initLinkedListSimulation() {
       `${translation(program.output ? 'output' : 'result')}  ${result}`;
     timeline.value = position;
     timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
-    $('count').textContent = `${position} / ${steps.length - 1}`;
     $('previous').disabled = position === 0;
     $('next').disabled = position === steps.length - 1;
   }

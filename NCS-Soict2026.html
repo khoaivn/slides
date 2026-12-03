@@ -7,7 +7,7 @@
   <meta name="description"
     content="Deterministic One-Pass Streaming for Non-Monotone Submodular Maximization under a Gaussian Chance Constraint">
   <title>SOICT 2026</title>
-  <link rel="stylesheet" href="styles.css?v=20261125-talk-overview">
+  <link rel="stylesheet" href="styles.css?v=portrait-decks">
   <link rel="stylesheet" href="remote.css?v=20261112-desktop-notes2">
   <link rel="stylesheet" href="assets/katex/katex.min.css?v=0.19.1-fontfix">
   <script defer src="assets/katex/katex.min.js"></script>
@@ -19,7 +19,7 @@
     }
 
     body[data-presentation="ncs-soict"]:not(.preview) #deck {
-      height: calc(100dvh - var(--section-bar-height));
+      height: calc(var(--presentation-viewport-height, 100dvh) - var(--section-bar-height));
     }
 
     body[data-presentation="ncs-soict"] .toolbar {
@@ -74,28 +74,6 @@
 
     body.preview .soict-sections {
       display: none;
-    }
-
-    @media screen and (orientation: portrait) {
-      body[data-presentation="ncs-soict"]:not(.preview) {
-        width: 100dvh;
-        height: 100dvw;
-        transform: translateX(100dvw) rotate(90deg);
-        transform-origin: top left;
-      }
-
-      body[data-presentation="ncs-soict"]:not(.preview) #deck {
-        height: calc(100dvw - var(--section-bar-height));
-      }
-
-      body[data-presentation="ncs-soict"]:not(.preview) .toolbar {
-        max-width: calc(100dvh - 24px);
-      }
-
-      body[data-presentation="ncs-soict"]:not(.preview) #notesPanel {
-        width: min(520px, calc(100dvh - 40px));
-        max-height: 65dvw;
-      }
     }
 
     @media print {
@@ -1118,7 +1096,7 @@
 
     showChallengeStep(0);
   </script>
-  <script src="script.js?v=soict-portrait"></script>
+  <script src="script.js?v=portrait-decks"></script>
   <script defer src="assets/soict/animations.js?v=soict-portrait"></script>
   <script src="remote.js?v=inline-coordinate-helper"></script>
 <script src="presentation-translations.js"></script>

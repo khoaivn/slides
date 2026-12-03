@@ -2,7 +2,7 @@
 const slides=[...document.querySelectorAll('.slide')];
 const $=id=>document.getElementById(id);
 let current=0,blocked=false,lastFocus=null,presentationStepIndex=0;
-const rotatePortrait=document.body.dataset.presentation==='ncs-soict'&&!document.body.classList.contains('preview')
+const rotatePortrait=document.body.hasAttribute('data-presentation')&&!document.body.classList.contains('preview')
  ? matchMedia('screen and (orientation: portrait)') : null;
 function presentationPoint({clientX,clientY}){
  return rotatePortrait?.matches

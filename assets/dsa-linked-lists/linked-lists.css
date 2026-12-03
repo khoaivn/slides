@@ -190,6 +190,7 @@
 
 .linked-single {
   width: min(1060px, 100%);
+  margin-top: 84px;
 }
 
 .linked-single text {

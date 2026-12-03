@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi" data-dsa-view="linked-lists-simulation">
+<head>
+  <meta charset="utf-8">
+  <title>Linked Lists</title>
+  <link rel="stylesheet" href="../../presentation-typography.css?v=20261125">
+  <link rel="stylesheet" href="../../DSA.css?v=linked-lists">
+  <link rel="stylesheet" href="linked-lists.css">
+</head>
+<body data-presentation="linked-lists-simulation" data-math-output="mathml">
+<main id="deck">
+  <section class="array-simulation">
+    <input id="timeline" type="range" min="0" value="0" data-accessible="timeline">
+    <p id="explanation" hidden></p>
+    <svg id="graph" viewBox="0 0 720 310" role="img" data-accessible="graph"></svg>
+    <p id="vars"></p>
+    <p id="result" aria-live="polite"></p>
+  </section>
+  <aside class="linked-code-panel">
+    <button id="toggle-code" type="button" data-label="code" aria-expanded="true" aria-controls="code"></button>
+    <div id="code" class="pseudocode" lang="en"></div>
+  </aside>
+  <div class="array-controls">
+    <header>
+      <button id="reset" type="button" data-accessible="reset">↺</button>
+      <button id="previous" type="button" data-accessible="previous">←</button>
+      <button id="play" type="button">▶</button>
+      <button id="next" type="button" data-accessible="next">→</button>
+      <label><span data-label="speed"></span> <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      <span id="count"></span>
+    </header>
+    <form id="inputs">
+      <select id="mode" data-accessible="mode">
+        <option value="single-head-address" data-label="address"></option>
+        <option value="single-head-return" data-label="resultHead"></option>
+      </select>
+      <input id="values" type="text" value="4, 3, 8" data-accessible="array">
+      <input id="value" type="text" value="6" inputmode="numeric" data-accessible="value">
+      <input id="flag" type="text" value="3" inputmode="numeric" data-accessible="flag">
+      <button type="submit" data-accessible="apply">↗</button>
+    </form>
+  </div>
+  <p id="error" role="alert"></p>
+</main>
+<script src="programs.js"></script>
+<script src="simulation.js"></script>
+</body>
+</html>

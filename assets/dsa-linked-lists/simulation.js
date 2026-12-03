@@ -1,0 +1,351 @@
+'use strict';
+
+function traceLinkedList(program, values, val, flag) {
+  const nodes = values.map((data, id) => ({id, data, next: null, prev: null}));
+  nodes.forEach((node, id) => {
+    node.next = nodes[id + 1] ?? (program.kind === 'circular' ? nodes[0] : null);
+    if (program.kind === 'double') node.prev = nodes[id - 1] ?? null;
+  });
+  const state = {nodes, head: nodes[0] ?? null, val, flag, fields: [], output: []};
+  const idOf = node => node === undefined ? undefined : node === null ? null : node.id;
+  const steps = [];
+  function record(line = -1, condition = null) {
+    steps.push({
+      line, condition, head: idOf(state.head), tmp: idOf(state.tmp), fresh: idOf(state.fresh),
+      nodes: nodes.map(node => ({...node, next: idOf(node.next), prev: idOf(node.prev)})),
+      val, flag, index: state.index, result: state.result, fields: [...state.fields], output: [...state.output]
+    });
+  }
+  function execute(block) {
+    for (const instruction of block) {
+      if (instruction.repeatUntil) {
+        let again;
+        do {
+          record(instruction.line);
+          execute(instruction.body);
+          again = Boolean(instruction.repeatUntil.test(state));
+          record(instruction.repeatUntil.line, again);
+        } while (again);
+      } else if (instruction.test) {
+        let passes;
+        do {
+          passes = Boolean(instruction.test(state));
+          record(instruction.line, passes);
+          if (passes) execute(instruction.body);
+        } while (instruction.loop && passes && !state.finished);
+      } else {
+        instruction.run(state);
+        record(instruction.line);
+      }
+      if (state.finished) return;
+    }
+  }
+  record();
+  execute(program.instructions);
+  return steps;
+}
+
+initLinkedListSimulation();
+
+function initLinkedListSimulation() {
+  const $ = id => document.getElementById(id);
+  const query = new URLSearchParams(location.search);
+  const root = document.documentElement;
+  const explanation = query.get('explain');
+  const first = linkedListPrograms[query.get('program')];
+  if (!first) return;
+  const alternate = query.get('program') === 'single-head-address';
+  const timeline = $('timeline');
+  const play = $('play');
+  const speed = $('speed');
+  const code = $('code');
+  const svg = $('graph');
+  let program = first;
+  let steps = [];
+  let position = 0;
+  let timer = null;
+
+  const labels = {
+    vi: {mode:'Cách gọi hàm', address:'Truyền địa chỉ head', resultHead:'Trả về head',
+      array:'Dãy số', value:'Giá trị', flag:'Mốc', speed:'Tốc độ', play:'Chạy mô phỏng',
+      pause:'Tạm dừng mô phỏng', reset:'Về đầu', previous:'Bước trước', next:'Bước tiếp theo',
+      apply:'Áp dụng', timeline:'Bước mô phỏng', code:'Mã giả', graph:'Sơ đồ nút và con trỏ',
+      search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
+      delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
+      output:'Đầu ra', result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
+      invalidValue:'Giá trị và mốc phải là số nguyên từ −999 đến 999.'},
+    en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
+      array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
+      pause:'Pause simulation', reset:'Reset', previous:'Previous step', next:'Next step',
+      apply:'Apply', timeline:'Simulation step', code:'Pseudocode', graph:'Nodes and pointers',
+      search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
+      delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',
+      output:'Output', result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
+      invalidValue:'Values and targets must be integers from −999 to 999.'}
+  };
+  const translation = key => labels[root.lang][key];
+
+  function updateLanguage() {
+    document.querySelectorAll('[data-label]').forEach(node => {
+      node.textContent = translation(node.dataset.label);
+    });
+    document.querySelectorAll('[data-accessible]').forEach(node => {
+      node.setAttribute('aria-label', translation(node.dataset.accessible));
+      if (node.matches('button, input:not([type="range"])')) node.title = translation(node.dataset.accessible);
+    });
+    if (explanation === 'search' || explanation === 'delete') {
+      $('explanation').hidden = false;
+      $('explanation').textContent = translation(explanation);
+    }
+    updatePlay();
+    if (steps.length) render();
+  }
+
+  function updatePlay() {
+    const label = translation(timer === null ? 'play' : 'pause');
+    play.textContent = timer === null ? '▶' : 'Ⅱ';
+    play.setAttribute('aria-label', label);
+    play.title = label;
+  }
+
+  const svgElement = (tag, attrs, content) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([name, value]) => el.setAttribute(name, value));
+    if (content !== undefined) el.textContent = content;
+    return el;
+  };
+  function appendSvg(tag, attrs, content, parentNode = svg) {
+    const el = svgElement(tag, attrs, content);
+    parentNode.append(el);
+    return el;
+  }
+
+  function renderGraph(step) {
+    svg.replaceChildren();
+    const defs = appendSvg('defs', {});
+    for (const edge of ['next', 'prev']) {
+      const marker = appendSvg('marker', {
+        id: `linked-arrow-${edge}`, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'
+      }, undefined, defs);
+      appendSvg('path', {d:'M0 0L10 5 0 10z', class:edge}, undefined, marker);
+    }
+
+    if (program.definition) {
+      const count = Math.max(step.fields.length, 1);
+      step.fields.forEach((field, i) => {
+        const x = 360 - count * 72 + i * 144;
+        appendSvg('rect', {x, y:120, width:144, height:58, rx:4});
+        appendSvg('text', {x:x + 72, y:150}, field);
+      });
+      return;
+    }
+
+    const linked = [];
+    const seen = new Set();
+    for (let id = step.head; id !== undefined && id !== null && !seen.has(id); id = step.nodes[id].next) {
+      linked.push(id);
+      seen.add(id);
+    }
+    const unattached = step.nodes.filter(node => !seen.has(node.id));
+    const positions = new Map();
+    const width = 72;
+    const place = (ids, y) => {
+      const gap = Math.min(132, 620 / Math.max(ids.length - 1, 1));
+      ids.forEach((id, i) => positions.set(id, {x:360 + (i - (ids.length - 1) / 2) * gap, y}));
+    };
+    place(linked, 116);
+    place(unattached.map(node => node.id), program.standalone ? 145 : 253);
+
+    if (!linked.length && !program.standalone) appendSvg('text', {x:360, y:116}, 'head → NULL');
+
+    for (const node of step.nodes) {
+      const from = positions.get(node.id);
+      for (const edge of program.kind === 'double' ? ['next','prev'] : ['next']) {
+        const offset = edge === 'next' ? -10 : 11;
+        const target = positions.get(node[edge]);
+        if (!target) continue;
+        let d;
+        if (target === from) {
+          d = `M${from.x + 18} ${from.y - 23} c0 -55 -36 -55 -36 0`;
+        } else if (edge === 'next' && from.y === target.y && target.x < from.x) {
+          d = `M${from.x} ${from.y + 23} v40 H${target.x} v-40`;
+        } else {
+          const right = target.x > from.x;
+          const dx = right ? width / 2 : -width / 2;
+          const startX = from.x + dx;
+          const endX = target.x - dx;
+          d = `M${startX} ${from.y + offset} L${endX} ${target.y + offset}`;
+        }
+        appendSvg('path', {d, class:`edge ${edge}`, 'marker-end':`url(#linked-arrow-${edge})`});
+      }
+    }
+
+    for (const node of step.nodes) {
+      const {x, y} = positions.get(node.id);
+      const pointers = [
+        step.head === node.id && (program.head ?? 'head'),
+        step.tmp === node.id && (program.pointer ?? 'tmp'),
+        step.fresh === node.id && 'newNode'
+      ].filter(Boolean);
+      appendSvg('rect', {x:x-width/2, y:y-23, width, height:46, rx:5,
+        class:step.tmp === node.id ? 'active-node' : step.fresh === node.id ? 'new-node' : ''});
+      appendSvg('text', {x, y}, node.data ?? '—');
+      if (pointers.length) appendSvg('text', {x, y:y-39, class:'pointer'}, pointers.join(' · '));
+      const links = [
+        node.next === null && 'next: NULL',
+        program.kind === 'double' && node.prev === null && 'prev: NULL'
+      ].filter(Boolean);
+      if (links.length) appendSvg('text', {x, y:y+36, class:'pointer-null'}, links.join(' · '));
+    }
+  }
+
+  function render() {
+    const step = steps[position];
+    renderGraph(step);
+    [...code.querySelectorAll('.line')].forEach((line, i) => {
+      line.classList.toggle('active', i === step.line);
+      if (i === step.line) line.setAttribute('aria-current', 'step');
+      else line.removeAttribute('aria-current');
+    });
+    const vars = [];
+    if (program.value) vars.push(`val = ${step.val}`);
+    if (program.flag) vars.push(`flag = ${step.flag}`);
+    if (step.index !== undefined) vars.push(`index = ${step.index}`);
+    if (step.tmp === null) vars.push(`${program.pointer ?? 'tmp'} = NULL`);
+    if (step.condition !== null) vars.push(String(step.condition));
+    $('vars').textContent = vars.join('    ');
+    const result = program.output ? step.output.join(' → ') : step.result;
+    $('result').textContent = result === undefined || result === '' ? '' :
+      `${translation(program.output ? 'output' : 'result')}  ${result}`;
+    timeline.value = position;
+    timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
+    $('count').textContent = `${position} / ${steps.length - 1}`;
+    $('previous').disabled = position === 0;
+    $('next').disabled = position === steps.length - 1;
+  }
+
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    updatePlay();
+  }
+
+  function seek(index) {
+    stop();
+    position = Math.max(0, Math.min(steps.length - 1, index));
+    render();
+  }
+
+  function tick() {
+    position++;
+    render();
+    if (position === steps.length - 1) stop();
+    else timer = setTimeout(tick, 650 / Number(speed.value));
+  }
+
+  function togglePlay() {
+    if (timer !== null) return stop();
+    if (position === steps.length - 1) {
+      position = 0;
+      render();
+    }
+    timer = setTimeout(tick, 650 / Number(speed.value));
+    updatePlay();
+  }
+
+  function renderCode() {
+    code.classList.toggle('long-program', program.lines.length > 14);
+    code.replaceChildren(...program.lines.map((source, line) => {
+      const row = document.createElement('div');
+      row.className = 'line';
+      const number = document.createElement('span');
+      number.className = 'number';
+      number.textContent = line + 1;
+      row.append(number);
+      for (const segment of source.matchAll(/"[^"]*"|\b\w+\b|->|!=|==|\+\+|=|[^]/g)) {
+        const token = segment[0];
+        const span = document.createElement('span');
+        if (/^(typedef|struct|int|void|if|while|and|or|do|return)$/.test(token)) span.className = 'syntax-keyword';
+        else if (/^(\d+|NULL|EMPTY|NOT_FOUND|NO_SUCCESSOR|".*")$/.test(token)) span.className = 'syntax-number';
+        else if (/^(->|!=|==|\+\+|=)$/.test(token)) span.className = 'syntax-operator';
+        else if (/^\w/.test(token)) span.className = source.slice(segment.index + token.length).startsWith('(') ?
+          'syntax-function' : 'syntax-variable';
+        span.textContent = token;
+        row.append(span);
+      }
+      return row;
+    }));
+  }
+
+  function apply() {
+    const raw = $('values').value.trim();
+    const values = !raw || program.standalone ? [] : raw.split(/[,\s]+/);
+    const integer = text => /^-?\d+$/.test(text) && Math.abs(Number(text)) <= 999;
+    const badList = values.length > 6 || values.some(text => !integer(text));
+    const badArg = (program.value && !integer($('value').value)) || (program.flag && !integer($('flag').value));
+    if (badList || badArg) {
+      $('error').textContent = translation(badList ? 'invalid' : 'invalidValue');
+      return;
+    }
+    $('error').textContent = '';
+    steps = traceLinkedList(program, values.map(Number), Number($('value').value), Number($('flag').value));
+    timeline.max = steps.length - 1;
+    seek(0);
+  }
+
+  $('values').hidden = first.standalone;
+  $('value').hidden = !first.value;
+  $('flag').hidden = !first.flag;
+  $('value').value = first.defaultValue ?? 6;
+  $('mode').hidden = !alternate;
+  $('inputs').hidden = !alternate && first.standalone && !first.value;
+  $('mode').onchange = () => {
+    program = linkedListPrograms[$('mode').value];
+    renderCode();
+    apply();
+  };
+  $('inputs').onsubmit = event => { event.preventDefault(); apply(); };
+  $('reset').onclick = () => seek(0);
+  $('previous').onclick = () => seek(position - 1);
+  $('next').onclick = () => seek(position + 1);
+  play.onclick = togglePlay;
+  timeline.oninput = () => seek(Number(timeline.value));
+  const toggleCode = () => {
+    code.hidden = !code.hidden;
+    $('toggle-code').setAttribute('aria-expanded', String(!code.hidden));
+  };
+  $('toggle-code').onclick = toggleCode;
+
+  const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+        event.target.matches('input, select, textarea') || event.target.isContentEditable) return;
+    const key = event.key.toLowerCase();
+    if (['arrowleft','arrowright','e','v'].includes(key) && parent !== window) {
+      parent.postMessage({type:'presentation-key', key:event.key}, parentOrigin);
+    } else if (key === 'arrowdown' || key === 'arrowup') seek(position + (key === 'arrowdown' ? 1 : -1));
+    else if (key === ' ' && !event.target.matches('button')) togglePlay();
+    else if (key === 'p' && !event.repeat) toggleCode();
+    else return;
+    event.preventDefault();
+  });
+  window.addEventListener('message', event => {
+    if (event.source !== parent || (parentOrigin === '*' ? !['null','file://'].includes(event.origin) : event.origin !== parentOrigin)) return;
+    const {type, delta, language} = event.data ?? {};
+    if (type === 'presentation-language' && ['vi','en'].includes(language)) {
+      root.lang = language;
+      updateLanguage();
+    }
+    if (type === 'selection-pause') stop();
+    if (type === 'selection-play') togglePlay();
+    if (type === 'selection-pseudocode') toggleCode();
+    if (type === 'selection-step' && [-1,1].includes(delta)) seek(position + delta);
+    if (type === 'selection-speed' && [-1,1].includes(delta)) {
+      speed.selectedIndex = Math.max(0, Math.min(speed.options.length - 1, speed.selectedIndex + delta));
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  renderCode();
+  apply();
+  updateLanguage();
+}

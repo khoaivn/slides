@@ -61,18 +61,16 @@
   }
 
   #graph rect {
-    fill: #edf1ef;
+    fill: #fff;
     stroke: #147672;
     stroke-width: 2;
   }
 
   #graph rect.active-node {
-    fill: #dbeafe;
     stroke: #2563eb;
   }
 
   #graph rect.new-node {
-    fill: #e6f3ed;
     stroke: #087f81;
   }
 
@@ -88,7 +86,7 @@
   }
 
   #graph .pointer {
-    fill: #147672;
+    fill: currentColor;
     font-weight: 700;
   }
 
@@ -96,7 +94,10 @@
     fill: #526472;
   }
 
-  #graph .next {color: #147672}
+  #graph .pointer-field {fill: #e3f1ef}
+  #graph :is(.next, .head-pointer) {color: #147672}
+  #graph .scan-pointer {color: #315bb5}
+  #graph .fresh-pointer {color: #91498d}
   #graph .prev {color: #315bb5}
   #graph marker path {fill: currentColor}
   #graph .node-divider {stroke: #147672; stroke-width: 2}

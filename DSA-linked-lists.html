@@ -125,18 +125,20 @@
 <section class="slide sort-slide" data-title="Định nghĩa một nút" data-time="—" data-source-slide="8">
   <h2>Định nghĩa một nút</h2>
   <div class="linked-node-definition">
-    <svg class="linked-diagram" viewBox="0 0 360 150" role="img" aria-label="Nút có hai phần data và next">
+    <svg class="linked-diagram" viewBox="0 0 360 210" role="img" aria-label="Nút có hai phần data và next">
       <defs>
         <marker id="arrow-node-next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path fill="var(--teal)" d="M0 0L10 5 0 10Z"/>
         </marker>
       </defs>
-      <rect x="8" y="18" width="288" height="114" rx="9"/>
-      <path class="pointer-field" d="M152 19H287Q295 19 295 27V123Q295 131 287 131H152Z"/>
-      <path class="link" d="M152 18V132"/>
-      <text x="80" y="65">data<tspan x="80" dy="34" font-size="24">int</tspan></text>
-      <text x="224" y="65">next<tspan x="224" dy="34" font-size="24">struct Node *</tspan></text>
-      <path class="link" d="M296 75H349" marker-end="url(#arrow-node-next)"/>
+      <rect x="92" y="18" width="204" height="174" rx="9"/>
+      <path class="pointer-field" d="M93 105H295V183Q295 191 287 191H101Q93 191 93 183Z"/>
+      <path class="link" d="M92 105H296"/>
+      <text x="44" y="62" dominant-baseline="middle">data</text>
+      <text x="44" y="148" dominant-baseline="middle">next</text>
+      <text x="194" y="62" dominant-baseline="middle">int</text>
+      <text x="194" y="148" dominant-baseline="middle">struct Node *</text>
+      <path class="link" d="M296 148H349" marker-end="url(#arrow-node-next)"/>
     </svg>
     <pre class="sort-code" lang="en"><code>typedef struct Node {
    int data;

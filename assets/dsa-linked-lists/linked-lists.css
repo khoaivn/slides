@@ -77,6 +77,8 @@
     font-weight: 700;
   }
 
+  #graph .pointer-left {text-anchor: start}
+
   #graph .pointer-null {
     fill: #526472;
   }

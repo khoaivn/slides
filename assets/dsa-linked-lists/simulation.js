@@ -191,7 +191,7 @@ function initLinkedListSimulation() {
       const pointers = [
         !alternate && step.head === node.id && {label:'head', color:'head-pointer'},
         step.tmp === node.id && {label:program.pointer ?? 'tmp', color:'scan-pointer'},
-        step.fresh === node.id && {label:'newNode', color:'fresh-pointer'}
+        !alternate && step.fresh === node.id && {label:'newNode', color:'fresh-pointer'}
       ].filter(Boolean);
       const nodeState = step.tmp === node.id ? 'active-node' : step.fresh === node.id ? 'new-node' : '';
       drawNode(x, y, width, nodeState, doubled);
@@ -206,18 +206,26 @@ function initLinkedListSimulation() {
 
     if (alternate) {
       const firstNode = positions.get(0);
-      const originX = firstNode?.x ?? 360;
+      const originX = firstNode ? firstNode.x - firstNode.width / 2 - 18 : 270;
       const originY = 49;
       const target = positions.get(step.head);
-      appendSvg('text', {x:originX, y:40, class:'pointer head-pointer'}, 'head');
+      appendSvg('text', {x:originX, y:40, class:'pointer pointer-left head-pointer'}, 'head');
       if (!target) {
-        drawLink(`M${originX} ${originY} V101`, 'head-pointer');
-        appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
+        drawLink(`M${originX} ${originY} L330 109`, 'head-pointer');
+        appendSvg('text', {x:360, y:114, class:'pointer-null'}, 'NULL');
       } else if (target.y === 250) {
         const left = target.x - target.width / 2;
-        drawLink(`M${originX} ${originY} H${left-18} V${target.y} H${left-2}`, 'head-pointer');
+        drawLink(`M${originX} ${originY} V${target.y} H${left-2}`, 'head-pointer');
       } else {
-        drawLink(`M${originX} ${originY} V${target.y-halfHeight-2}`, 'head-pointer');
+        const left = target.x - target.width / 2;
+        drawLink(`M${originX} ${originY} L${left-2} ${target.y-halfHeight+10}`, 'head-pointer');
+      }
+      const fresh = positions.get(step.fresh);
+      if (fresh) {
+        const left = fresh.x - fresh.width / 2;
+        const bottom = fresh.y + halfHeight;
+        appendSvg('text', {x:left-18, y:bottom+39, class:'pointer pointer-left fresh-pointer'}, 'newNode');
+        drawLink(`M${left-18} ${bottom+28} L${left+12} ${bottom+2}`, 'fresh-pointer');
       }
     }
 

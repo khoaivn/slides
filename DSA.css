@@ -553,9 +553,18 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     height: 220px;
   }
 
-  /* Giảm 50% đệm bên phải trong khung pseudocode. */
-  .layout>aside>.panel{width:100%;padding-right:8px}
-  #code .code-line{padding-right:2px}
+  .layout > aside > .panel {
+    width: 100%;
+    padding-inline: 3px 5px;
+  }
+
+  #code .code-line {padding-inline: 1px}
+  #code .code-number {
+    width: 16px;
+    min-width: 0;
+    margin-right: 0;
+    font-size: 12px;
+  }
 
   /* Giữ đủ 14 dòng Hoare trong cùng khung mô phỏng. */
   .hoare-partition #code .code-line{font-size:16px;line-height:1.35;padding-top:3px;padding-bottom:3px}
@@ -570,8 +579,8 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 
   #code.pushup-code .code-line {
     display:grid;
-    grid-template-columns: 2ch minmax(0,1fr);
-    column-gap:12px;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 0;
     font-size:18px;
     line-height:1.5;
   }
@@ -724,7 +733,17 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     align-self: start;
     grid-column: 2;
     grid-row: 1 / 3;
+    min-width: 0;
+    padding-inline: 3px 5px;
   }
+
+  main > #code .line {
+    padding-inline: 1px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  main > #code .number {width: 16px}
 
   .array-controls {
     grid-column: 1;

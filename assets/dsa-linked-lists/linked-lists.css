@@ -53,8 +53,8 @@
   }
 
   #graph rect {
-    fill: #f1f5f9;
-    stroke: #cbd5e1;
+    fill: #edf1ef;
+    stroke: #147672;
     stroke-width: 2;
   }
 
@@ -91,6 +91,8 @@
   #graph .next {color: #147672}
   #graph .prev {color: #315bb5}
   #graph marker path {fill: currentColor}
+  #graph .node-divider {stroke: #147672; stroke-width: 2}
+  #graph .pointer-dot {fill: currentColor}
   #graph .edge {fill: none; stroke: currentColor; stroke-width: 2}
 
   #vars, #result {
@@ -169,10 +171,6 @@
   stroke-width: 2;
 }
 
-.linked-definition {
-  width: min(880px, 100%);
-}
-
 .linked-diagram .pointer-field {
   fill: #cfe6e3;
 }
@@ -195,4 +193,14 @@
 
 .linked-single text {
   font-size: 31px;
+}
+
+.linked-diagram .link-prev {
+  stroke: #315bb5;
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.linked-single .diagram-null {
+  font-size: 24px;
 }

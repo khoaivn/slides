@@ -176,3 +176,14 @@
 .linked-definition .pointer-field {
   fill: #cfe6e3;
 }
+
+.linked-types {
+  margin: 0;
+  padding-inline-start: 32px;
+  font-size: 27px;
+  line-height: 2;
+}
+
+.linked-types li::marker {
+  color: var(--teal);
+}

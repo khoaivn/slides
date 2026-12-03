@@ -90,7 +90,8 @@
   }
 
   #graph .pointer-field {fill: #e3f1ef}
-  #graph :is(.next, .head-pointer) {color: #147672}
+  #graph .next {color: #147672}
+  #graph .head-pointer {color: #9a4b13}
   #graph .scan-pointer {color: #315bb5}
   #graph .fresh-pointer {color: #91498d}
   #graph .prev {color: #315bb5}

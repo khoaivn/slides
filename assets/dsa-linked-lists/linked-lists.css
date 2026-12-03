@@ -217,3 +217,23 @@
 .linked-node-definition .linked-diagram text {
   font-size: 32px;
 }
+
+.linked-flow {
+  width: min(960px, 100%);
+  margin-top: 12px;
+}
+
+.linked-flow text {
+  font-size: 20px;
+  dominant-baseline: middle;
+}
+
+.linked-flow polygon {
+  fill: #f4faf8;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.linked-flow .flow-terminal {
+  fill: #cfe6e3;
+}

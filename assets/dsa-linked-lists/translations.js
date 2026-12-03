@@ -1,6 +1,15 @@
 'use strict';
 
 Object.assign(presentationTranslations.en, {
+  "Lưu đồ thêm một phần tử vào giữa danh sách": "Flowchart for inserting into a linked list",
+  "Bắt đầu": "Start",
+  "Tạo nút mới": "Create a new node",
+  "Tìm nút có giá trị flag": "Find node with value flag",
+  "Flag có ở cuối?": "Flag at the tail?",
+  "Flag có ở đầu, giữa?": "Flag at head or inside?",
+  "Thêm nút vào cuối": "Append the new node",
+  "Thêm nút vào sau flag": "Insert after flag",
+  "Kết thúc": "End",
   "Nút có hai phần data và next": "Node with data and next fields",
   "Danh sách liên kết": "Linked Lists",
   "Nguồn: 2. slide Linked lists.pptx, trang 1.": "Source: 2. slide Linked lists.pptx, slide 1.",

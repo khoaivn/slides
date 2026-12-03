@@ -55,7 +55,8 @@
 
   function updateFullscreenLabel() {
     const button = document.getElementById('fullBtn');
-    const english = document.fullscreenElement ? 'Exit fullscreen (F)' : 'Fullscreen (F)';
+    const active = document.fullscreenElement || document.documentElement.classList.contains('presentation-immersive');
+    const english = active ? 'Exit fullscreen (F)' : 'Fullscreen (F)';
     button.title = document.documentElement.lang === 'vi' ? dictionaries.vi[english] : english;
     button.setAttribute('aria-label', button.title);
   }
@@ -103,6 +104,7 @@
 
   document.addEventListener('slidechange', syncSlideLabels);
   document.addEventListener('fullscreenchange', updateFullscreenLabel);
+  document.addEventListener('presentationfullscreenchange', updateFullscreenLabel);
   toggle.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

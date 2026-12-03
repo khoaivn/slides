@@ -46,7 +46,29 @@ function go(index,updateHash=true){
 function fromHash(){const number=Number(location.hash.slice(1));go(Number.isInteger(number)&&number>=1&&number<=slides.length?number-1:0,false);}
 function notes(show=$('notesPanel').hidden){$('notesPanel').hidden=!show;$('notesBtn').setAttribute('aria-pressed',String(show));}
 function overview(show=$('overview').hidden){if(show){lastFocus=document.activeElement;$('overview').hidden=false;document.querySelectorAll('#overviewGrid button')[current].focus();}else{$('overview').hidden=true;lastFocus?.focus();}}
-async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{ $('fullBtn').title='Use browser fullscreen (F)';}}
+function setImmersiveView(active){
+ document.documentElement.classList.toggle('presentation-immersive',active);
+ document.dispatchEvent(new Event('presentationfullscreenchange'));
+}
+async function fullscreen(){
+ if(document.fullscreenElement){
+  await document.exitFullscreen();
+  return;
+ }
+ if(document.documentElement.classList.contains('presentation-immersive')){
+  setImmersiveView(false);
+  return;
+ }
+ try{
+  if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){
+   await document.documentElement.requestFullscreen();
+   if(document.fullscreenElement)return;
+  }
+ }catch{
+  // A rejected native request can still use the presentation viewport.
+ }
+ setImmersiveView(true);
+}
 $('prevBtn').onclick=()=>go(current-1);$('nextBtn').onclick=()=>go(current+1);$('notesBtn').onclick=()=>notes();$('closeNotes').onclick=()=>notes(false);$('overviewBtn').onclick=()=>overview();$('closeOverview').onclick=()=>overview(false);$('fullBtn').onclick=fullscreen;
 slides.forEach((s,i)=>{const b=document.createElement('button');const n=document.createElement('span');n.textContent=`${String(i+1).padStart(2,'0')} · ${s.dataset.time}`;b.append(n,document.createTextNode(s.dataset.title));b.onclick=()=>{go(i);overview(false);};$('overviewGrid').append(b);});
 // One shortcut handler for every deck and its embedded simulations.
@@ -99,7 +121,9 @@ window.handlePresentationKey = function(e) {
   case 'l':setAnnotationMode('laser');break;
   case 'p':setAnnotationMode('pen');break;
   case 'c':$('clearInkBtn').click();break;
-  case 'escape':notes(false);setAnnotationMode(null);break;
+  case 'escape':
+   if(document.documentElement.classList.contains('presentation-immersive'))setImmersiveView(false);
+   notes(false);setAnnotationMode(null);break;
  }
  return true;
 };
@@ -135,7 +159,11 @@ if($('quotaToggle')){
 const results={email:[533.860,532.127,478.412,534.246],grqc:[585.273,585.984,531.081,578.531]};
 const names=['Fair-Greedy','Fair-Threshold','OPFSA','MPFSA'];
 function chart(dataset){const values=results[dataset];$('resultsChart').replaceChildren(...values.map((value,i)=>{const row=document.createElement('div');row.className='bar-row';const name=document.createElement('span');name.textContent=names[i];const track=document.createElement('div');track.className='bar-track';const bar=document.createElement('div');bar.className='bar';bar.style.width=`${value/650*100}%`;track.append(bar);const number=document.createElement('span');number.className='bar-value';number.textContent=value.toFixed(3);row.append(name,track,number);return row;}));$('resultsChart').setAttribute('aria-label',`Objective values at B = 30 on ${dataset==='email'?'Email-Eu-core':'ca-GrQc'}. Bars use a common zero baseline and a 650-unit scale.`);document.querySelectorAll('[data-dataset]').forEach(b=>{b.classList.toggle('selected',b.dataset.dataset===dataset);b.setAttribute('aria-pressed',String(b.dataset.dataset===dataset));});}
-document.querySelectorAll('[data-dataset]').forEach(b=>b.onclick=()=>chart(b.dataset.dataset));window.addEventListener('resize',fit);window.addEventListener('hashchange',fromHash);document.addEventListener('fullscreenchange',()=>{$('fullBtn').title=document.fullscreenElement?'Exit fullscreen (F)':'Fullscreen (F)';$('fullBtn').setAttribute('aria-label',$('fullBtn').title);fit();});if($('quotaToggle'))quota();if($('resultsChart'))chart('email');fromHash();
+document.querySelectorAll('[data-dataset]').forEach(b=>b.onclick=()=>chart(b.dataset.dataset));window.addEventListener('resize',fit);window.addEventListener('hashchange',fromHash);for(const event of ['fullscreenchange','presentationfullscreenchange'])document.addEventListener(event,()=>{
+ const active=!!document.fullscreenElement||document.documentElement.classList.contains('presentation-immersive');
+ $('fullBtn').setAttribute('aria-pressed',String(active));
+ fit();
+});if($('quotaToggle'))quota();if($('resultsChart'))chart('email');fromHash();
 
 // Presentation annotation tools. Coordinates are stored relative to each slide.
 const inkCanvas=$('annotationCanvas'),inkContext=inkCanvas.getContext('2d');
@@ -223,7 +251,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearLocalL
 document.addEventListener('slidechange',()=>{
  activeStroke=null;localLaser=null;hideLaser();renderInk();annotationChanged();
 });
-window.addEventListener('resize',renderInk);document.addEventListener('fullscreenchange',renderInk);
+window.addEventListener('resize',renderInk);document.addEventListener('fullscreenchange',renderInk);document.addEventListener('presentationfullscreenchange',renderInk);
 renderInk();
 
 function resetAnnotations(){

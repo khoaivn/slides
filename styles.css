@@ -88,3 +88,18 @@ body.preview #deck{height:100dvh}
     max-height: 65dvw;
   }
 }
+
+@media screen {
+  html.presentation-immersive body[data-presentation] #deck {
+    height: var(--presentation-viewport-height, 100dvh);
+  }
+
+  html.presentation-immersive body[data-presentation] .toolbar {
+    bottom: 12px;
+    opacity: 1;
+  }
+
+  html.presentation-immersive :is(.progress, .soict-sections, .toolbar .tools > :not(#fullBtn)) {
+    display: none;
+  }
+}

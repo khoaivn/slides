@@ -340,7 +340,7 @@ function initLinkedListSimulation() {
     seek(0);
   }
 
-  $('vars').hidden = programId === 'single-create';
+  $('vars').hidden = programId === 'single-create' || alternate;
   $('values').hidden = first.standalone;
   $('value').hidden = !first.value;
   $('flag').hidden = !first.flag;

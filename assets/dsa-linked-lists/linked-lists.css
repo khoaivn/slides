@@ -204,3 +204,20 @@
 .linked-single .diagram-null {
   font-size: 24px;
 }
+
+.linked-node-definition {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 540px);
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  margin-top: 64px;
+}
+
+.linked-node-definition .linked-diagram {
+  margin: 0;
+}
+
+.linked-node-definition .linked-diagram text {
+  font-size: 32px;
+}

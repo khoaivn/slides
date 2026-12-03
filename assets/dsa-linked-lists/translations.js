@@ -1,6 +1,7 @@
 'use strict';
 
 Object.assign(presentationTranslations.en, {
+  "Nút có hai phần data và next": "Node with data and next fields",
   "Danh sách liên kết": "Linked Lists",
   "Nguồn: 2. slide Linked lists.pptx, trang 1.": "Source: 2. slide Linked lists.pptx, slide 1.",
   "Minh họa danh sách liên kết từ tài liệu nguồn": "Linked list illustration from the source slides",

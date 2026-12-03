@@ -2,7 +2,14 @@
 (async() => {
  if(new URLSearchParams(location.search).has('preview'))return;
  const $ = id => document.getElementById(id);
- const {slidePoint}=await import('./remote-coordinates.mjs?v=20261028-coordinates8');
+ // Convert a touch through the rotated iframe into the actual slide bounds.
+ function slidePoint(clientX,clientY,frame,rotated,geometry){
+  const u=rotated?(clientY-frame.top)/frame.height:(clientX-frame.left)/frame.width;
+  const v=rotated?(frame.right-clientX)/frame.width:(clientY-frame.top)/frame.height;
+  const x=(u*geometry.viewportWidth-geometry.left)/geometry.width*1280;
+  const y=(v*geometry.viewportHeight-geometry.top)/geometry.height*720;
+  return {x:Math.max(0,Math.min(1280,x)),y:Math.max(0,Math.min(720,y))};
+ }
  const DEFAULT_DATABASE='https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app';
  const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSONET'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
  let loadedPresentation=null,loadedPreviewUrl='';

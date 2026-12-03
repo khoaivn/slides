@@ -4,6 +4,8 @@
 - `NCS-Csonet2026.html`: bài CSONET gốc, 12 trang.
 - `LTC-introduction.html`: bài giới thiệu lập trình C/C++, 26 trang giữ nguyên nội dung PowerPoint, trình bày theo style chung của thư viện.
 - `dsa-sort.html`: bài thuật toán sắp xếp, 42 slide với mô phỏng tương tác.
+- `DSA-linked-lists.html`: bài danh sách liên kết với mô phỏng tương tác.
+- `NCS-Soict2026.html`: bài SOICT về thuật toán FOCUS.
 - `remote.html`: liên kết cố định điều khiển trên iPhone. Tự tải bài đang mở trên máy tính, dùng chung đăng nhập, vuốt, Laser/Pen và ghi chú.
 
 Đẩy tất cả file cập nhật và file mới lên GitHub Pages. **Publish lại firebase.rules.json** để cho phép trường nhận diện bài thuyết trình mới. Xem [REMOTE-SETUP.md](REMOTE-SETUP.md) để cấu hình đăng nhập riêng tư.
@@ -23,7 +25,7 @@ Open `index.html` in your browser. For a local server, run `python3 -m http.serv
 5. Choose your branch (usually `main`) and **/(root)**, then save.
 6. When deployment finishes, open the Pages link GitHub shows. It normally looks like `https://YOUR-USERNAME.github.io/csonet-presentation/`.
 
-The empty `.nojekyll` file bypasses Jekyll processing. All asset paths are relative, so the deck works in a repository subpath.
+Asset paths are relative, so the decks work in a repository subpath.
 
 ## Controls
 
@@ -40,8 +42,8 @@ The empty `.nojekyll` file bypasses Jekyll processing. All asset paths are relat
 
 ## Content editing
 
-- Slide content and English speaker notes: `index.html`
-- Theme, layout and typography: `styles.css`
+- Slide content and speaker notes: the HTML file for each deck
+- Shared layout and typography: `styles.css` and `presentation-typography.css`
 - Navigation, quota example, and chart data: `script.js`
 - Suggested speaking time totals 15 minutes. Adjust this for your assigned slot.
 - The title lists manuscript authors without assuming which author will present. Add a presenter name if desired.
@@ -58,7 +60,7 @@ Source: *Streaming Algorithms for Monotone k-Submodular Maximization under Fairn
 - The comparison uses the common epsilon range stated in the paper. For k = 3 and epsilon = 0.1, the MPFSA guarantee is 0.3.
 - The paper's experiment artifact: https://github.com/tantdhvan/OP-MPFSA
 
-No PDF manuscript or analytics is bundled. A font stylesheet is loaded from a CDN; optional remote control connects to the Firebase database configured by the presenter.
+No PDF manuscript or analytics is bundled. Fonts are served from `assets/fonts/` and `assets/katex/`. Optional remote control connects to the Firebase database configured by the presenter.
 
 ## iPhone remote control
 

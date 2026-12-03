@@ -27,6 +27,14 @@
     border: 0;
   }
 
+  #toggle-code[hidden] + #code {
+    margin-top: 0;
+  }
+
+  .linked-code-panel:has(#toggle-code[hidden] + #code[hidden]) {
+    display: none;
+  }
+
   #code .line {
     font: 16px/1.48 var(--dsa-code-font);
     white-space: pre-wrap;

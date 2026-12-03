@@ -25,17 +25,17 @@
   }
 
   function advance(now) {
-    const bounds = overlay.getBoundingClientRect();
+    const bounds = presentationBounds(overlay);
     const scaleX = bounds.width / overlay.clientWidth;
     const scaleY = bounds.height / overlay.clientHeight;
-    const track = viewport.getBoundingClientRect();
+    const track = presentationBounds(viewport);
     const midpoint = track.left + track.width / 2;
     const pickup = track.left + track.width * (2 / 3);
 
     for (const pick of picks) {
       if (pick.landed) continue;
       if (!pick.flight) {
-        const rect = pick.source.getBoundingClientRect();
+        const rect = presentationBounds(pick.source);
         const center = rect.left + rect.width / 2;
         if (center >= midpoint) pick.source.classList.add(highlighted);
         if (center < pickup) continue;
@@ -53,7 +53,7 @@
       const { token, start, time } = pick.flight;
       const progress = Math.min(1, (now - time) / 650);
       const ease = progress * progress * (3 - 2 * progress);
-      const end = localPoint(pick.target.getBoundingClientRect(), bounds, scaleX, scaleY);
+      const end = localPoint(presentationBounds(pick.target), bounds, scaleX, scaleY);
       place(token, start.x + (end.x - start.x) * ease, start.y + (end.y - start.y) * ease);
       if (progress === 1) {
         token.remove();

@@ -76,6 +76,28 @@
       display: none;
     }
 
+    @media screen and (orientation: portrait) {
+      body[data-presentation="ncs-soict"]:not(.preview) {
+        width: 100dvh;
+        height: 100dvw;
+        transform: translateX(100dvw) rotate(90deg);
+        transform-origin: top left;
+      }
+
+      body[data-presentation="ncs-soict"]:not(.preview) #deck {
+        height: calc(100dvw - var(--section-bar-height));
+      }
+
+      body[data-presentation="ncs-soict"]:not(.preview) .toolbar {
+        max-width: calc(100dvh - 24px);
+      }
+
+      body[data-presentation="ncs-soict"]:not(.preview) #notesPanel {
+        width: min(520px, calc(100dvh - 40px));
+        max-height: 65dvw;
+      }
+    }
+
     @media print {
       body[data-presentation="ncs-soict"]:not(.preview) #deck {
         height: auto;
@@ -1096,8 +1118,8 @@
 
     showChallengeStep(0);
   </script>
-  <script src="script.js?v=language-shortcuts"></script>
-  <script defer src="assets/soict/animations.js?v=combined"></script>
+  <script src="script.js?v=soict-portrait"></script>
+  <script defer src="assets/soict/animations.js?v=soict-portrait"></script>
   <script src="remote.js?v=inline-coordinate-helper"></script>
 <script src="presentation-translations.js"></script>
 <script src="presentation-language.js?v=soict-english-pseudocode"></script>

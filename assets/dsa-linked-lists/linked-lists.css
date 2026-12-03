@@ -223,6 +223,10 @@
   margin-top: 36px;
 }
 
+.linked-node-definition .syntax-keyword {color: #6d28d9}
+.linked-node-definition .syntax-type {color: #047857}
+.linked-node-definition .syntax-variable {color: #1e40af}
+
 .linked-node-definition .linked-diagram {
   width: min(420px, 100%);
   margin: 0;

@@ -25,12 +25,12 @@
   const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement;
-    if (!parent || parent.closest('script, style, code, pre, [data-tex], #languageToggle, #overviewGrid, #sectionLabel, #slideTime, #noteText, #quotaCounts, #quotaStatus, #quotaToggle, #streamDecision')) continue;
+    if (!parent || parent.closest('script, style, code, pre, [translate="no"], [data-tex], #languageToggle, #overviewGrid, #sectionLabel, #slideTime, #noteText, #quotaCounts, #quotaStatus, #quotaToggle, #streamDecision')) continue;
     register(node.data, value => { node.data = value; }, parent.dataset.vi);
   }
   for (const name of ['title', 'aria-label', 'alt', 'data-title', 'placeholder']) {
     for (const node of document.querySelectorAll('[' + name + ']')) {
-      if (node === toggle) continue;
+      if (node === toggle || node.closest('[translate="no"]')) continue;
       const vietnamese = name === 'aria-label' ? node.dataset.viLabel : undefined;
       register(node.getAttribute(name), value => node.setAttribute(name, value), vietnamese);
     }

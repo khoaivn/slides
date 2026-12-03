@@ -860,35 +860,35 @@
     </section>
     <section class="slide" data-title="FOCUS algorithm" data-time="1:30" data-section="key-idea">
       <div class="soict-algorithm-layout">
-        <div class="soict-algorithm-code pseudocode">
-          <div><strong><span data-vi="Thuật toán 1">Algorithm 1</span></strong> FOCUS</div>
-          <div><b><span data-vi="Đầu vào">Input</span></b> <span data-tex="B,\alpha,z_\alpha,\epsilon">B,\alpha,z_\alpha,\epsilon</span>, <span data-vi="hàm truy vấn giá trị chính xác">exact value oracle</span> <span data-tex="f">f</span>, <span data-vi="luồng">stream</span></div>
-          <div><b><span data-vi="Đầu ra">Output</span></b> <span data-tex="S_{\rm alg}\in\mathcal F">S_{\rm alg}\in\mathcal F</span></div>
+        <div class="soict-algorithm-code pseudocode" lang="en" translate="no">
+          <div><strong><span>Algorithm 1</span></strong> FOCUS</div>
+          <div><b><span>Input</span></b> <span data-tex="B,\alpha,z_\alpha,\epsilon">B,\alpha,z_\alpha,\epsilon</span>, <span>exact value oracle</span> <span data-tex="f">f</span>, <span>stream</span></div>
+          <div><b><span>Output</span></b> <span data-tex="S_{\rm alg}\in\mathcal F">S_{\rm alg}\in\mathcal F</span></div>
           <ol class="soict-algorithm-lines">
             <li style="--indent:0"><span data-tex="q\gets3/2,\quad \delta\gets16\epsilon,\quad S_{\mathrm{best}}\gets\varnothing">q\gets3/2,\quad \delta\gets16\epsilon,\quad S_{\mathrm{best}}\gets\varnothing</span></li>
             <li style="--indent:0"><span data-tex="J\gets\varnothing,\quad\mathcal A\gets\varnothing">J\gets\varnothing,\quad\mathcal A\gets\varnothing</span></li>
-            <li style="--indent:0"><b><span data-vi="với mỗi">for</span></b> <span data-tex="(e,\mu_e,\sigma_e^2)\gets\operatorname{next}(\mathrm{stream})">(e,\mu_e,\sigma_e^2)\gets\operatorname{next}(\mathrm{stream})</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:0"><b><span>for</span></b> <span data-tex="(e,\mu_e,\sigma_e^2)\gets\operatorname{next}(\mathrm{stream})">(e,\mu_e,\sigma_e^2)\gets\operatorname{next}(\mathrm{stream})</span> <b><span>do</span></b></li>
             <li style="--indent:1"><span data-tex="f_e\gets f(\{e\}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}\cap\mathcal F} f(S)">f_e\gets f(\{e\}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}\cap\mathcal F} f(S)</span></li>
-            <li style="--indent:1"><b><span data-vi="nếu">if</span></b> <span data-tex="\{e\}\in\mathcal F">\{e\}\in\mathcal F</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:1"><b><span>if</span></b> <span data-tex="\{e\}\in\mathcal F">\{e\}\in\mathcal F</span> <b><span>then</span></b></li>
             <li style="--indent:2"><span data-tex="I_e\gets[t_e^-,t_e^+]\cap(0,B/z_\alpha],\quad J_e\gets\{j\in\mathbb Z_{\ge0}:\theta_j\in I_e\}\setminus J,\quad J\gets J\cup J_e">I_e\gets[t_e^-,t_e^+]\cap(0,B/z_\alpha],\quad J_e\gets\{j\in\mathbb Z_{\ge0}:\theta_j\in I_e\}\setminus J,\quad J\gets J\cup J_e</span></li>
-            <li style="--indent:2"><b><span data-vi="với mỗi">for</span></b> <span data-tex="j\in J_e">j\in J_e</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:2"><b><span>for</span></b> <span data-tex="j\in J_e">j\in J_e</span> <b><span>do</span></b></li>
             <li style="--indent:3"><span data-tex="M_j\gets0,\quad D_j\gets0">M_j\gets0,\quad D_j\gets0</span></li>
-            <li style="--indent:2"><b><span data-vi="với mỗi">for</span></b> <span data-tex="j\in J:\theta_j\in I_e">j\in J:\theta_j\in I_e</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:2"><b><span>for</span></b> <span data-tex="j\in J:\theta_j\in I_e">j\in J:\theta_j\in I_e</span> <b><span>do</span></b></li>
             <li style="--indent:3"><span data-tex="M_j\gets\max\{M_j,f_e\},\quad D_j\gets\max\{D_j,f_e/a_{\theta_j}(e)\}">M_j\gets\max\{M_j,f_e\},\quad D_j\gets\max\{D_j,f_e/a_{\theta_j}(e)\}</span></li>
             <li style="--indent:3"><span data-tex="V_j\gets\{(1+\delta)^k:k\in\mathbb Z,\ M_j/(1+\delta)\le(1+\delta)^k\le4D_j\}">V_j\gets\{(1+\delta)^k:k\in\mathbb Z,\ M_j/(1+\delta)\le(1+\delta)^k\le4D_j\}</span></li>
             <li style="--indent:3"><span data-tex="\mathcal A_{\rm new}\gets\{(j,v):v\in V_j\}\setminus\mathcal A,\quad \mathcal A\gets\mathcal A\cup\mathcal A_{\rm new}">\mathcal A_{\rm new}\gets\{(j,v):v\in V_j\}\setminus\mathcal A,\quad \mathcal A\gets\mathcal A\cup\mathcal A_{\rm new}</span></li>
             <li style="--indent:3"><span data-tex="(S_1^{j,v},S_2^{j,v})\gets(\varnothing,\varnothing)\quad\forall(j,v)\in\mathcal A_{\rm new}">(S_1^{j,v},S_2^{j,v})\gets(\varnothing,\varnothing)\quad\forall(j,v)\in\mathcal A_{\rm new}</span></li>
             <li style="--indent:2"><span data-tex="\mathcal A\gets\{(j,v)\in\mathcal A:v\ge M_j/(1+\delta)\}">\mathcal A\gets\{(j,v)\in\mathcal A:v\ge M_j/(1+\delta)\}</span></li>
-            <li style="--indent:1"><b><span data-vi="với mỗi">for</span></b> <span data-tex="(j,v)\in\mathcal A:\theta_j\in I_e">(j,v)\in\mathcal A:\theta_j\in I_e</span> <b><span data-vi="thực hiện">do</span></b></li>
-            <li style="--indent:2"><b><span data-vi="nếu">if</span></b> <span data-tex="a_{\theta_j}(e)\ge1/2\ \land\ f_e/a_{\theta_j}(e)\ge v/4">a_{\theta_j}(e)\ge1/2\ \land\ f_e/a_{\theta_j}(e)\ge v/4</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:1"><b><span>for</span></b> <span data-tex="(j,v)\in\mathcal A:\theta_j\in I_e">(j,v)\in\mathcal A:\theta_j\in I_e</span> <b><span>do</span></b></li>
+            <li style="--indent:2"><b><span>if</span></b> <span data-tex="a_{\theta_j}(e)\ge1/2\ \land\ f_e/a_{\theta_j}(e)\ge v/4">a_{\theta_j}(e)\ge1/2\ \land\ f_e/a_{\theta_j}(e)\ge v/4</span> <b><span>then</span></b></li>
             <li style="--indent:3"><span data-tex="S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}} f(S),\quad \mathcal A\gets\mathcal A\setminus\{(j,v)\}">S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},\{e\}\}} f(S),\quad \mathcal A\gets\mathcal A\setminus\{(j,v)\}</span></li>
-            <li style="--indent:2"><b><span data-vi="nếu không, nếu">else if</span></b> <span data-tex="f(e\mid S_1^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_1^{j,v})+a_{\theta_j}(e)\le1">f(e\mid S_1^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_1^{j,v})+a_{\theta_j}(e)\le1</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:2"><b><span>else if</span></b> <span data-tex="f(e\mid S_1^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_1^{j,v})+a_{\theta_j}(e)\le1">f(e\mid S_1^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_1^{j,v})+a_{\theta_j}(e)\le1</span> <b><span>then</span></b></li>
             <li style="--indent:3"><span data-tex="S_1^{j,v}\gets S_1^{j,v}\cup\{e\}">S_1^{j,v}\gets S_1^{j,v}\cup\{e\}</span></li>
-            <li style="--indent:2"><b><span data-vi="nếu không, nếu">else if</span></b> <span data-tex="f(e\mid S_2^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_2^{j,v})+a_{\theta_j}(e)\le1">f(e\mid S_2^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_2^{j,v})+a_{\theta_j}(e)\le1</span> <b><span data-vi="thì">then</span></b></li>
+            <li style="--indent:2"><b><span>else if</span></b> <span data-tex="f(e\mid S_2^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_2^{j,v})+a_{\theta_j}(e)\le1">f(e\mid S_2^{j,v})\ge(v/4)a_{\theta_j}(e)\ \land\ a_{\theta_j}(S_2^{j,v})+a_{\theta_j}(e)\le1</span> <b><span>then</span></b></li>
             <li style="--indent:3"><span data-tex="S_2^{j,v}\gets S_2^{j,v}\cup\{e\}">S_2^{j,v}\gets S_2^{j,v}\cup\{e\}</span></li>
-            <li style="--indent:0"><b><span data-vi="với mỗi">for</span></b> <span data-tex="(j,v)\in\mathcal A">(j,v)\in\mathcal A</span> <b><span data-vi="thực hiện">do</span></b></li>
+            <li style="--indent:0"><b><span>for</span></b> <span data-tex="(j,v)\in\mathcal A">(j,v)\in\mathcal A</span> <b><span>do</span></b></li>
             <li style="--indent:1"><span data-tex="S_3^{j,v}\gets\text{BF-USM}_{1/2}(S_1^{j,v}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},S_1^{j,v},S_2^{j,v},S_3^{j,v}\}}f(S)">S_3^{j,v}\gets\text{BF-USM}_{1/2}(S_1^{j,v}),\quad S_{\rm best}\gets\arg\max_{S\in\{S_{\rm best},S_1^{j,v},S_2^{j,v},S_3^{j,v}\}}f(S)</span></li>
-            <li style="--indent:0"><span data-tex="S_{\rm alg}\gets S_{\rm best}">S_{\rm alg}\gets S_{\rm best}</span> · <b><span data-vi="trả về">return</span></b> <span data-tex="S_{\rm alg}">S_{\rm alg}</span></li>
+            <li style="--indent:0"><span data-tex="S_{\rm alg}\gets S_{\rm best}">S_{\rm alg}\gets S_{\rm best}</span> · <b><span>return</span></b> <span data-tex="S_{\rm alg}">S_{\rm alg}</span></li>
           </ol>
         </div>
         <div class="soict-algorithm-explanation">
@@ -1100,7 +1100,7 @@
   <script defer src="soict-normal.js"></script>
   <script src="remote.js?v=preview-session-sync"></script>
 <script src="presentation-translations.js"></script>
-<script src="presentation-language.js?v=language-shortcuts"></script>
+<script src="presentation-language.js?v=soict-english-pseudocode"></script>
 </body>
 
 </html>

@@ -137,6 +137,7 @@ function initLinkedListSimulation() {
 
     const doubled = program.kind === 'double';
     const halfHeight = 44;
+    const widthScale = 2 / 3;
     const divider = (x1, y1, x2, y2) => appendSvg('line', {x1, y1, x2, y2, class:'node-divider'});
     function drawNode(x, y, width, nodeState, splitPointers) {
       const left = x - width / 2;
@@ -155,10 +156,11 @@ function initLinkedListSimulation() {
 
     if (program.definition) {
       if (!step.fields.length) return;
-      drawNode(360, 145, 176, '', doubled);
+      const width = 176 * widthScale;
+      drawNode(360, 145, width, '', doubled);
       appendSvg('text', {x:360, y:123}, 'data');
-      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:316, y:167}, 'prev');
-      if (step.fields.includes('next')) appendSvg('text', {x:doubled ? 404 : 360, y:167}, 'next');
+      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:360-width/4, y:167}, 'prev');
+      if (step.fields.includes('next')) appendSvg('text', {x:doubled ? 360+width/4 : 360, y:167}, 'next');
       return;
     }
 
@@ -170,7 +172,7 @@ function initLinkedListSimulation() {
     const originals = steps[0].nodes;
     const positions = new Map();
     const gap = Math.min(190, 570 / Math.max(originals.length - 1, 1));
-    const width = Math.min(144, gap - 24);
+    const width = Math.min(144, gap - 24) * widthScale;
     originals.forEach((node, i) => positions.set(node.id, {
       x:360 + (i - (originals.length - 1) / 2) * gap, y:117, width
     }));
@@ -179,7 +181,7 @@ function initLinkedListSimulation() {
       const insertionPoint = programId.endsWith('-tail') ? originals.at(-1) :
         program.flag ? originals.find(node => node.data === step.flag) : originals[0];
       const anchor = positions.get(insertionPoint?.id) ?? firstNode;
-      positions.set(step.fresh, anchor ? {...anchor, y:250} : {x:360, y:151, width:144});
+      positions.set(step.fresh, anchor ? {...anchor, y:250} : {x:360, y:151, width});
     }
     const deleting = programId.includes('-delete-');
     const removed = id => deleting && !seen.has(id);
@@ -189,7 +191,13 @@ function initLinkedListSimulation() {
       const nodeState = removed(node.id) ? 'removed-node' :
         step.tmp === node.id ? 'active-node' : step.fresh === node.id ? 'new-node' : '';
       drawNode(x, y, width, nodeState, doubled);
-      appendSvg('text', {x, y:y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`}, node.data ?? '—');
+      const valueLabel = appendSvg('text', {
+        x, y:y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`
+      }, node.data ?? '—');
+      if (valueLabel.getComputedTextLength() > width - 6) {
+        valueLabel.setAttribute('textLength', width - 6);
+        valueLabel.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
       if (step.tmp === node.id) {
         const right = x + width / 2;
         const originY = y - halfHeight - 80;

@@ -74,7 +74,7 @@ function initLinkedListSimulation() {
   const labels = {
     vi: {mode:'Cách gọi hàm', address:'Truyền địa chỉ head', resultHead:'Trả về head',
       array:'Dãy số', value:'Giá trị', flag:'Mốc', speed:'Tốc độ', play:'Chạy mô phỏng',
-      pause:'Tạm dừng mô phỏng', reset:'Về đầu', previous:'Bước trước', next:'Bước tiếp theo',
+      pause:'Tạm dừng mô phỏng', reset:'Về bước đầu', previous:'Bước trước', next:'Bước tiếp theo',
       apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ',
       search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
       delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
@@ -82,7 +82,7 @@ function initLinkedListSimulation() {
       invalidValue:'Giá trị và mốc phải là số nguyên từ −999 đến 999.'},
     en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
       array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
-      pause:'Pause simulation', reset:'Reset', previous:'Previous step', next:'Next step',
+      pause:'Pause simulation', reset:'Back to start', previous:'Previous step', next:'Next step',
       apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers',
       search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
       delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',

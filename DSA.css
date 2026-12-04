@@ -634,7 +634,9 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   #pushup-array b {
-    display:block;
+    display:grid;
+    align-items:center;
+    min-height:32px;
     font-size:24px;
     line-height:1;
     padding:4px;
@@ -654,6 +656,26 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     padding-block:3px;
     font-size:17px;
     line-height:1.35;
+  }
+}
+
+@scope (html[data-dsa-view="selection"], html[data-dsa-view="merge"], html[data-dsa-view="counting"]) {
+  .sort-cell-label {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .heap-chip {
+    display: grid;
+    align-items: center;
+    min-height: calc(1lh + 16px);
+  }
+}
+
+@scope (html[data-dsa-view="merge"], html[data-dsa-view="counting"]) {
+  .cell > .value {
+    display: grid;
+    align-items: center;
+    min-height: calc(1lh + 24px);
   }
 }
 

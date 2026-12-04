@@ -610,6 +610,13 @@ function updateSimulationProgress(timeline, position) {
 }
 
 // Sorting and searching simulation.
+function setSortCellLabel(cell, value) {
+  const label = document.createElement('span');
+  label.className = 'sort-cell-label';
+  label.textContent = value;
+  cell.append(label);
+}
+
 function initSelectionSimulation() {
   const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
   const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
@@ -643,7 +650,7 @@ function initSelectionSimulation() {
       const cell=document.createElement('li');
       const number=document.createElement('b');
       number.className=s.done.includes(index)?'done':s.pivot.includes(index)?'pivot':s.active.includes(index)?'active':'';
-      number.textContent=value;
+      setSortCellLabel(number, value);
       const label=document.createElement('small');
       label.textContent=s.arrayIndices?.end===index?`i = ${index}`:index;
       cell.title=`A[${index}] = ${value}`;
@@ -660,7 +667,7 @@ function initSelectionSimulation() {
     for(let i=1;i<size;i++){const parent=Math.floor((i-1)/2);add('line',{x1:points[parent].x,y1:points[parent].y,x2:points[i].x,y2:points[i].y,class:'heap-edge'+(s.active.includes(i)&&s.active.includes(parent)?' highlighted':'')})}
     points.forEach((point,i)=>{const group=add('g',{class:'heap-node'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?' active':''),'aria-label':`Nút ${i}, giá trị ${s.a[i]}`});add('title',{},`A[${i}] = ${s.a[i]}`,group);add('circle',{cx:point.x,cy:point.y,r:22},undefined,group);add('text',{x:point.x,y:point.y+5,'text-anchor':'middle',class:'heap-value'},s.a[i],group);add('text',{x:point.x,y:point.y+36,'text-anchor':'middle',class:'heap-index'},s.arrayIndices?.i===i?`i = ${i}`:s.arrayIndices?.tmp===i?`tmp = ${i}`:i,group)});
     if(!size)add('text',{x:width/2,y:48,'text-anchor':'middle',class:'heap-empty'},'Heap đã rỗng — mảng đã có thứ tự.');
-    $('heap-sorted').replaceChildren(...s.a.slice(size).map((value,k)=>{const el=document.createElement('span');el.className='heap-chip';el.textContent=value;el.title=`A[${size+k}]`;return el}));
+    $('heap-sorted').replaceChildren(...s.a.slice(size).map((value,k)=>{const el=document.createElement('span');el.className='heap-chip';setSortCellLabel(el,value);el.title=`A[${size+k}]`;return el}));
     if(!s.done.length)$('heap-sorted').textContent='Chưa có phần tử';
   }
   const $=id=>document.getElementById(id);let category='sorting',target=54,lastTypes={sorting:initialAlgorithm,searching:'linear'};let type=initialAlgorithm,input=initialAlgorithm==='pushdown'?[9,67,82,60,54,31,42,23,18,12]:[42,18,67,9,54,31,82,23,60,12],steps=[],position=0,timer=null;
@@ -866,7 +873,7 @@ function initMergeSimulation() {
   const $=id=>document.getElementById(id);let arr=[],mid,steps=[],position=0,timer=null;
   mergeCode.forEach((text,i)=>{const row=document.createElement('div');row.className='line';const n=document.createElement('span');n.className='number';n.textContent=i+1;row.append(n,...highlightPseudocode(text));$('code').append(row);});
   function stop(){clearTimeout(timer);timer=null;updateArrayPlayback($('play'), false);}
-  function cells(target,values,s,source){target.replaceChildren(...values.map((value,k)=>{const el=document.createElement('div');el.className='cell'+(source?(k<=mid?' left':' right'):'');const pointer=source?(k===s.i&&s.i<=mid?'i':'')+(k===s.j&&s.j<arr.length?'j':''):(k===s.v?'v':'');if(pointer)el.classList.add('current');const p=document.createElement('div');p.className='pointer';p.textContent=pointer;const v=document.createElement('div');v.className='value';v.textContent=value??'·';const index=document.createElement('div');index.className='index';index.textContent=k;el.append(p,v,index);return el;}));}
+  function cells(target,values,s,source){target.replaceChildren(...values.map((value,k)=>{const el=document.createElement('div');el.className='cell'+(source?(k<=mid?' left':' right'):'');const pointer=source?(k===s.i&&s.i<=mid?'i':'')+(k===s.j&&s.j<arr.length?'j':''):(k===s.v?'v':'');if(pointer)el.classList.add('current');const p=document.createElement('div');p.className='pointer';p.textContent=pointer;const v=document.createElement('div');v.className='value';setSortCellLabel(v,value??'·');const index=document.createElement('div');index.className='index';index.textContent=k;el.append(p,v,index);return el;}));}
   function render(){const s=steps[position];cells($('arr'),arr,s,true);cells($('out'),s.c,s,false);$('vars').textContent=`l=0  mid=${mid}  r=${arr.length-1}  i=${s.i??'—'}  j=${s.j??'—'}  v=${s.v??'—'}`;showMessage();$('count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress($('timeline'), position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.line').forEach((el,i)=>el.classList.toggle('active',i===s.line));}
   function showMessage(){
    const step=steps[position];
@@ -997,7 +1004,7 @@ function initCountingSimulation() {
       cell.classList.toggle('filled', isOutput && value !== null);
       const contents = document.createElement('div');
       contents.className = 'value';
-      contents.textContent = value ?? '·';
+      setSortCellLabel(contents, value ?? '·');
       const label = document.createElement('div');
       label.className = 'index';
       label.textContent = cellIndex;

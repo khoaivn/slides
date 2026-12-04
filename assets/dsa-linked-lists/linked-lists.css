@@ -96,7 +96,10 @@
     dominant-baseline: middle;
   }
 
-  #graph .node-value {dominant-baseline: central}
+  #graph .node-value {
+    font-size: 36px;
+    dominant-baseline: central;
+  }
 
   #graph rect.removed-node,
   #graph rect.removed-node + .pointer-field,

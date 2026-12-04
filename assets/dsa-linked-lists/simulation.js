@@ -321,13 +321,15 @@ function initLinkedListSimulation() {
   function renderCode() {
     code.classList.toggle('long-program', sourceCode.lines.length > 14);
     code.classList.toggle('pseudocode', sourceCode.language === 'pseudocode');
-    code.replaceChildren(...sourceCode.lines.map((source, line) => {
+    code.replaceChildren(...sourceCode.lines.map((sourceLine, line) => {
+      const source = sourceLine.trimStart();
       const row = document.createElement('div');
       row.className = 'line';
       const number = document.createElement('span');
       number.className = 'number';
       number.textContent = line + 1;
       const codeText = document.createElement('span');
+      codeText.style.paddingInlineStart = `${sourceLine.length - source.length}ch`;
       row.append(number, codeText);
       for (const segment of source.matchAll(/"[^"]*"|\b\w+\b|->|!=|==|\+\+|=|[^]/g)) {
         const token = segment[0];

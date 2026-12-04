@@ -46,7 +46,12 @@
     font-weight: 700;
   }
 
+  #code .line.active {
+    box-shadow: none;
+  }
+
   #code .line.active .number {
+    margin-block: -2px;
     color: #fff;
     background: #08706b;
     border-radius: 3px;

@@ -262,6 +262,10 @@
   }
 }
 
+body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
+  margin-inline-start: 8px;
+}
+
 .linked-diagram {
   display: block;
   width: min(900px, 100%);

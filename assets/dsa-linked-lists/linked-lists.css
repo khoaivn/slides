@@ -131,8 +131,19 @@
     white-space: pre-wrap;
   }
 
+  .array-simulation:has(> .standalone-output) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 4px;
+  }
+
+  .array-simulation:has(> .standalone-output) > * {
+    flex-shrink: 0;
+  }
+
   #result.standalone-output {
     min-height: 52px;
+    margin-top: auto;
     padding: 6px 12px;
     border: 1px solid #d9dfdf;
     border-radius: 4px;

@@ -5,7 +5,7 @@
   <title>Linked Lists</title>
   <link rel="stylesheet" href="../../presentation-typography.css?v=20261125">
   <link rel="stylesheet" href="../../DSA.css?v=linked-lists">
-  <link rel="stylesheet" href="linked-lists.css?v=center-cell-content">
+  <link rel="stylesheet" href="linked-lists.css?v=center-control-icons">
 </head>
 <body data-presentation="linked-lists-simulation" data-math-output="mathml">
 <main id="deck">
@@ -21,10 +21,10 @@
   </aside>
   <div class="array-controls">
     <header>
-      <button id="reset" type="button" data-accessible="reset">↺</button>
-      <button id="previous" type="button" data-accessible="previous">←</button>
-      <button id="play" type="button">▶</button>
-      <button id="next" type="button" data-accessible="next">→</button>
+      <button id="reset" type="button" data-accessible="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10V5H12a7 7 0 1 0 7 7"/></svg></button>
+      <button id="previous" type="button" data-accessible="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg></button>
+      <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l14-8z"/></svg></button>
+      <button id="next" type="button" data-accessible="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button>
       <label><span data-label="speed"></span> <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
     </header>
     <form id="inputs">
@@ -35,13 +35,13 @@
       <input id="values" type="text" value="4, 3, 8" data-accessible="array">
       <input id="value" type="text" value="6" inputmode="numeric" data-accessible="value">
       <input id="flag" type="text" value="3" inputmode="numeric" data-accessible="flag">
-      <button type="submit" data-accessible="apply">↗</button>
+      <button type="submit" data-accessible="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></button>
     </form>
   </div>
   <p id="error" role="alert"></p>
 </main>
 <script src="programs.js?v=combined-source"></script>
 <script src="node-values.js?v=center-node-values"></script>
-<script src="simulation.js?v=center-cell-content"></script>
+<script src="simulation.js?v=center-control-icons"></script>
 </body>
 </html>

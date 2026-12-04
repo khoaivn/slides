@@ -59,6 +59,7 @@ function initLinkedListSimulation() {
   const standaloneOutput = programId === 'single-print';
   const timeline = $('timeline');
   const play = $('play');
+  const playIcon = play.querySelector('path');
   const speed = $('speed');
   const code = $('code');
   const svg = $('graph');
@@ -108,7 +109,7 @@ function initLinkedListSimulation() {
 
   function updatePlay() {
     const label = translation(timer === null ? 'play' : 'pause');
-    play.textContent = timer === null ? '▶' : 'Ⅱ';
+    playIcon.setAttribute('d', timer === null ? 'M5 4v16l14-8z' : 'M6 5h4v14H6z M14 5h4v14h-4z');
     play.setAttribute('aria-label', label);
     play.title = label;
   }

@@ -138,7 +138,7 @@ function initLinkedListSimulation() {
     const doubled = program.kind === 'double';
     const halfHeight = doubled ? 72.6 : 48.4;
     const widthScale = doubled ? 5 / 12 : 5 / 9;
-    const insertionY = doubled ? 270 : 250;
+    const insertionY = doubled ? 310 : 250;
     const fieldBoundary = halfHeight / 3;
     const pointerOffset = 2 * fieldBoundary;
     const divider = (x1, y1, x2, y2) => appendSvg('line', {x1, y1, x2, y2, class:'node-divider'});
@@ -242,9 +242,11 @@ function initLinkedListSimulation() {
       const fresh = positions.get(step.fresh);
       const left = fresh.x - fresh.width / 2;
       const bottom = fresh.y + halfHeight;
-      const pointerY = bottom + (doubled ? 20 : 60);
+      const pointerY = doubled ? fresh.y + 24 : bottom + 60;
+      const targetX = doubled ? left - 2 : left + 12;
+      const targetY = doubled ? fresh.y : bottom + 2;
       appendSvg('text', {x:left-72, y:pointerY+12, class:'pointer fresh-pointer'}, 'newNode');
-      drawLink(`M${left-72} ${pointerY} L${left+12} ${bottom+2}`, 'fresh-pointer');
+      drawLink(`M${left-72} ${pointerY} L${targetX} ${targetY}`, 'fresh-pointer');
     }
 
     for (const node of step.nodes) {

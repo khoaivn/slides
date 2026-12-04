@@ -238,6 +238,11 @@
   fill: #cfe6e3;
 }
 
+#graph .pointer-field.prev-field,
+.linked-diagram .pointer-field.prev-field {
+  fill: #dce7fa;
+}
+
 .linked-list-bullets {
   margin: 0;
   padding-inline-start: 32px;

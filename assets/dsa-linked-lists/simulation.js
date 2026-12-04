@@ -153,7 +153,7 @@ function initLinkedListSimulation() {
         const prevBoundary = y - fieldBoundary;
         appendSvg('path', {
           d:`M${left+1} ${prevBoundary} V${top+5} Q${left+1} ${top+1} ${left+5} ${top+1} H${right-5} Q${right-1} ${top+1} ${right-1} ${top+5} V${prevBoundary} Z`,
-          class:'pointer-field'
+          class:'pointer-field prev-field'
         });
         divider(left, prevBoundary, right, prevBoundary);
       }

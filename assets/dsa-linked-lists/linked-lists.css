@@ -167,6 +167,17 @@
 
   #play {min-width: 68px}
 
+  .array-controls {
+    flex-wrap: wrap;
+  }
+
+  .array-controls > header {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    padding: 0;
+    border: 0;
+  }
+
   .array-controls button {
     display: grid;
     place-items: center;
@@ -203,7 +214,7 @@
   #inputs:not([hidden]) {
     display: flex;
     align-items: center;
-    flex: 1;
+    flex: 1 1 min-content;
     gap: 6px;
     min-width: 0;
   }
@@ -215,6 +226,7 @@
 
   #inputs #values {
     flex: 1;
+    width: 0;
     min-width: 45px;
   }
 
@@ -241,6 +253,12 @@
   @media (max-width: 720px) {
     main {grid-template-columns: minmax(0, 1fr)}
     .linked-code-panel {grid-column: 1; grid-row: 3}
+  }
+
+  @media (max-width: 360px) {
+    .array-controls > header {gap: 4px}
+    .array-controls > header > button {padding-inline: 5px}
+    #play {min-width: 44px}
   }
 }
 

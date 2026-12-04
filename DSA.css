@@ -611,8 +611,8 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   .indexed-heap-simulation #heap-tree .heap-value {
-    font-size: 20px;
-    transform: translateY(2px);
+    font-size: 26px;
+    transform: translateY(4px);
   }
 
   .indexed-heap-simulation #pushup-array {
@@ -635,6 +635,8 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 
   #pushup-array b {
     display:block;
+    font-size:24px;
+    line-height:1;
     padding:4px;
     background:var(--status-neutral);
     color:white;

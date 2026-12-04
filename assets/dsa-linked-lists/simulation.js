@@ -136,8 +136,8 @@ function initLinkedListSimulation() {
     }
 
     const doubled = program.kind === 'double';
-    const halfHeight = 44;
-    const widthScale = 2 / 3;
+    const halfHeight = 48.4;
+    const widthScale = 5 / 9;
     const divider = (x1, y1, x2, y2) => appendSvg('line', {x1, y1, x2, y2, class:'node-divider'});
     function drawNode(x, y, width, nodeState, splitPointers) {
       const left = x - width / 2;
@@ -156,11 +156,13 @@ function initLinkedListSimulation() {
 
     if (program.definition) {
       if (!step.fields.length) return;
+      const y = 145;
       const width = 176 * widthScale;
-      drawNode(360, 145, width, '', doubled);
-      appendSvg('text', {x:360, y:123}, 'data');
-      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:360-width/4, y:167}, 'prev');
-      if (step.fields.includes('next')) appendSvg('text', {x:doubled ? 360+width/4 : 360, y:167}, 'next');
+      const pointerY = y + halfHeight / 2;
+      drawNode(360, y, width, '', doubled);
+      appendSvg('text', {x:360, y:y-halfHeight/2}, 'data');
+      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:360-width/4, y:pointerY}, 'prev');
+      if (step.fields.includes('next')) appendSvg('text', {x:doubled ? 360+width/4 : 360, y:pointerY}, 'next');
       return;
     }
 

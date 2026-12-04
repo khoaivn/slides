@@ -259,7 +259,8 @@ function initLinkedListSimulation() {
         if (node[edge] === null) {
           if (doubled) {
             const direction = next ? 1 : -1;
-            const endX = from.x + direction * (from.width / 2 + 14);
+            const side = from.x + direction * from.width / 2;
+            const endX = startX + 3 * (side + direction * 14 - startX);
             drawLink(`M${startX} ${startY} H${endX}`, edge);
             appendSvg('text', {x:endX+direction*21, y:startY, class:'pointer-null'}, 'NULL');
             continue;

@@ -103,6 +103,7 @@
 
   #graph rect.removed-node,
   #graph rect.removed-node + .pointer-field,
+  #graph rect.removed-node + .pointer-field + .node-divider + .pointer-field,
   #graph .removed-value {
     opacity: .35;
   }

@@ -137,18 +137,30 @@ function initLinkedListSimulation() {
 
     const doubled = program.kind === 'double';
     const halfHeight = 48.4;
-    const widthScale = 5 / 9;
+    const widthScale = doubled ? 5 / 18 : 5 / 9;
+    const fieldBoundary = halfHeight / 3;
+    const pointerOffset = 2 * fieldBoundary;
     const divider = (x1, y1, x2, y2) => appendSvg('line', {x1, y1, x2, y2, class:'node-divider'});
-    function drawNode(x, y, width, nodeState, splitPointers) {
+    function drawNode(x, y, width, nodeState) {
       const left = x - width / 2;
       const right = x + width / 2;
-      appendSvg('rect', {x:left, y:y-halfHeight, width, height:2*halfHeight, rx:5, class:nodeState});
+      const top = y - halfHeight;
+      const bottom = y + halfHeight;
+      const nextBoundary = doubled ? y + fieldBoundary : y;
+      appendSvg('rect', {x:left, y:top, width, height:2*halfHeight, rx:5, class:nodeState});
+      if (doubled) {
+        const prevBoundary = y - fieldBoundary;
+        appendSvg('path', {
+          d:`M${left+1} ${prevBoundary} V${top+5} Q${left+1} ${top+1} ${left+5} ${top+1} H${right-5} Q${right-1} ${top+1} ${right-1} ${top+5} V${prevBoundary} Z`,
+          class:'pointer-field'
+        });
+        divider(left, prevBoundary, right, prevBoundary);
+      }
       appendSvg('path', {
-        d:`M${left+1} ${y} H${right-1} V${y+halfHeight-5} Q${right-1} ${y+halfHeight-1} ${right-5} ${y+halfHeight-1} H${left+5} Q${left+1} ${y+halfHeight-1} ${left+1} ${y+halfHeight-5} Z`,
+        d:`M${left+1} ${nextBoundary} H${right-1} V${bottom-5} Q${right-1} ${bottom-1} ${right-5} ${bottom-1} H${left+5} Q${left+1} ${bottom-1} ${left+1} ${bottom-5} Z`,
         class:'pointer-field'
       });
-      divider(left, y, right, y);
-      if (splitPointers) divider(x, y, x, y+halfHeight);
+      divider(left, nextBoundary, right, nextBoundary);
     }
     const drawLink = (d, edge) => appendSvg('path', {
       d, class:`edge ${edge}`, 'marker-end':`url(#linked-arrow-${edge})`
@@ -158,11 +170,10 @@ function initLinkedListSimulation() {
       if (!step.fields.length) return;
       const y = 145;
       const width = 176 * widthScale;
-      const pointerY = y + halfHeight / 2;
-      drawNode(360, y, width, '', doubled);
-      appendSvg('text', {x:360, y:y-halfHeight/2}, 'data');
-      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:360-width/4, y:pointerY}, 'prev');
-      if (step.fields.includes('next')) appendSvg('text', {x:doubled ? 360+width/4 : 360, y:pointerY}, 'next');
+      drawNode(360, y, width, '');
+      appendSvg('text', {x:360, y:doubled ? y : y-halfHeight/2}, 'data');
+      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:360, y:y-pointerOffset}, 'prev');
+      if (step.fields.includes('next')) appendSvg('text', {x:360, y:y+(doubled ? pointerOffset : halfHeight/2)}, 'next');
       return;
     }
 
@@ -192,9 +203,9 @@ function initLinkedListSimulation() {
       const {x, y, width} = positions.get(node.id);
       const nodeState = removed(node.id) ? 'removed-node' :
         step.tmp === node.id ? 'active-node' : step.fresh === node.id ? 'new-node' : '';
-      drawNode(x, y, width, nodeState, doubled);
+      drawNode(x, y, width, nodeState);
       const valueLabel = appendSvg('text', {
-        x, y:y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`
+        x, y:doubled ? y : y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`
       }, node.data ?? '—');
       if (valueLabel.getComputedTextLength() > width - 6) {
         valueLabel.setAttribute('textLength', width - 6);
@@ -240,10 +251,17 @@ function initLinkedListSimulation() {
       for (const edge of doubled ? ['next','prev'] : ['next']) {
         const next = edge === 'next';
         const startX = from.x + from.width * (next ? .26 : -.26);
-        const startY = from.y + halfHeight/2;
+        const startY = from.y + (doubled ? (next ? pointerOffset : -pointerOffset) : halfHeight/2);
         if (node[edge] === undefined) continue;
         appendSvg('circle', {cx:startX, cy:startY, r:3.5, class:`pointer-dot ${edge}`});
         if (node[edge] === null) {
+          if (doubled) {
+            const direction = next ? 1 : -1;
+            const endX = from.x + direction * (from.width / 2 + 14);
+            drawLink(`M${startX} ${startY} H${endX}`, edge);
+            appendSvg('text', {x:endX+direction*21, y:startY, class:'pointer-null'}, 'NULL');
+            continue;
+          }
           const endY = startY + 2 * (halfHeight / 2 + 20);
           const lower = positions.get(step.fresh);
           const blocked = lower && lower.x === from.x && lower.y > from.y;
@@ -262,13 +280,20 @@ function initLinkedListSimulation() {
           drawLink(`M${startX} ${startY} C${from.x+from.width*.7} ${from.y+61} ${from.x-from.width*.7} ${from.y+61} ${from.x-from.width/2} ${from.y+halfHeight+1}`, edge);
         } else if (program.kind === 'circular' && next && from.y === target.y && target.x < from.x) {
           drawLink(`M${startX} ${startY} V${from.y+halfHeight+29} H${target.x} V${target.y+halfHeight+2}`, edge);
+        } else if (doubled && from.y === target.y && Math.abs(from.x-target.x) > gap+1) {
+          const direction = Math.sign(target.x - from.x);
+          const exit = from.x + direction * (from.width / 2 + 12);
+          const approach = target.x - direction * (target.width / 2 + 12);
+          const lane = from.y + (next ? 1 : -1) * (halfHeight + 16);
+          const side = target.x - direction * (target.width / 2 + 2);
+          drawLink(`M${startX} ${startY} H${exit} V${lane} H${approach} V${target.y} H${side}`, edge);
         } else if (from.y === target.y && Math.abs(from.x-target.x) > gap+1) {
           const lane = from.y + halfHeight + (next ? 23 : 38);
           const landing = target.x + (next ? 12 : -12);
           drawLink(`M${startX} ${startY} V${lane} H${landing} V${target.y+halfHeight+2}`, edge);
         } else {
           const targetX = target.x + (target.x > from.x ? -target.width / 2 : target.width / 2);
-          const targetY = target.y + (next ? 0 : 33);
+          const targetY = target.y + (doubled || next ? 0 : 33);
           drawLink(`M${startX} ${startY} L${targetX} ${targetY}`, edge);
         }
       }

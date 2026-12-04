@@ -327,7 +327,8 @@ function initLinkedListSimulation() {
       const number = document.createElement('span');
       number.className = 'number';
       number.textContent = line + 1;
-      row.append(number);
+      const codeText = document.createElement('span');
+      row.append(number, codeText);
       for (const segment of source.matchAll(/"[^"]*"|\b\w+\b|->|!=|==|\+\+|=|[^]/g)) {
         const token = segment[0];
         const span = document.createElement('span');
@@ -337,7 +338,7 @@ function initLinkedListSimulation() {
         else if (/^\w/.test(token)) span.className = source.slice(segment.index + token.length).startsWith('(') ?
           'syntax-function' : 'syntax-variable';
         span.textContent = token;
-        row.append(span);
+        codeText.append(span);
       }
       return row;
     }));

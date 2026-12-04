@@ -27,21 +27,21 @@
   }
 
   #code .line {
-    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 3px;
     font: 16px/1.48 var(--dsa-code-font);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    padding: 2px 1px 2px 29px;
+    padding: 2px 1px 2px 4px;
   }
 
   #code .number {
-    position: absolute;
-    inset: 0 auto 0 4px;
     display: grid;
     place-items: center;
-    width: 22px;
     color: #086460;
-    font: 700 13px/1 var(--dsa-text-font);
+    font: inherit;
+    font-weight: 700;
   }
 
   #code .line.active .number {

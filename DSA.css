@@ -610,6 +610,11 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     max-height: none;
   }
 
+  .indexed-heap-simulation #heap-tree .heap-value {
+    font-size: 20px;
+    transform: translateY(2px);
+  }
+
   .indexed-heap-simulation #pushup-array {
     flex-shrink: 0;
   }

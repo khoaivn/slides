@@ -11,7 +11,7 @@
   return {x:Math.max(0,Math.min(1280,x)),y:Math.max(0,Math.min(720,y))};
  }
  const DEFAULT_DATABASE='https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app';
- const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSONET'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
+ const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSoNet 2026'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
  let loadedPresentation=null,loadedPreviewUrl='';
  const FIXED_ROOM='464f25357d6c0340eca766a44c6824ce';
  const controller = document.body.dataset.remote === 'controller';
@@ -36,11 +36,12 @@
  const phoneAnnotations=new Map();
  function loadPresentation(id,sessionId){
   if(!PRESENTATIONS[id])throw Error('Bài thuyết trình chưa được hỗ trợ. Tải lại website để cập nhật.');
-  const url=new URL(PRESENTATIONS[id].path,location.href);
+  const presentation=PRESENTATIONS[id];
+  const url=new URL(presentation.path,location.href);
   url.searchParams.set('preview','1');
   url.searchParams.set('v',sessionId);
+  showPresentationName(presentation.title);
   if(loadedPreviewUrl===url.href)return;
-  showSlideName('');
   loadedPresentation=id;loadedPreviewUrl=url.href;previewSlide=-1;previewReady=false;previewLanguage='';
   $('remotePreview').src=loadedPreviewUrl;
  }
@@ -166,11 +167,10 @@
   try{const value=JSON.parse(ack);if(Array.isArray(value)&&typeof value[0]==='string'&&Number.isInteger(value[1])&&value[1]>=0&&value[1]<=1000)return {id:value[0],step:value[1],language:value[2]};}catch{}
   return {id:ack,step:0,language:undefined};
  }
- function showSlideName(title,language='vi'){
+ function showPresentationName(title){
   const heading=$('remoteSlideName');
   heading.textContent=title||'Slide';
   heading.title=title;
-  heading.lang=language;
  }
  function showState(state) {
   if(!state || !Number.isInteger(state.slide))return;
@@ -211,7 +211,6 @@
    $('remoteSlidePicker').textContent=($('remoteSlide').selectedOptions[0]?.textContent||'Chọn slide')+' ▾';
    $('remoteSlideOptions').querySelectorAll('[data-slide]').forEach(item=>item.setAttribute('aria-selected',String(Number(item.dataset.slide)===state.slide)));
    const title=deck.labels()[deck.current()]||'';
-   showSlideName(title,frameLanguage);
    $('remoteTitle').textContent=title;
    const notes=deck.notes();
    if($('remoteNotes').textContent!==notes)$('remoteNotes').textContent=notes;
@@ -234,7 +233,7 @@
   try {
    const value=await request();
    if(!value || value.expiresAt<=Date.now()){
-    if(controller&&fixedController){connected=false;session=null;busy=false;stopAnnotationStream();phoneSessionId='';preview()?.resetAnnotations();showSlideName('');buttons(true);status('Đang chờ máy tính mở trang slide…');timer=setTimeout(poll,1500);return;}
+    if(controller&&fixedController){connected=false;session=null;busy=false;stopAnnotationStream();phoneSessionId='';preview()?.resetAnnotations();showPresentationName('');buttons(true);status('Đang chờ máy tính mở trang slide…');timer=setTimeout(poll,1500);return;}
     throw Error('Phòng đã đóng hoặc hết hạn. Tạo phòng mới trên máy tính.');
    }
    if(!controller&&value.sessionId!==hostSessionId){disposed=true;stopAnnotationStream();session=null;$('remoteSetup').hidden=false;$('remoteConnection').hidden=true;status('Đã chuyển quyền điều khiển sang phiên máy tính mới.');return;}

@@ -191,29 +191,16 @@
   const bar = document.querySelector('.presentation-sections');
   const sortSlides = [...document.querySelectorAll('#deck > .slide')];
   const sections = sortSlides.flatMap((slide, index) => index === 0 || slide.classList.contains('sort-section') ? [index] : []);
-  const links = sections.map(index => {
+  for (const index of sections) {
     const link = document.createElement('a');
     link.href = `#${index + 1}`;
     link.textContent = index === 0 ? 'Introduction' : sortSlides[index].querySelector('h1').textContent.trim().replace(/ Sort$/, '');
     if (index === 0) link.dataset.vi = 'Giới thiệu';
     bar.append(link);
-    return link;
-  });
-  bar.style.gridTemplateColumns = sections
-    .map((start, index) => `minmax(0, ${(sections[index + 1] ?? sortSlides.length) - start}fr)`)
-    .join(' ');
-  document.addEventListener('slidechange', () => {
-    const active = sortSlides.findIndex(slide => slide.classList.contains('active'));
-    links.forEach((link, index) => {
-      if (active >= sections[index] && active < (sections[index + 1] ?? sortSlides.length)) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  });
+  }
 }
 </script>
+<script src="presentation-sections.js"></script>
 <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
 <dialog id="remoteDialog" class="remote-login-dialog"><button id="remoteClose" aria-label="Đóng">×</button><div id="remoteInternal" hidden><h2>Điều khiển từ xa</h2>
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>

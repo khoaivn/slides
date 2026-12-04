@@ -11,6 +11,7 @@
 <script defer src="math.js?v=20261125-typography"></script>
 <link rel="stylesheet" href="presentation-typography.css?v=20261125">
 <link rel="stylesheet" href="DSA.css?v=counting-frequency-grid">
+<link rel="stylesheet" href="presentation-sections.css">
 <link rel="stylesheet" href="assets/dsa-linked-lists/linked-lists.css?v=double-pointer-colors">
 </head>
 <body data-presentation="dsa-linked-lists" data-math-output="mathml">
@@ -448,11 +449,18 @@
 <aside id="notesPanel" hidden aria-label="Speaker notes"><div class="notes-header"><strong>Speaker notes</strong><span id="slideTime"></span><button id="closeNotes" aria-label="Close notes">×</button></div><p id="noteText"></p></aside>
 <div id="overview" hidden role="dialog" aria-modal="true" aria-label="Slide overview"><div class="overview-head"><h2>Slide overview</h2><button id="closeOverview">Close ×</button></div><div id="overviewGrid"></div></div>
 <footer class="controls"><span id="sectionLabel"></span><div><button id="prevBtn" aria-label="Previous slide">←</button><span id="counter" aria-live="polite"></span><button id="nextBtn" aria-label="Next slide">→</button></div><span class="keyboard-hint">← → navigate <span>·</span> N notes <span>·</span> F fullscreen</span></footer>
-<div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+<nav class="presentation-sections" aria-label="Presentation sections" data-vi-label="Các phần của bài trình chiếu">
+  <div id="progressFill" aria-hidden="true"></div>
+  <a href="#1" data-vi="Giới thiệu">Introduction</a>
+  <a href="#5" data-vi="Đơn">Singly</a>
+  <a href="#22" data-vi="Vòng">Circular</a>
+  <a href="#32" data-vi="Kép">Doubly</a>
+</nav>
 <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
 <dialog id="remoteDialog" class="remote-login-dialog"><button id="remoteClose" aria-label="Đóng">×</button><div id="remoteInternal" hidden><h2>Điều khiển từ xa</h2>
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
+<script src="presentation-sections.js"></script>
 <script src="script.js?v=mobile-fullscreen"></script><script src="remote.js?v=inline-coordinate-helper"></script>
 <script src="presentation-translations.js?v=lomuto-partition-step"></script>
 <script src="assets/dsa-linked-lists/translations.js"></script>

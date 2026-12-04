@@ -208,10 +208,7 @@ function initLinkedListSimulation() {
       const valueLabel = appendSvg('text', {
         x, y:doubled ? y : y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`
       }, node.data ?? '—');
-      if (valueLabel.getComputedTextLength() > width - 6) {
-        valueLabel.setAttribute('textLength', width - 6);
-        valueLabel.setAttribute('lengthAdjust', 'spacingAndGlyphs');
-      }
+      centerNodeValue(valueLabel, width - 6);
       if (step.tmp === node.id) {
         const right = x + width / 2;
         const originY = y - halfHeight - (doubled ? 54 : 80);
@@ -473,4 +470,7 @@ function initLinkedListSimulation() {
   renderCode();
   apply();
   updateLanguage();
+  document.fonts.ready.then(() => {
+    if (steps.length) renderGraph(steps[position]);
+  });
 }

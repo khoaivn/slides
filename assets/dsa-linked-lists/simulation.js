@@ -56,11 +56,14 @@ function initLinkedListSimulation() {
   const first = linkedListPrograms[programId];
   if (!first) return;
   const alternate = query.get('program') === 'single-head-address';
+  const standaloneOutput = programId === 'single-print';
   const timeline = $('timeline');
   const play = $('play');
   const speed = $('speed');
   const code = $('code');
   const svg = $('graph');
+  const resultPanel = $('result');
+  resultPanel.classList.toggle('standalone-output', standaloneOutput);
   let program = first;
   let sourceCode = linkedListSourceCode[programId];
   let steps = [];
@@ -275,10 +278,10 @@ function initLinkedListSimulation() {
     if (step.index !== undefined) vars.push(`index = ${step.index}`);
     if (step.tmp === null) vars.push('tmp = NULL');
     if (step.condition !== null) vars.push(String(step.condition));
-    $('vars').hidden = vars.length === 0 || alternate;
+    $('vars').hidden = standaloneOutput || vars.length === 0 || alternate;
     $('vars').textContent = vars.join('    ');
     const result = program.output ? step.output.join(' → ') : step.result;
-    $('result').textContent = result === undefined || result === '' ? '' :
+    resultPanel.textContent = standaloneOutput ? result : result === undefined || result === '' ? '' :
       `${translation(program.output ? 'output' : 'result')}  ${result}`;
     timeline.value = position;
     timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);

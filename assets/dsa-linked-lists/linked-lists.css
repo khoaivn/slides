@@ -116,6 +116,17 @@
     white-space: pre-wrap;
   }
 
+  #result.standalone-output {
+    min-height: 52px;
+    padding: 6px 12px;
+    border: 1px solid #d9dfdf;
+    border-radius: 4px;
+    background: #f0fdfa;
+    font-size: 2em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
   #play {min-width: 68px}
 
   #inputs:not([hidden]) {

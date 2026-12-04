@@ -172,9 +172,13 @@ function initLinkedListSimulation() {
       const y = 145;
       const width = 176 * widthScale;
       drawNode(360, y, width, '');
-      appendSvg('text', {x:360, y:doubled ? y : y-halfHeight/2}, 'data');
-      if (doubled && step.fields.includes('prev')) appendSvg('text', {x:360, y:y-pointerOffset}, 'prev');
-      if (step.fields.includes('next')) appendSvg('text', {x:360, y:y+(doubled ? pointerOffset : halfHeight/2)}, 'next');
+      centerNodeValue(appendSvg('text', {x:360, y:doubled ? y : y-halfHeight/2}, 'data'));
+      if (doubled && step.fields.includes('prev')) {
+        centerNodeValue(appendSvg('text', {x:360, y:y-pointerOffset}, 'prev'));
+      }
+      if (step.fields.includes('next')) {
+        centerNodeValue(appendSvg('text', {x:360, y:y+(doubled ? pointerOffset : halfHeight/2)}, 'next'));
+      }
       return;
     }
 

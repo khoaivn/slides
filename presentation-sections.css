@@ -1,0 +1,81 @@
+body:has(> .presentation-sections) {
+  --section-bar-height: 24px;
+}
+
+body:has(> .presentation-sections):not(.preview) #deck {
+  height: calc(var(--presentation-viewport-height, 100dvh) - var(--section-bar-height));
+}
+
+body:has(> .presentation-sections) .toolbar {
+  bottom: calc(var(--section-bar-height) + 16px);
+}
+
+.presentation-sections {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: var(--section-bar-height);
+  background: white;
+  color: #175455;
+  font-size: clamp(12px, 2vw, 16px);
+}
+
+.presentation-sections #progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #b8dcd9;
+  pointer-events: none;
+}
+
+.presentation-sections a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: var(--section-bar-height);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+.presentation-sections a + a {
+  border-inline-start: 1px solid #86aaa8;
+}
+
+.presentation-sections a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.presentation-sections a[aria-current] {
+  font-weight: 700;
+}
+
+body.preview .presentation-sections {
+  display: none;
+}
+
+@media print {
+  body:has(> .presentation-sections):not(.preview) #deck {
+    height: auto;
+  }
+
+  .presentation-sections {
+    display: none;
+  }
+}
+
+@media screen {
+  html.presentation-immersive .presentation-sections {
+    display: none;
+  }
+
+  html.presentation-immersive body:has(> .presentation-sections) #deck {
+    height: var(--presentation-viewport-height, 100dvh);
+  }
+
+  html.presentation-immersive body:has(> .presentation-sections) .toolbar {
+    bottom: 12px;
+  }
+}

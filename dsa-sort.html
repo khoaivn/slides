@@ -194,7 +194,7 @@
   const links = sections.map(index => {
     const link = document.createElement('a');
     link.href = `#${index + 1}`;
-    link.textContent = index === 0 ? 'Introduction' : sortSlides[index].querySelector('h1').textContent;
+    link.textContent = index === 0 ? 'Introduction' : sortSlides[index].querySelector('h1').textContent.trim().replace(/ Sort$/, '');
     if (index === 0) link.dataset.vi = 'Giới thiệu';
     bar.append(link);
     return link;

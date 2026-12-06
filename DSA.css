@@ -551,8 +551,9 @@ html[data-dsa-view="introduction"] {
   .intro-xor-output {
     display: flex;
     align-items: center;
+    justify-content: center;
     height: 100%;
-    font-size: 28px;
+    font-size: 31px;
     white-space: nowrap;
   }
 

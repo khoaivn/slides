@@ -80,13 +80,6 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     place-items: center;
     min-height: 305px;
     margin-top: 24px;
-    font-size: 140px;
-  }
-
-  .intro-computer img {
-    width: 235px;
-    height: 235px;
-    object-fit: contain;
   }
 
   .intro-computer-formula {
@@ -98,8 +91,481 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     height: 370px;
   }
 
-  .intro-stacked .sort-visual img {
-    max-height: 100%;
+  /* Illustrations drawn inside the existing introduction slide frames. */
+  .intro-laptop {
+    width: 252px;
+  }
+
+  .intro-laptop-screen {
+    display: block;
+    width: 218px;
+    height: 142px;
+    margin-inline: auto;
+    border: 10px solid #233e49;
+    border-bottom-width: 15px;
+    border-radius: 10px 10px 2px 2px;
+    background: linear-gradient(145deg, #bee0d9, #e6f2ed);
+  }
+
+  .intro-laptop-base {
+    display: block;
+    height: 17px;
+    border-radius: 3px 3px 24px 24px;
+    background: #69828a;
+  }
+
+  .intro-laptop-base::before {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 7px;
+    margin: auto;
+    border-radius: 0 0 6px 6px;
+    background: #afc4c5;
+  }
+
+  .intro-abacus {
+    display: grid;
+    gap: 12px;
+    width: 220px;
+    padding: 14px 10px;
+    border: 9px solid #99643f;
+    border-radius: 10px;
+    background: #f8ebd9;
+  }
+
+  .intro-abacus span {
+    position: relative;
+    display: block;
+    height: 24px;
+    color: #a64943;
+  }
+
+  .intro-abacus span:nth-child(even) {
+    color: #147672;
+  }
+
+  .intro-abacus span::before,
+  .intro-abacus span::after {
+    content: "";
+    position: absolute;
+  }
+
+  .intro-abacus span::before {
+    inset: 10px 0;
+    background: #99643f;
+  }
+
+  .intro-abacus span::after {
+    inset: 0 auto 0 0;
+    width: 22px;
+    border-radius: 40%;
+    background: currentColor;
+    box-shadow: 25px 0, 50px 0, 130px 0, 155px 0;
+  }
+
+  .intro-abacus span:nth-child(even)::after {
+    right: 0;
+    left: auto;
+    box-shadow: -25px 0, -50px 0, -130px 0, -155px 0;
+  }
+
+  .intro-calculator {
+    width: 152px;
+    padding: 16px 12px;
+    border: 3px solid #233e49;
+    border-radius: 17px 17px 23px 23px;
+    background: #395664;
+  }
+
+  .intro-calculator-display {
+    display: grid;
+    gap: 7px;
+    padding: 9px;
+    border-radius: 6px;
+    background: #ddeddb;
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .intro-calculator-display > span:last-child {
+    justify-self: end;
+  }
+
+  .intro-calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .intro-calculator-keys span {
+    border-radius: 4px;
+    background: #ebf1f1;
+  }
+
+  .intro-calculator-keys span:nth-child(4n) {
+    background: #bae0d7;
+  }
+
+  .intro-structures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .intro-structures > div {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 14px;
+    min-height: 160px;
+    padding: 12px 0;
+    border-top: 2px solid #a9c8c4;
+    font-size: 25px;
+  }
+
+  .intro-cells {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--teal);
+  }
+
+  .intro-cells b,
+  .intro-tree b {
+    display: grid;
+    width: 41px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid #a9c8c4;
+    border-radius: 4px;
+    background: #e2f0eb;
+    color: var(--ink);
+  }
+
+  .intro-stack {
+    flex-direction: column;
+  }
+
+  .intro-stack b {
+    width: 88px;
+    height: 30px;
+  }
+
+  .intro-tree {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
+
+  .intro-tree b {
+    width: 36px;
+    border-radius: 50%;
+  }
+
+  .intro-tree > div {
+    position: relative;
+    display: flex;
+    gap: 38px;
+  }
+
+  .intro-tree > div::before,
+  .intro-tree > div::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 32px;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  .intro-tree > div::before {
+    left: 22px;
+    transform: rotate(-36deg);
+  }
+
+  .intro-tree > div::after {
+    right: 22px;
+    transform: rotate(36deg);
+  }
+
+  .intro-array {
+    border-spacing: 6px;
+    font-size: 29px;
+    text-align: center;
+  }
+
+  .intro-array caption {
+    margin-bottom: 18px;
+    font-size: 34px;
+    font-weight: 700;
+  }
+
+  .intro-array th {
+    padding-right: 16px;
+    color: var(--muted);
+    font-size: 24px;
+    text-align: right;
+  }
+
+  .intro-array td {
+    width: 82px;
+    height: 44px;
+  }
+
+  .intro-array-values td {
+    height: 68px;
+    border: 2px solid #a9c8c4;
+    border-radius: 6px;
+    background: #e2f0eb;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .intro-pointer {
+    display: grid;
+    grid-template-columns: 240px 140px 240px;
+    gap: 14px;
+    align-items: start;
+    text-align: center;
+    font-size: 25px;
+  }
+
+  .intro-pointer > div {
+    display: grid;
+    gap: 12px;
+  }
+
+  .intro-pointer b {
+    display: grid;
+    height: 72px;
+    place-items: center;
+    border: 2px solid #a9c8c4;
+    border-radius: 6px;
+    background: #e2f0eb;
+    font-size: 37px;
+  }
+
+  .intro-pointer-link {
+    margin-top: 29px;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .intro-pointer-link span:last-child {
+    font-size: 52px;
+    line-height: .7;
+  }
+
+  .intro-gcd {
+    width: min(100%, 430px);
+    font-size: 28px;
+  }
+
+  .intro-gcd > strong {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .intro-gcd-steps {
+    display: grid;
+    gap: 13px;
+    padding: 22px;
+    border-left: 3px solid var(--teal);
+    background: #edf3ef;
+    font-size: 25px;
+  }
+
+  .intro-gcd-body {
+    display: grid;
+    gap: 12px;
+    margin-left: 15px;
+    padding-left: 16px;
+    border-left: 1px solid #a9c8c4;
+  }
+
+  .intro-gates {
+    display: grid;
+    gap: 28px;
+    font-size: 27px;
+    text-align: center;
+  }
+
+  .intro-gate-row {
+    display: grid;
+    grid-template-columns: 88px 112px 88px;
+    align-items: center;
+  }
+
+  .intro-gate-inputs {
+    display: grid;
+    gap: 9px;
+  }
+
+  .intro-gate-inputs span,
+  .intro-gate-output {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
+  }
+
+  .intro-gate-inputs span::after,
+  .intro-gate-output::before {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  .intro-gate-row b {
+    display: grid;
+    height: 68px;
+    place-items: center;
+    border: 2px solid var(--teal);
+    background: #e2f0eb;
+  }
+
+  .intro-gate-and {
+    border-radius: 0 36px 36px 0;
+  }
+
+  .intro-gate-or {
+    border-radius: 24% 65% 65% 24% / 50%;
+  }
+
+  .intro-gate-not {
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    padding-right: 28px;
+  }
+
+  .intro-gate-not + .intro-gate-output {
+    position: relative;
+  }
+
+  .intro-gate-not + .intro-gate-output::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    background: #e2f0eb;
+  }
+
+  .intro-target {
+    position: relative;
+    width: 244px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--teal) 0 15%, #e2f0eb 15% 34%, var(--teal) 34% 53%, #e2f0eb 53% 72%, var(--teal) 72%);
+  }
+
+  .intro-target span {
+    position: absolute;
+    top: calc(50% - 16px);
+    left: calc(50% - 6px);
+    width: 165px;
+    height: 32px;
+    transform: rotate(-33deg);
+    transform-origin: 6px center;
+    clip-path: polygon(0 50%, 16% 16%, 16% 38%, 78% 38%, 91% 0, 100% 0, 92% 50%, 100% 100%, 91% 100%, 78% 62%, 16% 62%, 16% 84%);
+    background: #9e421d;
+  }
+
+  .intro-finite {
+    width: min(100%, 450px);
+    font-size: 25px;
+  }
+
+  .intro-finite ol {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .intro-finite ol::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  .intro-finite li {
+    z-index: 0;
+    display: grid;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    background: #e2f0eb;
+  }
+
+  .intro-finite li:last-child {
+    background: var(--teal);
+    color: white;
+  }
+
+  .intro-finite > div {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+  }
+
+  .intro-deterministic,
+  .intro-general {
+    display: grid;
+    align-items: end;
+    width: min(100%, 490px);
+    gap: 9px;
+    text-align: center;
+    font-size: 26px;
+  }
+
+  .intro-deterministic {
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+  }
+
+  .intro-general {
+    grid-template-columns: repeat(3, 1fr);
+    width: min(100%, 520px);
+    font-size: 24px;
+  }
+
+  .intro-deterministic span:has(> b),
+  .intro-general > div {
+    display: grid;
+    gap: 9px;
+  }
+
+  .intro-deterministic span[aria-hidden] {
+    align-self: end;
+    padding-bottom: 12px;
+    color: var(--teal);
+  }
+
+  .intro-deterministic b,
+  .intro-general b {
+    display: grid;
+    min-height: 52px;
+    place-items: center;
+    border: 1px solid #a9c8c4;
+    border-radius: 5px;
+    background: #e2f0eb;
+    font-weight: 400;
   }
 
   .intro-procedure .sort-text {
@@ -820,13 +1286,13 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 }
 
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view] body[data-presentation] #deck .pseudocode,
-html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
+html[data-dsa-view] body[data-presentation] #deck .pseudocode:not(.intro-gcd-steps),
+html[data-dsa-view] body[data-presentation] #deck .pseudocode:not(.intro-gcd-steps) code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view] #deck .pseudocode:not(.intro-gcd-steps) .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 

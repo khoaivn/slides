@@ -574,7 +574,7 @@ html[data-dsa-view="introduction"] {
   }
 
   .intro-adder-lead {
-    margin: 0 0 28px;
+    margin: 0 0 20px;
     font-size: 25px;
   }
 
@@ -595,6 +595,11 @@ html[data-dsa-view="introduction"] {
     text-anchor: middle;
   }
 
+  .intro-adder svg .intro-adder-cell-name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
   .intro-adder-carry path {
     fill: none;
     stroke: var(--teal);
@@ -604,7 +609,11 @@ html[data-dsa-view="introduction"] {
 
   .intro-adder figcaption {
     margin-top: 6px;
-    font-size: 22px;
+    font-size: 20px;
+  }
+
+  .intro-adder figcaption > span + span {
+    margin-inline-start: 24px;
   }
 
   .intro-adder-equations {
@@ -620,7 +629,7 @@ html[data-dsa-view="introduction"] {
     justify-content: center;
     align-items: baseline;
     gap: 14px;
-    margin: 30px 0 0;
+    margin: 20px 0 0;
     font-size: 24px;
   }
 

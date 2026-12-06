@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-eight-bit-adder">
+<link rel="stylesheet" href="DSA.css?v=introduction-adder-gates">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -537,87 +537,107 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
   <h2 data-vi="Mạch cộng">Binary adder</h2>
   <p class="intro-adder-lead" data-vi="Cộng hai số 8 bit. Bit nhớ đi từ bit thấp nhất sang bit cao nhất.">Add two 8-bit numbers. Carry travels from the least significant bit to the most significant bit.</p>
   <figure class="intro-adder">
-    <svg viewBox="0 0 1148 250" role="img" aria-label="Eight full adders arranged from bit zero through bit seven. Each takes the matching bits of A and B and the preceding carry. The sum has eight bits S and a carry-out C8." data-vi-label="Tám bộ cộng toàn phần xếp từ bit 0 đến bit 7. Mỗi bộ nhận các bit tương ứng của A và B cùng số nhớ trước đó. Kết quả có tám bit tổng S và bit nhớ ra C8.">
+    <svg viewBox="0 0 1148 320" role="img" aria-label="Eight connected full adders. In each cell, XOR of A and B feeds a second XOR for the sum. Two AND gates feed OR for the carry to the next cell." data-vi-label="Tám bộ cộng toàn phần nối tiếp. Trong mỗi khối, XOR của A và B đi vào cổng XOR thứ hai để tạo bit tổng. Hai cổng AND đưa tín hiệu vào OR để tạo bit nhớ cho khối kế tiếp.">
       <defs>
-        <marker id="intro-adder-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <marker id="intro-adder-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
           <path d="M0 0L10 5L0 10Z" fill="#147672"/>
         </marker>
         <g id="intro-full-adder">
-          <rect width="90" height="100" rx="9" fill="#e2f0eb" stroke="#147672" stroke-width="2"/>
-          <g fill="none" stroke="#147672" stroke-width="2" marker-end="url(#intro-adder-arrow)">
-            <path d="M25-33V-3"/><path d="M65-33V-3"/><path d="M45 100v38"/>
+          <rect width="119" height="278" rx="9" fill="#f6faf8" stroke="#a9c8c4" stroke-width="1.5"/>
+          <g fill="none" stroke="#147672" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <!-- A and B fan out to the first XOR and AND. -->
+            <path d="M29 5V62M29 27H41m8 0h34v35M45 5V62M45 45H79m8 0h12v17"/>
+            <!-- Propagate, generate and incoming carry. Gaps are unconnected crossings. -->
+            <path d="M37 92v19H26v41M37 111H75v41M91 92v13h17v111H96v6"/>
+            <path d="M0 130H22m8 0h41m8 0h17v14h-5v8M52 130v14H42v8"/>
+            <!-- Sum and next carry. -->
+            <path d="M34 182v47M83 182v27h-5v13M87 252v14h32"/>
+          </g>
+          <g fill="#147672">
+            <circle cx="29" cy="27" r="2.7"/><circle cx="45" cy="45" r="2.7"/>
+            <circle cx="37" cy="111" r="2.7"/><circle cx="52" cy="130" r="2.7"/>
+          </g>
+          <g stroke="#147672" stroke-width="1.8">
+            <circle cx="37" cy="76" r="16" fill="#e2f0eb"/><circle cx="91" cy="76" r="16" fill="#e9eef8"/>
+            <circle cx="34" cy="166" r="16" fill="#e2f0eb"/><circle cx="83" cy="166" r="16" fill="#e9eef8"/>
+            <circle cx="87" cy="236" r="16" fill="#f8ebd9"/>
+          </g>
+          <g fill="#17242e" font-size="22" text-anchor="middle">
+            <text x="37" y="83">⊕</text><text x="91" y="83">∧</text>
+            <text x="34" y="173">⊕</text><text x="83" y="173">∧</text>
+            <text x="87" y="243">∨</text>
           </g>
         </g>
       </defs>
       <g class="intro-adder-carry">
-        <path d="M9 116h54"/><text x="32" y="101">C₀ = 0</text>
-        <path d="M156 116h36"/>
-        <text x="175" y="101">C₁</text>
-        <path d="M284 116h36"/>
-        <text x="303" y="101">C₂</text>
-        <path d="M412 116h36"/>
-        <text x="431" y="101">C₃</text>
-        <path d="M540 116h36"/>
-        <text x="559" y="101">C₄</text>
-        <path d="M668 116h36"/>
-        <text x="687" y="101">C₅</text>
-        <path d="M796 116h36"/>
-        <text x="815" y="101">C₆</text>
-        <path d="M924 116h36"/>
-        <text x="943" y="101">C₇</text>
-        <path d="M1052 116h62"/><text x="1086" y="101">C₈</text>
+        <path d="M5 166h40"/><text x="24" y="151" class="intro-adder-cell-name">C₀ = 0</text>
+        <path d="M166 302h8V166h6"/>
+        <path d="M301 302h8V166h6"/>
+        <path d="M436 302h8V166h6"/>
+        <path d="M571 302h8V166h6"/>
+        <path d="M706 302h8V166h6"/>
+        <path d="M841 302h8V166h6"/>
+        <path d="M976 302h8V166h6"/>
+        <path d="M1111 302h31"/><text x="1129" y="287">C₈</text>
       </g>
-      <g transform="translate(66 66)">
+      <g transform="translate(47 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₀</text><text x="65" y="-43">B₀</text>
-        <text x="45" y="57">FA₀</text>
-        <text x="45" y="165">S₀</text>
+        <text x="22" y="-10">A₀</text><text x="55" y="-10">B₀</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₀</text>
+        <text x="34" y="255">S₀</text>
       </g>
-      <g transform="translate(194 66)">
+      <g transform="translate(182 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₁</text><text x="65" y="-43">B₁</text>
-        <text x="45" y="57">FA₁</text>
-        <text x="45" y="165">S₁</text>
+        <text x="22" y="-10">A₁</text><text x="55" y="-10">B₁</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₁</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₁</text>
+        <text x="34" y="255">S₁</text>
       </g>
-      <g transform="translate(322 66)">
+      <g transform="translate(317 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₂</text><text x="65" y="-43">B₂</text>
-        <text x="45" y="57">FA₂</text>
-        <text x="45" y="165">S₂</text>
+        <text x="22" y="-10">A₂</text><text x="55" y="-10">B₂</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₂</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₂</text>
+        <text x="34" y="255">S₂</text>
       </g>
-      <g transform="translate(450 66)">
+      <g transform="translate(452 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₃</text><text x="65" y="-43">B₃</text>
-        <text x="45" y="57">FA₃</text>
-        <text x="45" y="165">S₃</text>
+        <text x="22" y="-10">A₃</text><text x="55" y="-10">B₃</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₃</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₃</text>
+        <text x="34" y="255">S₃</text>
       </g>
-      <g transform="translate(578 66)">
+      <g transform="translate(587 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₄</text><text x="65" y="-43">B₄</text>
-        <text x="45" y="57">FA₄</text>
-        <text x="45" y="165">S₄</text>
+        <text x="22" y="-10">A₄</text><text x="55" y="-10">B₄</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₄</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₄</text>
+        <text x="34" y="255">S₄</text>
       </g>
-      <g transform="translate(706 66)">
+      <g transform="translate(722 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₅</text><text x="65" y="-43">B₅</text>
-        <text x="45" y="57">FA₅</text>
-        <text x="45" y="165">S₅</text>
+        <text x="22" y="-10">A₅</text><text x="55" y="-10">B₅</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₅</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₅</text>
+        <text x="34" y="255">S₅</text>
       </g>
-      <g transform="translate(834 66)">
+      <g transform="translate(857 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₆</text><text x="65" y="-43">B₆</text>
-        <text x="45" y="57">FA₆</text>
-        <text x="45" y="165">S₆</text>
+        <text x="22" y="-10">A₆</text><text x="55" y="-10">B₆</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₆</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₆</text>
+        <text x="34" y="255">S₆</text>
       </g>
-      <g transform="translate(962 66)">
+      <g transform="translate(992 36)">
         <use href="#intro-full-adder"/>
-        <text x="25" y="-43">A₇</text><text x="65" y="-43">B₇</text>
-        <text x="45" y="57">FA₇</text>
-        <text x="45" y="165">S₇</text>
+        <text x="22" y="-10">A₇</text><text x="55" y="-10">B₇</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₇</text>
+        <text x="13" y="120" class="intro-adder-cell-name">C₇</text>
+        <text x="34" y="255">S₇</text>
       </g>
     </svg>
     <figcaption>
-      <span data-vi="FA là bộ cộng toàn phần 1 bit">FA denotes a 1-bit full adder</span>
+      <span>⊕ XOR</span><span>∧ AND</span><span>∨ OR</span>
       <div class="intro-adder-equations">
         <span data-tex="S_i=A_i\oplus B_i\oplus C_i">Sᵢ = Aᵢ ⊕ Bᵢ ⊕ Cᵢ</span>
         <span data-tex="C_{i+1}=(A_i\land B_i)\lor(C_i\land(A_i\oplus B_i))">Cᵢ₊₁ = (Aᵢ ∧ Bᵢ) ∨ (Cᵢ ∧ (Aᵢ ⊕ Bᵢ))</span>

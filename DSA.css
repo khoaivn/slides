@@ -532,21 +532,24 @@ html[data-dsa-view="introduction"] {
   }
 
   .intro-xor-circuit {
-    margin: 0;
-    text-align: center;
+    position: relative;
+    width: min(100%, 1096px);
+    margin: 0 auto;
   }
 
   .intro-xor-circuit svg {
     display: block;
     width: 100%;
-    height: 470px;
+    height: auto;
   }
 
   .intro-xor-output {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    font-size: 31px;
+    /* Aligned to the output wire at (1058, 264) in the 1245 by 534 viewBox. */
+    position: absolute;
+    top: calc(264 / 534 * 100%);
+    left: calc(1063 / 1245 * 100%);
+    transform: translateY(-50%);
+    font-size: 27px;
     white-space: nowrap;
   }
 

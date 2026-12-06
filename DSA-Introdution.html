@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-xor-output-label">
+<link rel="stylesheet" href="DSA.css?v=introduction-xor-output-arrow">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -504,8 +504,9 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
       <g class="intro-circuit-wire">
         <path d="M57 93H438M86 93v135h44M57 442H438M86 442V307h44"/>
         <path d="M360 264h36v-92h42M396 264v99h42"/>
-        <path d="M668 129h43v99h49M668 399h43v-92h49M990 264h61"/>
+        <path d="M668 129h43v99h49M668 399h43v-92h49M990 264h60"/>
       </g>
+      <path class="intro-circuit-junction" d="M1049 258l9 6-9 6z"/>
       <g class="intro-circuit-junction">
         <circle cx="86" cy="93" r="4"/><circle cx="86" cy="442" r="4"/><circle cx="396" cy="264" r="4"/>
       </g>
@@ -522,10 +523,8 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
       <g class="intro-circuit-signal">
         <text x="35" y="100">A</text><text x="35" y="449">B</text>
       </g>
-      <foreignObject x="1057" y="239" width="188" height="50">
-        <div class="intro-xor-output"><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></div>
-      </foreignObject>
     </svg>
+    <div class="intro-xor-output"><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></div>
   </figure>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 14.
 <span data-vi="Mỗi cổng NAND được vẽ đủ bốn transistor CMOS: hai PMOS mắc song song lên VDD và hai NMOS mắc nối tiếp xuống GND. NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận đầu ra của NAND 2 và NAND 3 để tạo Y. Dây có chấm nối là nút chung; khoảng ngắt tại chỗ giao biểu thị hai dây không nối.">Each NAND is drawn with all four CMOS transistors: two parallel PMOS transistors to VDD and two series NMOS transistors to GND. NAND 1 takes A and B. NAND 2 takes A and the output of NAND 1. NAND 3 takes B and the output of NAND 1. NAND 4 combines NAND 2 and NAND 3 to produce Y. A dot marks a connection; a gap marks a crossing without a connection.</span>

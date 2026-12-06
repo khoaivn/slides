@@ -86,9 +86,35 @@ html[data-dsa-view="introduction"] {
   .intro-computer {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    place-items: center;
-    min-height: 305px;
+    align-items: start;
     margin-top: 24px;
+  }
+
+  .intro-device {
+    display: grid;
+    grid-template-rows: 250px auto;
+    justify-items: center;
+    align-items: center;
+    margin: 0;
+    text-align: center;
+  }
+
+  .intro-device figcaption {
+    display: grid;
+    gap: 4px;
+    font-size: 26px;
+  }
+
+  .intro-device figcaption span {
+    color: var(--teal);
+    font-size: 32px;
+  }
+
+  .intro-computer-timing {
+    margin: 22px 0 10px;
+    color: var(--muted);
+    font-size: 20px;
+    text-align: center;
   }
 
   .intro-computer-formula {

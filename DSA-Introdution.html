@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-xor-transistors">
+<link rel="stylesheet" href="DSA.css?v=introduction-judge-checks">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -544,6 +544,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       <div class="intro-property-copy">
         <h3 data-vi="Tính chính xác">Correctness</h3>
         <p data-vi="Cho kết quả đúng với mọi đầu vào hợp lệ.">Produces the correct result for every valid input.</p>
+        <p class="intro-property-check"><strong data-vi="Máy chấm">Judge</strong> <span data-vi="So đầu ra với đáp án của từng ca kiểm thử.">Compare the output with the expected answer for each test.</span></p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-target" role="img" aria-label="An arrow hits the center of a target" data-vi-label="Mũi tên trúng tâm bia"><span aria-hidden="true"></span></div>
@@ -553,6 +554,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       <div class="intro-property-copy">
         <h3 data-vi="Tính hữu hạn">Finiteness</h3>
         <p data-vi="Kết thúc sau một số bước hữu hạn.">Terminates after a finite number of steps.</p>
+        <p class="intro-property-check"><strong data-vi="Máy chấm">Judge</strong> <span data-vi="Chạy các ca kiểm thử với giới hạn thời gian.">Run test cases under a time limit.</span></p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-finite" role="img" aria-label="A path from start through five steps to finish" data-vi-label="Lộ trình từ lúc bắt đầu qua năm bước đến khi kết thúc">
@@ -565,6 +567,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       <div class="intro-property-copy">
         <h3 data-vi="Tính đơn trị">Determinism</h3>
         <p data-vi="Mỗi trạng thái xác định duy nhất bước tiếp theo.">Each state determines a unique next step.</p>
+        <p class="intro-property-check"><strong data-vi="Máy chấm">Judge</strong> <span data-vi="Chạy lại cùng đầu vào để phát hiện kết quả thay đổi.">Rerun the same input to detect changes in the result.</span></p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-deterministic">
@@ -580,6 +583,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       <div class="intro-property-copy">
         <h3 data-vi="Tính tổng quát">Generality</h3>
         <p data-vi="Áp dụng cho cả một lớp đầu vào hợp lệ.">Applies to an entire class of valid inputs.</p>
+        <p class="intro-property-check"><strong data-vi="Máy chấm">Judge</strong> <span data-vi="Thử đầu vào đa dạng, kể cả trường hợp biên.">Test diverse inputs, including edge cases.</span></p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-general">
@@ -591,7 +595,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
     </section>
   </div>
   <aside class="speaker-notes"><span data-vi="Nguồn: 1. slide Introduction.pptx, trang 16–19.">Source: 1. slide Introduction.pptx, slides 16–19.</span>
-<span data-vi="Máy chấm có thể báo tỷ lệ ca kiểm thử đạt và giới hạn thời gian chạy. Mỗi bài toán xác định lớp đầu vào hợp lệ mà lời giải cần xử lý.">An online judge can report the percentage of tests passed and impose a time limit. Each problem specifies the class of valid inputs a solution must handle.</span>
+<span data-vi="Máy chấm chỉ kiểm nghiệm trên các ca được chạy. Hết thời gian có thể do chương trình chạy chậm hoặc không dừng. Chạy lại cùng đầu vào cần cấu hình bài kiểm thử hoặc máy chấm tùy chỉnh. Kết quả giống nhau qua nhiều lần chạy chưa chứng minh từng bước là đơn trị.">The judge checks only the cases it runs. A timeout may indicate slow execution or nontermination. Repeating an input requires a configured test or a custom judge. Matching outputs across runs do not establish that every step is deterministic.</span>
 </aside>
 </section>
 <section class="slide sort-slide" data-title="Học DSA để làm gì?" data-time="—" data-original-slide="20">

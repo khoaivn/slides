@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-adder-labels">
+<link rel="stylesheet" href="DSA.css?v=introduction-adder-numbered-bits">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -535,7 +535,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
 </section>
 <section class="slide sort-slide" data-title="Mạch cộng" data-time="—">
   <h2 data-vi="Mạch cộng">Binary adder</h2>
-  <p class="intro-adder-lead" data-vi="Cộng hai số 8 bit. Bit nhớ đi từ bit thấp nhất sang bit cao nhất.">Add two 8-bit numbers. Carry travels from the least significant bit to the most significant bit.</p>
+  <p class="intro-adder-lead" data-vi="Cộng hai số 8 bit. Bit 1 ở ngoài cùng bên phải và có trọng số thấp nhất.">Add two 8-bit numbers. Bit 1 is the rightmost, least significant bit.</p>
   <figure class="intro-adder">
     <svg viewBox="0 0 1148 320" role="img" aria-label="Eight connected full adders. In each cell, XOR of A and B feeds a second XOR for the sum. Two AND gates feed OR for the carry to the next cell." data-vi-label="Tám bộ cộng toàn phần nối tiếp. Trong mỗi khối, XOR của A và B đi vào cổng XOR thứ hai để tạo bit tổng. Hai cổng AND đưa tín hiệu vào OR để tạo bit nhớ cho khối kế tiếp.">
       <defs>
@@ -582,75 +582,103 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       </g>
       <g transform="translate(47 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₀</text><text x="55" y="-10">B₀</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₀</text>
-        <text x="34" y="255">S₀</text>
+        <text x="22" y="-10">A₁</text><text x="55" y="-10">B₁</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₁</text>
+        <text x="34" y="255">S₁</text>
       </g>
       <g transform="translate(182 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₁</text><text x="55" y="-10">B₁</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₁</text>
+        <text x="22" y="-10">A₂</text><text x="55" y="-10">B₂</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₂</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₁</text>
-        <text x="34" y="255">S₁</text>
+        <text x="34" y="255">S₂</text>
       </g>
       <g transform="translate(317 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₂</text><text x="55" y="-10">B₂</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₂</text>
+        <text x="22" y="-10">A₃</text><text x="55" y="-10">B₃</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₃</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₂</text>
-        <text x="34" y="255">S₂</text>
+        <text x="34" y="255">S₃</text>
       </g>
       <g transform="translate(452 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₃</text><text x="55" y="-10">B₃</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₃</text>
+        <text x="22" y="-10">A₄</text><text x="55" y="-10">B₄</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₄</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₃</text>
-        <text x="34" y="255">S₃</text>
+        <text x="34" y="255">S₄</text>
       </g>
       <g transform="translate(587 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₄</text><text x="55" y="-10">B₄</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₄</text>
+        <text x="22" y="-10">A₅</text><text x="55" y="-10">B₅</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₅</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₄</text>
-        <text x="34" y="255">S₄</text>
+        <text x="34" y="255">S₅</text>
       </g>
       <g transform="translate(722 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₅</text><text x="55" y="-10">B₅</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₅</text>
+        <text x="22" y="-10">A₆</text><text x="55" y="-10">B₆</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₆</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₅</text>
-        <text x="34" y="255">S₅</text>
+        <text x="34" y="255">S₆</text>
       </g>
       <g transform="translate(857 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₆</text><text x="55" y="-10">B₆</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₆</text>
+        <text x="22" y="-10">A₇</text><text x="55" y="-10">B₇</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₇</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₆</text>
-        <text x="34" y="255">S₆</text>
+        <text x="34" y="255">S₇</text>
       </g>
       <g transform="translate(992 36)">
         <use href="#intro-full-adder"/>
-        <text x="22" y="-10">A₇</text><text x="55" y="-10">B₇</text>
-        <text x="88" y="22" class="intro-adder-cell-name">FA₇</text>
+        <text x="22" y="-10">A₈</text><text x="55" y="-10">B₈</text>
+        <text x="88" y="22" class="intro-adder-cell-name">FA₈</text>
         <text x="13" y="120" class="intro-adder-cell-name">C₇</text>
-        <text x="34" y="255">S₇</text>
+        <text x="34" y="255">S₈</text>
       </g>
     </svg>
     <figcaption>
       <span>⊕ XOR</span><span>∧ AND</span><span>∨ OR</span>
       <div class="intro-adder-equations">
-        <span data-tex="S_i=A_i\oplus B_i\oplus C_i">Sᵢ = Aᵢ ⊕ Bᵢ ⊕ Cᵢ</span>
-        <span data-tex="C_{i+1}=(A_i\land B_i)\lor(C_i\land(A_i\oplus B_i))">Cᵢ₊₁ = (Aᵢ ∧ Bᵢ) ∨ (Cᵢ ∧ (Aᵢ ⊕ Bᵢ))</span>
+        <span data-tex="S_i=A_i\oplus B_i\oplus C_{i-1}">Sᵢ = Aᵢ ⊕ Bᵢ ⊕ Cᵢ₋₁</span>
+        <span data-tex="C_i=(A_i\land B_i)\lor(C_{i-1}\land(A_i\oplus B_i))">Cᵢ = (Aᵢ ∧ Bᵢ) ∨ (Cᵢ₋₁ ∧ (Aᵢ ⊕ Bᵢ))</span>
       </div>
     </figcaption>
   </figure>
   <p class="intro-adder-example">
     <strong data-vi="Ví dụ">Example</strong>
-    <span class="intro-adder-term"><span data-tex="A">A</span><span data-tex="(\mathtt{11001000})_2">(11001000)₂</span></span>
+    <span class="intro-adder-bits">
+      <span class="intro-adder-bit"><span data-tex="A_8">A₈</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_7">A₇</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_6">A₆</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_5">A₅</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_4">A₄</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_3">A₃</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_2">A₂</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="A_1">A₁</span><span data-tex="0">0</span></span>
+    </span>
     <span data-tex="+">+</span>
-    <span class="intro-adder-term"><span data-tex="B">B</span><span data-tex="(\mathtt{01100100})_2">(01100100)₂</span></span>
+    <span class="intro-adder-bits">
+      <span class="intro-adder-bit"><span data-tex="B_8">B₈</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_7">B₇</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_6">B₆</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_5">B₅</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_4">B₄</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_3">B₃</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_2">B₂</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="B_1">B₁</span><span data-tex="0">0</span></span>
+    </span>
     <span data-tex="=">=</span>
-    <span class="intro-adder-term"><span data-tex="S">S</span><span data-tex="(\mathtt{1\,00101100})_2">(100101100)₂</span></span>
+    <span class="intro-adder-bits">
+      <span class="intro-adder-bit intro-adder-carry-bit"><span data-tex="C_8">C₈</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_8">S₈</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_7">S₇</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_6">S₆</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_5">S₅</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_4">S₄</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_3">S₃</span><span data-tex="1">1</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_2">S₂</span><span data-tex="0">0</span></span>
+      <span class="intro-adder-bit"><span data-tex="S_1">S₁</span><span data-tex="0">0</span></span>
+    </span>
     <span data-tex="(200+100=300)"> (200 + 100 = 300)</span>
   </p>
   <aside class="speaker-notes"><span data-vi="Ví dụ cộng hai số không dấu. Đầu vào là hai số 8 bit, C₀ bằng 0. C₈ là bit thứ chín của kết quả; trong ví dụ C₈ bằng 1 và tám bit tổng là 00101100.">This example adds two unsigned 8-bit numbers with C₀ set to zero. C₈ is the ninth result bit; in the example it is 1 and the eight sum bits are 00101100.</span></aside>

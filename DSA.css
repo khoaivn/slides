@@ -633,11 +633,31 @@ html[data-dsa-view="introduction"] {
     font-size: 24px;
   }
 
-  .intro-adder-term {
+  .intro-adder-bits {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .intro-adder-bit {
     display: inline-grid;
+    row-gap: 3px;
+    min-width: 23px;
     justify-items: center;
-    gap: 4px;
-    white-space: nowrap;
+  }
+
+  .intro-adder-bit > :first-child {
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .intro-adder-carry-bit {
+    margin-inline-end: 6px;
+    padding-inline-end: 6px;
+    border-inline-end: 1px solid #a9c8c4;
+  }
+
+  .intro-adder-carry-bit > :first-child {
+    color: var(--teal);
   }
 
   .intro-properties {

@@ -92,9 +92,12 @@
           <div class="intro-abacus-lower"><span></span><span></span><span></span><span></span><span></span></div>
         </div>
       </div>
-      <figcaption><span data-vi="Tùy người thao tác">Depends on the operator</span></figcaption>
+      <figcaption>
+        <span data-vi="≈ 0,5 phép/giây">≈ 0.5 operations/s</span>
+        <small data-vi="Giả sử thao tác tay mất 2 giây/phép">Assuming 2 seconds per manual calculation</small>
+      </figcaption>
     </figure>
-    <figure class="intro-device intro-reveal">
+    <figure class="intro-device">
       <div class="intro-calculator" role="img" aria-label="Calculator displaying one plus one, with the result two" data-vi-label="Máy tính bỏ túi hiển thị một cộng một, kết quả là hai">
         <div class="intro-calculator-display" aria-hidden="true">
           <span data-tex="1+1">1 + 1</span>
@@ -107,7 +110,10 @@
           <span>0</span><span>.</span><span>=</span><span>+</span>
         </div>
       </div>
-      <figcaption><span data-vi="Tùy mẫu máy và phép tính">Depends on the model and operation</span></figcaption>
+      <figcaption>
+        <span data-vi="≈ 1 phép/giây">≈ 1 operation/s</span>
+        <small data-vi="Giả sử nhập phím và xem kết quả mất 1 giây/phép">Assuming 1 second to key in and read each result</small>
+      </figcaption>
     </figure>
     <figure class="intro-device">
       <div class="intro-laptop" role="img" aria-label="Laptop" data-vi-label="Máy tính xách tay">
@@ -120,8 +126,9 @@
       </figcaption>
     </figure>
   </div>
-  <p class="intro-computer-formula intro-reveal"><span data-tex="1+1=2">1 + 1 = 2</span></p>
+  <p class="intro-computer-formula"><span data-tex="1+1=2">1 + 1 = 2</span></p>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 3.
+<span data-vi="Hai số đầu là ước lượng minh họa cho phép cộng đơn giản có người thao tác. Số của GPU là thông lượng khi nhân ma trận.">The first two estimates illustrate user-paced simple addition. The GPU figure measures matrix multiplication throughput.</span>
 <span data-vi="Apple Silicon Bench ghi nhận trung vị 148,52 GFLOPS qua 5 lần chạy bài nhân ma trận trên GPU Apple M1 7 nhân. Slide làm tròn số đo thành 150 000 000 000 phép toán dấu phẩy động mỗi giây.">Apple Silicon Bench reported a median of 148.52 GFLOPS across five matrix multiplication runs on the 7-core Apple M1 GPU. The slide rounds that result to 150,000,000,000 floating-point operations per second.</span>
 https://github.com/carlosacchi/apple-silicon-bench/wiki/Scoring-Methodology#gpu-m1-7-core-gpu
 </aside>

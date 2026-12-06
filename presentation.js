@@ -1573,9 +1573,6 @@ async function initRemote() {
 }
 
 if (document.body.dataset.remote === 'controller') initRemote();
-if (document.body.hasAttribute('data-library-home') && /^#\d+$/.test(location.hash)) {
-  location.replace('NCS-Csonet2026.html' + location.hash);
-}
 
 if (document.documentElement.dataset.page === "redirect") {
   (() => {
@@ -1597,19 +1594,18 @@ if (document.documentElement.dataset.page === "redirect") {
     'dsa-introdution':'DSA-Introdution.html',
     'dsa-introdution.html':'DSA-Introdution.html',
     'remote.html':'remote.html',
-    'index.html':'index.html',
-    'research-list.html':'research-list.html',
-    'ltc-list.html':'ltc-list.html',
-    'dsa-list.html':'dsa-list.html'
+    'research.html':'research.html',
+    'research-list.html':'research.html',
+    'ltc.html':'ltc.html',
+    'ltc-list.html':'ltc.html',
+    'dsa.html':'dsa.html',
+    'dsa-list.html':'dsa.html'
    };
-   const library='/slides/index.html';
    let filename='';
    try{filename=decodeURIComponent(location.pathname.split('/').pop()).toLowerCase();}catch{}
-   const target=canonical[filename];
-   const path=target?'/slides/'+target:library;
-   if(path===location.pathname)return;
-   document.getElementById('title').textContent=target?'Đang mở bài thuyết trình…':'Đang mở danh sách bài thuyết trình…';
-   document.getElementById('message').textContent=target?'Tự chuyển sang đường dẫn đúng.':'Đường dẫn không tồn tại. Đang trở về thư viện.';
-   location.replace(path+(target?location.search+location.hash:''));
+   const target=Object.hasOwn(canonical,filename)?canonical[filename]:null;
+   if(!target)return;
+   const path='/slides/'+target;
+   if(path!==location.pathname)location.replace(path+location.search+location.hash);
   })();
 }

@@ -50,7 +50,7 @@ Trang slide và iPhone đều phải đăng nhập tài khoản chủ sở hữu
 
 ## Nhiều bài thuyết trình
 
-Trang gốc `index.html` là thư viện chọn bài. Bài CSONET nằm tại `NCS-Csonet2026.html`. Trang thư viện không tạo phiên remote; bài đang mở trên máy tính tạo phiên với mã bài để iPhone tải đúng slide và ghi chú. Cần Publish Rules mới cho trường `presentation`.
+Mở danh sách của từng bộ qua `research.html`, `ltc.html` hoặc `dsa.html`. Bài CSONET nằm tại `NCS-Csonet2026.html`. bài đang mở trên máy tính tạo phiên với mã bài để iPhone tải đúng slide và ghi chú. Cần Publish Rules mới cho trường `presentation`.
 
 Đổi màu nền: trên remote chọn **Nền ◐**. Màu áp dụng cho toàn bộ bài đang mở và đồng bộ sang máy tính; nền giao diện remote giữ nguyên. Cần Publish `firebase.rules.json` mới để cho phép trường `background`.
 

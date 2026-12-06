@@ -1,12 +1,12 @@
 # Thư viện bài thuyết trình
 
-Mở [trang chủ](index.html) để chọn một trong ba bộ. Mỗi bộ có trang danh sách, CSS và JavaScript riêng ở thư mục gốc.
+Mở trực tiếp trang danh sách của bộ cần dùng. Mỗi bộ có trang danh sách, CSS và JavaScript riêng ở thư mục gốc.
 
 | Bộ slide | Danh sách | CSS | JavaScript |
 | --- | --- | --- | --- |
-| Nghiên cứu | [research-list.html](research-list.html) | `research.css` | `research.js` |
-| Lập trình C/C++ | [ltc-list.html](ltc-list.html) | `ltc.css` | `ltc.js` |
-| Cấu trúc dữ liệu & Giải thuật | [dsa-list.html](dsa-list.html) | `DSA.css` | `DSA.js` |
+| Nghiên cứu | [research.html](research.html) | `research.css` | `research.js` |
+| Lập trình C/C++ | [ltc.html](ltc.html) | `ltc.css` | `ltc.js` |
+| Cấu trúc dữ liệu & Giải thuật | [dsa.html](dsa.html) | `DSA.css` | `DSA.js` |
 
 Các bộ dùng chung `presentation-typography.css` và `presentation.js` cho khung trình chiếu, font, chuyển ngôn ngữ, công thức và điều khiển qua [remote.html](remote.html). Mỗi bài vẫn mở trực tiếp bằng URL hiện tại. Ảnh, font và các trang mô phỏng giữ nguyên trong `assets/`.
 
@@ -14,11 +14,11 @@ Thư viện được phục vụ từ cùng repo GitHub Pages tại https://khoa
 
 ## Open locally
 
-Open `index.html` in your browser. For a local server, run `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
+Open `research.html`, `ltc.html`, or `dsa.html` in your browser. For a local server, run `python3 -m http.server 8000` in this folder and open the desired page, for example http://localhost:8000/ltc.html.
 
 ## Publish on GitHub Pages
 
-The existing GitHub Pages site publishes the repository root. Keep `index.html`, the collection lists, and the slide HTML files at the root. Push changes to the configured upstream branch.
+The existing GitHub Pages site publishes the repository root. Keep the collection lists and the slide HTML files at the root. Push changes to the configured upstream branch.
 
 Asset paths are relative, so the decks work in a repository subpath.
 
@@ -65,4 +65,4 @@ Remote access requires Google sign-in as the owner account. Firebase Authenticat
 
 Tên file trong liên kết có thể nhập hoa/thường nhờ `404.html` tự chuyển về tên chuẩn. Ví dụ `ncs-csonet2026.html`, `NCS-CSONET2026.HTML` đều chuyển về `NCS-Csonet2026.html`; tham số và số trang sau dấu # được giữ nguyên. Cần bật JavaScript trên trình duyệt.
 
-Đường dẫn không tồn tại hoặc nhập sai được `404.html` tự chuyển về `index.html`, là danh sách các bài thuyết trình.
+Các URL danh sách cũ có hậu tố `-list.html` tự chuyển đến URL mới tương ứng. Các địa chỉ khác nằm ngoài danh sách chuyển hướng sẽ hiện trang báo lỗi.

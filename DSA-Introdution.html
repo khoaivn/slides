@@ -475,11 +475,11 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
   <figure class="intro-xor-circuit">
     <svg viewBox="0 0 1245 534" role="img" aria-label="A transistor-level XOR circuit with four NAND gates. Each NAND contains two parallel PMOS transistors and two series NMOS transistors. A and B are the inputs and Y is A XOR B." data-vi-label="Mạch XOR gồm bốn cổng NAND. Mỗi NAND có hai transistor PMOS mắc song song và hai NMOS mắc nối tiếp. A và B là đầu vào, Y là A XOR B.">
       <defs>
+        <path id="intro-nand-crossovers" d="M114 162a9 9 0 0 0 18 0M208 128a9 9 0 0 0 0-18"/>
         <g id="intro-nand-transistors">
           <rect fill="#f6faf8" stroke="#a9c8c4" stroke-width="1.3" x="0" y="0" width="230" height="244" rx="10"/>
           <g class="intro-circuit-wire" fill="none" stroke="#147672" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Gaps mark crossings without a connection. -->
-            <path d="M0 83H76M26 83v60h86M0 162h116m14 0h78v-36m0-14V83h-38M47 162v30h65"/>
+            <path d="M0 83H76M26 83v60h86M0 162h114m18 0h76v-34m0-18V83h-38M47 162v30h65"/>
             <path d="M123 42v6M93 68V48h60v20M93 97v22h137M153 97v22M123 119v13m0 22v27m0 24v13m-13 0h26m-21 6h16m-12 6h8"/>
           </g>
           <g class="intro-circuit-pmos" fill="none" stroke="#a64e3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -489,6 +489,9 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
           <g class="intro-circuit-nmos" fill="none" stroke="#255f9a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M123 132v22M112 134v18M123 181v24M112 183v20"/>
           </g>
+          <!-- A bridge carries the signal over each unrelated wire. -->
+          <use href="#intro-nand-crossovers" fill="none" stroke="#f6faf8" stroke-width="8"/>
+          <use href="#intro-nand-crossovers" fill="none" stroke="#147672" stroke-width="2.5"/>
           <g fill="#147672">
             <circle cx="26" cy="83" r="3"/><circle cx="47" cy="162" r="3"/>
             <circle cx="123" cy="48" r="3"/><circle cx="123" cy="119" r="3"/><circle cx="153" cy="119" r="3"/>
@@ -526,7 +529,7 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
     <div class="intro-xor-output"><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></div>
   </figure>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 14.
-<span data-vi="Mỗi cổng NAND được vẽ đủ bốn transistor CMOS: hai PMOS mắc song song lên VDD và hai NMOS mắc nối tiếp xuống GND. NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận đầu ra của NAND 2 và NAND 3 để tạo Y. Dây có chấm nối là nút chung; khoảng ngắt tại chỗ giao biểu thị hai dây không nối.">Each NAND is drawn with all four CMOS transistors: two parallel PMOS transistors to VDD and two series NMOS transistors to GND. NAND 1 takes A and B. NAND 2 takes A and the output of NAND 1. NAND 3 takes B and the output of NAND 1. NAND 4 combines NAND 2 and NAND 3 to produce Y. A dot marks a connection; a gap marks a crossing without a connection.</span>
+<span data-vi="Mỗi cổng NAND được vẽ đủ bốn transistor CMOS: hai PMOS mắc song song lên VDD và hai NMOS mắc nối tiếp xuống GND. NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận đầu ra của NAND 2 và NAND 3 để tạo Y. Dây có chấm nối là nút chung; cầu vượt tại chỗ giao biểu thị hai dây không nối.">Each NAND is drawn with all four CMOS transistors: two parallel PMOS transistors to VDD and two series NMOS transistors to GND. NAND 1 takes A and B. NAND 2 takes A and the output of NAND 1. NAND 3 takes B and the output of NAND 1. NAND 4 combines NAND 2 and NAND 3 to produce Y. A dot marks a connection; a bridge marks a crossing without a connection.</span>
 https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=3
 </aside>
 </section>

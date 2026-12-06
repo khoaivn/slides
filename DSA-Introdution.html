@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-adder-gates">
+<link rel="stylesheet" href="DSA.css?v=introduction-adder-labels">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -646,7 +646,11 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
   </figure>
   <p class="intro-adder-example">
     <strong data-vi="Ví dụ">Example</strong>
-    <span data-tex="(\mathtt{11001000})_2+(\mathtt{01100100})_2=(\mathtt{1\,00101100})_2">(11001000)₂ + (01100100)₂ = (1 00101100)₂</span>
+    <span class="intro-adder-term"><span data-tex="A">A</span><span data-tex="(\mathtt{11001000})_2">(11001000)₂</span></span>
+    <span data-tex="+">+</span>
+    <span class="intro-adder-term"><span data-tex="B">B</span><span data-tex="(\mathtt{01100100})_2">(01100100)₂</span></span>
+    <span data-tex="=">=</span>
+    <span class="intro-adder-term"><span data-tex="S">S</span><span data-tex="(\mathtt{1\,00101100})_2">(100101100)₂</span></span>
     <span data-tex="(200+100=300)"> (200 + 100 = 300)</span>
   </p>
   <aside class="speaker-notes"><span data-vi="Ví dụ cộng hai số không dấu. Đầu vào là hai số 8 bit, C₀ bằng 0. C₈ là bit thứ chín của kết quả; trong ví dụ C₈ bằng 1 và tám bit tổng là 00101100.">This example adds two unsigned 8-bit numbers with C₀ set to zero. C₈ is the ninth result bit; in the example it is 1 and the eight sum bits are 00101100.</span></aside>

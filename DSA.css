@@ -627,10 +627,17 @@ html[data-dsa-view="introduction"] {
   .intro-adder-example {
     display: flex;
     justify-content: center;
-    align-items: baseline;
+    align-items: last baseline;
     gap: 14px;
     margin: 20px 0 0;
     font-size: 24px;
+  }
+
+  .intro-adder-term {
+    display: inline-grid;
+    justify-items: center;
+    gap: 4px;
+    white-space: nowrap;
   }
 
   .intro-properties {

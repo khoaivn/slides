@@ -102,22 +102,18 @@ html[data-dsa-view="introduction"] {
   .intro-device figcaption {
     display: grid;
     gap: 4px;
-    font-size: 26px;
-  }
-
-  .intro-device figcaption span {
+    padding-inline: 12px;
     color: var(--teal);
-    font-size: 32px;
+    font-size: 25px;
   }
 
-  .intro-computer-timing {
-    margin: 22px 0 10px;
+  .intro-device figcaption small {
     color: var(--muted);
-    font-size: 20px;
-    text-align: center;
+    font-size: 19px;
   }
 
   .intro-computer-formula {
+    margin-top: 24px;
     text-align: center;
     font-size: 49px;
   }

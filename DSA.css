@@ -366,10 +366,15 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 
   .intro-algorithm {
     grid-template-columns: minmax(0, 1fr) 756px;
+    height: 556px;
   }
 
   .intro-algorithm .sort-text {
     justify-content: center;
+  }
+
+  .intro-algorithm .sort-visual {
+    gap: 6px;
   }
 
   .intro-algorithm .sort-visual h3 {
@@ -382,7 +387,7 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     width: 540px;
     height: 590px;
     margin: 0 auto;
-    zoom: .72;
+    zoom: .88;
     font-size: 29px;
   }
 

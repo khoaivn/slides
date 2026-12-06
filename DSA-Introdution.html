@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=gcd-flowchart">
+<link rel="stylesheet" href="DSA.css?v=algorithm-definition">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -346,42 +346,50 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
     </div></div>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 12.</aside>
 </section>
-<section class="slide sort-slide" data-title="Tìm ước chung lớn nhất" data-time="—" data-original-slide="13">
-  <h2 data-vi="Tìm ước chung lớn nhất">Finding the Greatest Common Divisor</h2>
-  <div class="intro-gcd" role="img" aria-label="Euclid’s algorithm by subtraction. Start with nonnegative integers r and s. If either is zero, return r plus s. Otherwise swap r and s if r is smaller than s, subtract s from r, and repeat." data-vi-label="Thuật toán Euclid bằng phép trừ. Nhập hai số nguyên không âm r và s. Nếu một số bằng 0, trả về tổng r và s. Nếu cả hai khác 0, đổi chỗ khi r nhỏ hơn s, trừ s khỏi r rồi lặp lại.">
-    <svg class="intro-gcd-arrows" viewBox="0 0 900 480" aria-hidden="true">
-      <defs><marker id="intro-gcd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
-      <path d="M410 64V98"/>
-      <path d="M550 150H650"/>
-      <path d="M410 200V243"/>
-      <path d="M550 295H650"/>
-      <path d="M410 345V408"/>
-      <path d="M762 325V441H552"/>
-      <path d="M270 441H110V150H268"/>
-    </svg>
-    <div class="intro-gcd-node intro-gcd-input">
-      <span data-vi="Nhập hai số nguyên không âm">Input two nonnegative integers</span>
-      <span data-tex="r,s">r, s</span>
+<section class="slide sort-slide" data-title="Thuật toán" data-time="—" data-original-slide="13">
+  <h2>Thuật toán</h2>
+  <div class="sort-body with-visual intro-algorithm">
+    <div class="sort-text">
+      <div class="sort-prose"><p>Thuật toán là một tập hợp các bước hoặc quy trình cụ thể được thiết kế để giải quyết một vấn đề hoặc thực hiện một nhiệm vụ cụ thể trên máy tính</p></div>
     </div>
-    <div class="intro-gcd-node intro-gcd-decision intro-gcd-zero">
-      <span data-tex="r=0">r = 0</span> <span data-vi="hoặc">or</span> <span data-tex="s=0">s = 0</span><span>?</span>
-    </div>
-    <span class="intro-gcd-branch intro-gcd-zero-yes" data-vi="Có">Yes</span>
-    <span class="intro-gcd-branch intro-gcd-zero-no" data-vi="Không">No</span>
-    <div class="intro-gcd-node intro-gcd-result">
-      <span data-vi="Ước chung lớn nhất">GCD</span>
-      <span data-tex="r+s">r + s</span>
-    </div>
-    <div class="intro-gcd-node intro-gcd-decision intro-gcd-compare">
-      <span data-tex="r&lt;s">r &lt; s</span><span>?</span>
-    </div>
-    <span class="intro-gcd-branch intro-gcd-compare-yes" data-vi="Có">Yes</span>
-    <span class="intro-gcd-branch intro-gcd-compare-no" data-vi="Không">No</span>
-    <div class="intro-gcd-node intro-gcd-swap">
-      <span data-vi="Đổi chỗ">Swap</span> <span data-tex="r,s">r, s</span>
-    </div>
-    <div class="intro-gcd-node intro-gcd-subtract">
-      <span data-tex="r\leftarrow r-s">r ← r − s</span>
+    <div class="sort-visual">
+      <h3 data-vi="Tìm ước chung lớn nhất">Finding the Greatest Common Divisor</h3>
+      <div class="intro-gcd" role="img" aria-label="Euclid’s algorithm by subtraction. Start with nonnegative integers r and s. If either is zero, return r plus s. Otherwise swap r and s if r is smaller than s, subtract s from r, and repeat." data-vi-label="Thuật toán Euclid bằng phép trừ. Nhập hai số nguyên không âm r và s. Nếu một số bằng 0, trả về tổng r và s. Nếu cả hai khác 0, đổi chỗ khi r nhỏ hơn s, trừ s khỏi r rồi lặp lại.">
+        <svg class="intro-gcd-arrows" viewBox="0 0 900 480" aria-hidden="true">
+          <defs><marker id="intro-gcd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+          <path d="M410 64V98"/>
+          <path d="M550 150H650"/>
+          <path d="M410 200V243"/>
+          <path d="M550 295H650"/>
+          <path d="M410 345V408"/>
+          <path d="M762 325V441H552"/>
+          <path d="M270 441H110V150H268"/>
+        </svg>
+        <div class="intro-gcd-node intro-gcd-input">
+          <span data-vi="Nhập hai số nguyên không âm">Input two nonnegative integers</span>
+          <span data-tex="r,s">r, s</span>
+        </div>
+        <div class="intro-gcd-node intro-gcd-decision intro-gcd-zero">
+          <span data-tex="r=0">r = 0</span> <span data-vi="hoặc">or</span> <span data-tex="s=0">s = 0</span><span>?</span>
+        </div>
+        <span class="intro-gcd-branch intro-gcd-zero-yes" data-vi="Có">Yes</span>
+        <span class="intro-gcd-branch intro-gcd-zero-no" data-vi="Không">No</span>
+        <div class="intro-gcd-node intro-gcd-result">
+          <span data-vi="Ước chung lớn nhất">GCD</span>
+          <span data-tex="r+s">r + s</span>
+        </div>
+        <div class="intro-gcd-node intro-gcd-decision intro-gcd-compare">
+          <span data-tex="r&lt;s">r &lt; s</span><span>?</span>
+        </div>
+        <span class="intro-gcd-branch intro-gcd-compare-yes" data-vi="Có">Yes</span>
+        <span class="intro-gcd-branch intro-gcd-compare-no" data-vi="Không">No</span>
+        <div class="intro-gcd-node intro-gcd-swap">
+          <span data-vi="Đổi chỗ">Swap</span> <span data-tex="r,s">r, s</span>
+        </div>
+        <div class="intro-gcd-node intro-gcd-subtract">
+          <span data-tex="r\leftarrow r-s">r ← r − s</span>
+        </div>
+      </div>
     </div>
   </div>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 13.</aside>

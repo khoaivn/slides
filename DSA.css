@@ -364,11 +364,25 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
     line-height: .7;
   }
 
+  .intro-algorithm {
+    grid-template-columns: minmax(0, 1fr) 756px;
+  }
+
+  .intro-algorithm .sort-text {
+    justify-content: center;
+  }
+
+  .intro-algorithm .sort-visual h3 {
+    margin: 0;
+    font-size: 28px;
+  }
+
   .intro-gcd {
     position: relative;
     width: 900px;
     height: 480px;
     margin: 0 auto;
+    zoom: .84;
     font-size: 25px;
   }
 

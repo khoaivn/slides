@@ -134,49 +134,67 @@ html[data-dsa-view="introduction"] {
   }
 
   .intro-abacus {
-    display: grid;
-    gap: 12px;
-    width: 220px;
-    padding: 14px 10px;
-    border: 9px solid #99643f;
-    border-radius: 10px;
-    background: #f8ebd9;
-  }
-
-  .intro-abacus span {
+    --abacus-upper-height: 52px;
+    --abacus-beam-height: 10px;
     position: relative;
-    display: block;
-    height: 24px;
-    color: #a64943;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    width: 302px;
+    height: 209px;
+    padding-inline: 7px;
+    border: 10px solid #87513b;
+    border-radius: 16px;
+    background: #f8ebd9;
+    box-shadow: 0 4px #69402f, inset 0 3px #e8c6a5;
   }
 
-  .intro-abacus span:nth-child(even) {
-    color: #147672;
-  }
-
-  .intro-abacus span::before,
-  .intro-abacus span::after {
-    content: "";
+  .intro-abacus::after {
     position: absolute;
+    inset: var(--abacus-upper-height) 0 auto;
+    height: var(--abacus-beam-height);
+    border-radius: 3px;
+    background: #87513b;
+    box-shadow: inset 0 2px #b77955;
+    content: "";
   }
 
-  .intro-abacus span::before {
-    inset: 10px 0;
-    background: #99643f;
+  .intro-abacus-rod {
+    display: grid;
+    grid-template-rows: var(--abacus-upper-height) minmax(0, 1fr);
+    gap: var(--abacus-beam-height);
+    background: linear-gradient(#a77146, #a77146) center / 3px 100% no-repeat;
   }
 
-  .intro-abacus span::after {
-    inset: 0 auto 0 0;
-    width: 22px;
-    border-radius: 40%;
-    background: currentColor;
-    box-shadow: 25px 0, 50px 0, 130px 0, 155px 0;
+  .intro-abacus-upper,
+  .intro-abacus-lower {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding-block: 5px;
   }
 
-  .intro-abacus span:nth-child(even)::after {
-    right: 0;
-    left: auto;
-    box-shadow: -25px 0, -50px 0, -130px 0, -155px 0;
+  .intro-abacus-lower {
+    justify-content: flex-end;
+  }
+
+  .intro-abacus-rod span {
+    width: 24px;
+    height: 15px;
+    flex: none;
+    border-radius: 46% / 36%;
+    background: #bd5340;
+    box-shadow: inset 0 3px #de8168, inset 0 -3px #963b30;
+  }
+
+  .intro-abacus-upper span {
+    background: #deab55;
+    box-shadow: inset 0 3px #f3ca79, inset 0 -3px #b87b36;
+  }
+
+  /* Two unit beads on the rightmost rod sit against the beam. */
+  .intro-abacus-rod:last-child .intro-abacus-lower span:nth-child(2) {
+    margin-bottom: auto;
   }
 
   .intro-calculator {

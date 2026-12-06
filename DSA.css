@@ -680,6 +680,8 @@ html[data-dsa-view="introduction"] {
   }
 
   .intro-procedure .sort-code {
+    font-family: var(--dsa-code-font);
+    font-variant-ligatures: none;
     font-size: 20px;
     line-height: 1.5;
   }
@@ -1400,13 +1402,13 @@ html[data-dsa-view="introduction"] {
 }
 
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view]:not([data-dsa-view="introduction"]) body[data-presentation] #deck .pseudocode,
-html[data-dsa-view]:not([data-dsa-view="introduction"]) body[data-presentation] #deck .pseudocode code {
+html[data-dsa-view] body[data-presentation] #deck .pseudocode,
+html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view]:not([data-dsa-view="introduction"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 

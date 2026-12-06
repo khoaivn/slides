@@ -636,6 +636,32 @@ html[data-dsa-view="introduction"] {
     width: 340px;
   }
 
+  @media screen {
+    .intro-properties {
+      display: block;
+    }
+
+    .intro-property {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 470px;
+      gap: 38px;
+      padding: 16px 0;
+      border-top: 0;
+    }
+
+    .intro-property[aria-hidden="true"] {
+      display: none;
+    }
+
+    .intro-property h3 { font-size: 38px; }
+    .intro-property p { font-size: 30px; }
+    .intro-property-visual > div { zoom: 1; }
+
+    .intro-property-visual > :is(.intro-finite, .intro-deterministic, .intro-general) {
+      width: min(100%, 470px);
+    }
+  }
+
   .intro-target {
     position: relative;
     width: 244px;

@@ -571,19 +571,21 @@ function initIntroductionDeck() {
   {
     const slides = [...document.querySelectorAll('#deck .slide')];
     const reveals = new Map(slides.flatMap((slide, index) => {
-      const properties = [...slide.querySelectorAll('.intro-property')];
-      const exclusive = properties.length > 0;
-      const parts = exclusive ? properties : [...slide.querySelectorAll('.intro-reveal')];
+      const illustrations = [...slide.querySelectorAll('.intro-property-visual')];
+      const parts = [...slide.querySelectorAll('.intro-reveal, .intro-property-copy')];
       if (!parts.length) return [];
-      const lastStep = parts.length - Number(exclusive);
-      return [[index, {parts, exclusive, lastStep}]];
+      return [[index, {parts, illustrations, lastStep: parts.length - Number(illustrations.length > 0)}]];
     }));
 
-    function showStep({parts, exclusive}, step) {
+    function showStep({parts, illustrations}, step) {
+      const visibleCount = step + Number(illustrations.length > 0);
       parts.forEach((part, index) => {
-        const visible = exclusive ? index === step : index < step;
-        if (visible) part.removeAttribute('aria-hidden');
+        if (index < visibleCount) part.removeAttribute('aria-hidden');
         else part.setAttribute('aria-hidden', 'true');
+      });
+      illustrations.forEach((illustration, index) => {
+        if (index === step) illustration.removeAttribute('aria-hidden');
+        else illustration.setAttribute('aria-hidden', 'true');
       });
     }
 

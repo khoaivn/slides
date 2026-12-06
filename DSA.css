@@ -48,8 +48,17 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   .sort-simulation{height:574px}
 }
 
+/* Use Calibri for the Introduction deck’s text and diagram labels. */
+html[data-dsa-view="introduction"] {
+  --dsa-text-font: Calibri, Carlito, "Latin Modern Sans", sans-serif;
+}
+
 /* Introduction slide layouts */
 @scope (html[data-dsa-view="introduction"]) {
+  body[data-presentation] #deck .slide {
+    font-family: var(--dsa-text-font);
+  }
+
   body[data-presentation="dsa-introdution"] .cover h1 {
     top: 275px;
     font-size: 68px;

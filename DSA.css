@@ -531,45 +531,28 @@ html[data-dsa-view="introduction"] {
     line-height: 1;
   }
 
-  .intro-circuits {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 28px;
-  }
-
-  .intro-circuits figure {
-    min-width: 0;
+  .intro-xor-circuit {
     margin: 0;
-    padding: 13px 10px 10px;
-    border-top: 2px solid #a9c8c4;
     text-align: center;
   }
 
-  .intro-circuits h3 {
-    margin: 0 0 18px;
+  .intro-xor-circuit h3 {
+    margin: 0 0 8px;
     font-size: 27px;
   }
 
-  .intro-circuits svg {
+  .intro-xor-circuit svg {
     display: block;
     width: 100%;
-    height: auto;
-    overflow: visible;
+    height: 470px;
   }
 
-  .intro-circuits svg text {
-    fill: var(--ink);
-    font-size: 23px;
+  .intro-xor-circuit figcaption {
+    margin-top: 6px;
+    font-size: 25px;
   }
 
-  .intro-circuits figcaption {
-    margin-top: 16px;
-    font-size: 23px;
-  }
-
-  .intro-circuit-wire,
-  .intro-circuit-nmos,
-  .intro-circuit-pmos {
+  .intro-circuit-wire {
     fill: none;
     stroke-width: 2.5;
     stroke-linecap: round;
@@ -577,21 +560,19 @@ html[data-dsa-view="introduction"] {
   }
 
   .intro-circuit-wire { stroke: var(--teal); }
-  .intro-circuit-nmos { stroke: #255f9a; }
-  .intro-circuit-pmos { stroke: #a64e3d; }
   .intro-circuit-junction { fill: var(--teal); }
 
-  .intro-circuits .intro-circuit-device-label text { font-size: 15px; }
-
-  .intro-nand-gates use {
-    fill: #e2f0eb;
-    stroke: var(--teal);
-    stroke-width: 2.5;
+  .intro-xor-circuit .intro-nand-labels {
+    fill: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    text-anchor: middle;
   }
 
-  .intro-circuits .intro-nand-labels text {
-    font-size: 17px;
-    text-anchor: middle;
+  .intro-xor-circuit .intro-circuit-signal {
+    fill: var(--ink);
+    font-size: 24px;
+    font-weight: 700;
   }
 
   .intro-properties {

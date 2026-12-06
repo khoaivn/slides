@@ -1,16 +1,16 @@
 # Thư viện bài thuyết trình
 
-- `index.html`: trang chọn bài.
-- `NCS-Csonet2026.html`: bài CSONET gốc, 12 trang.
-- `LTC-introduction.html`: bài giới thiệu lập trình C/C++, 26 trang giữ nguyên nội dung PowerPoint, trình bày theo style chung của thư viện.
-- `dsa-sort.html`: bài thuật toán sắp xếp, 42 slide với mô phỏng tương tác.
-- `DSA-linked-lists.html`: bài danh sách liên kết với mô phỏng tương tác.
-- `NCS-Soict2026.html`: bài SOICT về thuật toán FOCUS.
-- `remote.html`: liên kết cố định điều khiển trên iPhone. Tự tải bài đang mở trên máy tính, dùng chung đăng nhập, vuốt, Laser/Pen và ghi chú.
+Mở [trang chủ](index.html) để chọn một trong ba bộ. Mỗi bộ có trang danh sách, CSS và JavaScript riêng ở thư mục gốc.
 
-Đẩy tất cả file cập nhật và file mới lên GitHub Pages. **Publish lại firebase.rules.json** để cho phép trường nhận diện bài thuyết trình mới. Xem [REMOTE-SETUP.md](REMOTE-SETUP.md) để cấu hình đăng nhập riêng tư.
+| Bộ slide | Danh sách | CSS | JavaScript |
+| --- | --- | --- | --- |
+| Nghiên cứu | [research-list.html](research-list.html) | `research.css` | `research.js` |
+| Lập trình C/C++ | [ltc-list.html](ltc-list.html) | `ltc.css` | `ltc.js` |
+| Cấu trúc dữ liệu & Giải thuật | [dsa-list.html](dsa-list.html) | `DSA.css` | `DSA.js` |
 
-Mở thư viện tại `https://khoaivn.github.io/slides/`. Mỗi bài vẫn mở trực tiếp bằng đường dẫn tương ứng.
+Các bộ dùng chung `presentation-typography.css` và `presentation.js` cho khung trình chiếu, font, chuyển ngôn ngữ, công thức và điều khiển qua [remote.html](remote.html). Mỗi bài vẫn mở trực tiếp bằng URL hiện tại. Ảnh, font và các trang mô phỏng giữ nguyên trong `assets/`.
+
+Thư viện được phục vụ từ cùng repo GitHub Pages tại https://khoaivn.github.io/slides/.
 
 ## Open locally
 
@@ -18,12 +18,7 @@ Open `index.html` in your browser. For a local server, run `python3 -m http.serv
 
 ## Publish on GitHub Pages
 
-1. Create a GitHub repository, for example `csonet-presentation`.
-2. Upload **the contents of this folder** to the repository root. `index.html` must be at the root, next to `styles.css` and `script.js`.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose your branch (usually `main`) and **/(root)**, then save.
-6. When deployment finishes, open the Pages link GitHub shows. It normally looks like `https://YOUR-USERNAME.github.io/csonet-presentation/`.
+The existing GitHub Pages site publishes the repository root. Keep `index.html`, the collection lists, and the slide HTML files at the root. Push changes to the configured upstream branch.
 
 Asset paths are relative, so the decks work in a repository subpath.
 
@@ -43,8 +38,8 @@ Asset paths are relative, so the decks work in a repository subpath.
 ## Content editing
 
 - Slide content and speaker notes: the HTML file for each deck
-- Shared layout and typography: `styles.css` and `presentation-typography.css`
-- Navigation, quota example, and chart data: `script.js`
+- Shared layout and typography: `presentation-typography.css`
+- Navigation: `presentation.js`. CSONET quota example and chart data: `research.js`
 - Suggested speaking time totals 15 minutes. Adjust this for your assigned slot.
 - The title lists manuscript authors without assuming which author will present. Add a presenter name if desired.
 
@@ -66,7 +61,7 @@ No PDF manuscript or analytics is bundled. Fonts are served from `assets/fonts/`
 
 See [REMOTE-SETUP.md](REMOTE-SETUP.md) for Firebase setup and Internet control. Open the phone icon on the presentation toolbar to create a room, then open its private link on iPhone.
 
-Remote access requires Google sign-in as the owner account. Firebase Authentication Web config is in `firebase-config.js`; publish the matching `firebase.rules.json` to enforce access server-side. See REMOTE-SETUP.md for setup.
+Remote access requires Google sign-in as the owner account. Firebase Authentication Web config is in `presentation.js`; publish the matching `firebase.rules.json` to enforce access server-side. See REMOTE-SETUP.md for setup.
 
 Tên file trong liên kết có thể nhập hoa/thường nhờ `404.html` tự chuyển về tên chuẩn. Ví dụ `ncs-csonet2026.html`, `NCS-CSONET2026.HTML` đều chuyển về `NCS-Csonet2026.html`; tham số và số trang sau dấu # được giữ nguyên. Cần bật JavaScript trên trình duyệt.
 

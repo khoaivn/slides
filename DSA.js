@@ -553,7 +553,7 @@ function initSortDeck() {
    window.addEventListener('message',event=>{
     if(event.origin!==location.origin||event.data?.type!=='selection-slide'||![1,-1].includes(event.data.delta))return;
     const frame=frames.find(frame=>frame.contentWindow===event.source&&frame.closest('.slide').classList.contains('active'));
-    if(frame)go(current+event.data.delta);
+    if (frame) window.deckRemote.go(window.deckRemote.current() + event.data.delta);
    });
 
   })();
@@ -1210,3 +1210,1395 @@ if (view === 'sort' || view === 'introduction') {
   initSimulationLanguage();
 }
 })();
+
+const nodeValueMetrics = document.createElement('canvas').getContext('2d');
+nodeValueMetrics.textAlign = 'center';
+
+function centerNodeValue(label, maxWidth = Infinity) {
+  const style = getComputedStyle(label);
+  nodeValueMetrics.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const metrics = nodeValueMetrics.measureText(label.textContent);
+  const scale = metrics.width > maxWidth ? maxWidth / metrics.width : 1;
+  if (scale < 1) {
+    label.setAttribute('textLength', maxWidth);
+    label.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+  }
+  label.style.dominantBaseline = 'alphabetic';
+  label.setAttribute('dx', scale * (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2);
+  label.setAttribute('dy', (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
+}
+
+function startLinkedListSimulation() {
+  // The same instruction tree supplies both the displayed code and the trace.
+  const linkedListPrograms = (() => {
+    const programs = {};
+    const op = (text, run) => ({text, run});
+    const branch = (text, test, body) => ({text, test, body});
+    const loop = (text, test, body) => ({text, test, body, loop: true});
+    const finish = (text, run = () => {}) => op(text, state => {
+      run(state);
+      state.finished = true;
+    });
+    const start = text => op(text, () => {});
+    const show = (text, field) => op(text, s => { s.fields.push(field); });
+    const add = (name, kind, instructions, options = {}) => {
+      const lines = [];
+      function number(block, depth = 0) {
+        return block.map(instruction => {
+          const line = lines.push('  '.repeat(depth) + instruction.text) - 1;
+          const body = instruction.body && number(instruction.body, depth + 1);
+          const repeatUntil = instruction.repeatUntil && number([instruction.repeatUntil], depth)[0];
+          return {...instruction, line, body, repeatUntil};
+        });
+      }
+      programs[name] = {kind, ...options, instructions: number(instructions), lines};
+    };
+
+    const alloc = op('newNode = allocate(Node)', s => {
+      s.fresh = {id: s.nodes.length, data: undefined, next: undefined, prev: undefined};
+      s.nodes.push(s.fresh);
+    });
+    const create = op('newNode = createNode(val)', s => {
+      s.fresh = {id: s.nodes.length, data: s.val, next: null, prev: null};
+      s.nodes.push(s.fresh);
+    });
+    const tmpHead = op('tmp = head', s => { s.tmp = s.head; });
+    const advance = op('tmp = tmp->next', s => { s.tmp = s.tmp.next; });
+    const setHead = op('head = newNode', s => { s.head = s.fresh; });
+    const linkNext = op('newNode->next = head', s => { s.fresh.next = s.head; });
+    const empty = finish('return EMPTY', s => { s.result = 'EMPTY'; });
+    const missing = finish('return NOT_FOUND', s => { s.result = 'NOT_FOUND'; });
+    const noNext = finish('return NO_SUCCESSOR', s => { s.result = 'NO_SUCCESSOR'; });
+    const inspectFlag = circular => loop(
+      `while tmp->next != ${circular ? 'head' : 'NULL'} and tmp->data != flag`,
+      s => s.tmp.next !== (circular ? s.head : null) && s.tmp.data !== s.flag,
+      [advance]
+    );
+    const tail = circular => loop(
+      `while tmp->next != ${circular ? 'head' : 'NULL'}`,
+      s => s.tmp.next !== (circular ? s.head : null),
+      [advance]
+    );
+    const penultimate = circular => loop(
+      `while tmp->next->next != ${circular ? 'head' : 'NULL'}`,
+      s => s.tmp.next.next !== (circular ? s.head : null),
+      [advance]
+    );
+    const after = [
+      op('newNode->next = tmp->next', s => { s.fresh.next = s.tmp.next; }),
+      op('tmp->next = newNode', s => { s.tmp.next = s.fresh; })
+    ];
+    const skipNext = op('tmp->next = tmp->next->next', s => { s.tmp.next = s.tmp.next.next; });
+    const clearHead = finish('head = NULL', s => { s.head = null; });
+    const advanceHead = op('head = head->next', s => { s.head = s.head.next; });
+
+    for (const kind of ['single', 'double']) {
+      const double = kind === 'double';
+      add(kind + '-define', kind, [
+        start('typedef struct Node {'),
+        show('  int data;', 'data'),
+        show('  struct Node *next;', 'next'),
+        ...(double ? [show('  struct Node *prev;', 'prev')] : []),
+        start('} Node;')
+      ], {standalone: true, definition: true});
+      add(kind + '-create', kind, [
+        start('Node *createNode(int val)'),
+        alloc,
+        op('newNode->data = val', s => { s.fresh.data = s.val; }),
+        op('newNode->next = NULL', s => { s.fresh.next = null; }),
+        ...(double ? [op('newNode->prev = NULL', s => { s.fresh.prev = null; })] : []),
+        finish('return newNode', s => { s.result = 'newNode'; })
+      ], {standalone: true, value: true});
+    }
+
+    add('single-print', 'single', [
+      start('void printList(Node *head)'),
+      op('tmp = head', s => { s.tmp = s.head; }),
+      loop('while tmp != NULL', s => s.tmp !== null, [
+        op('printf("%d -> ", tmp->data)', s => { s.output.push(s.tmp.data); }),
+        op('tmp = tmp->next', advance.run)
+      ]),
+      op('printf("NULL\\n")', s => { s.output.push('NULL'); })
+    ], {output: true});
+    add('single-find', 'single', [
+      start('find(head, val)'),
+      tmpHead,
+      op('index = 1', s => { s.index = 1; }),
+      loop('while tmp != NULL and tmp->data != val', s => s.tmp && s.tmp.data !== s.val, [
+        advance,
+        op('index++', s => { s.index++; })
+      ]),
+      branch('if tmp == NULL', s => !s.tmp, [finish('return -1', s => { s.result = -1; })]),
+      finish('return index', s => { s.result = s.index; })
+    ], {value: true, defaultValue: 3});
+
+    add('single-head-address', 'single', [
+      start('void addAtHead(Node **head, int val)'),
+      create,
+      op('newNode->next = *head', linkNext.run),
+      op('*head = newNode', setHead.run)
+    ], {value: true});
+    add('single-head-return', 'single', [
+      start('Node *addAtHead(Node *head, int val)'),
+      create, linkNext, setHead,
+      finish('return head', s => { s.result = 'head'; })
+    ], {value: true});
+
+    for (const kind of ['single', 'circular', 'double']) {
+      const circular = kind === 'circular';
+      const double = kind === 'double';
+      const selfLink = op('newNode->next = newNode', s => { s.fresh.next = s.fresh; });
+      const newPrev = op('newNode->prev = tmp', s => { s.fresh.prev = s.tmp; });
+      const tailLink = op('tmp->next = newNode', s => { s.tmp.next = s.fresh; });
+
+      if (circular) {
+        add('circular-head', kind, [
+          start('addAtHead(head, val)'), create,
+          branch('if head == NULL', s => !s.head, [setHead, selfLink, finish('return head')]),
+          tmpHead, tail(true), linkNext, setHead, tailLink
+        ], {value: true});
+      } else if (double) {
+        add('double-head', kind, [
+          start('addAtHead(head, val)'), create,
+          branch('if head == NULL', s => !s.head, [finish('head = newNode', setHead.run)]),
+          linkNext,
+          op('head->prev = newNode', s => { s.head.prev = s.fresh; }),
+          setHead
+        ], {value: true});
+      }
+
+      add(kind + '-tail', kind, [
+        start('addAtTail(head, val)'), create,
+        branch('if head == NULL', s => !s.head, [
+          ...(circular ? [setHead, selfLink, finish('return head')] : [finish('head = newNode', setHead.run)])
+        ]),
+        tmpHead, tail(circular),
+        ...(circular ? [linkNext] : []), tailLink,
+        ...(double ? [newPrev] : [])
+      ], {value: true});
+
+      if (!double) {
+        const body = kind === 'single' ? 'addAtAnywhere' : 'addAfterNode';
+        add(kind + '-after', kind, [
+          start(`${body}(head, flag, val)`), create,
+          branch('if head == NULL', s => !s.head, [circular ? missing : empty]),
+          tmpHead, inspectFlag(circular),
+          branch('if tmp->data == flag', s => s.tmp.data === s.flag, [...after, finish('return head')]),
+          missing
+        ], {value: true, flag: true});
+      }
+
+      const removeHead = [
+        start('deleteAtHead(head)'),
+        branch('if head == NULL', s => !s.head, [empty])
+      ];
+      if (circular || double) removeHead.push(
+        branch(`if head->next == ${circular ? 'head' : 'NULL'}`,
+          s => s.head.next === (circular ? s.head : null), [clearHead])
+      );
+      if (circular) removeHead.push(tmpHead, tail(true),
+        op('tmp->next = head->next', s => { s.tmp.next = s.head.next; }));
+      removeHead.push(advanceHead);
+      if (double) removeHead.push(op('head->prev = NULL', s => { s.head.prev = null; }));
+      add(kind + '-delete-head', kind, removeHead);
+
+      add(kind + '-delete-tail', kind, [
+        start('deleteAtTail(head)'),
+        branch('if head == NULL', s => !s.head, [empty]),
+        branch(`if head->next == ${circular ? 'head' : 'NULL'}`,
+          s => s.head.next === (circular ? s.head : null), [clearHead]),
+        tmpHead, penultimate(circular),
+        op(`tmp->next = ${circular ? 'head' : 'NULL'}`, s => { s.tmp.next = circular ? s.head : null; })
+      ]);
+
+      const removeAfter = [
+        start('deleteAfterNode(head, flag)'),
+        branch('if head == NULL', s => !s.head, [empty]),
+        tmpHead, inspectFlag(circular)
+      ];
+      if (circular) {
+        removeAfter.push(
+          branch('if tmp->data != flag', s => s.tmp.data !== s.flag, [missing]),
+          branch('if tmp->next == tmp', s => s.tmp.next === s.tmp, [clearHead]),
+          branch('if tmp->next == head', s => s.tmp.next === s.head, [advanceHead]),
+          skipNext
+        );
+      } else {
+        removeAfter.push(
+          branch('if tmp->next == NULL or tmp->data != flag', s => !s.tmp.next || s.tmp.data !== s.flag, [noNext]),
+          skipNext,
+          ...(double ? [branch('if tmp->next != NULL', s => s.tmp.next,
+            [op('tmp->next->prev = tmp', s => { s.tmp.next.prev = s.tmp; })])] : [])
+        );
+      }
+      add(kind + '-delete-after', kind, removeAfter, {flag: true});
+    }
+
+    add('single-after-full', 'single', [
+      start('addAtAnywhere(head, flag, val)'), create,
+      branch('if head == NULL', s => !s.head, [empty]),
+      tmpHead, inspectFlag(false),
+      branch('if tmp->next == NULL and tmp->data == flag', s => !s.tmp.next && s.tmp.data === s.flag,
+        [...after, finish('return head')]),
+      branch('if tmp->next != NULL and tmp->data == flag', s => s.tmp.next && s.tmp.data === s.flag,
+        [...after, finish('return head')]),
+      missing
+    ], {value: true, flag: true});
+
+    add('single-delete-after-full', 'single', [
+      start('deleteAfterNode(head, flag)'),
+      branch('if head == NULL', s => !s.head, [empty]),
+      tmpHead, inspectFlag(false),
+      branch('if tmp->next == NULL and tmp->data == flag', s => !s.tmp.next && s.tmp.data === s.flag, [noNext]),
+      branch('if tmp->next != NULL and tmp->data == flag', s => s.tmp.next && s.tmp.data === s.flag,
+        [skipNext, finish('return head')]),
+      missing
+    ], {flag: true});
+
+    const visit = op('visit(tmp->data)', s => { s.output.push(s.tmp.data); });
+    const repeatVisit = {
+      text: 'do',
+      body: [visit, advance],
+      repeatUntil: branch('while tmp != head', s => s.tmp !== s.head, [])
+    };
+    add('circular-print', 'circular', [
+      start('printList(head)'),
+      branch('if head != NULL', s => s.head, [tmpHead, repeatVisit])
+    ], {output: true});
+
+    add('double-after', 'double', [
+      start('addAfterNode(head, flag, val)'), create,
+      branch('if head == NULL', s => !s.head, [empty]),
+      tmpHead, inspectFlag(false),
+      branch('if tmp->data != flag', s => s.tmp.data !== s.flag, [missing]),
+      branch('if tmp->next == NULL', s => !s.tmp.next, [
+        finish('addAtTail(head, newNode)', s => { s.tmp.next = s.fresh; s.fresh.prev = s.tmp; })
+      ]),
+      after[0],
+      op('newNode->prev = tmp', s => { s.fresh.prev = s.tmp; }),
+      after[1],
+      op('newNode->next->prev = newNode', s => { s.fresh.next.prev = s.fresh; })
+    ], {flag: true, value: true});
+
+    add('double-before', 'double', [
+      start('addBeforeNode(head, flag, val)'), create,
+      branch('if head == NULL', s => !s.head, [empty]),
+      tmpHead, inspectFlag(false),
+      branch('if tmp->data != flag', s => s.tmp.data !== s.flag, [missing]),
+      branch('if tmp == head', s => s.tmp === s.head, [
+        finish('head = addAtHead(head, newNode)', s => {
+          s.fresh.next = s.head;
+          s.head.prev = s.fresh;
+          s.head = s.fresh;
+        })
+      ]),
+      op('newNode->next = tmp', s => { s.fresh.next = s.tmp; }),
+      op('newNode->prev = tmp->prev', s => { s.fresh.prev = s.tmp.prev; }),
+      op('tmp->prev = newNode', s => { s.tmp.prev = s.fresh; }),
+      op('newNode->prev->next = newNode', s => { s.fresh.prev.next = s.fresh; })
+    ], {flag: true, value: true});
+
+    return programs;
+  })();
+
+  // Transcribed from slides 8–43 of the supplied PowerPoint.
+  const linkedListSourceCode = {
+    "single-define": {
+      "language": "c",
+      "lines": [
+        "typedef struct Node {",
+        "   int data;",
+        "   struct Node* next;",
+        "}Node;"
+      ],
+      "steps": [1, 2, 3, 4]
+    },
+    "single-create": {
+      "language": "c",
+      "lines": [
+        "Node* createNode(int val) {",
+        "    Node* newNode=(Node*)malloc(sizeof(Node));",
+        "    newNode->data = val;",
+        "    newNode->next = NULL;",
+        "    return newNode;",
+        "}"
+      ],
+      "steps": [1, 2, 3, 4, 5]
+    },
+    "single-print": {
+      "language": "c",
+      "lines": [
+        "void printList(Node* head) {",
+        "   Node *tmp = head;",
+        "   while (tmp != NULL) {",
+        "       printf(\"%d -> \", tmp->data);",
+        "       tmp = tmp->next;",
+        "   }",
+        "   printf(\"NULL\\n\");",
+        "}"
+      ],
+      "steps": [1, 2, 3, 4, 5, 7]
+    },
+    "single-find": {
+      "language": "pseudocode",
+      "lines": [
+        "find(head, val)",
+        "   tmp = head",
+        "   index = 1",
+        "   while (tmp!=NULL&&tmp->data!=val)",
+        "       tmp = tmp->next",
+        "       index++",
+        "   if (tmp == NULL) return -1",
+        "   else return index"
+      ],
+      "steps": [1, 2, 3, 4, 5, 6, 7, 7, 8]
+    },
+    "single-head-address": {
+      "language": "c",
+      "lines": [
+        "void addAtHead(Node **head, int val){",
+        "   Node *newNode = createNode(val);",
+        "   newNode->next = *head;",
+        "   *head = newNode;",
+        "}"
+      ],
+      "steps": [1, 2, 3, 4]
+    },
+    "single-head-return": {
+      "language": "c",
+      "lines": [
+        "Node* addAtHead(Node *head, int val){",
+        "   Node *newNode = createNode(val);",
+        "   newNode->next = head;",
+        "   head = newNode;",
+        "   return head;",
+        "}"
+      ],
+      "steps": [1, 2, 3, 4, 5]
+    },
+    "single-tail": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtTail(head, val)",
+        "   newNode = createNode(val)",
+        "   if (head == NULL)",
+        "       head = newNode",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != NULL)",
+        "           tmp = tmp->next",
+        "       tmp->next = newNode"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9]
+    },
+    "single-after-full": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtAnywhere(head, flag, val)",
+        "   newNode = createNode(val)",
+        "   if (head == NULL)",
+        "       list empty!",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != NULL && tmp->data != flag)",
+        "           tmp = tmp->next",
+        "       if (tmp->next == NULL && tmp->data == flag)",
+        "          newNode->next = tmp->next",
+        "          tmp->next = newNode",
+        "      else if (tmp->next != NULL && tmp->data == flag)",
+        "          newNode->next = tmp->next",
+        "          tmp->next = newNode",
+        "      else if (tmp->next == NULL && tmp->data != flag)",
+        "          not found!"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 0, 12, 13, 14, 0, 16]
+    },
+    "single-after": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtAnywhere(head, flag, val)",
+        "   newNode = createNode(val)",
+        "   if (head == NULL)",
+        "       list empty!",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != NULL && tmp->data != flag)",
+        "           tmp = tmp->next",
+        "       if (tmp->data == flag)",
+        "          newNode->next = tmp->next",
+        "          tmp->next = newNode",
+        "      else",
+        "          not found!"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 0, 13]
+    },
+    "single-delete-head": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAtHead(head)",
+        "   if(head != NULL)",
+        "       head = head->next",
+        "   else",
+        "       Empty list"
+      ],
+      "steps": [1, 2, 5, 3]
+    },
+    "single-delete-tail": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAtTail(head)",
+        "   if (head == NULL)",
+        "       Empty list",
+        "   else if (head->next == NULL)",
+        "       head = NULL",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next->next != NULL)",
+        "           tmp = tmp->next",
+        "      tmp->next = NULL"
+      ],
+      "steps": [1, 2, 3, 4, 5, 7, 8, 9, 10]
+    },
+    "single-delete-after-full": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAfterNode(head, flag){",
+        " if (head == NULL)",
+        "     Empty list",
+        " else",
+        "     tmp = head",
+        "     while (tmp->next != NULL && tmp->data != flag)",
+        "         tmp = tmp->next",
+        "     if (tmp->next == NULL && tmp->data == flag)",
+        "         Cannot delete",
+        "    else if (tmp->next != NULL && tmp->data == flag)",
+        "        tmp->next = tmp->next->next",
+        "    else if (tmp->next == NULL && tmp->data != flag)",
+        "        Cannot delete"
+      ],
+      "steps": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 0, 13]
+    },
+    "single-delete-after": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAfterNode(head, flag){",
+        " if (head == NULL)",
+        "     Empty list",
+        " else",
+        "     tmp = head",
+        "     while (tmp->next != NULL && tmp->data != flag)",
+        "         tmp = tmp->next",
+        "     if (tmp->next != NULL)",
+        "         tmp->next = tmp->next->next",
+        "    else",
+        "        Cannot delete"
+      ],
+      "steps": [1, 2, 3, 5, 6, 7, 8, 11, 9]
+    },
+    "circular-print": {
+      "language": "pseudocode",
+      "lines": [
+        "printList(head)",
+        "   if (head != NULL)",
+        "      tmp = head",
+        "      do",
+        "         visit node",
+        "         tmp = tmp->next",
+        "      while (tmp != head)"
+      ],
+      "steps": [1, 2, 3, 4, 5, 6, 7]
+    },
+    "circular-head": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtHead(head, val)",
+        "   new_node = createNode(val)",
+        "   if (head == NULL)",
+        "       head = new_node",
+        "       new_node->next = new_node",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != head)",
+        "           tmp = tmp->next",
+        "      new_node->next = head",
+        "      head = new_node",
+        "      tmp->next = new_node"
+      ],
+      "steps": [1, 2, 3, 4, 5, 0, 7, 8, 9, 10, 11, 12]
+    },
+    "circular-tail": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtTail(head, val)",
+        "   new_node = createNode(val)",
+        "   if (head == NULL)",
+        "      head = new_node",
+        "      new_node->next = head",
+        "   else",
+        "      tmp = head",
+        "      while (tmp->next != head)",
+        "         tmp = tmp->next",
+        "     new_node->next = head",
+        "     tmp->next = new_node"
+      ],
+      "steps": [1, 2, 3, 4, 5, 0, 7, 8, 9, 10, 11]
+    },
+    "circular-after": {
+      "language": "pseudocode",
+      "lines": [
+        "addAfterNode(head, data_flag, val)",
+        "   new_node = createNode(val)",
+        "   if (head == NULL)",
+        "      Node does not exits!",
+        "   else",
+        "      tmp = head",
+        "      while (tmp->next != head && tmp->data != data_flag)",
+        "         tmp = tmp->next",
+        "      if (tmp->data == data_flag)",
+        "        new_node->next = tmp->next",
+        "        tmp->next = new_node",
+        "     else",
+        "        Node does not exits!"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 0, 13]
+    },
+    "circular-delete-head": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAtHead(head)",
+        "   if (head == NULL)",
+        "       List is empty!",
+        "   else if (head->next == head)",
+        "       head = NULL",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != head)",
+        "           tmp = tmp->next",
+        "      tmp->next = head->next",
+        "      head = head->next"
+      ],
+      "steps": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]
+    },
+    "circular-delete-tail": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAtTail(head){",
+        "   if (head == NULL)",
+        "       List is empty!",
+        "   else if (head->next == head)",
+        "       head = NULL",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next->next != head)",
+        "           tmp = tmp->next",
+        "      tmp->next = head"
+      ],
+      "steps": [1, 2, 3, 4, 5, 7, 8, 9, 10]
+    },
+    "circular-delete-after": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAfterNode(head, flag)",
+        "   if (head == NULL)",
+        "       List is empty!",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != head && tmp->data != flag)",
+        "           tmp = tmp->next",
+        "       if (tmp->next == head && tmp->data == flag)",
+        "           head = head->next",
+        "          tmp->next = tmp->next->next",
+        "      else if (tmp->next != head && tmp->data == flag)",
+        "          tmp->next = tmp->next->next",
+        "      else if (tmp->next == head && tmp->data != flag)",
+        "          Node does not exits!"
+      ],
+      "steps": [1, 2, 3, 5, 6, 7, 13, 14, 0, 9, 8, 9, 12]
+    },
+    "double-define": {
+      "language": "c",
+      "lines": [
+        "typedef struct Node {",
+        "   int data;",
+        "   struct Node* next;",
+        "   struct Node* prev;",
+        "}Node;"
+      ],
+      "steps": [1, 2, 3, 4, 5]
+    },
+    "double-create": {
+      "language": "c",
+      "lines": [
+        "Node* createNode(int val) {",
+        "   Node* newNode = (Node*)malloc(sizeof(Node));",
+        "   newNode->data = val;",
+        "   newNode->next = NULL;",
+        "   newNode->prev = NULL;",
+        "   return newNode;",
+        "}"
+      ],
+      "steps": [1, 2, 3, 4, 5, 6]
+    },
+    "double-head": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtHead(head, val)",
+        "   new_node = createNode(val)",
+        "   if (head == NULL)",
+        "      head = new_node",
+        "   else",
+        "      new_node->next = head",
+        "      head->prev = new_node",
+        "      head = new_node"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8]
+    },
+    "double-tail": {
+      "language": "pseudocode",
+      "lines": [
+        "addAtTail(head, val)",
+        "   newNode = createNode(val)",
+        "   if (head == NULL)",
+        "       head = newNode",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != NULL)",
+        "           tmp = tmp->next",
+        "       tmp->next = newNode",
+        "      newNode->prev = tmp"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10]
+    },
+    "double-after": {
+      "language": "pseudocode",
+      "lines": [
+        "addAfterNode(head, flag, val)",
+        "   newNode = createNode(val)",
+        "   if (head == NULL)",
+        "  can’t add",
+        "   else",
+        "      tmp = head",
+        "      while (tmp->next != NULL && tmp->data != flag)",
+        "         tmp = tmp->next",
+        "      if (tmp->next == NULL && tmp->data == flag)",
+        "        addAtTail(head, val)",
+        "     else if (tmp->next != NULL && tmp->data == flag)",
+        "        newNode->next = tmp->next",
+        "        newNode->prev = tmp",
+        "        tmp->next = newNode",
+        "        newNode->next->prev = newNode",
+        "     else if (tmp->next == NULL && tmp->data != flag)",
+        "    Not found!"
+      ],
+      "steps": [1, 2, 3, 4, 6, 7, 8, 16, 17, 9, 10, 12, 13, 14, 15]
+    },
+    "double-before": {
+      "language": "pseudocode",
+      "lines": [
+        "addBeforeNode(head, flag, val)",
+        "   newNode = createNode(val)",
+        "   if (head == NULL)",
+        "   else",
+        "      tmp = head",
+        "      while (tmp->next != NULL && tmp->data != flag)",
+        "         tmp = tmp->next",
+        "      if (tmp == head && tmp->data == flag)",
+        "         head = addAtHead(head, val)",
+        "     else if (tmp != head && tmp->data == flag)",
+        "        newNode->next = tmp",
+        "        newNode->prev = tmp->prev",
+        "        tmp->prev = newNode",
+        "        newNode->prev->next = newNode",
+        "     else Not found!"
+      ],
+      "steps": [1, 2, 3, 0, 5, 6, 7, 0, 15, 8, 9, 11, 12, 13, 14]
+    },
+    "double-delete-head": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAtHead(head)",
+        "   if (head == NULL)",
+        "       List is empty!",
+        "   else if (head->next == NULL)",
+        "       head = NULL",
+        "   else",
+        "       head = head->next",
+        "       head->prev = NULL"
+      ],
+      "steps": [1, 2, 3, 4, 5, 7, 8]
+    },
+    "double-delete-tail": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAtTail(head)",
+        "   if (head == NULL)",
+        "       List is empty!",
+        "   else if (head->next == NULL)",
+        "       head = NULL",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next->next != NULL)",
+        "           tmp = tmp->next",
+        "      tmp->next = NULL"
+      ],
+      "steps": [1, 2, 3, 4, 5, 7, 8, 9, 10]
+    },
+    "double-delete-after": {
+      "language": "pseudocode",
+      "lines": [
+        "deleteAfterNode(head, flag)",
+        "   if (head == NULL)",
+        "       List is empty!",
+        "   else",
+        "       tmp = head",
+        "       while (tmp->next != NULL && tmp->data != flag)",
+        "           tmp = tmp->next",
+        "       if (tmp->next == NULL && tmp->data == flag)",
+        "           can’t delete",
+        "      else if (tmp->next != NULL && tmp->data == flag)",
+        "      if (tmp->next->next == NULL)",
+        "          tmp->next = NULL",
+        "        else",
+        "          tmp->next = tmp->next->next",
+        "            tmp->next->prev = tmp->next->prev->prev",
+        "      else",
+        "    not found"
+      ],
+      "steps": [1, 2, 3, 5, 6, 7, 8, 9, 14, 11, 15]
+    }
+  };
+
+  function traceLinkedList(program, values, val, flag) {
+    const nodes = values.map((data, id) => ({id, data, next: null, prev: null}));
+    nodes.forEach((node, id) => {
+      node.next = nodes[id + 1] ?? (program.kind === 'circular' ? nodes[0] : null);
+      if (program.kind === 'double') node.prev = nodes[id - 1] ?? null;
+    });
+    const state = {nodes, head: nodes[0] ?? null, val, flag, fields: [], output: []};
+    const idOf = node => node === undefined ? undefined : node === null ? null : node.id;
+    const steps = [];
+    function record(line = -1, condition = null) {
+      steps.push({
+        line, condition, head: idOf(state.head), tmp: idOf(state.tmp), fresh: idOf(state.fresh),
+        nodes: nodes.map(node => ({...node, next: idOf(node.next), prev: idOf(node.prev)})),
+        val, flag, index: state.index, result: state.result, fields: [...state.fields], output: [...state.output]
+      });
+    }
+    function execute(block) {
+      for (const instruction of block) {
+        if (instruction.repeatUntil) {
+          let again;
+          do {
+            record(instruction.line);
+            execute(instruction.body);
+            again = Boolean(instruction.repeatUntil.test(state));
+            record(instruction.repeatUntil.line, again);
+          } while (again);
+        } else if (instruction.test) {
+          let passes;
+          do {
+            passes = Boolean(instruction.test(state));
+            record(instruction.line, passes);
+            if (passes) execute(instruction.body);
+          } while (instruction.loop && passes && !state.finished);
+        } else {
+          instruction.run(state);
+          record(instruction.line);
+        }
+        if (state.finished) return;
+      }
+    }
+    record();
+    execute(program.instructions);
+    return steps;
+  }
+
+  initLinkedListSimulation();
+
+  function initLinkedListSimulation() {
+    const $ = id => document.getElementById(id);
+    const query = new URLSearchParams(location.search);
+    const root = document.documentElement;
+    const explanation = query.get('explain');
+    const programId = query.get('program');
+    const first = linkedListPrograms[programId];
+    if (!first) return;
+    const alternate = query.get('program') === 'single-head-address';
+    const standaloneOutput = programId === 'single-print';
+    const timeline = $('timeline');
+    const play = $('play');
+    const playIcon = play.querySelector('path');
+    const speed = $('speed');
+    const code = $('code');
+    const svg = $('graph');
+    const resultPanel = $('result');
+    resultPanel.classList.toggle('standalone-output', standaloneOutput);
+    let program = first;
+    let sourceCode = linkedListSourceCode[programId];
+    let steps = [];
+    let position = 0;
+    let timer = null;
+
+    const labels = {
+      vi: {mode:'Cách gọi hàm', address:'Truyền địa chỉ head', resultHead:'Trả về head',
+        array:'Dãy số', value:'Giá trị', flag:'Mốc', speed:'Tốc độ', play:'Chạy mô phỏng',
+        pause:'Tạm dừng mô phỏng', reset:'Về bước đầu', previous:'Bước trước', next:'Bước tiếp theo',
+        apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ',
+        search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
+        delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
+        output:'Đầu ra', result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
+        invalidValue:'Giá trị và mốc phải là số nguyên từ −999 đến 999.'},
+      en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
+        array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
+        pause:'Pause simulation', reset:'Back to start', previous:'Previous step', next:'Next step',
+        apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers',
+        search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
+        delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',
+        output:'Output', result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
+        invalidValue:'Values and targets must be integers from −999 to 999.'}
+    };
+    const translation = key => labels[root.lang][key];
+
+    function updateLanguage() {
+      document.querySelectorAll('[data-label]').forEach(node => {
+        node.textContent = translation(node.dataset.label);
+      });
+      document.querySelectorAll('[data-accessible]').forEach(node => {
+        node.setAttribute('aria-label', translation(node.dataset.accessible));
+        if (node.matches('button, input:not([type="range"])')) node.title = translation(node.dataset.accessible);
+      });
+      if (explanation === 'search' || explanation === 'delete') {
+        $('explanation').hidden = false;
+        $('explanation').textContent = translation(explanation);
+      }
+      updatePlay();
+      if (steps.length) render();
+    }
+
+    function updatePlay() {
+      const label = translation(timer === null ? 'play' : 'pause');
+      playIcon.setAttribute('d', timer === null ? 'M5 4v16l14-8z' : 'M6 5h4v14H6z M14 5h4v14h-4z');
+      play.setAttribute('aria-label', label);
+      play.title = label;
+    }
+
+    const svgElement = (tag, attrs, content) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([name, value]) => el.setAttribute(name, value));
+      if (content !== undefined) el.textContent = content;
+      return el;
+    };
+    function appendSvg(tag, attrs, content, parentNode = svg) {
+      const el = svgElement(tag, attrs, content);
+      parentNode.append(el);
+      return el;
+    }
+
+    function renderGraph(step) {
+      svg.replaceChildren();
+      const defs = appendSvg('defs', {});
+      for (const edge of ['next', 'prev', 'head-pointer', 'scan-pointer', 'fresh-pointer']) {
+        const marker = appendSvg('marker', {
+          id: `linked-arrow-${edge}`, viewBox:'0 0 10 10', refX:9, refY:5, markerWidth:6, markerHeight:6, orient:'auto'
+        }, undefined, defs);
+        appendSvg('path', {d:'M0 0L10 5 0 10z', class:edge}, undefined, marker);
+      }
+
+      const doubled = program.kind === 'double';
+      const halfHeight = doubled ? 72.6 : 48.4;
+      const widthScale = doubled ? 5 / 12 : 5 / 9;
+      const insertionY = doubled ? 310 : 250;
+      const fieldBoundary = halfHeight / 3;
+      const pointerOffset = 2 * fieldBoundary;
+      const divider = (x1, y1, x2, y2) => appendSvg('line', {x1, y1, x2, y2, class:'node-divider'});
+      function drawNode(x, y, width, nodeState) {
+        const left = x - width / 2;
+        const right = x + width / 2;
+        const top = y - halfHeight;
+        const bottom = y + halfHeight;
+        const nextBoundary = doubled ? y + fieldBoundary : y;
+        appendSvg('rect', {x:left, y:top, width, height:2*halfHeight, rx:5, class:nodeState});
+        if (doubled) {
+          const prevBoundary = y - fieldBoundary;
+          appendSvg('path', {
+            d:`M${left+1} ${prevBoundary} V${top+5} Q${left+1} ${top+1} ${left+5} ${top+1} H${right-5} Q${right-1} ${top+1} ${right-1} ${top+5} V${prevBoundary} Z`,
+            class:'pointer-field prev-field'
+          });
+          divider(left, prevBoundary, right, prevBoundary);
+        }
+        appendSvg('path', {
+          d:`M${left+1} ${nextBoundary} H${right-1} V${bottom-5} Q${right-1} ${bottom-1} ${right-5} ${bottom-1} H${left+5} Q${left+1} ${bottom-1} ${left+1} ${bottom-5} Z`,
+          class:'pointer-field'
+        });
+        divider(left, nextBoundary, right, nextBoundary);
+      }
+      const drawLink = (d, edge) => appendSvg('path', {
+        d, class:`edge ${edge}`, 'marker-end':`url(#linked-arrow-${edge})`
+      });
+
+      if (program.definition) {
+        if (!step.fields.length) return;
+        const y = 145;
+        const width = 176 * widthScale;
+        drawNode(360, y, width, '');
+        centerNodeValue(appendSvg('text', {x:360, y:doubled ? y : y-halfHeight/2}, 'data'));
+        if (doubled && step.fields.includes('prev')) {
+          centerNodeValue(appendSvg('text', {x:360, y:y-pointerOffset}, 'prev'));
+        }
+        if (step.fields.includes('next')) {
+          centerNodeValue(appendSvg('text', {x:360, y:y+(doubled ? pointerOffset : halfHeight/2)}, 'next'));
+        }
+        return;
+      }
+
+      const seen = new Set();
+      for (let id = step.head; id !== undefined && id !== null && !seen.has(id); id = step.nodes[id].next) {
+        seen.add(id);
+      }
+      // A node's identity determines its position, independently of its links.
+      const originals = steps[0].nodes;
+      const positions = new Map();
+      const gap = Math.min(190, 570 / Math.max(originals.length - 1, 1));
+      const width = Math.min(144, gap - 24) * widthScale;
+      originals.forEach((node, i) => positions.set(node.id, {
+        x:360 + (i - (originals.length - 1) / 2) * gap, y:117, width
+      }));
+      const firstNode = positions.get(originals[0]?.id);
+      if (step.fresh !== undefined) {
+        const insertionPoint = programId.endsWith('-tail') ? originals.at(-1) :
+          program.flag ? originals.find(node => node.data === step.flag) : originals[0];
+        const anchor = positions.get(insertionPoint?.id) ?? firstNode;
+        positions.set(step.fresh, anchor ? {...anchor, y:insertionY} : {x:360, y:151, width});
+      }
+      const deleting = programId.includes('-delete-');
+      const removed = id => deleting && !seen.has(id);
+
+      for (const node of step.nodes) {
+        const {x, y, width} = positions.get(node.id);
+        const nodeState = removed(node.id) ? 'removed-node' :
+          step.tmp === node.id ? 'active-node' : step.fresh === node.id ? 'new-node' : '';
+        drawNode(x, y, width, nodeState);
+        const valueLabel = appendSvg('text', {
+          x, y:doubled ? y : y-halfHeight/2, class:`node-value${removed(node.id) ? ' removed-value' : ''}`
+        }, node.data ?? '—');
+        centerNodeValue(valueLabel, width - 6);
+        if (step.tmp === node.id) {
+          const right = x + width / 2;
+          const originY = y - halfHeight - (doubled ? 54 : 80);
+          appendSvg('text', {x:right+34, y:originY-13, class:'pointer scan-pointer'}, 'tmp');
+          drawLink(`M${right+34} ${originY} L${right+2} ${y-halfHeight+10}`, 'scan-pointer');
+        }
+      }
+
+      if (!program.standalone) {
+        const originX = firstNode ? firstNode.x - firstNode.width / 2 - 34 : 254;
+        const originY = -7;
+        const target = positions.get(step.head);
+        appendSvg('text', {x:originX, y:originY-13, class:'pointer head-pointer'}, 'head');
+        if (!target) {
+          drawLink(`M${originX} ${originY} V98`, 'head-pointer');
+          appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
+        } else if (target.y === insertionY) {
+          const left = target.x - target.width / 2;
+          drawLink(`M${originX} ${originY} V${target.y} H${left-2}`, 'head-pointer');
+        } else {
+          const left = target.x - target.width / 2;
+          const top = target.y - halfHeight;
+          const approach = firstNode && target !== firstNode ? `H${left-10} V${top-10}` : '';
+          drawLink(`M${originX} ${originY} ${approach} L${left-2} ${top+10}`, 'head-pointer');
+        }
+      }
+      if (step.fresh !== undefined) {
+        const fresh = positions.get(step.fresh);
+        const left = fresh.x - fresh.width / 2;
+        const bottom = fresh.y + halfHeight;
+        const pointerY = doubled ? fresh.y + 24 : bottom + 60;
+        const targetX = doubled ? left - 2 : left + 12;
+        const targetY = doubled ? fresh.y : bottom + 2;
+        appendSvg('text', {x:left-72, y:pointerY+12, class:'pointer fresh-pointer'}, 'newNode');
+        drawLink(`M${left-72} ${pointerY} L${targetX} ${targetY}`, 'fresh-pointer');
+      }
+
+      for (const node of step.nodes) {
+        if (removed(node.id)) continue;
+        const from = positions.get(node.id);
+        for (const edge of doubled ? ['next','prev'] : ['next']) {
+          const next = edge === 'next';
+          const startX = from.x + from.width * (next ? .26 : -.26);
+          const startY = from.y + (doubled ? (next ? pointerOffset : -pointerOffset) : halfHeight/2);
+          if (node[edge] === undefined) continue;
+          appendSvg('circle', {cx:startX, cy:startY, r:3.5, class:`pointer-dot ${edge}`});
+          if (node[edge] === null) {
+            if (doubled) {
+              const direction = next ? 1 : -1;
+              const side = from.x + direction * from.width / 2;
+              const endX = startX + 3 * (side + direction * 14 - startX);
+              drawLink(`M${startX} ${startY} H${endX}`, edge);
+              appendSvg('text', {x:endX+direction*21, y:startY, class:'pointer-null'}, 'NULL');
+              continue;
+            }
+            const endY = startY + 2 * (halfHeight / 2 + 20);
+            const lower = positions.get(step.fresh);
+            const blocked = lower && lower.x === from.x && lower.y > from.y;
+            const labelX = blocked ? from.x + (next ? 1 : -1) * (from.width / 2 + 30) : startX;
+            const exit = blocked ? `H${labelX}` : '';
+            drawLink(`M${startX} ${startY} ${exit} V${endY}`, edge);
+            appendSvg('text', {x:labelX, y:endY + 15, class:'pointer-null'}, 'NULL');
+            continue;
+          }
+          const target = positions.get(node[edge]);
+          if (from.x === target.x && from.y !== target.y) {
+            const direction = next ? 1 : -1;
+            const side = target.x + direction * target.width / 2;
+            drawLink(`M${startX} ${startY} H${side+direction*18} V${target.y} H${side+direction*2}`, edge);
+          } else if (target === from) {
+            drawLink(`M${startX} ${startY} C${from.x+from.width*.7} ${from.y+61} ${from.x-from.width*.7} ${from.y+61} ${from.x-from.width/2} ${from.y+halfHeight+1}`, edge);
+          } else if (program.kind === 'circular' && next && from.y === target.y && target.x < from.x) {
+            drawLink(`M${startX} ${startY} V${from.y+halfHeight+29} H${target.x} V${target.y+halfHeight+2}`, edge);
+          } else if (doubled && from.y === target.y && Math.abs(from.x-target.x) > gap+1) {
+            const direction = Math.sign(target.x - from.x);
+            const exit = from.x + direction * (from.width / 2 + 12);
+            const approach = target.x - direction * (target.width / 2 + 12);
+            const lane = from.y + (next ? 1 : -1) * (halfHeight + 16);
+            const side = target.x - direction * (target.width / 2 + 2);
+            drawLink(`M${startX} ${startY} H${exit} V${lane} H${approach} V${target.y} H${side}`, edge);
+          } else if (from.y === target.y && Math.abs(from.x-target.x) > gap+1) {
+            const lane = from.y + halfHeight + (next ? 23 : 38);
+            const landing = target.x + (next ? 12 : -12);
+            drawLink(`M${startX} ${startY} V${lane} H${landing} V${target.y+halfHeight+2}`, edge);
+          } else {
+            const targetX = target.x + (target.x > from.x ? -target.width / 2 : target.width / 2);
+            const targetY = target.y + (doubled || next ? 0 : 33);
+            drawLink(`M${startX} ${startY} L${targetX} ${targetY}`, edge);
+          }
+        }
+      }
+    }
+
+    function render() {
+      const step = steps[position];
+      renderGraph(step);
+      [...code.querySelectorAll('.line')].forEach((line, i) => {
+        line.classList.toggle('active', i === step.line);
+        if (i === step.line) line.setAttribute('aria-current', 'step');
+        else line.removeAttribute('aria-current');
+      });
+      const vars = [];
+      if (program.flag) vars.push(`flag = ${step.flag}`);
+      if (step.index !== undefined) vars.push(`index = ${step.index}`);
+      if (step.tmp === null) vars.push('tmp = NULL');
+      if (step.condition !== null) vars.push(String(step.condition));
+      $('vars').hidden = standaloneOutput || vars.length === 0 || alternate;
+      $('vars').textContent = vars.join('    ');
+      const result = program.output ? step.output.join(' → ') : step.result;
+      resultPanel.textContent = standaloneOutput ? result : result === undefined || result === '' ? '' :
+        `${translation(program.output ? 'output' : 'result')}  ${result}`;
+      timeline.value = position;
+      timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
+      $('previous').disabled = position === 0;
+      $('next').disabled = position === steps.length - 1;
+    }
+
+    function stop() {
+      clearTimeout(timer);
+      timer = null;
+      updatePlay();
+    }
+
+    function seek(index) {
+      stop();
+      position = Math.max(0, Math.min(steps.length - 1, index));
+      render();
+    }
+
+    function tick() {
+      position++;
+      render();
+      if (position === steps.length - 1) stop();
+      else timer = setTimeout(tick, 650 / Number(speed.value));
+    }
+
+    function togglePlay() {
+      if (timer !== null) return stop();
+      if (position === steps.length - 1) {
+        position = 0;
+        render();
+      }
+      timer = setTimeout(tick, 650 / Number(speed.value));
+      updatePlay();
+    }
+
+    function renderCode() {
+      code.classList.toggle('long-program', sourceCode.lines.length > 14);
+      code.classList.toggle('pseudocode', sourceCode.language === 'pseudocode');
+      code.replaceChildren(...sourceCode.lines.map((sourceLine, line) => {
+        const source = sourceLine.trimStart();
+        const row = document.createElement('div');
+        row.className = 'line';
+        const number = document.createElement('span');
+        number.className = 'number';
+        number.textContent = line + 1;
+        const codeText = document.createElement('span');
+        codeText.style.paddingInlineStart = `${sourceLine.length - source.length}ch`;
+        row.append(number, codeText);
+        for (const segment of source.matchAll(/"[^"]*"|\b\w+\b|->|!=|==|\+\+|=|[^]/g)) {
+          const token = segment[0];
+          const span = document.createElement('span');
+          if (/^(typedef|struct|int|void|if|while|and|or|do|return)$/.test(token)) span.className = 'syntax-keyword';
+          else if (/^(\d+|NULL|EMPTY|NOT_FOUND|NO_SUCCESSOR|".*")$/.test(token)) span.className = 'syntax-number';
+          else if (/^(->|!=|==|\+\+|=)$/.test(token)) span.className = 'syntax-operator';
+          else if (/^\w/.test(token)) span.className = source.slice(segment.index + token.length).startsWith('(') ?
+            'syntax-function' : 'syntax-variable';
+          span.textContent = token;
+          codeText.append(span);
+        }
+        return row;
+      }));
+    }
+
+    function apply() {
+      const raw = $('values').value.trim();
+      const values = !raw || program.standalone ? [] : raw.split(/[,\s]+/);
+      const integer = text => /^-?\d+$/.test(text) && Math.abs(Number(text)) <= 999;
+      const badList = values.length > 6 || values.some(text => !integer(text));
+      const badArg = (program.value && !integer($('value').value)) || (program.flag && !integer($('flag').value));
+      if (badList || badArg) {
+        $('error').textContent = translation(badList ? 'invalid' : 'invalidValue');
+        return;
+      }
+      $('error').textContent = '';
+      const trace = traceLinkedList(program, values.map(Number), Number($('value').value), Number($('flag').value));
+      steps = [trace[0]];
+      for (const step of trace.slice(1)) {
+        let line = sourceCode.steps[step.line];
+        if (programId === 'circular-delete-after' && line === 12 && steps.at(-1).line === 8) line = 10;
+        if (programId === 'double-delete-after') {
+          if (line === 9 && step.nodes[step.tmp].data !== step.flag) line = 17;
+          if (line === 14 && step.nodes[step.tmp].next === null) line = 12;
+        }
+        if ((programId === 'single-delete-head' && line === 2) ||
+            (programId === 'single-delete-after' && line === 8)) {
+          step.condition = !step.condition;
+        }
+        if (!line) continue;
+        const view = {...step, line: line - 1};
+        if (steps.at(-1).line === view.line && programId === 'single-find' && line === 7) steps.pop();
+        steps.push(view);
+      }
+      timeline.max = steps.length - 1;
+      seek(0);
+    }
+
+    $('values').hidden = first.standalone;
+    $('value').hidden = !first.value;
+    $('flag').hidden = !first.flag;
+    $('value').value = first.defaultValue ?? 6;
+    $('mode').hidden = !alternate;
+    $('inputs').hidden = !alternate && first.standalone && !first.value;
+    $('mode').onchange = () => {
+      program = linkedListPrograms[$('mode').value];
+      sourceCode = linkedListSourceCode[$('mode').value];
+      renderCode();
+      apply();
+    };
+    $('inputs').onsubmit = event => { event.preventDefault(); apply(); };
+    $('reset').onclick = () => seek(0);
+    $('previous').onclick = () => seek(position - 1);
+    $('next').onclick = () => seek(position + 1);
+    play.onclick = togglePlay;
+    timeline.oninput = () => seek(Number(timeline.value));
+    const toggleCode = () => {
+      code.hidden = !code.hidden;
+    };
+
+    const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+          event.target.matches('input, select, textarea') || event.target.isContentEditable) return;
+      const key = event.key.toLowerCase();
+      if (['arrowleft','arrowright','e','v'].includes(key) && parent !== window) {
+        parent.postMessage({type:'presentation-key', key:event.key}, parentOrigin);
+      } else if (key === 'arrowdown' || key === 'arrowup') seek(position + (key === 'arrowdown' ? 1 : -1));
+      else if (key === ' ' && !event.target.matches('button')) togglePlay();
+      else if (key === 'p' && !event.repeat) toggleCode();
+      else return;
+      event.preventDefault();
+    });
+    window.addEventListener('message', event => {
+      if (event.source !== parent || (parentOrigin === '*' ? !['null','file://'].includes(event.origin) : event.origin !== parentOrigin)) return;
+      const {type, delta, language} = event.data ?? {};
+      if (type === 'presentation-language' && ['vi','en'].includes(language)) {
+        root.lang = language;
+        updateLanguage();
+      }
+      if (type === 'selection-pause') stop();
+      if (type === 'selection-play') togglePlay();
+      if (type === 'selection-pseudocode') toggleCode();
+      if (type === 'selection-step' && [-1,1].includes(delta)) seek(position + delta);
+      if (type === 'selection-speed' && [-1,1].includes(delta)) {
+        speed.selectedIndex = Math.max(0, Math.min(speed.options.length - 1, speed.selectedIndex + delta));
+      }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    renderCode();
+    apply();
+    updateLanguage();
+    document.fonts.ready.then(() => {
+      if (steps.length) renderGraph(steps[position]);
+    });
+  }
+}
+
+function initSortSections() {
+  {
+    const bar = document.querySelector('.presentation-sections');
+    const sortSlides = [...document.querySelectorAll('#deck > .slide')];
+    const sections = sortSlides.flatMap((slide, index) => index === 0 || slide.classList.contains('sort-section') ? [index] : []);
+    for (const index of sections) {
+      const link = document.createElement('a');
+      link.href = `#${index + 1}`;
+      link.textContent = index === 0 ? 'Introduction' : sortSlides[index].querySelector('h1').textContent.trim().replace(/ Sort$/, '');
+      if (index === 0) link.dataset.vi = 'Giới thiệu';
+      bar.append(link);
+    }
+  }
+}
+
+function initLinkedListDiagrams() {
+  function centerDiagramValues() {
+    document.querySelectorAll(".linked-diagram .node-value, .linked-flow text").forEach(label => centerNodeValue(label));
+  }
+  centerDiagramValues();
+  document.fonts.ready.then(centerDiagramValues);
+  document.addEventListener("presentationlanguagechange", centerDiagramValues);
+  document.addEventListener('slidechange', () => {
+    const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
+    document.querySelectorAll('.slide:not(.active) iframe.sort-simulation').forEach(frame => {
+      frame.contentWindow?.postMessage({type: 'selection-pause'}, targetOrigin);
+    });
+  });
+}
+
+function addLinkedListTranslations() {
+  Object.assign(presentationTranslations.en, {
+    "Cho tmp dừng ở nút cuối nếu danh sách không có giá trị flag.": "Stop tmp at the tail if the list does not contain flag.",
+    "Cho tmp dừng khi gặp nút có giá trị bằng flag.": "Stop tmp when it reaches a node whose value equals flag.",
+    "Flag ở nút cuối: (1) sai và (2) sai.": "Flag is at the tail. (1) is false and (2) is false.",
+    "Flag ở một nút trước nút cuối: (1) đúng và (2) sai.": "Flag is before the tail. (1) is true and (2) is false.",
+    "Không có flag trong danh sách: (1) sai và (2) đúng.": "Flag is absent. (1) is false and (2) is true.",
+    "Lưu đồ thêm một phần tử vào giữa danh sách": "Flowchart for inserting into a linked list",
+    "Bắt đầu": "Start",
+    "Tạo nút mới": "Create a new node",
+    "Tìm nút có giá trị flag": "Find node with value flag",
+    "Flag có ở cuối?": "Flag at the tail?",
+    "Flag có ở đầu, giữa?": "Flag at head or inside?",
+    "Thêm nút vào cuối": "Append the new node",
+    "Thêm nút vào sau flag": "Insert after flag",
+    "Kết thúc": "End",
+    "Nút có hai phần data và next": "Node with data and next fields",
+    "Danh sách liên kết": "Linked Lists",
+    "Nguồn: 2. slide Linked lists.pptx, trang 1.": "Source: 2. slide Linked lists.pptx, slide 1.",
+    "Minh họa danh sách liên kết từ tài liệu nguồn": "Linked list illustration from the source slides",
+    "Danh sách liên kết là một tập hợp tuyến tính các phần tử dữ liệu.": "A linked list is a linear collection of data elements.",
+    "Mỗi phần tử là một nút (node).": "Each element is a node.",
+    "Mỗi nút chứa dữ liệu và con trỏ đến nút liền sau, nút liền trước hoặc cả hai, tùy loại danh sách.": "Each node stores data and links to its successor, predecessor, or both, depending on the list type.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 2.": "Source: 2. slide Linked lists.pptx, slide 2.",
+    "Nền tảng cho ngăn xếp, hàng đợi và đồ thị": "Building blocks for stacks, queues, and graphs",
+    "Quản lý bộ nhớ động và các vùng nhớ trống": "Dynamic memory management and free lists",
+    "Quản lý danh sách tên": "Managing name lists",
+    "Biểu diễn số nguyên lớn": "Representing large integers",
+    "Biểu diễn đa thức": "Representing polynomials",
+    "Biểu diễn ma trận thưa": "Representing sparse matrices",
+    "Duyệt ảnh, lịch sử web và danh sách phát nhạc": "Browsing photos, web history, and playlists",
+    "Cài đặt Fibonacci heap": "Implementing Fibonacci heaps",
+    "Ứng dụng": "Applications",
+    "Nguồn: 2. slide Linked lists.pptx, trang 3.": "Source: 2. slide Linked lists.pptx, slide 3.",
+    "Danh sách liên kết đơn": "Singly Linked Lists",
+    "Danh sách liên kết vòng": "Circular Linked Lists",
+    "Danh sách liên kết kép": "Doubly Linked Lists",
+    "Các loại danh sách liên kết": "Types of Linked Lists",
+    "Nguồn: 2. slide Linked lists.pptx, trang 4.": "Source: 2. slide Linked lists.pptx, slide 4.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 5.": "Source: 2. slide Linked lists.pptx, slide 5.",
+    "Trong danh sách liên kết đơn, mỗi nút có một con trỏ đến nút tiếp theo.": "Each node in a singly linked list has a pointer to its successor.",
+    "Sơ đồ danh sách liên kết": "Linked list diagram",
+    "Nguồn: 2. slide Linked lists.pptx, trang 6.": "Source: 2. slide Linked lists.pptx, slide 6.",
+    "Tạo một nút": "Create a Node",
+    "Duyệt danh sách": "Traverse the List",
+    "Thêm phần tử ở đầu, ở cuối hoặc ở giữa": "Insert an element at the head, tail, or in the middle",
+    "Xóa phần tử ở đầu, ở cuối hoặc ở giữa": "Delete an element at the head, tail, or in the middle",
+    "Bài toán": "Operations",
+    "Nguồn: 2. slide Linked lists.pptx, trang 7.": "Source: 2. slide Linked lists.pptx, slide 7.",
+    "Mô phỏng danh sách liên kết": "Linked list simulation",
+    "Định nghĩa một nút": "Define a Node",
+    "Nguồn: 2. slide Linked lists.pptx, trang 8.": "Source: 2. slide Linked lists.pptx, slide 8.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 9. Khai báo, cấp phát bộ nhớ và gán dữ liệu cùng con trỏ next.": "Source: 2. slide Linked lists.pptx, slide 9. Declare the node, allocate memory, and initialize its data and next pointer.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 10. Đi từ head đến NULL và xử lý dữ liệu của từng nút.": "Source: 2. slide Linked lists.pptx, slide 10. Walk from head to NULL and process the data in each node.",
+    "Duyệt danh sách để tìm kiếm": "Search by Traversing the List",
+    "Nguồn: 2. slide Linked lists.pptx, trang 11. Vị trí bắt đầu từ 1. Trả về −1 khi không tìm thấy.": "Source: 2. slide Linked lists.pptx, slide 11. Positions start at 1. Return −1 when the value is absent.",
+    "Thêm vào đầu danh sách": "Insert at the Head",
+    "Nguồn: 2. slide Linked lists.pptx, trang 12. Chọn giữa hai cách gọi từ tài liệu nguồn. Một cách sửa head qua Node **, cách kia trả về head mới.": "Source: 2. slide Linked lists.pptx, slide 12. Choose between the two source forms. One updates head through Node ** and the other returns the new head.",
+    "Thêm vào cuối danh sách": "Insert at the Tail",
+    "Nguồn: 2. slide Linked lists.pptx, trang 13. Tạo nút. Nếu head là NULL, gán head. Nếu danh sách có nút, tìm nút cuối và nối vào sau.": "Source: 2. slide Linked lists.pptx, slide 13. Create a node. If head is NULL, set head. Otherwise, find the tail and link the new node after it.",
+    "Tạo nút mới và kiểm tra danh sách rỗng.": "Create the new node and check whether the list is empty.",
+    "Duyệt để tìm nút mang giá trị flag.": "Traverse the list to find the node whose value matches flag.",
+    "Nếu flag ở cuối, nối nút mới vào cuối danh sách.": "If flag is at the tail, append the new node.",
+    "Nếu flag ở đầu hoặc giữa, nối nút mới ngay sau flag.": "If flag is at the head or in the middle, link the new node immediately after it.",
+    "Báo không tìm thấy nếu danh sách không có flag.": "Report a missing target when flag is absent.",
+    "Thêm một phần tử vào giữa danh sách": "Insert into the List",
+    "Nguồn: 2. slide Linked lists.pptx, trang 14.": "Source: 2. slide Linked lists.pptx, slide 14.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 15.": "Source: 2. slide Linked lists.pptx, slide 15.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 16. Điều kiện tmp->next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp->data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.": "Source: 2. slide Linked lists.pptx, slide 16. The condition tmp->next != NULL stops tmp at the tail. The condition tmp->data != flag stops the search at a match. Both are false at a matching tail. Only the second is false at an earlier match. Only the first is false when the target is absent.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 17.": "Source: 2. slide Linked lists.pptx, slide 17.",
+    "Xóa ở đầu danh sách": "Delete the Head",
+    "Nguồn: 2. slide Linked lists.pptx, trang 18.": "Source: 2. slide Linked lists.pptx, slide 18.",
+    "Xóa ở cuối danh sách": "Delete the Tail",
+    "Nguồn: 2. slide Linked lists.pptx, trang 19.": "Source: 2. slide Linked lists.pptx, slide 19.",
+    "Xóa nút sau một nút cho trước": "Delete After a Node",
+    "Nguồn: 2. slide Linked lists.pptx, trang 20.": "Source: 2. slide Linked lists.pptx, slide 20.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 21. Sau khi tìm được mốc, xác nhận nút khớp và có nút sau trước khi cập nhật next.": "Source: 2. slide Linked lists.pptx, slide 21. After the search, confirm the match and the existence of a successor before updating next.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 22.": "Source: 2. slide Linked lists.pptx, slide 22.",
+    "Trong danh sách liên kết vòng, nút cuối trỏ lại nút đầu.": "In a circular linked list, the tail points back to the head.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 23.": "Source: 2. slide Linked lists.pptx, slide 23.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 24.": "Source: 2. slide Linked lists.pptx, slide 24.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 25. Vòng do–while dừng khi tmp trở lại head để mỗi nút được duyệt đúng một lần.": "Source: 2. slide Linked lists.pptx, slide 25. The do–while loop stops when tmp returns to head, visiting each node once.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 26.": "Source: 2. slide Linked lists.pptx, slide 26.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 27.": "Source: 2. slide Linked lists.pptx, slide 27.",
+    "Thêm vào sau một nút": "Insert After a Node",
+    "Nguồn: 2. slide Linked lists.pptx, trang 28.": "Source: 2. slide Linked lists.pptx, slide 28.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 29.": "Source: 2. slide Linked lists.pptx, slide 29.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 30.": "Source: 2. slide Linked lists.pptx, slide 30.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 31. Nếu nút bị xóa là head, cập nhật head. Nếu danh sách chỉ có một nút khớp mốc, kết quả là danh sách rỗng.": "Source: 2. slide Linked lists.pptx, slide 31. If the removed successor is head, update head. If the list has only one matching node, the result is empty.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 32.": "Source: 2. slide Linked lists.pptx, slide 32.",
+    "Mỗi nút có next trỏ đến nút sau và prev trỏ về nút trước.": "Each node has next pointing to its successor and prev pointing to its predecessor.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 33.": "Source: 2. slide Linked lists.pptx, slide 33.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 34.": "Source: 2. slide Linked lists.pptx, slide 34.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 35. Cấp phát nút, gán dữ liệu và khởi tạo cả next lẫn prev bằng NULL.": "Source: 2. slide Linked lists.pptx, slide 35. Allocate the node, assign its data, and initialize both next and prev to NULL.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 36.": "Source: 2. slide Linked lists.pptx, slide 36.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 37.": "Source: 2. slide Linked lists.pptx, slide 37.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 38.": "Source: 2. slide Linked lists.pptx, slide 38.",
+    "Điều kiện tìm mốc trong danh sách kép": "Search Conditions in a Doubly Linked List",
+    "Nguồn: 2. slide Linked lists.pptx, trang 39. Điều kiện tmp->next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp->data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.": "Source: 2. slide Linked lists.pptx, slide 39. The condition tmp->next != NULL stops tmp at the tail. The condition tmp->data != flag stops the search at a match. Both are false at a matching tail. Only the second is false at an earlier match. Only the first is false when the target is absent.",
+    "Thêm vào trước một nút": "Insert Before a Node",
+    "Nguồn: 2. slide Linked lists.pptx, trang 40.": "Source: 2. slide Linked lists.pptx, slide 40.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 41.": "Source: 2. slide Linked lists.pptx, slide 41.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 42. Sau khi tìm nút áp cuối, đặt next của nó thành NULL.": "Source: 2. slide Linked lists.pptx, slide 42. After finding the penultimate node, set its next pointer to NULL.",
+    "Nguồn: 2. slide Linked lists.pptx, trang 43. Nếu sau khi bỏ qua nút bị xóa vẫn còn nút kế tiếp, cập nhật prev của nút đó về tmp.": "Source: 2. slide Linked lists.pptx, slide 43. If a successor remains after bypassing the removed node, set its prev pointer to tmp.",
+    "Các trường hợp khi xóa sau mốc": "Cases When Deleting After a Target",
+    "Nguồn: 2. slide Linked lists.pptx, trang 44. Điều kiện tmp->next != NULL giúp tmp dừng ở nút cuối. Điều kiện tmp->data != flag giúp dừng khi gặp mốc. Ở nút cuối có mốc, cả hai điều kiện sai. Khi gặp mốc trước nút cuối, chỉ điều kiện thứ hai sai. Khi không có mốc, chỉ điều kiện thứ nhất sai.": "Source: 2. slide Linked lists.pptx, slide 44. The condition tmp->next != NULL stops tmp at the tail. The condition tmp->data != flag stops the search at a match. Both are false at a matching tail. Only the second is false at an earlier match. Only the first is false when the target is absent."
+  });
+}
+
+const dsaPresentation = document.body.dataset.presentation;
+if (document.documentElement.dataset.page === 'deck') {
+  document.body.classList.toggle('preview', new URLSearchParams(location.search).has('preview'));
+  if (dsaPresentation === 'dsa-sort') initSortSections();
+  if (dsaPresentation === 'dsa-linked-lists') addLinkedListTranslations();
+  if (dsaPresentation !== 'dsa-introdution') initPresentationSections();
+  initPresentation();
+  initRemote();
+  initPresentationLanguage();
+  if (dsaPresentation === 'dsa-linked-lists') initLinkedListDiagrams();
+  initPresentationMath();
+} else if (document.documentElement.dataset.dsaView === 'linked-lists-simulation') {
+  startLinkedListSimulation();
+}

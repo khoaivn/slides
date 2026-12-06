@@ -1,6 +1,6 @@
 # Điều khiển riêng bằng iPhone
 
-Link cố định: https://khoaivn.github.io/Csonet2026/remote.html
+Link cố định: https://khoaivn.github.io/slides/remote.html
 
 Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc và điều khiển phòng. Việc kiểm tra tài khoản nằm trong Firebase Realtime Database Rules, không chỉ ở giao diện. Người khác vẫn có thể mở trang đăng nhập hoặc trang slide công khai, nhưng không được đọc phòng, gửi lệnh, Laser/Pen hoặc thay trạng thái phiên.
 
@@ -8,11 +8,11 @@ Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc
 
 1. Mở project **slides** trong Firebase Console.
 2. Vào **Security → Authentication → Get started**. Trong **Sign-in method**, bật **Google**, chọn support email của bạn rồi Save.
-3. Vào **Authentication → Settings → Authorized domains**, thêm `khoaivn.github.io` (chỉ tên miền, không có `https://` hay `/Csonet2026`).
+3. Vào **Authentication → Settings → Authorized domains**, thêm `khoaivn.github.io` (chỉ tên miền, không có `https://` hay `/slides`).
 4. Vào **Settings → Project settings → General → Your apps**. Nếu chưa có app Web, chọn icon **</>**, đặt tên app (ví dụ `slides-remote`), đăng ký app; không cần Firebase Hosting. Sao chép `firebaseConfig` trong phần SDK setup.
-5. Điền các giá trị cấu hình Web vào `firebase-config.js`. `apiKey` của Firebase Web là cấu hình công khai, không phải private key. Không đưa service account hay private key vào website.
+5. Điền các giá trị cấu hình Web vào `presentation.js`. `apiKey` của Firebase Web là cấu hình công khai, không phải private key. Không đưa service account hay private key vào website.
 6. Trong **Realtime Database → Rules**, thay nội dung bằng toàn bộ `firebase.rules.json` mới và nhấn **Publish**. File này dành cho database riêng của slide; nếu dùng chung với ứng dụng khác, cần hợp nhất Rules cẩn thận.
-7. Đẩy tất cả file thay đổi và file mới (bao gồm `firebase-config.js`, `remote-auth.js`) lên GitHub. Tải lại trang trên hai thiết bị sau khi GitHub Pages cập nhật.
+7. Đẩy tất cả file thay đổi và file mới (bao gồm `presentation.js`) lên GitHub. Tải lại trang trên hai thiết bị sau khi GitHub Pages cập nhật.
 
 **Chỉ cập nhật giao diện mà chưa Publish Rules thì quyền Firebase cũ vẫn còn mở.** Chỉ Publish Rules mới mà chưa cập nhật website thì remote cũ sẽ bị từ chối truy cập. Nên cập nhật cả hai trong cùng lần triển khai.
 
@@ -37,7 +37,7 @@ Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc
 - `auth/unauthorized-domain`: thêm `khoaivn.github.io` vào Authorized domains.
 - `auth/operation-not-allowed`: bật Google trong Sign-in method.
 - `auth/popup-blocked`: mở link bằng Safari, cho phép cửa sổ đăng nhập và nhấn lại nút Đăng nhập Google. Không cần tắt bảo vệ theo dõi của Safari.
-- `auth/invalid-api-key` hoặc thiếu cấu hình: kiểm tra `firebase-config.js` dùng cấu hình của project `slides-35d62`.
+- `auth/invalid-api-key` hoặc thiếu cấu hình: kiểm tra `presentation.js` dùng cấu hình của project `slides-35d62`.
 - Đã đăng nhập nhưng Permission denied: kiểm tra đã Publish đúng Rules cho **Realtime Database**, tài khoản đúng email và email đã xác minh; không dùng Firestore Rules.
 
 Firebase chỉ nhận trạng thái phòng, lệnh và tọa độ Laser/Pen. Slide và ghi chú tải từ GitHub Pages. Nét vẽ giữ trong phiên hiện tại; tải lại điện thoại có thể làm mất nét khi vẽ lại. Phòng hết hạn không tự xóa; có thể dọn dữ liệu cũ trong Firebase Console. Theo dõi Usage theo gói Firebase của project.

@@ -1,3 +1,5 @@
+@import url("presentation-typography.css");
+
 html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-font:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
 
 /* Shared DSA slide layouts */
@@ -921,4 +923,430 @@ html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text
 
 body[data-presentation="dsa-linked-lists"] .sort-code {
   border-left: 0;
+}
+
+@scope (html[data-dsa-view="linked-lists-simulation"]) {
+  main {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  main:has(.linked-code-panel #code[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .linked-code-panel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    min-width: 0;
+    border: 1px solid #d9dfdf;
+    border-radius: 4px;
+    padding: 12px 5px 12px 3px;
+  }
+
+  #code {
+    padding-left: 0;
+    border: 0;
+  }
+
+  .linked-code-panel:has(#code[hidden]) {
+    display: none;
+  }
+
+  #code .line {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    column-gap: 3px;
+    font: 16px/1.48 var(--dsa-code-font);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 2px 1px 2px 4px;
+  }
+
+  #code .number {
+    display: grid;
+    place-items: center;
+    width: auto;
+    translate: -2.5px 0;
+    color: #086460;
+    font: inherit;
+    font-weight: 700;
+  }
+
+  #code .line.active {
+    box-shadow: none;
+  }
+
+  #code .line.active .number {
+    margin-block: -2px;
+    color: #fff;
+    background: #08706b;
+    border-radius: 3px;
+  }
+
+  #code.long-program .line {font-size: 15px; line-height: 1.32}
+
+  #graph {
+    display: block;
+    width: 100%;
+    height: 340px;
+    margin-top: 8px;
+  }
+
+  #explanation {
+    margin: 8px 0 4px;
+    font-size: 17px;
+  }
+
+  #explanation:not([hidden]) + #graph {
+    height: 285px;
+  }
+
+  #graph rect {
+    fill: #fff;
+    stroke: #147672;
+    stroke-width: 2;
+  }
+
+  #graph rect.active-node {
+    stroke: #2563eb;
+  }
+
+  #graph rect.new-node {
+    stroke: #087f81;
+  }
+
+  #graph text {
+    fill: #17242e;
+    font-size: 24px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+
+  #graph .node-value {
+    font-size: 36px;
+    dominant-baseline: central;
+  }
+
+  #graph rect.removed-node,
+  #graph rect.removed-node + .pointer-field,
+  #graph rect.removed-node + .pointer-field + .node-divider + .pointer-field,
+  #graph .removed-value {
+    opacity: .35;
+  }
+
+  #graph :is(.pointer, .pointer-null) {
+    font-size: 14px;
+  }
+
+  #graph .pointer {
+    fill: currentColor;
+    font-weight: 700;
+  }
+
+  #graph :is(.head-pointer, .scan-pointer, .fresh-pointer, .pointer-null) {
+    font-size: 20px;
+  }
+
+  #graph .pointer-null {
+    fill: #526472;
+  }
+
+  #graph .pointer-field {fill: #e3f1ef}
+  #graph .next {color: #147672}
+  #graph .head-pointer {color: #9a4b13}
+  #graph .scan-pointer {color: #315bb5}
+  #graph .fresh-pointer {color: #91498d}
+  #graph .prev {color: #315bb5}
+  #graph marker path {fill: currentColor}
+  #graph .node-divider {stroke: #147672; stroke-width: 2}
+  #graph .pointer-dot {fill: currentColor}
+  #graph .edge {fill: none; stroke: currentColor; stroke-width: 2}
+
+  #vars, #result {
+    min-height: 20px;
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+  }
+
+  .array-simulation:has(> .standalone-output) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 4px;
+  }
+
+  .array-simulation:has(> .standalone-output) > * {
+    flex-shrink: 0;
+  }
+
+  #result.standalone-output {
+    align-content: center;
+    min-height: 52px;
+    margin-top: auto;
+    padding: 6px 12px;
+    border: 1px solid #d9dfdf;
+    border-radius: 4px;
+    background: #f0fdfa;
+    font-size: 2em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  #play {min-width: 68px}
+
+  .array-controls {
+    flex-wrap: wrap;
+  }
+
+  .array-controls > header {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    padding: 0;
+    border: 0;
+  }
+
+  .array-controls button {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+  }
+
+  .array-controls button svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .array-controls #play svg {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .array-controls header label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .array-controls header select {
+    min-height: 36px;
+    padding-block: 0;
+  }
+
+  #inputs:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex: 1 1 min-content;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  #inputs :is(input, select, button) {
+    height: 43px;
+    padding-block: 0;
+  }
+
+  #inputs #values {
+    flex: 1;
+    width: 0;
+    min-width: 45px;
+  }
+
+  #inputs :is(#value, #flag, button) {
+    width: 43px;
+    flex: 0 0 43px;
+    text-align: center;
+  }
+
+  #inputs #mode {
+    max-width: 120px;
+  }
+
+  #inputs button {
+    border-color: #147672;
+    color: #147672;
+  }
+
+  #error {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  @media (max-width: 720px) {
+    main {grid-template-columns: minmax(0, 1fr)}
+    .linked-code-panel {grid-column: 1; grid-row: 3}
+  }
+
+  @media (max-width: 360px) {
+    .array-controls > header {gap: 4px}
+    .array-controls > header > button {padding-inline: 5px}
+    #play {min-width: 44px}
+  }
+}
+
+body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
+  margin-inline-start: 8px;
+}
+
+.linked-diagram {
+  display: block;
+  width: min(900px, 100%);
+  height: auto;
+  margin: 32px auto 0;
+}
+
+.linked-diagram text {
+  font-size: 25px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.linked-diagram .link {
+  stroke: var(--teal);
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.linked-diagram rect {
+  fill: #edf1ef;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.linked-diagram .pointer-field {
+  fill: #cfe6e3;
+}
+
+#graph .pointer-field.prev-field,
+.linked-diagram .pointer-field.prev-field {
+  fill: #dce7fa;
+}
+
+.linked-list-bullets {
+  margin: 0;
+  padding-inline-start: 32px;
+  font-size: 27px;
+  line-height: 2;
+}
+
+.linked-list-bullets li::marker {
+  color: var(--teal);
+}
+
+.linked-single {
+  width: min(1060px, 100%);
+  margin-top: 84px;
+}
+
+.linked-single text {
+  font-size: 31px;
+}
+
+.linked-diagram .link-prev {
+  stroke: #315bb5;
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.linked-single .diagram-null {
+  font-size: 24px;
+}
+
+.linked-node-definition {
+  display: grid;
+  grid-template-columns: minmax(0, 540px);
+  justify-content: center;
+  justify-items: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.linked-node-definition .syntax-keyword {color: #6d28d9}
+.linked-node-definition .syntax-type {color: #047857}
+.linked-node-definition .syntax-variable {color: #1e40af}
+
+.linked-node-definition .linked-diagram {
+  width: min(420px, 100%);
+  margin: 0;
+}
+
+.linked-node-definition .linked-diagram text {
+  font-size: 32px;
+}
+
+.linked-flow {
+  width: min(960px, 100%);
+  margin-top: 12px;
+}
+
+.linked-flow text {
+  font-size: 20px;
+  dominant-baseline: middle;
+}
+
+.linked-flow polygon {
+  fill: #f4faf8;
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.linked-flow .flow-terminal {
+  fill: #cfe6e3;
+}
+
+.linked-condition-layout {
+  display: grid;
+  align-content: center;
+  gap: 36px;
+  width: min(1000px, 100%);
+  height: 490px;
+  margin-inline: auto;
+}
+
+.linked-conditions {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 20px;
+}
+
+.linked-condition {
+  display: grid;
+  grid-template-columns: 48px 292px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.linked-condition .condition-number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  background: #cfe6e3;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.linked-condition code {
+  padding: 12px 16px;
+  background: #edf1ef;
+  font: 23px var(--dsa-code-font);
+}
+
+.linked-condition p {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.linked-condition-cases {
+  padding-inline-start: 26px;
+  font-size: 26px;
+  line-height: 1.75;
 }

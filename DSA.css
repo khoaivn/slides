@@ -600,6 +600,11 @@ html[data-dsa-view="introduction"] {
     font-weight: 700;
   }
 
+  .intro-adder svg .intro-adder-initial-carry {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
   .intro-adder-carry path {
     fill: none;
     stroke: var(--teal);

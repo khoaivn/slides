@@ -610,11 +610,6 @@ html[data-dsa-view="introduction"] {
     font-size: 20px;
   }
 
-  .intro-property-check strong {
-    margin-inline-end: 6px;
-    color: var(--teal);
-  }
-
   .intro-property-visual {
     display: grid;
     place-items: center;

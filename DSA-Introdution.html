@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-property-steps">
+<link rel="stylesheet" href="DSA.css?v=introduction-nand-xor">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -474,6 +474,36 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
   <h2>Chip máy tính</h2>
   <div class="intro-circuits">
     <figure>
+      <h3 data-vi="Mạch NAND CMOS">CMOS NAND circuit</h3>
+      <svg viewBox="0 0 360 332" role="img" aria-label="Two PMOS transistors connect the NAND output to VDD in parallel. Two NMOS transistors connect the output to ground in series. A and B each control one PMOS and one NMOS." data-vi-label="Hai transistor PMOS nối đầu ra NAND với nguồn VDD theo kiểu song song. Hai transistor NMOS nối đầu ra với đất theo kiểu nối tiếp. Mỗi đầu vào A và B điều khiển một PMOS và một NMOS.">
+        <g class="intro-circuit-wire">
+          <path d="M180 25v16M117 70V41h126v29M117 111v34h126v-34M180 145v27M243 145h56M180 205v25M180 263v20M163 283h34m-28 7h22m-16 7h10"/>
+        </g>
+        <g class="intro-circuit-pmos">
+          <path d="M117 70v41M106 73v35M52 90h44M243 70v41M254 73v35M264 90h44"/>
+          <circle cx="101" cy="90" r="5"/><circle cx="259" cy="90" r="5"/>
+        </g>
+        <g class="intro-circuit-nmos">
+          <path d="M180 172v33m-11-30v27m-55-13h55M180 230v33m-11-30v27m-55-13h55"/>
+        </g>
+        <g class="intro-circuit-junction">
+          <circle cx="180" cy="41" r="3.5"/><circle cx="180" cy="145" r="3.5"/><circle cx="243" cy="145" r="3.5"/>
+        </g>
+        <g class="intro-circuit-signal">
+          <text x="180" y="17" text-anchor="middle">VDD</text>
+          <text x="35" y="96">A</text><text x="312" y="96">B</text>
+          <text x="96" y="195">A</text><text x="96" y="253">B</text>
+          <text x="304" y="151">N</text>
+          <text x="180" y="324" text-anchor="middle">GND</text>
+        </g>
+        <g class="intro-circuit-device-label">
+          <text x="126" y="96">PMOS</text><text x="198" y="96">PMOS</text>
+          <text x="192" y="196">NMOS</text><text x="192" y="254">NMOS</text>
+        </g>
+      </svg>
+      <figcaption><span data-tex="N=\neg(A\cdot B)">N = NOT(A · B)</span></figcaption>
+    </figure>
+    <figure>
       <h3 data-vi="Mạch XOR dùng bốn cổng NAND">XOR circuit with four NAND gates</h3>
       <svg viewBox="0 0 700 332" role="img" aria-label="A and B enter NAND 1. Its output feeds NAND 2 with A and NAND 3 with B. NAND 4 combines those results to produce A XOR B." data-vi-label="A và B đi vào NAND 1. Đầu ra của NAND 1 đi cùng A vào NAND 2 và đi cùng B vào NAND 3. NAND 4 kết hợp hai kết quả để cho A XOR B.">
         <defs>
@@ -509,39 +539,9 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
       </svg>
       <figcaption><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></figcaption>
     </figure>
-    <figure>
-      <h3 data-vi="Bên trong một cổng NAND">Inside one NAND gate</h3>
-      <svg viewBox="0 0 360 332" role="img" aria-label="Two PMOS transistors connect the NAND output to VDD in parallel. Two NMOS transistors connect the output to ground in series. X and Z each control one PMOS and one NMOS." data-vi-label="Hai transistor PMOS nối đầu ra NAND với nguồn VDD theo kiểu song song. Hai transistor NMOS nối đầu ra với đất theo kiểu nối tiếp. Mỗi đầu vào X và Z điều khiển một PMOS và một NMOS.">
-        <g class="intro-circuit-wire">
-          <path d="M180 25v16M117 70V41h126v29M117 111v34h126v-34M180 145v27M243 145h56M180 205v25M180 263v20M163 283h34m-28 7h22m-16 7h10"/>
-        </g>
-        <g class="intro-circuit-pmos">
-          <path d="M117 70v41M106 73v35M52 90h44M243 70v41M254 73v35M264 90h44"/>
-          <circle cx="101" cy="90" r="5"/><circle cx="259" cy="90" r="5"/>
-        </g>
-        <g class="intro-circuit-nmos">
-          <path d="M180 172v33m-11-30v27m-55-13h55M180 230v33m-11-30v27m-55-13h55"/>
-        </g>
-        <g class="intro-circuit-junction">
-          <circle cx="180" cy="41" r="3.5"/><circle cx="180" cy="145" r="3.5"/><circle cx="243" cy="145" r="3.5"/>
-        </g>
-        <g class="intro-circuit-signal">
-          <text x="180" y="17" text-anchor="middle">VDD</text>
-          <text x="35" y="96">X</text><text x="312" y="96">Z</text>
-          <text x="96" y="195">X</text><text x="96" y="253">Z</text>
-          <text x="304" y="151" data-vi="Ra">Out</text>
-          <text x="180" y="324" text-anchor="middle">GND</text>
-        </g>
-        <g class="intro-circuit-device-label">
-          <text x="126" y="96">PMOS</text><text x="198" y="96">PMOS</text>
-          <text x="192" y="196">NMOS</text><text x="192" y="254">NMOS</text>
-        </g>
-      </svg>
-      <figcaption data-vi="PMOS mắc song song, NMOS mắc nối tiếp">PMOS in parallel, NMOS in series</figcaption>
-    </figure>
   </div>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 14.
-<span data-vi="NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận kết quả từ NAND 2 và NAND 3 để cho A XOR B. Sơ đồ bên phải thể hiện cấu tạo transistor của mỗi cổng NAND, với X và Z là hai đầu vào của cổng đó.">NAND 1 receives A and B. NAND 2 receives A and the output of NAND 1. NAND 3 receives B and the output of NAND 1. NAND 4 combines the outputs of NAND 2 and NAND 3 to produce A XOR B. The right-hand diagram shows the transistor circuit used inside each NAND gate, with X and Z as its two inputs.</span>
+<span data-vi="NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận kết quả từ NAND 2 và NAND 3 để cho A XOR B. Sơ đồ bên trái minh họa mạch NAND CMOS độc lập với hai PMOS mắc song song và hai NMOS mắc nối tiếp. Mỗi cổng NAND trong mạch XOR có cùng cấu tạo.">NAND 1 receives A and B. NAND 2 receives A and the output of NAND 1. NAND 3 receives B and the output of NAND 1. NAND 4 combines the outputs of NAND 2 and NAND 3 to produce A XOR B. The diagram on the left shows a standalone CMOS NAND with two PMOS transistors in parallel and two NMOS transistors in series. Each NAND gate in the XOR circuit uses that same design.</span>
 https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=3
 </aside>
 </section>

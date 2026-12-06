@@ -533,7 +533,7 @@ html[data-dsa-view="introduction"] {
 
   .intro-circuits {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 28px;
   }
 

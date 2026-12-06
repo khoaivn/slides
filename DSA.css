@@ -548,7 +548,8 @@ html[data-dsa-view="introduction"] {
     position: absolute;
     top: calc(264 / 534 * 100%);
     left: calc(1063 / 1245 * 100%);
-    transform: translateY(-50%);
+    /* Center the visible math glyph rather than its line box. */
+    transform: translateY(calc(-50% - 2.7px));
     font-size: 27px;
     white-space: nowrap;
   }

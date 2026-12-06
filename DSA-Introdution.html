@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-judge-checks">
+<link rel="stylesheet" href="DSA.css?v=introduction-xor-output">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -474,7 +474,7 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
   <h2>Chip máy tính</h2>
   <figure class="intro-xor-circuit">
     <h3 data-vi="Mạch XOR từ bốn cổng NAND CMOS">XOR from four CMOS NAND gates</h3>
-    <svg viewBox="0 0 1110 534" role="img" aria-label="A transistor-level XOR circuit with four NAND gates. Each NAND contains two parallel PMOS transistors and two series NMOS transistors. A and B are the inputs and Y is A XOR B." data-vi-label="Mạch XOR gồm bốn cổng NAND. Mỗi NAND có hai transistor PMOS mắc song song và hai NMOS mắc nối tiếp. A và B là đầu vào, Y là A XOR B.">
+    <svg viewBox="0 0 1245 534" role="img" aria-label="A transistor-level XOR circuit with four NAND gates. Each NAND contains two parallel PMOS transistors and two series NMOS transistors. A and B are the inputs and Y is A XOR B." data-vi-label="Mạch XOR gồm bốn cổng NAND. Mỗi NAND có hai transistor PMOS mắc song song và hai NMOS mắc nối tiếp. A và B là đầu vào, Y là A XOR B.">
       <defs>
         <g id="intro-nand-transistors">
           <rect fill="#f6faf8" stroke="#a9c8c4" stroke-width="1.3" x="0" y="0" width="230" height="244" rx="10"/>
@@ -522,10 +522,11 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
       </g>
       <g class="intro-circuit-signal">
         <text x="35" y="100">A</text><text x="35" y="449">B</text>
-        <text x="1057" y="271">Y</text>
       </g>
+      <foreignObject x="1060" y="239" width="185" height="50">
+        <div class="intro-xor-output"><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></div>
+      </foreignObject>
     </svg>
-    <figcaption><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></figcaption>
   </figure>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 14.
 <span data-vi="Mỗi cổng NAND được vẽ đủ bốn transistor CMOS: hai PMOS mắc song song lên VDD và hai NMOS mắc nối tiếp xuống GND. NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận đầu ra của NAND 2 và NAND 3 để tạo Y. Dây có chấm nối là nút chung; khoảng ngắt tại chỗ giao biểu thị hai dây không nối.">Each NAND is drawn with all four CMOS transistors: two parallel PMOS transistors to VDD and two series NMOS transistors to GND. NAND 1 takes A and B. NAND 2 takes A and the output of NAND 1. NAND 3 takes B and the output of NAND 1. NAND 4 combines NAND 2 and NAND 3 to produce Y. A dot marks a connection; a gap marks a crossing without a connection.</span>

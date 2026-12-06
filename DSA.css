@@ -547,9 +547,12 @@ html[data-dsa-view="introduction"] {
     height: 470px;
   }
 
-  .intro-xor-circuit figcaption {
-    margin-top: 6px;
-    font-size: 25px;
+  .intro-xor-output {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-size: 28px;
+    white-space: nowrap;
   }
 
   .intro-circuit-wire {

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-circuits">
+<link rel="stylesheet" href="DSA.css?v=introduction-properties">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -559,54 +559,60 @@ https://ee.usc.edu/~redekopp/ee101/slides/EE101Lecture24.pdf
 </section>
 <section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="16">
   <h2>Các tính chất của thuật toán</h2>
-  <div class="sort-body with-visual">
-    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác: đảm bảo ra được bao nhiêu % output đúng.</li><li>Máy chấm sẽ hiện đúng bao nhiêu %</li></ul></div></div>
-    <div class="sort-visual"><div class="intro-target" role="img" aria-label="An arrow hits the center of a target" data-vi-label="Mũi tên trúng tâm bia"><span aria-hidden="true"></span></div></div>
-  </div>
-  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 16.</aside>
-</section>
-<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="17">
-  <h2>Các tính chất của thuật toán</h2>
-  <div class="sort-body with-visual">
-    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác  đảm bảo ra được bao nhiêu % output đúng</li><li>Tính hữu hạn: thuật toán hoàn thành sau một số bước hữu hạn.</li><li>Máy chấm giới hạn thời gian chạy thuật toán.</li></ul></div></div>
-    <div class="sort-visual">
-      <div class="intro-finite" role="img" aria-label="A path from start through five steps to finish" data-vi-label="Lộ trình từ lúc bắt đầu qua năm bước đến khi kết thúc">
-        <ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
-        <div><span data-vi="Bắt đầu">Start</span><span data-vi="Kết thúc">Finish</span></div>
+  <div class="intro-properties">
+    <section class="intro-property">
+      <div>
+        <h3 data-vi="Tính chính xác">Correctness</h3>
+        <p data-vi="Cho kết quả đúng với mọi đầu vào hợp lệ.">Produces the correct result for every valid input.</p>
       </div>
-    </div>
-  </div>
-  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 17.</aside>
-</section>
-<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="18">
-  <h2>Các tính chất của thuật toán</h2>
-  <div class="sort-body with-visual">
-    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác: đảm bảo ra được bao nhiêu % output đúng</li><li>Tính hữu hạn: một số bước hữu hạn không vô hạn</li><li>Tính đơn trị: tại mỗi bước và trạng thái của thuật toán, chỉ có duy nhất một đường đi được xác định</li></ul></div></div>
-    <div class="sort-visual">
-      <div class="intro-deterministic">
-        <span><strong data-vi="Đầu vào">Input</strong><b>7</b></span>
-        <span aria-hidden="true">→</span>
-        <span><strong data-vi="Quy tắc">Rule</strong><b data-tex="x+1">x + 1</b></span>
-        <span aria-hidden="true">→</span>
-        <span><strong data-vi="Đầu ra">Output</strong><b>8</b></span>
+      <div class="intro-property-visual">
+        <div class="intro-target" role="img" aria-label="An arrow hits the center of a target" data-vi-label="Mũi tên trúng tâm bia"><span aria-hidden="true"></span></div>
       </div>
-    </div>
-  </div>
-  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 18.</aside>
-</section>
-<section class="slide sort-slide" data-title="Các tính chất của thuật toán" data-time="—" data-original-slide="19">
-  <h2>Các tính chất của thuật toán</h2>
-  <div class="sort-body with-visual">
-    <div class="sort-text"><div class="sort-prose"><ul class="intro-list"><li>Tính chính xác: đảm bảo ra được bao nhiêu % output đúng</li><li>Tính hữu hạn: một số bước hữu hạn không vô hạn</li><li>Tính đơn trị: một input chỉ cho một output</li><li>Tính tổng quát: áp dụng được cho một lớp input nhất định không phải một hai input.</li><li>Máy chấm giới hạn bài toán một lớp input nhất định.</li></ul></div></div>
-    <div class="sort-visual">
-      <div class="intro-general">
-        <div><strong data-vi="Đầu vào">Input</strong><b>3</b><b>7</b><b>12</b></div>
-        <div><strong data-vi="Cùng quy tắc">Same rule</strong><b data-tex="x+1">x + 1</b><b data-tex="x+1">x + 1</b><b data-tex="x+1">x + 1</b></div>
-        <div><strong data-vi="Đầu ra">Output</strong><b>4</b><b>8</b><b>13</b></div>
+    </section>
+    <section class="intro-property">
+      <div>
+        <h3 data-vi="Tính hữu hạn">Finiteness</h3>
+        <p data-vi="Kết thúc sau một số bước hữu hạn.">Terminates after a finite number of steps.</p>
       </div>
-    </div>
+      <div class="intro-property-visual">
+        <div class="intro-finite" role="img" aria-label="A path from start through five steps to finish" data-vi-label="Lộ trình từ lúc bắt đầu qua năm bước đến khi kết thúc">
+          <ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+          <div><span data-vi="Bắt đầu">Start</span><span data-vi="Kết thúc">Finish</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="intro-property">
+      <div>
+        <h3 data-vi="Tính đơn trị">Determinism</h3>
+        <p data-vi="Mỗi trạng thái xác định duy nhất bước tiếp theo.">Each state determines a unique next step.</p>
+      </div>
+      <div class="intro-property-visual">
+        <div class="intro-deterministic">
+          <span><strong data-vi="Đầu vào">Input</strong><b>7</b></span>
+          <span aria-hidden="true">→</span>
+          <span><strong data-vi="Quy tắc">Rule</strong><b data-tex="x+1">x + 1</b></span>
+          <span aria-hidden="true">→</span>
+          <span><strong data-vi="Đầu ra">Output</strong><b>8</b></span>
+        </div>
+      </div>
+    </section>
+    <section class="intro-property">
+      <div>
+        <h3 data-vi="Tính tổng quát">Generality</h3>
+        <p data-vi="Áp dụng cho cả một lớp đầu vào hợp lệ.">Applies to an entire class of valid inputs.</p>
+      </div>
+      <div class="intro-property-visual">
+        <div class="intro-general">
+          <div><strong data-vi="Đầu vào">Input</strong><b>3</b><b>7</b><b>12</b></div>
+          <div><strong data-vi="Cùng quy tắc">Same rule</strong><b data-tex="x+1">x + 1</b><b data-tex="x+1">x + 1</b><b data-tex="x+1">x + 1</b></div>
+          <div><strong data-vi="Đầu ra">Output</strong><b>4</b><b>8</b><b>13</b></div>
+        </div>
+      </div>
+    </section>
   </div>
-  <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 19.</aside>
+  <aside class="speaker-notes"><span data-vi="Nguồn: 1. slide Introduction.pptx, trang 16–19.">Source: 1. slide Introduction.pptx, slides 16–19.</span>
+<span data-vi="Máy chấm có thể báo tỷ lệ ca kiểm thử đạt và giới hạn thời gian chạy. Mỗi bài toán xác định lớp đầu vào hợp lệ mà lời giải cần xử lý.">An online judge can report the percentage of tests passed and impose a time limit. Each problem specifies the class of valid inputs a solution must handle.</span>
+</aside>
 </section>
 <section class="slide sort-slide" data-title="Học DSA để làm gì?" data-time="—" data-original-slide="20">
   <h2>Học DSA để làm gì?</h2>
@@ -631,7 +637,7 @@ https://ee.usc.edu/~redekopp/ee101/slides/EE101Lecture24.pdf
   <a href="#1" data-vi="Giới thiệu">Introduction</a>
   <a href="#5" data-vi="Cấu trúc dữ liệu">Data Structures</a>
   <a href="#13" data-vi="Thuật toán">Algorithms</a>
-  <a href="#20" data-vi="Tổng kết">Wrap-up</a>
+  <a href="#17" data-vi="Tổng kết">Wrap-up</a>
 </nav>
 <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
 

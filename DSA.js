@@ -2604,7 +2604,7 @@ if (document.documentElement.dataset.page === 'deck') {
   document.body.classList.toggle('preview', new URLSearchParams(location.search).has('preview'));
   if (dsaPresentation === 'dsa-sort') initSortSections();
   if (dsaPresentation === 'dsa-linked-lists') addLinkedListTranslations();
-  if (dsaPresentation !== 'dsa-introdution') initPresentationSections();
+  initPresentationSections();
   initPresentation();
   initRemote();
   initPresentationLanguage();

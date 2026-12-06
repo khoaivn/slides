@@ -365,31 +365,111 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
   }
 
   .intro-gcd {
-    width: min(100%, 430px);
-    font-size: 28px;
-  }
-
-  .intro-gcd > strong {
-    display: block;
-    margin-bottom: 18px;
-  }
-
-  .intro-gcd-steps {
-    display: grid;
-    gap: 13px;
-    padding: 22px;
-    border-left: 3px solid var(--teal);
-    background: #edf3ef;
+    position: relative;
+    width: 900px;
+    height: 480px;
+    margin: 0 auto;
     font-size: 25px;
   }
 
-  .intro-gcd-body {
-    display: grid;
-    gap: 12px;
-    margin-left: 15px;
-    padding-left: 16px;
-    border-left: 1px solid #a9c8c4;
+  .intro-gcd-arrows {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--teal);
   }
+
+  .intro-gcd-arrows > path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    marker-end: url(#intro-gcd-arrow);
+  }
+
+  .intro-gcd-arrows marker path {
+    fill: var(--teal);
+  }
+
+  .intro-gcd-node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 2px solid var(--teal);
+    background: #e2f0eb;
+    text-align: center;
+  }
+
+  .intro-gcd-input {
+    top: 4px;
+    left: 170px;
+    width: 480px;
+    height: 60px;
+    border-radius: 30px;
+  }
+
+  .intro-gcd-decision {
+    left: 270px;
+    width: 280px;
+    height: 100px;
+    border: 0;
+    isolation: isolate;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: var(--teal);
+  }
+
+  .intro-gcd-decision::before {
+    position: absolute;
+    z-index: -1;
+    inset: 3px 7px;
+    clip-path: inherit;
+    background: #f5f7e9;
+    content: "";
+  }
+
+  .intro-gcd-zero { top: 100px; }
+  .intro-gcd-compare { top: 245px; }
+
+  .intro-gcd-result {
+    top: 108px;
+    left: 650px;
+    width: 225px;
+    height: 84px;
+    flex-direction: column;
+    border-radius: 22px;
+    font-size: 22px;
+  }
+
+  .intro-gcd-swap {
+    top: 265px;
+    left: 650px;
+    width: 225px;
+    height: 60px;
+    border-radius: 7px;
+  }
+
+  .intro-gcd-subtract {
+    top: 410px;
+    left: 270px;
+    width: 280px;
+    height: 62px;
+    border-radius: 7px;
+  }
+
+  .intro-gcd-branch {
+    position: absolute;
+    color: var(--muted);
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .intro-gcd-zero-yes { top: 122px; left: 580px; }
+  .intro-gcd-zero-no { top: 210px; left: 422px; }
+  .intro-gcd-compare-yes { top: 267px; left: 580px; }
+  .intro-gcd-compare-no { top: 365px; left: 422px; }
 
   .intro-gates {
     display: grid;
@@ -1286,13 +1366,13 @@ html[data-dsa-view]{--dsa-text-font:"Latin Modern Sans",sans-serif;--dsa-code-fo
 }
 
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view] body[data-presentation] #deck .pseudocode:not(.intro-gcd-steps),
-html[data-dsa-view] body[data-presentation] #deck .pseudocode:not(.intro-gcd-steps) code {
+html[data-dsa-view] body[data-presentation] #deck .pseudocode,
+html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view] #deck .pseudocode:not(.intro-gcd-steps) .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 

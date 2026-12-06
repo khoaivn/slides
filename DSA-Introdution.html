@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-properties">
+<link rel="stylesheet" href="DSA.css?v=introduction-xor">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -472,84 +472,77 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
 </section>
 <section class="slide sort-slide" data-title="Chip máy tính" data-time="—" data-original-slide="14">
   <h2>Chip máy tính</h2>
-  <p class="intro-circuit-lead" data-vi="Transistor tạo thành cổng logic. Các cổng logic ghép lại thành mạch tính toán.">Transistors form logic gates. Logic gates combine to perform arithmetic.</p>
   <div class="intro-circuits">
     <figure>
-      <h3 data-vi="Cổng XOR từ transistor CMOS">XOR gate from CMOS transistors</h3>
-      <svg viewBox="0 0 550 332" role="img" aria-label="Two CMOS transmission gates select B when A is zero and inverted B when A is one. Each gate has an NMOS and a PMOS in parallel." data-vi-label="Hai cổng truyền CMOS chọn B khi A bằng 0 và chọn B đảo khi A bằng 1. Mỗi cổng truyền gồm một NMOS và một PMOS mắc song song.">
+      <h3 data-vi="Mạch XOR dùng bốn cổng NAND">XOR circuit with four NAND gates</h3>
+      <svg viewBox="0 0 700 332" role="img" aria-label="A and B enter NAND 1. Its output feeds NAND 2 with A and NAND 3 with B. NAND 4 combines those results to produce A XOR B." data-vi-label="A và B đi vào NAND 1. Đầu ra của NAND 1 đi cùng A vào NAND 2 và đi cùng B vào NAND 3. NAND 4 kết hợp hai kết quả để cho A XOR B.">
+        <defs>
+          <g id="intro-nand-symbol">
+            <path d="M0-36h48a36 36 0 0 1 0 72H0Z"/>
+            <circle cx="90" cy="0" r="6"/>
+          </g>
+        </defs>
         <g class="intro-circuit-wire">
-          <!-- Two inverters supply the corresponding complemented nets. -->
-          <path d="M79 25h24m0-13v26l28-13zM139 25h22M279 25h24m0-13v26l28-13zM339 25h22"/>
-          <circle cx="135" cy="25" r="4"/><circle cx="335" cy="25" r="4"/>
-          <path d="M368 12h12M45 257h12"/>
-          <!-- Source/drain terminals connect in parallel on either side. -->
-          <path d="M72 138h60m0-26v52m0-52h83m0 52h-83m129-52h97v52h-97m97-26h96v132M72 270h60m0-26v52m0-52h83m0 52h-83m129-52h97v52h-97m97-26h96m0-66h43"/>
-        </g>
-        <g class="intro-circuit-nmos">
-          <path d="M215 112h46m-46-10h46m-23 0V88M215 244h46m-46-10h46m-23 0v-14"/>
-        </g>
-        <g class="intro-circuit-pmos">
-          <path d="M215 164h46m-46 10h46m-23 9v12M215 296h46m-46 10h46m-23 9v12"/>
-          <circle cx="238" cy="178.5" r="4.5"/><circle cx="238" cy="310.5" r="4.5"/>
+          <path d="M66 55H345M115 55v84h75M66 275H345M115 275v-100h75"/>
+          <path d="M286 157h29V91h30M315 157v82h30"/>
+          <path d="M441 73h39v66h30M441 257h39v-82h30M606 157h29"/>
         </g>
         <g class="intro-circuit-junction">
-          <circle cx="132" cy="138" r="3"/><circle cx="358" cy="138" r="3"/>
-          <circle cx="132" cy="270" r="3"/><circle cx="358" cy="270" r="3"/>
-          <circle cx="454" cy="204" r="3"/>
+          <circle cx="115" cy="55" r="4"/><circle cx="115" cy="275" r="4"/><circle cx="315" cy="157" r="4"/>
+        </g>
+        <g class="intro-nand-gates">
+          <use href="#intro-nand-symbol" x="190" y="157"/>
+          <use href="#intro-nand-symbol" x="345" y="73"/>
+          <use href="#intro-nand-symbol" x="345" y="257"/>
+          <use href="#intro-nand-symbol" x="510" y="157"/>
+        </g>
+        <g class="intro-nand-labels">
+          <text x="229" y="163">NAND 1</text>
+          <text x="384" y="79">NAND 2</text>
+          <text x="384" y="263">NAND 3</text>
+          <text x="549" y="163">NAND 4</text>
         </g>
         <g class="intro-circuit-signal">
-          <text x="63" y="31">A</text><text x="167" y="31">Ā</text>
-          <text x="263" y="31">B</text><text x="367" y="31">B</text>
-          <text x="44" y="144">B</text><text x="44" y="276">B</text>
-          <text x="238" y="83" text-anchor="middle">Ā</text><text x="253" y="198">A</text>
-          <text x="238" y="214" text-anchor="middle">A</text><text x="253" y="327">Ā</text>
-          <text x="503" y="210">Y</text>
-        </g>
-        <g class="intro-circuit-device-label">
-          <text x="274" y="106">NMOS</text><text x="274" y="184">PMOS</text>
-          <text x="274" y="238">NMOS</text><text x="274" y="316">PMOS</text>
+          <text x="41" y="62">A</text><text x="41" y="282">B</text>
+          <text x="644" y="164">Y</text>
         </g>
       </svg>
       <figcaption><span data-tex="Y=A\oplus B">Y = A ⊕ B</span></figcaption>
     </figure>
     <figure>
-      <h3 data-vi="Mạch cộng thập phân BCD">BCD decimal adder</h3>
-      <svg viewBox="0 0 550 332" role="img" aria-label="Add two BCD digits and the carry-in with a 4-bit adder. If the binary sum exceeds nine, add 0110 to the low four bits. The correction signal K is also the decimal carry-out." data-vi-label="Cộng hai chữ số BCD và số nhớ vào bằng bộ cộng 4 bit. Nếu tổng nhị phân lớn hơn 9, cộng 0110 vào bốn bit thấp. Tín hiệu hiệu chỉnh K cũng là số nhớ ra thập phân.">
-        <defs><marker id="intro-bcd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
-        <g class="intro-bcd-wires">
-          <path d="M105 25v22"/><path d="M206 25v22"/><path d="M306 25v22"/>
-          <path d="M146 105v111"/><path d="M146 141h195"/><path d="M272 105v19h69"/>
-          <path d="M445 180v18h-143v18"/><path d="M445 198v88"/><path d="M162 272v18"/>
+      <h3 data-vi="Bên trong một cổng NAND">Inside one NAND gate</h3>
+      <svg viewBox="0 0 360 332" role="img" aria-label="Two PMOS transistors connect the NAND output to VDD in parallel. Two NMOS transistors connect the output to ground in series. X and Z each control one PMOS and one NMOS." data-vi-label="Hai transistor PMOS nối đầu ra NAND với nguồn VDD theo kiểu song song. Hai transistor NMOS nối đầu ra với đất theo kiểu nối tiếp. Mỗi đầu vào X và Z điều khiển một PMOS và một NMOS.">
+        <g class="intro-circuit-wire">
+          <path d="M180 25v16M117 70V41h126v29M117 111v34h126v-34M180 145v27M243 145h56M180 205v25M180 263v20M163 283h34m-28 7h22m-16 7h10"/>
         </g>
-        <g class="intro-circuit-junction"><circle cx="146" cy="141" r="3"/><circle cx="445" cy="198" r="3"/></g>
-        <g class="intro-bcd-blocks">
-          <rect x="52" y="48" width="300" height="57" rx="8"/>
-          <rect x="342" y="124" width="190" height="56" rx="8"/>
-          <rect x="52" y="217" width="300" height="55" rx="8"/>
+        <g class="intro-circuit-pmos">
+          <path d="M117 70v41M106 73v35M52 90h44M243 70v41M254 73v35M264 90h44"/>
+          <circle cx="101" cy="90" r="5"/><circle cx="259" cy="90" r="5"/>
         </g>
-        <g class="intro-bcd-labels">
-          <text x="105" y="20">A</text><text x="206" y="20">B</text>
-          <text x="306" y="20" data-vi="Nhớ vào">Carry in</text>
-          <text x="202" y="83" data-vi="Cộng nhị phân 4 bit">4-bit binary adder</text>
-          <text x="122" y="167">S</text><text x="295" y="118">C₄</text>
-          <text x="437" y="159" data-vi="Tổng > 9?">Sum &gt; 9?</text>
-          <text x="402" y="219">K</text>
-          <text x="202" y="251" data-vi="Cộng 0110 nếu K = 1">Add 0110 if K = 1</text>
-          <text x="162" y="315" data-vi="Chữ số BCD">BCD digit</text>
-          <text x="445" y="315" data-vi="Nhớ ra K">Carry out K</text>
+        <g class="intro-circuit-nmos">
+          <path d="M180 172v33m-11-30v27m-55-13h55M180 230v33m-11-30v27m-55-13h55"/>
+        </g>
+        <g class="intro-circuit-junction">
+          <circle cx="180" cy="41" r="3.5"/><circle cx="180" cy="145" r="3.5"/><circle cx="243" cy="145" r="3.5"/>
+        </g>
+        <g class="intro-circuit-signal">
+          <text x="180" y="17" text-anchor="middle">VDD</text>
+          <text x="35" y="96">X</text><text x="312" y="96">Z</text>
+          <text x="96" y="195">X</text><text x="96" y="253">Z</text>
+          <text x="304" y="151" data-vi="Ra">Out</text>
+          <text x="180" y="324" text-anchor="middle">GND</text>
+        </g>
+        <g class="intro-circuit-device-label">
+          <text x="126" y="96">PMOS</text><text x="198" y="96">PMOS</text>
+          <text x="192" y="196">NMOS</text><text x="192" y="254">NMOS</text>
         </g>
       </svg>
-      <figcaption>
-        <span data-vi="Ví dụ">Example</span>
-        <span data-tex="7+8=15">7 + 8 = 15</span>
-        <span data-tex="(\mathtt{0001}\;\mathtt{0101})_{\mathrm{BCD}}">(0001 0101)BCD</span>
-      </figcaption>
+      <figcaption data-vi="PMOS mắc song song, NMOS mắc nối tiếp">PMOS in parallel, NMOS in series</figcaption>
     </figure>
   </div>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 14.
-<span data-vi="Cổng truyền trên dẫn khi A bằng 0. Cổng truyền dưới dẫn khi A bằng 1. Công thức cho số nhớ thập phân là K = C₄ ∨ (S₃ ∧ (S₂ ∨ S₁)). Với 7 + 8, tổng nhị phân là 1111. Cộng 0110 vào bốn bit thấp cho chữ số 0101 và K bằng 1. Với nhiều chữ số, nối K sang đầu nhớ vào của hàng kế tiếp.">The upper transmission gate conducts when A is zero. The lower one conducts when A is one. The decimal carry is K = C₄ ∨ (S₃ ∧ (S₂ ∨ S₁)). For 7 + 8, the binary sum is 1111. Adding 0110 gives the digit 0101, with K equal to 1. For multiple digits, connect K to the carry-in of the next position.</span>
-https://ez.analog.com/adiacademy/university-program/a/studentzone-articles/SA999/adalm2000-activity-cmos-logic-circuits-transmission-gate-xor
-https://ee.usc.edu/~redekopp/ee101/slides/EE101Lecture24.pdf
+<span data-vi="NAND 1 nhận A và B. NAND 2 nhận A và đầu ra NAND 1. NAND 3 nhận B và đầu ra NAND 1. NAND 4 nhận kết quả từ NAND 2 và NAND 3 để cho A XOR B. Sơ đồ bên phải thể hiện cấu tạo transistor của mỗi cổng NAND, với X và Z là hai đầu vào của cổng đó.">NAND 1 receives A and B. NAND 2 receives A and the output of NAND 1. NAND 3 receives B and the output of NAND 1. NAND 4 combines the outputs of NAND 2 and NAND 3 to produce A XOR B. The right-hand diagram shows the transistor circuit used inside each NAND gate, with X and Z as its two inputs.</span>
+https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=3
 </aside>
 </section>
 <section class="slide sort-slide" data-title="Mối quan hệ" data-time="—" data-original-slide="15">

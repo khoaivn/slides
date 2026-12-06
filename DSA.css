@@ -531,14 +531,9 @@ html[data-dsa-view="introduction"] {
     line-height: 1;
   }
 
-  .intro-circuit-lead {
-    margin: 0 0 24px;
-    font-size: 25px;
-  }
-
   .intro-circuits {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 28px;
   }
 
@@ -574,32 +569,30 @@ html[data-dsa-view="introduction"] {
 
   .intro-circuit-wire,
   .intro-circuit-nmos,
-  .intro-circuit-pmos,
-  .intro-bcd-wires {
+  .intro-circuit-pmos {
     fill: none;
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .intro-circuit-wire,
-  .intro-bcd-wires { stroke: var(--teal); }
+  .intro-circuit-wire { stroke: var(--teal); }
   .intro-circuit-nmos { stroke: #255f9a; }
   .intro-circuit-pmos { stroke: #a64e3d; }
-  .intro-circuit-junction, #intro-bcd-arrow path { fill: var(--teal); }
+  .intro-circuit-junction { fill: var(--teal); }
 
-  .intro-circuit-device-label text { font-size: 15px; }
+  .intro-circuits .intro-circuit-device-label text { font-size: 15px; }
 
-  .intro-bcd-wires path { marker-end: url(#intro-bcd-arrow); }
-
-  .intro-bcd-blocks rect {
+  .intro-nand-gates use {
     fill: #e2f0eb;
     stroke: var(--teal);
-    stroke-width: 1.6;
+    stroke-width: 2.5;
   }
 
-  .intro-bcd-blocks rect:nth-child(2) { fill: #f8ebd9; }
-  .intro-bcd-labels { text-anchor: middle; }
+  .intro-circuits .intro-nand-labels text {
+    font-size: 17px;
+    text-anchor: middle;
+  }
 
   .intro-properties {
     display: grid;

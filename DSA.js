@@ -561,6 +561,13 @@ function initSortDeck() {
 
 // Introduction deck.
 function initIntroductionDeck() {
+  for (const code of document.querySelectorAll('#deck .intro-procedure .sort-code > code')) {
+    const isC = !code.closest('.pseudocode');
+    // Keep the existing TeX spans and their rendered formulas.
+    for (const node of [...code.childNodes]) {
+      if (node.nodeType === Node.TEXT_NODE) node.replaceWith(...highlightPseudocode(node.data, isC));
+    }
+  }
   {
     const slides = [...document.querySelectorAll('#deck .slide')];
     const reveals = new Map(slides.flatMap((slide, index) => {
@@ -857,12 +864,16 @@ function initSelectionSimulation() {
   });
 }
 
-function highlightPseudocode(text){
- const keywords=new Set(['for','if','else','while','return','and','or','do','break','to','downto']);
+function highlightPseudocode(text, isC = false){
+ const keywords=new Set(['for','if','else','while','return','and','or','do','break','to','downto','Algorithm','End','end']);
+ if (isC) {
+  keywords.add('int');
+  keywords.add('void');
+ }
  const literals=new Set(['true','false','null']);
- return Array.from(text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|[<>=!≤≥≠+−*/]+|./gu),match=>{
+ return Array.from(text.matchAll(/"(?:[^"\\]|\\.)*"|\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?|[<>=!≤≥≠+−*/]+|./gu),match=>{
   const token=match[0];
-  let kind=keywords.has(token)?'keyword':literals.has(token)?'literal':/^\d/.test(token)?'number':/^[<>=!≤≥≠+−*/]+$/.test(token)?'operator':/^[\p{L}_]/u.test(token)?(text.slice(match.index+token.length).trimStart().startsWith('(')?'function':'variable'):null;
+  let kind=keywords.has(token)?'keyword':(literals.has(token)||token.startsWith('"'))?'literal':/^\d/.test(token)?'number':/^[<>=!≤≥≠+−*/]+$/.test(token)?'operator':/^[\p{L}_]/u.test(token)?(text.slice(match.index+token.length).trimStart().startsWith('(')?'function':'variable'):null;
   if(!kind)return document.createTextNode(token);
   const span=document.createElement('span');span.className='syntax-'+kind;span.textContent=token;return span;
  });

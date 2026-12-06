@@ -684,6 +684,14 @@ html[data-dsa-view="introduction"] {
     line-height: 1.5;
   }
 
+  .intro-procedure .syntax-keyword { color: #6d28d9; }
+  .intro-procedure .syntax-variable,
+  .intro-procedure .pseudocode .math { color: #1e40af; }
+  .intro-procedure .syntax-number,
+  .intro-procedure .syntax-literal { color: #92400e; }
+  .intro-procedure .syntax-operator { color: #be123c; }
+  .intro-procedure .syntax-function { color: #047857; }
+
   .intro-diagram text {
     font-family: var(--dsa-text-font);
     font-size: 20px;
@@ -1392,13 +1400,13 @@ html[data-dsa-view="introduction"] {
 }
 
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view] body[data-presentation] #deck .pseudocode,
-html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
+html[data-dsa-view]:not([data-dsa-view="introduction"]) body[data-presentation] #deck .pseudocode,
+html[data-dsa-view]:not([data-dsa-view="introduction"]) body[data-presentation] #deck .pseudocode code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view]:not([data-dsa-view="introduction"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=introduction-chip-operations">
+<link rel="stylesheet" href="DSA.css?v=introduction-property-examples">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -749,11 +749,17 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       </div>
       <div class="intro-property-visual">
         <div class="intro-deterministic">
-          <span><strong data-vi="Đầu vào">Input</strong><b>7</b></span>
-          <span aria-hidden="true">→</span>
-          <span><strong data-vi="Quy tắc">Rule</strong><b data-tex="x+1">x + 1</b></span>
-          <span aria-hidden="true">→</span>
-          <span><strong data-vi="Đầu ra">Output</strong><b>8</b></span>
+          <p class="intro-property-example-label">
+            <span data-vi="Cùng một lệnh">Same instruction</span>
+            <span data-tex="x\leftarrow x+1">x ← x + 1</span>
+          </p>
+          <table class="intro-property-example">
+            <thead><tr><th scope="col" data-vi="Lần chạy">Run</th><th scope="col" data-vi="Trạng thái trước">Before</th><th scope="col" data-vi="Trạng thái sau">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td data-tex="x=7">x = 7</td><td data-tex="x=8">x = 8</td></tr>
+              <tr><th scope="row">2</th><td data-tex="x=7">x = 7</td><td data-tex="x=8">x = 8</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -765,9 +771,15 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       </div>
       <div class="intro-property-visual">
         <div class="intro-general">
-          <div><strong data-vi="Đầu vào">Input</strong><b>3</b><b>7</b><b>12</b></div>
-          <div><strong data-vi="Cùng quy tắc">Same rule</strong><b data-tex="x+1">x + 1</b><b data-tex="x+1">x + 1</b><b data-tex="x+1">x + 1</b></div>
-          <div><strong data-vi="Đầu ra">Output</strong><b>4</b><b>8</b><b>13</b></div>
+          <p class="intro-property-example-label" data-vi="Cùng một thuật toán sắp xếp tăng dần">The same ascending sort algorithm</p>
+          <table class="intro-property-example">
+            <thead><tr><th scope="col" data-vi="Mảng số nguyên">Integer array</th><th scope="col" data-vi="Mảng đã sắp xếp">Sorted array</th></tr></thead>
+            <tbody>
+              <tr><td data-tex="[\,]">[]</td><td data-tex="[\,]">[]</td></tr>
+              <tr><td data-tex="[4,1]">[4, 1]</td><td data-tex="[1,4]">[1, 4]</td></tr>
+              <tr><td data-tex="[3,-2,3]">[3, −2, 3]</td><td data-tex="[-2,3,3]">[−2, 3, 3]</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

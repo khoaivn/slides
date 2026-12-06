@@ -536,12 +536,6 @@ html[data-dsa-view="introduction"] {
     text-align: center;
   }
 
-  .intro-xor-circuit figcaption {
-    margin-top: 8px;
-    font-size: 27px;
-    font-weight: 700;
-  }
-
   .intro-xor-circuit svg {
     display: block;
     width: 100%;

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
-<link rel="stylesheet" href="DSA.css?v=algorithm-definition">
+<link rel="stylesheet" href="DSA.css?v=gcd-original-flow">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
@@ -354,40 +354,58 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
     </div>
     <div class="sort-visual">
       <h3 data-vi="Tìm ước chung lớn nhất">Finding the Greatest Common Divisor</h3>
-      <div class="intro-gcd" role="img" aria-label="Euclid’s algorithm by subtraction. Start with nonnegative integers r and s. If either is zero, return r plus s. Otherwise swap r and s if r is smaller than s, subtract s from r, and repeat." data-vi-label="Thuật toán Euclid bằng phép trừ. Nhập hai số nguyên không âm r và s. Nếu một số bằng 0, trả về tổng r và s. Nếu cả hai khác 0, đổi chỗ khi r nhỏ hơn s, trừ s khỏi r rồi lặp lại.">
-        <svg class="intro-gcd-arrows" viewBox="0 0 900 480" aria-hidden="true">
+      <div class="intro-gcd" role="img" aria-label="Euclid’s algorithm by subtraction. If s is zero, store r in d. Otherwise, loop: if r is zero, store s in d and exit. If r is smaller than s, swap the two using d. Subtract s from r and repeat. Output d." data-vi-label="Thuật toán Euclid bằng phép trừ. Nếu s bằng 0, lưu r vào d. Nếu không, lặp: khi r bằng 0, lưu s vào d và thoát. Nếu r nhỏ hơn s, dùng d để đổi chỗ hai số. Trừ s khỏi r rồi lặp lại. Xuất d.">
+        <span class="intro-gcd-loop" data-vi="Vòng lặp">Loop</span>
+        <svg class="intro-gcd-arrows" viewBox="0 0 540 590" aria-hidden="true">
           <defs><marker id="intro-gcd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
-          <path d="M410 64V98"/>
-          <path d="M550 150H650"/>
-          <path d="M410 200V243"/>
-          <path d="M550 295H650"/>
-          <path d="M410 345V408"/>
-          <path d="M762 325V441H552"/>
-          <path d="M270 441H110V150H268"/>
+          <path d="M85 57V78"/>
+          <path d="M151 118H235"/>
+          <path d="M85 158V255"/>
+          <path d="M85 310V468"/>
+          <path d="M235 118V174"/>
+          <path d="M305 218H365V269"/>
+          <path d="M235 260V343"/>
+          <path d="M235 400V432H86"/>
+          <path d="M365 355V380"/>
+          <path d="M435 313H486V504H367"/>
+          <path d="M365 488V527"/>
+          <path d="M365 574V584H512V106Q512 78 484 78H263Q235 78 235 106V117"/>
         </svg>
-        <div class="intro-gcd-node intro-gcd-input">
-          <span data-vi="Nhập hai số nguyên không âm">Input two nonnegative integers</span>
-          <span data-tex="r,s">r, s</span>
+        <div class="intro-gcd-node intro-gcd-input" style="--x:12px;--y:5px;--w:500px;--h:52px">
+          <strong data-vi="Đầu vào">Input</strong><span data-tex="r,s\in\mathbb{N}_0">r, s ∈ ℕ₀</span>
         </div>
-        <div class="intro-gcd-node intro-gcd-decision intro-gcd-zero">
-          <span data-tex="r=0">r = 0</span> <span data-vi="hoặc">or</span> <span data-tex="s=0">s = 0</span><span>?</span>
+        <div class="intro-gcd-node intro-gcd-decision" style="--x:19px;--y:78px;--w:132px;--h:80px">
+          <span data-tex="s=0">s = 0</span><span>?</span>
         </div>
-        <span class="intro-gcd-branch intro-gcd-zero-yes" data-vi="Có">Yes</span>
-        <span class="intro-gcd-branch intro-gcd-zero-no" data-vi="Không">No</span>
-        <div class="intro-gcd-node intro-gcd-result">
-          <span data-vi="Ước chung lớn nhất">GCD</span>
-          <span data-tex="r+s">r + s</span>
+        <span class="intro-gcd-branch" style="--x:94px;--y:170px" data-vi="Đúng">True</span>
+        <span class="intro-gcd-branch" style="--x:159px;--y:126px" data-vi="Sai">False</span>
+        <div class="intro-gcd-node intro-gcd-store" style="--x:20px;--y:255px;--w:130px;--h:55px">
+          <span data-tex="d\leftarrow r">d ← r</span>
         </div>
-        <div class="intro-gcd-node intro-gcd-decision intro-gcd-compare">
+        <div class="intro-gcd-node intro-gcd-decision" style="--x:165px;--y:176px;--w:140px;--h:84px">
+          <span data-tex="r=0">r = 0</span><span>?</span>
+        </div>
+        <span class="intro-gcd-branch" style="--x:180px;--y:275px" data-vi="Đúng">True</span>
+        <span class="intro-gcd-branch" style="--x:309px;--y:191px" data-vi="Sai">False</span>
+        <div class="intro-gcd-node intro-gcd-store" style="--x:177px;--y:345px;--w:116px;--h:55px">
+          <span data-tex="d\leftarrow s">d ← s</span>
+        </div>
+        <div class="intro-gcd-node intro-gcd-decision" style="--x:295px;--y:271px;--w:140px;--h:84px">
           <span data-tex="r&lt;s">r &lt; s</span><span>?</span>
         </div>
-        <span class="intro-gcd-branch intro-gcd-compare-yes" data-vi="Có">Yes</span>
-        <span class="intro-gcd-branch intro-gcd-compare-no" data-vi="Không">No</span>
-        <div class="intro-gcd-node intro-gcd-swap">
-          <span data-vi="Đổi chỗ">Swap</span> <span data-tex="r,s">r, s</span>
+        <span class="intro-gcd-branch" style="--x:375px;--y:355px" data-vi="Đúng">True</span>
+        <span class="intro-gcd-branch" style="--x:442px;--y:283px" data-vi="Sai">False</span>
+        <div class="intro-gcd-node intro-gcd-store intro-gcd-swap" style="--x:300px;--y:382px;--w:130px;--h:106px">
+          <span data-tex="d\leftarrow s">d ← s</span>
+          <span data-tex="s\leftarrow r">s ← r</span>
+          <span data-tex="r\leftarrow d">r ← d</span>
         </div>
-        <div class="intro-gcd-node intro-gcd-subtract">
+        <div class="intro-gcd-node intro-gcd-subtract" style="--x:280px;--y:529px;--w:170px;--h:45px">
           <span data-tex="r\leftarrow r-s">r ← r − s</span>
+        </div>
+        <div class="intro-gcd-node intro-gcd-result" style="--x:12px;--y:470px;--w:235px;--h:94px">
+          <strong data-vi="Đầu ra">Output</strong>
+          <span><span data-tex="d">d</span> <span data-vi="là ƯCLN của">is the GCD of</span> <span data-tex="r,s">r, s</span></span>
         </div>
       </div>
     </div>

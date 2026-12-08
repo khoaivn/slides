@@ -1714,7 +1714,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
 
 html[data-dsa-view="linked-lists-simulation"],
 body[data-presentation="dsa-linked-lists"] {
-  --linked-code-rise: 20px;
+  --linked-code-rise: 40px;
 }
 
 @scope (html[data-dsa-view="linked-lists-simulation"]) {
@@ -1736,7 +1736,7 @@ body[data-presentation="dsa-linked-lists"] {
     grid-row: 1 / 3;
     align-self: start;
     min-width: 0;
-    max-block-size: calc(100dvh - 16px);
+    max-block-size: calc(100dvh - 4px);
     overflow-y: auto;
     overscroll-behavior-y: contain;
     border: 1px solid #d9dfdf;
@@ -1756,7 +1756,7 @@ body[data-presentation="dsa-linked-lists"] {
   }
 
   .safari-code-scroll #code {
-    max-block-size: calc(100dvh - 42px);
+    max-block-size: calc(100dvh - 30px);
     overflow: hidden;
   }
 
@@ -2015,12 +2015,18 @@ body[data-presentation="dsa-linked-lists"] {
   }
 
   @media (min-width: 721px) {
+    :scope.linked-code-raised body {
+      background: transparent;
+    }
+
     :scope.linked-code-raised main {
       padding-block-start: var(--linked-code-rise);
     }
 
     :scope.linked-code-raised .linked-code-panel {
+      min-block-size: calc(100dvh - 4px);
       margin-block-start: calc(-1 * var(--linked-code-rise));
+      background: white;
     }
   }
 
@@ -2041,7 +2047,7 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
 }
 
 body[data-presentation="dsa-linked-lists"] .sort-simulation-slide.linked-code-raised {
-  --linked-simulation-height: clamp(calc(598px + var(--linked-code-rise)), var(--linked-code-height), 642px);
+  --linked-simulation-height: clamp(calc(598px + var(--linked-code-rise)), var(--linked-code-height), calc(622px + var(--linked-code-rise)));
   padding-block-start: calc(650px + var(--linked-code-rise) - var(--linked-simulation-height));
 }
 
@@ -2050,6 +2056,7 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation {
 }
 
 body[data-presentation="dsa-linked-lists"] .linked-code-raised .sort-simulation {
+  background: transparent;
   margin-block-start: calc(-1 * var(--linked-code-rise));
 }
 

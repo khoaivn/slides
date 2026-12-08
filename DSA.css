@@ -1779,7 +1779,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     display: grid;
     grid-template-columns: 22px minmax(0, 1fr);
     column-gap: 3px;
-    font: 16px/1.48 var(--dsa-code-font);
+    font: 19px/23.68px var(--dsa-code-font);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     padding: 2px 1px 2px 4px;
@@ -1808,7 +1808,6 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
   }
 
   #code.pseudocode .line {
-    font-size: 19px;
     line-height: 24.84px;
   }
 
@@ -1816,10 +1815,9 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     margin-block-start: 8px;
   }
 
-  #code.long-program .line {font-size: 15px; line-height: 1.32}
+  #code.long-program .line {font-size: 18px; line-height: 19.8px}
 
   #code.pseudocode.long-program .line {
-    font-size: 18px;
     line-height: 21.08px;
   }
 

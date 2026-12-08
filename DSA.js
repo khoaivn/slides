@@ -2053,6 +2053,41 @@ function startLinkedListSimulation() {
     const svg = $('graph');
     const resultPanel = $('result');
     resultPanel.classList.toggle('standalone-output', standaloneOutput);
+    const codePanel = code.parentElement;
+    const desktopSafari = /Macintosh.*Version\/[\d.]+.*Safari\//.test(navigator.userAgent) &&
+      navigator.maxTouchPoints === 0;
+    if (desktopSafari) {
+      // WebKit bug 287719: native overflow scrolling blurs the scaled slide.
+      codePanel.classList.add('safari-code-scroll');
+      const scrollbar = document.createElement('input');
+      scrollbar.type = 'range';
+      scrollbar.min = '0';
+      scrollbar.step = 'any';
+      scrollbar.hidden = true;
+      scrollbar.dataset.accessible = 'codeScroll';
+      scrollbar.setAttribute('aria-orientation', 'vertical');
+      scrollbar.setAttribute('aria-controls', code.id);
+      codePanel.append(scrollbar);
+
+      const syncScrollbar = () => {
+        const overflow = code.scrollHeight - code.clientHeight;
+        scrollbar.hidden = overflow <= 0;
+        scrollbar.max = Math.max(0, overflow);
+        scrollbar.value = code.scrollTop;
+      };
+      const observer = new ResizeObserver(syncScrollbar);
+      observer.observe(code);
+      code.addEventListener('scroll', syncScrollbar);
+      scrollbar.addEventListener('input', () => {
+        code.scrollTop = Number(scrollbar.value);
+      });
+      codePanel.addEventListener('wheel', event => {
+        if (scrollbar.hidden || event.ctrlKey || event.metaKey || !event.deltaY) return;
+        event.preventDefault();
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? code.clientHeight : 1;
+        code.scrollTop += event.deltaY * unit;
+      }, {passive: false});
+    }
     let program = first;
     let sourceCode = linkedListSourceCode[programId];
     let steps = [];
@@ -2063,7 +2098,7 @@ function startLinkedListSimulation() {
       vi: {mode:'Cách gọi hàm', address:'Truyền địa chỉ head', resultHead:'Trả về head',
         array:'Dãy số', value:'Giá trị', flag:'Mốc', speed:'Tốc độ', play:'Chạy mô phỏng',
         pause:'Tạm dừng mô phỏng', reset:'Về bước đầu', previous:'Bước trước', next:'Bước tiếp theo',
-        apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ',
+        apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ', codeScroll:'Cuộn mã giả',
         search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
         delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
         result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
@@ -2071,7 +2106,7 @@ function startLinkedListSimulation() {
       en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
         array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
         pause:'Pause simulation', reset:'Back to start', previous:'Previous step', next:'Next step',
-        apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers',
+        apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers', codeScroll:'Scroll pseudocode',
         search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
         delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',
         result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',

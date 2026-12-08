@@ -1743,6 +1743,33 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     border: 0;
   }
 
+  .linked-code-panel.safari-code-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    overflow: visible;
+  }
+
+  .safari-code-scroll #code {
+    max-block-size: calc(100dvh - 42px);
+    overflow: hidden;
+  }
+
+  .safari-code-scroll input[type="range"] {
+    writing-mode: vertical-lr;
+    direction: ltr;
+    inline-size: 100%;
+    block-size: 14px;
+    min-inline-size: 0;
+    margin: 0 0 0 4px;
+    padding: 0;
+    border: 0;
+    accent-color: #087f81;
+  }
+
+  .safari-code-scroll input[hidden] {
+    display: none;
+  }
+
   .linked-code-panel:has(#code[hidden]) {
     display: none;
   }

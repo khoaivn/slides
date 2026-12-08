@@ -1714,12 +1714,8 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
 
 @scope (html[data-dsa-view="linked-lists-simulation"]) {
   main {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) max-content;
     column-gap: 8px;
-  }
-
-  main:where(.equal-columns) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   main:has(.linked-code-panel #code[hidden]) {
@@ -1780,8 +1776,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     grid-template-columns: 22px minmax(0, 1fr);
     column-gap: 3px;
     font: 19px/23.68px var(--dsa-code-font);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    white-space: pre;
     padding: 2px 1px 2px 4px;
   }
 
@@ -2027,6 +2022,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
   @media (max-width: 720px) {
     main {grid-template-columns: minmax(0, 1fr)}
     .linked-code-panel {grid-column: 1; grid-row: 3}
+    .safari-code-scroll #code {overflow-x: auto}
   }
 
   @media (max-width: 360px) {

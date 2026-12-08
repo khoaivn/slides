@@ -2042,7 +2042,6 @@ function startLinkedListSimulation() {
     const programId = query.get('program');
     const first = linkedListPrograms[programId];
     if (!first) return;
-    $('deck').classList.toggle('equal-columns', /-(?:after|before)(?:-full)?$/.test(programId));
     const alternate = query.get('program') === 'single-head-address';
     const standaloneOutput = first.output === true;
     const timeline = $('timeline');

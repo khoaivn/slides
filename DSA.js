@@ -1285,9 +1285,9 @@ function startLinkedListSimulation() {
     const advance = op('tmp = tmp->next', s => { s.tmp = s.tmp.next; });
     const setHead = op('head = newNode', s => { s.head = s.fresh; });
     const linkNext = op('newNode->next = head', s => { s.fresh.next = s.head; });
-    const empty = finish('return EMPTY', s => { s.result = 'EMPTY'; });
-    const missing = finish('return NOT_FOUND', s => { s.result = 'NOT_FOUND'; });
-    const noNext = finish('return NO_SUCCESSOR', s => { s.result = 'NO_SUCCESSOR'; });
+    const empty = finish('return EMPTY');
+    const missing = finish('return NOT_FOUND');
+    const noNext = finish('return NO_SUCCESSOR');
     const inspectFlag = circular => loop(
       `while tmp->next != ${circular ? 'head' : 'NULL'} and tmp->data != flag`,
       s => s.tmp.next !== (circular ? s.head : null) && s.tmp.data !== s.flag,
@@ -1326,7 +1326,7 @@ function startLinkedListSimulation() {
         op('newNode->data = val', s => { s.fresh.data = s.val; }),
         op('newNode->next = NULL', s => { s.fresh.next = null; }),
         ...(double ? [op('newNode->prev = NULL', s => { s.fresh.prev = null; })] : []),
-        finish('return newNode', s => { s.result = 'newNode'; })
+        finish('return newNode')
       ], {standalone: true, value: true});
     }
 
@@ -1347,8 +1347,8 @@ function startLinkedListSimulation() {
         advance,
         op('index++', s => { s.index++; })
       ]),
-      branch('if tmp == NULL', s => !s.tmp, [finish('return -1', s => { s.result = -1; })]),
-      finish('return index', s => { s.result = s.index; })
+      branch('if tmp == NULL', s => !s.tmp, [finish('return -1')]),
+      finish('return index')
     ], {value: true, defaultValue: 3});
 
     add('single-head-address', 'single', [
@@ -1360,7 +1360,7 @@ function startLinkedListSimulation() {
     add('single-head-return', 'single', [
       start('Node *addAtHead(Node *head, int val)'),
       create, linkNext, setHead,
-      finish('return head', s => { s.result = 'head'; })
+      finish('return head')
     ], {value: true});
 
     for (const kind of ['single', 'circular', 'double']) {
@@ -2000,7 +2000,7 @@ function startLinkedListSimulation() {
       steps.push({
         line, head: idOf(state.head), tmp: idOf(state.tmp), fresh: idOf(state.fresh),
         nodes: nodes.map(node => ({...node, next: idOf(node.next), prev: idOf(node.prev)})),
-        flag, result: state.result, fields: [...state.fields], output: [...state.output]
+        flag, fields: [...state.fields], output: [...state.output]
       });
     }
     function execute(block) {
@@ -2052,6 +2052,7 @@ function startLinkedListSimulation() {
     const svg = $('graph');
     const resultPanel = $('result');
     resultPanel.classList.toggle('standalone-output', standaloneOutput);
+    resultPanel.hidden = !standaloneOutput;
     const codePanel = code.parentElement;
     const desktopSafari = /Macintosh.*Version\/[\d.]+.*Safari\//.test(navigator.userAgent) &&
       navigator.maxTouchPoints === 0;
@@ -2120,7 +2121,7 @@ function startLinkedListSimulation() {
         apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ', codeScroll:'Cuộn mã giả',
         search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
         delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
-        result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
+        invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
         invalidValue:'Giá trị và mốc phải là số nguyên từ −999 đến 999.'},
       en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
         array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
@@ -2128,7 +2129,7 @@ function startLinkedListSimulation() {
         apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers', codeScroll:'Scroll pseudocode',
         search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
         delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',
-        result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
+        invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
         invalidValue:'Values and targets must be integers from −999 to 999.'}
     };
     const translation = key => labels[root.lang][key];
@@ -2361,9 +2362,7 @@ function startLinkedListSimulation() {
         if (i === step.line) line.setAttribute('aria-current', 'step');
         else line.removeAttribute('aria-current');
       });
-      const result = program.output ? step.output.join(' → ') : step.result;
-      resultPanel.textContent = standaloneOutput ? result : result === undefined || result === '' ? '' :
-        `${translation('result')}  ${result}`;
+      if (standaloneOutput) resultPanel.textContent = step.output.join(' → ');
       timeline.value = position;
       timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
       $('previous').disabled = position === 0;

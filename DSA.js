@@ -2042,7 +2042,7 @@ function startLinkedListSimulation() {
     const first = linkedListPrograms[programId];
     if (!first) return;
     const alternate = query.get('program') === 'single-head-address';
-    const standaloneOutput = programId === 'single-print';
+    const standaloneOutput = first.output === true;
     const timeline = $('timeline');
     const play = $('play');
     const playIcon = play.querySelector('path');
@@ -2064,7 +2064,7 @@ function startLinkedListSimulation() {
         apply:'Áp dụng', timeline:'Bước mô phỏng', graph:'Sơ đồ nút và con trỏ',
         search:'Dừng khi gặp mốc hoặc tới nút cuối. Kiểm tra tmp->data để phân biệt hai trường hợp.',
         delete:'Chỉ xóa khi tìm thấy mốc và nút đó có nút sau. Cập nhật prev của nút còn lại nếu cần.',
-        output:'Đầu ra', result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
+        result:'Kết quả', invalid:'Nhập tối đa 6 số nguyên từ −999 đến 999, cách nhau bằng dấu phẩy.',
         invalidValue:'Giá trị và mốc phải là số nguyên từ −999 đến 999.'},
       en: {mode:'Function form', address:'Pass the address of head', resultHead:'Return head',
         array:'List values', value:'Value', flag:'Target', speed:'Speed', play:'Play simulation',
@@ -2072,7 +2072,7 @@ function startLinkedListSimulation() {
         apply:'Apply', timeline:'Simulation step', graph:'Nodes and pointers',
         search:'Stop at the target or at the tail. Check tmp->data to tell the two cases apart.',
         delete:'Delete only when the target has a successor. Update prev on the remaining successor if needed.',
-        output:'Output', result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
+        result:'Result', invalid:'Enter up to 6 integers from −999 to 999, separated by commas.',
         invalidValue:'Values and targets must be integers from −999 to 999.'}
     };
     const translation = key => labels[root.lang][key];
@@ -2314,7 +2314,7 @@ function startLinkedListSimulation() {
       $('vars').textContent = vars.join('    ');
       const result = program.output ? step.output.join(' → ') : step.result;
       resultPanel.textContent = standaloneOutput ? result : result === undefined || result === '' ? '' :
-        `${translation(program.output ? 'output' : 'result')}  ${result}`;
+        `${translation('result')}  ${result}`;
       timeline.value = position;
       timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
       $('previous').disabled = position === 0;

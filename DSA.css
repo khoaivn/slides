@@ -1815,10 +1815,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     dominant-baseline: central;
   }
 
-  #graph rect.removed-node,
-  #graph rect.removed-node + .pointer-field,
-  #graph rect.removed-node + .pointer-field + .node-divider + .pointer-field,
-  #graph .removed-value {
+  #graph .removed-node {
     opacity: .35;
   }
 

@@ -1764,15 +1764,15 @@ function startLinkedListSimulation() {
     "circular-after": {
       "language": "pseudocode",
       "lines": [
-        "addAfterNode(head, data_flag, val)",
+        "addAfterNode(head, flag, val)",
         "  new_node = createNode(val)",
         "  if (head == NULL)",
         "    Node does not exits!",
         "  else",
         "    tmp = head",
-        "    while (tmp->next != head && tmp->data != data_flag)",
+        "    while (tmp->next != head && tmp->data != flag)",
         "      tmp = tmp->next",
-        "    if (tmp->data == data_flag)",
+        "    if (tmp->data == flag)",
         "      new_node->next = tmp->next",
         "      tmp->next = new_node",
         "    else",

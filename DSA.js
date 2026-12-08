@@ -2274,9 +2274,9 @@ function startLinkedListSimulation() {
           drawLink(`M${originX} ${originY} V98`, 'head-pointer');
           appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
         } else {
-          const top = target.y - halfHeight;
-          const approach = firstNode && target.y === insertionY ? `V${(firstNode.y + target.y) / 2}` : '';
-          drawLink(`M${originX} ${originY} ${approach} H${target.x} V${top-2}`, 'head-pointer');
+          const left = target.x - target.width / 2;
+          const approachX = left - 16;
+          drawLink(`M${originX} ${originY} H${approachX} V${target.y} H${left-2}`, 'head-pointer');
         }
       }
       if (step.fresh !== undefined) {

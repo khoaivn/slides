@@ -1771,7 +1771,17 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     border-radius: 3px;
   }
 
+  #code.pseudocode .line {
+    font-size: 18px;
+    line-height: 1.38;
+  }
+
   #code.long-program .line {font-size: 15px; line-height: 1.32}
+
+  #code.pseudocode.long-program .line {
+    font-size: 17px;
+    line-height: 1.24;
+  }
 
   #graph {
     display: block;

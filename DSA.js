@@ -2273,14 +2273,10 @@ function startLinkedListSimulation() {
         if (!target) {
           drawLink(`M${originX} ${originY} V98`, 'head-pointer');
           appendSvg('text', {x:originX, y:114, class:'pointer-null'}, 'NULL');
-        } else if (target.y === insertionY) {
-          const left = target.x - target.width / 2;
-          drawLink(`M${originX} ${originY} V${target.y} H${left-2}`, 'head-pointer');
         } else {
-          const left = target.x - target.width / 2;
           const top = target.y - halfHeight;
-          const approach = firstNode && target !== firstNode ? `H${left-10} V${top-10}` : '';
-          drawLink(`M${originX} ${originY} ${approach} L${left-2} ${top+10}`, 'head-pointer');
+          const approach = firstNode && target.y === insertionY ? `V${(firstNode.y + target.y) / 2}` : '';
+          drawLink(`M${originX} ${originY} ${approach} H${target.x} V${top-2}`, 'head-pointer');
         }
       }
       if (step.fresh !== undefined) {

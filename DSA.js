@@ -2089,13 +2089,17 @@ function startLinkedListSimulation() {
       }, {passive: false});
     }
     if (parent !== window) {
+      let requestedHeight = 0;
+      const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
       const observer = new ResizeObserver(() => {
-        if (!code.classList.contains('pseudocode') || code.hidden ||
-            (code.scrollHeight <= code.clientHeight && codePanel.scrollHeight <= codePanel.clientHeight)) return;
-        const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
-        parent.postMessage({type:'linked-code-needs-space'}, targetOrigin);
-        // Keep the extra space once the scrollbar disappears.
-        observer.disconnect();
+        if (!code.classList.contains('pseudocode') || code.hidden) return;
+        const overflow = Math.max(code.scrollHeight - code.clientHeight,
+          codePanel.scrollHeight - codePanel.clientHeight);
+        if (overflow <= 0) return;
+        const height = window.innerHeight + overflow + 2;
+        if (height <= requestedHeight) return;
+        requestedHeight = height;
+        parent.postMessage({type:'linked-code-needs-space', height}, targetOrigin);
       });
       observer.observe(code);
       observer.observe(codePanel);
@@ -2541,8 +2545,10 @@ function initLinkedListDiagrams() {
   window.addEventListener('message', event => {
     const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
     if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'linked-code-needs-space') return;
+    const {height} = event.data;
+    if (!Number.isFinite(height)) return;
     const frame = frames.find(frame => frame.contentWindow === event.source);
-    frame?.closest('.sort-simulation-slide')?.classList.add('linked-room-for-code');
+    frame?.closest('.sort-simulation-slide')?.style.setProperty('--linked-code-height', `${height}px`);
   });
 
   function centerDiagramValues() {

@@ -2025,17 +2025,13 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
   margin-inline-start: 8px;
 }
 
+body[data-presentation="dsa-linked-lists"] .sort-simulation-slide {
+  --linked-simulation-height: clamp(598px, var(--linked-code-height, 598px), 642px);
+  padding-block-start: calc(650px - var(--linked-simulation-height));
+}
+
 body[data-presentation="dsa-linked-lists"] .sort-simulation {
-  height: 598px;
-}
-
-body[data-presentation="dsa-linked-lists"] .linked-room-for-code {
-  --linked-extra-code-height: 32px;
-  padding-block-start: calc(52px - var(--linked-extra-code-height));
-}
-
-body[data-presentation="dsa-linked-lists"] .linked-room-for-code .sort-simulation {
-  height: calc(598px + var(--linked-extra-code-height));
+  height: var(--linked-simulation-height, 598px);
 }
 
 .linked-diagram {

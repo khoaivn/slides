@@ -2088,6 +2088,18 @@ function startLinkedListSimulation() {
         code.scrollTop += event.deltaY * unit;
       }, {passive: false});
     }
+    if (parent !== window) {
+      const observer = new ResizeObserver(() => {
+        if (!code.classList.contains('pseudocode') || code.hidden ||
+            (code.scrollHeight <= code.clientHeight && codePanel.scrollHeight <= codePanel.clientHeight)) return;
+        const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
+        parent.postMessage({type:'linked-code-needs-space'}, targetOrigin);
+        // Keep the extra space once the scrollbar disappears.
+        observer.disconnect();
+      });
+      observer.observe(code);
+      observer.observe(codePanel);
+    }
     let program = first;
     let sourceCode = linkedListSourceCode[programId];
     let steps = [];
@@ -2525,6 +2537,14 @@ function initSortSections() {
 }
 
 function initLinkedListDiagrams() {
+  const frames = [...document.querySelectorAll('#deck iframe.sort-simulation')];
+  window.addEventListener('message', event => {
+    const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
+    if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'linked-code-needs-space') return;
+    const frame = frames.find(frame => frame.contentWindow === event.source);
+    frame?.closest('.sort-simulation-slide')?.classList.add('linked-room-for-code');
+  });
+
   function centerDiagramValues() {
     document.querySelectorAll(".linked-diagram .node-value, .linked-flow text").forEach(label => centerNodeValue(label));
   }

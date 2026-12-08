@@ -2029,6 +2029,15 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation {
   height: 598px;
 }
 
+body[data-presentation="dsa-linked-lists"] .linked-room-for-code {
+  --linked-extra-code-height: 32px;
+  padding-block-start: calc(52px - var(--linked-extra-code-height));
+}
+
+body[data-presentation="dsa-linked-lists"] .linked-room-for-code .sort-simulation {
+  height: calc(598px + var(--linked-extra-code-height));
+}
+
 .linked-diagram {
   display: block;
   width: min(900px, 100%);

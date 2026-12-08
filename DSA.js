@@ -1247,6 +1247,8 @@ function centerNodeValue(label, maxWidth = Infinity) {
   label.setAttribute('dy', (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
 }
 
+const linkedCodeMaxRise = 104;
+
 function startLinkedListSimulation() {
   // The same instruction tree supplies both the displayed code and the trace.
   const linkedListPrograms = (() => {
@@ -2098,7 +2100,7 @@ function startLinkedListSimulation() {
           codePanel.scrollHeight - codePanel.clientHeight);
         if (overflow <= 0) return;
         baseHeight ??= window.innerHeight;
-        const rise = Math.min(40, window.innerHeight - baseHeight + overflow + 1);
+        const rise = Math.min(linkedCodeMaxRise, window.innerHeight - baseHeight + overflow + 1);
         if (rise <= requestedRise) return;
         requestedRise = rise;
         root.style.setProperty('--linked-code-rise', `${rise}px`);
@@ -2395,7 +2397,6 @@ function startLinkedListSimulation() {
     }
 
     function renderCode() {
-      code.classList.toggle('long-program', sourceCode.lines.length > 14);
       code.classList.toggle('pseudocode', sourceCode.language === 'pseudocode');
       code.replaceChildren(...sourceCode.lines.map((sourceLine, line) => {
         const source = sourceLine.trimStart();
@@ -2533,7 +2534,7 @@ function initLinkedListDiagrams() {
     const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
     if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'linked-code-needs-space') return;
     const {rise} = event.data;
-    if (!Number.isFinite(rise) || rise <= 0 || rise > 40) return;
+    if (!Number.isFinite(rise) || rise <= 0 || rise > linkedCodeMaxRise) return;
     const frame = frames.find(frame => frame.contentWindow === event.source);
     const slide = frame?.closest('.sort-simulation-slide');
     if (!slide) return;

@@ -1775,7 +1775,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     display: grid;
     grid-template-columns: 22px minmax(0, 1fr);
     column-gap: 3px;
-    font: 20px/1.31 var(--dsa-code-font);
+    font: 20px/26.2px var(--dsa-code-font);
     white-space: pre;
     padding: 2px 1px 2px 4px;
   }
@@ -1804,10 +1804,6 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
 
   #code .line + .line {
     margin-block-start: 9px;
-  }
-
-  #code.long-program .line {
-    line-height: 22.23px;
   }
 
   #graph {

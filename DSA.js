@@ -2095,10 +2095,12 @@ function startLinkedListSimulation() {
         if (!code.classList.contains('pseudocode') || code.hidden) return;
         const overflow = Math.max(code.scrollHeight - code.clientHeight,
           codePanel.scrollHeight - codePanel.clientHeight);
-        if (overflow <= 0) return;
-        const height = window.innerHeight + overflow + 2;
-        if (height <= requestedHeight) return;
+        if (overflow <= 0 && !code.classList.contains('long-program')) return;
+        const height = window.innerHeight + Math.max(0, overflow + 2);
+        if (height <= requestedHeight || (requestedHeight && overflow <= 0)) return;
+        const firstLift = requestedHeight === 0;
         requestedHeight = height;
+        if (firstLift) root.classList.add('linked-code-raised');
         parent.postMessage({type:'linked-code-needs-space', height}, targetOrigin);
       });
       observer.observe(code);
@@ -2548,7 +2550,10 @@ function initLinkedListDiagrams() {
     const {height} = event.data;
     if (!Number.isFinite(height)) return;
     const frame = frames.find(frame => frame.contentWindow === event.source);
-    frame?.closest('.sort-simulation-slide')?.style.setProperty('--linked-code-height', `${height}px`);
+    const slide = frame?.closest('.sort-simulation-slide');
+    if (!slide) return;
+    slide.classList.add('linked-code-raised');
+    slide.style.setProperty('--linked-code-height', `${height}px`);
   });
 
   function centerDiagramValues() {

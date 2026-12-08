@@ -1714,7 +1714,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
 
 html[data-dsa-view="linked-lists-simulation"],
 body[data-presentation="dsa-linked-lists"] {
-  --linked-code-lift: 16px;
+  --linked-code-lift: 24px;
 }
 
 @scope (html[data-dsa-view="linked-lists-simulation"]) {

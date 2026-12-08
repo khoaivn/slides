@@ -1757,7 +1757,6 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     translate: -2.5px 0;
     color: #086460;
     font: inherit;
-    font-weight: 700;
   }
 
   #code .line.active {

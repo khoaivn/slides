@@ -682,7 +682,18 @@ function initPresentation() {
    if(!rotatePortrait?.matches)return bounds;
    return {left:bounds.top,top:document.body.getBoundingClientRect().right-bounds.right,width:bounds.height,height:bounds.width};
   }
-  function fit(){const d=$('deck');const scaleX=d.clientWidth/1280,scaleY=d.clientHeight/720;slides.forEach(s=>s.style.transform=`scale(${scaleX},${scaleY})`);}
+  const useLayoutZoom=document.body.dataset.presentation==='dsa-linked-lists'&&CSS.supports('zoom','1');
+  function fit(){
+   const deck=$('deck');
+   const scaleX=deck.clientWidth/1280,scaleY=deck.clientHeight/720;
+   if(useLayoutZoom){
+    // Paint slide text and embedded diagrams at their displayed size.
+    const zoom=Math.min(scaleX,scaleY);
+    if(zoom>0)slides[current].style.zoom=zoom;
+    return;
+   }
+   slides.forEach(slide=>slide.style.transform=`scale(${scaleX},${scaleY})`);
+  }
   function go(index,updateHash=true){
    if(updateHash&&window.presentationStep?.(current,index)){
     presentationStepIndex=Math.max(0,presentationStepIndex+Math.sign(index-current));

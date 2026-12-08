@@ -1807,8 +1807,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
   }
 
   #code.long-program .line {
-    font-size: 19px;
-    line-height: 1.17;
+    line-height: 22.23px;
   }
 
   #graph {

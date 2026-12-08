@@ -626,7 +626,7 @@ const presentationTranslations = {
     "First slide": "Trang đầu",
     "Laser pointer (L)": "Con trỏ laser (L)",
     "Pen (P)": "Bút (P)",
-    "Clear drawing on this slide (C)": "Xóa nét vẽ trên trang này (C)",
+    "Clear drawing on this slide": "Xóa nét vẽ trên trang này",
     "Slide overview (O)": "Tổng quan các trang (O)",
     "Speaker notes (N)": "Ghi chú thuyết trình (N)",
     "Fullscreen (F)": "Toàn màn hình (F)",
@@ -761,12 +761,7 @@ function initPresentation() {
     return false;
    }
    const frame=slides[current]?.querySelector('iframe.sort-simulation');
-   if(key==='p'&&frame){
-    if(editable)return false;
-    e.preventDefault();e.stopImmediatePropagation();
-    if(!e.repeat)frame.contentWindow?.postMessage({type:'selection-pseudocode'},location.protocol==='file:'||location.origin==='null'?'*':location.origin);
-    return true;
-   }
+   if(editable&&(key==='p'||key==='c'))return false;
    const handled=['arrowright','arrowleft','arrowdown','arrowup','pagedown','pageup','home','end','-','=',' ','n','o','f','l','p','c','escape'].includes(key);
    if(!handled)return false;
    e.preventDefault();e.stopImmediatePropagation();
@@ -787,8 +782,14 @@ function initPresentation() {
     case 'o':overview();break;
     case 'f':fullscreen();break;
     case 'l':setAnnotationMode('laser');break;
-    case 'p':setAnnotationMode('pen');break;
-    case 'c':$('clearInkBtn').click();break;
+    case 'p':
+     if(!e.repeat)setAnnotationMode('pen');
+     break;
+    case 'c':
+     if(e.repeat)break;
+     slides[current]?.classList.toggle('slide-code-hidden');
+     frame?.contentWindow?.postMessage({type:'selection-pseudocode'},location.protocol==='file:'||location.origin==='null'?'*':location.origin);
+     break;
     case 'escape':
      if(document.documentElement.classList.contains('presentation-immersive'))setImmersiveView(false);
      notes(false);setAnnotationMode(null);break;
@@ -802,9 +803,9 @@ function initPresentation() {
    if(event.origin!==location.origin&&!localFile)return;
    const frame=slides[current]?.querySelector('iframe.sort-simulation');
    if(!frame||event.source!==frame.contentWindow)return;
-   const {key,code,altKey,ctrlKey,metaKey,shiftKey,isComposing}=event.data;
+   const {key,code,altKey,ctrlKey,metaKey,shiftKey,isComposing,repeat}=event.data;
    if(typeof key!=='string')return;
-   window.handlePresentationKey({key,code,altKey,ctrlKey,metaKey,shiftKey,isComposing,preventDefault(){},stopImmediatePropagation(){}});
+   window.handlePresentationKey({key,code,altKey,ctrlKey,metaKey,shiftKey,isComposing,repeat,preventDefault(){},stopImmediatePropagation(){}});
   });
 
   let touchStart=null;

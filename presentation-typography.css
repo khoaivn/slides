@@ -406,3 +406,7 @@ body[data-presentation] #deck .pseudocode :is(h1, h2, h3, p, li) {
 @scope (html[data-page="redirect"]) {
   body{margin:0;background:#fbfaf6;color:#142b3b;font:17px/1.6 system-ui,sans-serif}main{max-width:640px;margin:15vh auto;padding:24px}a{color:#087f81}
 }
+
+.slide-code-hidden :is(.pseudocode, pre, code) {
+  display: none !important;
+}

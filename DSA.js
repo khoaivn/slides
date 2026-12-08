@@ -788,9 +788,9 @@ function initSelectionSimulation() {
   document.addEventListener('keydown',e=>{
    const editable=e.target.matches('input,textarea,select')||e.target.isContentEditable;
    const key=e.key.toLowerCase();
-   if(editable&&['arrowleft','arrowright','e','v'].includes(key))return;
-   if(key==='p'){
-    if(editable||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+   if(editable&&['arrowleft','arrowright','e','v','p','c'].includes(key))return;
+   if(key==='c'){
+    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
     if(!e.repeat)$('pseudocodeToggle').click();
     return;
@@ -800,7 +800,7 @@ function initSelectionSimulation() {
     try{if(window.parent.handlePresentationKey){window.parent.handlePresentationKey(e);return;}}catch{}
     if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.isComposing&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','-','=',' ','n','o','f','l','p','c','e','v','Escape'].includes(e.key.length===1?e.key.toLowerCase():e.key)){
      e.preventDefault();e.stopImmediatePropagation();
-     window.parent.postMessage({type:'presentation-key',key:e.key,code:e.code,shiftKey:e.shiftKey},'*');
+     window.parent.postMessage({type:'presentation-key',key:e.key,code:e.code,shiftKey:e.shiftKey,repeat:e.repeat},'*');
      return;
     }
    }
@@ -909,17 +909,17 @@ function initMergeSimulation() {
   }
   document.addEventListener('keydown',e=>{
    if(e.target.matches('input,select,textarea')||e.target.isContentEditable)return;
-   if(e.key.toLowerCase()==='p'){
+   if(e.key.toLowerCase()==='c'){
     if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
     if(!e.repeat)togglePseudocode();
     return;
    }
-   if(['arrowleft','arrowright','e','v'].includes(e.key.toLowerCase())&&window.parent!==window){
+   if(['arrowleft','arrowright','e','v','p'].includes(e.key.toLowerCase())&&window.parent!==window){
     if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
     const parentOrigin=location.protocol==='file:'||location.origin==='null'?'*':location.origin;
-    window.parent.postMessage({type:'presentation-key',key:e.key},parentOrigin);
+    window.parent.postMessage({type:'presentation-key',key:e.key,repeat:e.repeat},parentOrigin);
     return;
    }
    if(['ArrowUp','ArrowDown',' '].includes(e.key)){
@@ -1105,16 +1105,17 @@ function initCountingSimulation() {
 
   const parentOrigin = location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin;
   document.addEventListener('keydown', event => {
-    if (event.target.matches('input, select, textarea') || event.altKey || event.ctrlKey ||
+    if (event.target.matches('input, select, textarea') || event.target.isContentEditable || event.altKey || event.ctrlKey ||
         event.metaKey || event.isComposing) return;
     const key = event.key.toLowerCase();
     if (key === ' ' && event.target.matches('button')) return;
     if (key === 'arrowup' || key === 'arrowdown') jump(position + (key === 'arrowdown' ? 1 : -1));
     else if (key === ' ') play();
-    else if (key === 'p' && !event.repeat) togglePseudocode();
-    else if (['arrowleft', 'arrowright', 'e', 'v'].includes(key)) {
+    else if (key === 'c') {
+      if (!event.repeat) togglePseudocode();
+    } else if (['arrowleft', 'arrowright', 'e', 'v', 'p'].includes(key)) {
       if (parent === window) return;
-      parent.postMessage({type: 'presentation-key', key: event.key}, parentOrigin);
+      parent.postMessage({type: 'presentation-key', key: event.key, repeat: event.repeat}, parentOrigin);
     } else return;
     event.preventDefault();
   });
@@ -2439,12 +2440,13 @@ function startLinkedListSimulation() {
       if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
           event.target.matches('input, select, textarea') || event.target.isContentEditable) return;
       const key = event.key.toLowerCase();
-      if (['arrowleft','arrowright','e','v'].includes(key) && parent !== window) {
-        parent.postMessage({type:'presentation-key', key:event.key}, parentOrigin);
+      if (['arrowleft','arrowright','e','v','p'].includes(key) && parent !== window) {
+        parent.postMessage({type:'presentation-key', key:event.key, repeat:event.repeat}, parentOrigin);
       } else if (key === 'arrowdown' || key === 'arrowup') seek(position + (key === 'arrowdown' ? 1 : -1));
       else if (key === ' ' && !event.target.matches('button')) togglePlay();
-      else if (key === 'p' && !event.repeat) toggleCode();
-      else return;
+      else if (key === 'c') {
+        if (!event.repeat) toggleCode();
+      } else return;
       event.preventDefault();
     });
     window.addEventListener('message', event => {

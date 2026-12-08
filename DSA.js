@@ -2089,19 +2089,21 @@ function startLinkedListSimulation() {
       }, {passive: false});
     }
     if (parent !== window) {
-      let requestedHeight = 0;
+      let baseHeight;
+      let requestedRise = 0;
       const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
       const observer = new ResizeObserver(() => {
-        if (!code.classList.contains('pseudocode') || code.hidden) return;
+        if (window.innerWidth < 721 || !code.classList.contains('pseudocode') || code.hidden) return;
         const overflow = Math.max(code.scrollHeight - code.clientHeight,
           codePanel.scrollHeight - codePanel.clientHeight);
-        if (overflow <= 0 && !code.classList.contains('long-program')) return;
-        const height = window.innerHeight + Math.max(0, overflow + 2);
-        if (height <= requestedHeight || (requestedHeight && overflow <= 0)) return;
-        const firstLift = requestedHeight === 0;
-        requestedHeight = height;
-        if (firstLift) root.classList.add('linked-code-raised');
-        parent.postMessage({type:'linked-code-needs-space', height}, targetOrigin);
+        if (overflow <= 0) return;
+        baseHeight ??= window.innerHeight;
+        const rise = Math.min(40, window.innerHeight - baseHeight + overflow + 1);
+        if (rise <= requestedRise) return;
+        requestedRise = rise;
+        root.style.setProperty('--linked-code-rise', `${rise}px`);
+        root.classList.add('linked-code-raised');
+        parent.postMessage({type:'linked-code-needs-space', rise}, targetOrigin);
       });
       observer.observe(code);
       observer.observe(codePanel);
@@ -2547,13 +2549,13 @@ function initLinkedListDiagrams() {
   window.addEventListener('message', event => {
     const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
     if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'linked-code-needs-space') return;
-    const {height} = event.data;
-    if (!Number.isFinite(height)) return;
+    const {rise} = event.data;
+    if (!Number.isFinite(rise) || rise <= 0 || rise > 40) return;
     const frame = frames.find(frame => frame.contentWindow === event.source);
     const slide = frame?.closest('.sort-simulation-slide');
     if (!slide) return;
     slide.classList.add('linked-code-raised');
-    slide.style.setProperty('--linked-code-height', `${height}px`);
+    slide.style.setProperty('--linked-code-rise', `${rise}px`);
   });
 
   function centerDiagramValues() {

@@ -1712,11 +1712,6 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
   border-left: 0;
 }
 
-html[data-dsa-view="linked-lists-simulation"],
-body[data-presentation="dsa-linked-lists"] {
-  --linked-code-rise: 40px;
-}
-
 @scope (html[data-dsa-view="linked-lists-simulation"]) {
   main {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -1736,7 +1731,7 @@ body[data-presentation="dsa-linked-lists"] {
     grid-row: 1 / 3;
     align-self: start;
     min-width: 0;
-    max-block-size: calc(100dvh - 4px);
+    max-block-size: calc(100dvh - 16px);
     overflow-y: auto;
     overscroll-behavior-y: contain;
     border: 1px solid #d9dfdf;
@@ -1756,7 +1751,7 @@ body[data-presentation="dsa-linked-lists"] {
   }
 
   .safari-code-scroll #code {
-    max-block-size: calc(100dvh - 30px);
+    max-block-size: calc(100dvh - 42px);
     overflow: hidden;
   }
 
@@ -2020,25 +2015,12 @@ body[data-presentation="dsa-linked-lists"] {
     }
 
     :scope.linked-code-raised main {
-      block-size: calc(100dvh - 16px);
-      grid-template-rows: minmax(0, 1fr) auto;
       padding-block-start: var(--linked-code-rise);
     }
 
     :scope.linked-code-raised .linked-code-panel {
-      align-self: stretch;
-      min-block-size: 0;
-      max-block-size: none;
       margin-block-start: calc(-1 * var(--linked-code-rise));
       background: white;
-    }
-
-    :scope.linked-code-raised .safari-code-scroll {
-      grid-template-rows: minmax(0, 1fr);
-    }
-
-    :scope.linked-code-raised .safari-code-scroll #code {
-      max-block-size: none;
     }
   }
 
@@ -2058,13 +2040,8 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
   margin-inline-start: 8px;
 }
 
-body[data-presentation="dsa-linked-lists"] .sort-simulation-slide.linked-code-raised {
-  --linked-simulation-height: clamp(calc(598px + var(--linked-code-rise)), var(--linked-code-height), calc(622px + var(--linked-code-rise)));
-  padding-block-start: calc(650px + var(--linked-code-rise) - var(--linked-simulation-height));
-}
-
 body[data-presentation="dsa-linked-lists"] .sort-simulation {
-  height: var(--linked-simulation-height, 598px);
+  height: calc(598px + var(--linked-code-rise, 0px));
 }
 
 body[data-presentation="dsa-linked-lists"] .linked-code-raised .sort-simulation {

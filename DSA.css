@@ -1792,6 +1792,8 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
     translate: -2.5px 0;
     color: #086460;
     font: inherit;
+    font-size: 15px;
+    white-space: nowrap;
   }
 
   #code .line.active {

@@ -2054,18 +2054,6 @@ function startLinkedListSimulation() {
     const resultPanel = $('result');
     resultPanel.classList.toggle('standalone-output', standaloneOutput);
     const codePanel = code.parentElement;
-    if (parent !== window) {
-      root.classList.add('linked-embedded');
-      const lift = parseFloat(getComputedStyle(root).getPropertyValue('--linked-code-lift'));
-      const updateCodeHeight = () => {
-        const panelStyle = getComputedStyle(codePanel);
-        const panelFrame = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
-          .reduce((height, property) => height + parseFloat(panelStyle[property]), 0);
-        const normalHeight = window.innerHeight - 16 - lift - panelFrame;
-        codePanel.classList.toggle('lifted-code-panel', code.scrollHeight > normalHeight);
-      };
-      new ResizeObserver(updateCodeHeight).observe(code);
-    }
     const desktopSafari = /Macintosh.*Version\/[\d.]+.*Safari\//.test(navigator.userAgent) &&
       navigator.maxTouchPoints === 0;
     if (desktopSafari) {

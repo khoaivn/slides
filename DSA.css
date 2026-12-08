@@ -2020,13 +2020,25 @@ body[data-presentation="dsa-linked-lists"] {
     }
 
     :scope.linked-code-raised main {
+      block-size: calc(100dvh - 16px);
+      grid-template-rows: minmax(0, 1fr) auto;
       padding-block-start: var(--linked-code-rise);
     }
 
     :scope.linked-code-raised .linked-code-panel {
-      min-block-size: calc(100dvh - 4px);
+      align-self: stretch;
+      min-block-size: 0;
+      max-block-size: none;
       margin-block-start: calc(-1 * var(--linked-code-rise));
       background: white;
+    }
+
+    :scope.linked-code-raised .safari-code-scroll {
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    :scope.linked-code-raised .safari-code-scroll #code {
+      max-block-size: none;
     }
   }
 

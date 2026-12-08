@@ -1714,7 +1714,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
 
 html[data-dsa-view="linked-lists-simulation"],
 body[data-presentation="dsa-linked-lists"] {
-  --linked-code-lift: 24px;
+  --linked-code-lift: 12px;
 }
 
 @scope (html[data-dsa-view="linked-lists-simulation"]) {
@@ -2048,7 +2048,7 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
 }
 
 body[data-presentation="dsa-linked-lists"] .sort-simulation {
-  height: calc(574px + var(--linked-code-lift));
+  height: 598px;
   margin-block-start: calc(-1 * var(--linked-code-lift));
 }
 

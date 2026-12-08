@@ -1996,11 +1996,11 @@ function startLinkedListSimulation() {
     const state = {nodes, head: nodes[0] ?? null, val, flag, fields: [], output: []};
     const idOf = node => node === undefined ? undefined : node === null ? null : node.id;
     const steps = [];
-    function record(line = -1, condition = null) {
+    function record(line = -1) {
       steps.push({
-        line, condition, head: idOf(state.head), tmp: idOf(state.tmp), fresh: idOf(state.fresh),
+        line, head: idOf(state.head), tmp: idOf(state.tmp), fresh: idOf(state.fresh),
         nodes: nodes.map(node => ({...node, next: idOf(node.next), prev: idOf(node.prev)})),
-        val, flag, index: state.index, result: state.result, fields: [...state.fields], output: [...state.output]
+        flag, result: state.result, fields: [...state.fields], output: [...state.output]
       });
     }
     function execute(block) {
@@ -2011,13 +2011,13 @@ function startLinkedListSimulation() {
             record(instruction.line);
             execute(instruction.body);
             again = Boolean(instruction.repeatUntil.test(state));
-            record(instruction.repeatUntil.line, again);
+            record(instruction.repeatUntil.line);
           } while (again);
         } else if (instruction.test) {
           let passes;
           do {
             passes = Boolean(instruction.test(state));
-            record(instruction.line, passes);
+            record(instruction.line);
             if (passes) execute(instruction.body);
           } while (instruction.loop && passes && !state.finished);
         } else {
@@ -2361,13 +2361,6 @@ function startLinkedListSimulation() {
         if (i === step.line) line.setAttribute('aria-current', 'step');
         else line.removeAttribute('aria-current');
       });
-      const vars = [];
-      if (program.flag) vars.push(`flag = ${step.flag}`);
-      if (step.index !== undefined) vars.push(`index = ${step.index}`);
-      if (step.tmp === null) vars.push('tmp = NULL');
-      if (step.condition !== null) vars.push(String(step.condition));
-      $('vars').hidden = standaloneOutput || vars.length === 0 || alternate;
-      $('vars').textContent = vars.join('    ');
       const result = program.output ? step.output.join(' → ') : step.result;
       resultPanel.textContent = standaloneOutput ? result : result === undefined || result === '' ? '' :
         `${translation('result')}  ${result}`;
@@ -2453,10 +2446,6 @@ function startLinkedListSimulation() {
         if (programId === 'double-delete-after') {
           if (line === 9 && step.nodes[step.tmp].data !== step.flag) line = 17;
           if (line === 14 && step.nodes[step.tmp].next === null) line = 12;
-        }
-        if ((programId === 'single-delete-head' && line === 2) ||
-            (programId === 'single-delete-after' && line === 8)) {
-          step.condition = !step.condition;
         }
         if (!line) continue;
         const view = {...step, line: line - 1};

@@ -1890,7 +1890,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
   #graph .pointer-dot {fill: currentColor}
   #graph .edge {fill: none; stroke: currentColor; stroke-width: 2}
 
-  #vars, #result {
+  #result {
     min-height: 20px;
     margin: 8px 0 0;
     white-space: pre-wrap;

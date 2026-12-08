@@ -1780,7 +1780,7 @@ body[data-presentation="dsa-linked-lists"] .sort-code {
   }
 
   #code.pseudocode .line + .line {
-    margin-block-start: 4px;
+    margin-block-start: 8px;
   }
 
   #code.long-program .line {font-size: 15px; line-height: 1.32}

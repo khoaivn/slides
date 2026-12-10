@@ -1439,17 +1439,32 @@ function startLinkedListSimulation() {
       ];
       if (circular) {
         removeAfter.push(
-          branch('if tmp->data != flag', s => s.tmp.data !== s.flag, [missing]),
-          branch('if tmp->next == tmp', s => s.tmp.next === s.tmp, [clearHead]),
-          branch('if tmp->next == head', s => s.tmp.next === s.head, [advanceHead]),
-          skipNext
+          branch('if tmp->next == head and tmp->data == flag', s => s.tmp.next === s.head && s.tmp.data === s.flag, [
+            branch('if tmp->next == tmp', s => s.tmp.next === s.tmp, [clearHead]),
+            advanceHead,
+            finish('tmp->next = tmp->next->next', skipNext.run)
+          ]),
+          branch('else if tmp->next != head and tmp->data == flag', s => s.tmp.next !== s.head && s.tmp.data === s.flag, [
+            finish('tmp->next = tmp->next->next', skipNext.run)
+          ]),
+          branch('else if tmp->next == head and tmp->data != flag', s => s.tmp.next === s.head && s.tmp.data !== s.flag, [missing])
+        );
+      } else if (double) {
+        removeAfter.push(
+          branch('if tmp->next == NULL and tmp->data == flag', s => !s.tmp.next && s.tmp.data === s.flag, [noNext]),
+          branch('else if tmp->next != NULL and tmp->data == flag', s => s.tmp.next && s.tmp.data === s.flag, [
+            branch('if tmp->next->next == NULL', s => !s.tmp.next.next, [
+              finish('tmp->next = NULL', s => { s.tmp.next = null; })
+            ]),
+            skipNext,
+            finish('tmp->next->prev = tmp', s => { s.tmp.next.prev = s.tmp; })
+          ]),
+          missing
         );
       } else {
         removeAfter.push(
           branch('if tmp->next == NULL or tmp->data != flag', s => !s.tmp.next || s.tmp.data !== s.flag, [noNext]),
-          skipNext,
-          ...(double ? [branch('if tmp->next != NULL', s => s.tmp.next,
-            [op('tmp->next->prev = tmp', s => { s.tmp.next.prev = s.tmp; })])] : [])
+          skipNext
         );
       }
       add(kind + '-delete-after', kind, removeAfter, {flag: true});
@@ -1463,7 +1478,7 @@ function startLinkedListSimulation() {
         [...after, finish('return head')]),
       branch('if tmp->next != NULL and tmp->data == flag', s => s.tmp.next && s.tmp.data === s.flag,
         [...after, finish('return head')]),
-      missing
+      branch('else if tmp->next == NULL and tmp->data != flag', s => !s.tmp.next && s.tmp.data !== s.flag, [missing])
     ], {value: true, flag: true});
 
     add('single-delete-after-full', 'single', [
@@ -1473,7 +1488,7 @@ function startLinkedListSimulation() {
       branch('if tmp->next == NULL and tmp->data == flag', s => !s.tmp.next && s.tmp.data === s.flag, [noNext]),
       branch('if tmp->next != NULL and tmp->data == flag', s => s.tmp.next && s.tmp.data === s.flag,
         [skipNext, finish('return head')]),
-      missing
+      branch('else if tmp->next == NULL and tmp->data != flag', s => !s.tmp.next && s.tmp.data !== s.flag, [noNext])
     ], {flag: true});
 
     const visit = op('visit(tmp->data)', s => { s.output.push(s.tmp.data); });
@@ -1491,32 +1506,36 @@ function startLinkedListSimulation() {
       start('addAfterNode(head, flag, val)'), create,
       branch('if head == NULL', s => !s.head, [empty]),
       tmpHead, inspectFlag(false),
-      branch('if tmp->data != flag', s => s.tmp.data !== s.flag, [missing]),
-      branch('if tmp->next == NULL', s => !s.tmp.next, [
+      branch('if tmp->next == NULL and tmp->data == flag', s => !s.tmp.next && s.tmp.data === s.flag, [
         finish('addAtTail(head, newNode)', s => { s.tmp.next = s.fresh; s.fresh.prev = s.tmp; })
       ]),
-      after[0],
-      op('newNode->prev = tmp', s => { s.fresh.prev = s.tmp; }),
-      after[1],
-      op('newNode->next->prev = newNode', s => { s.fresh.next.prev = s.fresh; })
+      branch('else if tmp->next != NULL and tmp->data == flag', s => s.tmp.next && s.tmp.data === s.flag, [
+        after[0],
+        op('newNode->prev = tmp', s => { s.fresh.prev = s.tmp; }),
+        after[1],
+        finish('newNode->next->prev = newNode', s => { s.fresh.next.prev = s.fresh; })
+      ]),
+      branch('else if tmp->next == NULL and tmp->data != flag', s => !s.tmp.next && s.tmp.data !== s.flag, [missing])
     ], {flag: true, value: true});
 
     add('double-before', 'double', [
       start('addBeforeNode(head, flag, val)'), create,
       branch('if head == NULL', s => !s.head, [empty]),
       tmpHead, inspectFlag(false),
-      branch('if tmp->data != flag', s => s.tmp.data !== s.flag, [missing]),
-      branch('if tmp == head', s => s.tmp === s.head, [
+      branch('if tmp == head and tmp->data == flag', s => s.tmp === s.head && s.tmp.data === s.flag, [
         finish('head = addAtHead(head, newNode)', s => {
           s.fresh.next = s.head;
           s.head.prev = s.fresh;
           s.head = s.fresh;
         })
       ]),
-      op('newNode->next = tmp', s => { s.fresh.next = s.tmp; }),
-      op('newNode->prev = tmp->prev', s => { s.fresh.prev = s.tmp.prev; }),
-      op('tmp->prev = newNode', s => { s.tmp.prev = s.fresh; }),
-      op('newNode->prev->next = newNode', s => { s.fresh.prev.next = s.fresh; })
+      branch('else if tmp != head and tmp->data == flag', s => s.tmp !== s.head && s.tmp.data === s.flag, [
+        op('newNode->next = tmp', s => { s.fresh.next = s.tmp; }),
+        op('newNode->prev = tmp->prev', s => { s.fresh.prev = s.tmp.prev; }),
+        op('tmp->prev = newNode', s => { s.tmp.prev = s.fresh; }),
+        finish('newNode->prev->next = newNode', s => { s.fresh.prev.next = s.fresh; })
+      ]),
+      missing
     ], {flag: true, value: true});
 
     return programs;
@@ -1632,7 +1651,7 @@ function startLinkedListSimulation() {
         "    else if (tmp->next==NULL&&tmp->data!=flag)",
         "      not found!"
       ],
-      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 0, 12, 13, 14, 0, 16]
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 0, 12, 13, 14, 0, 15, 16]
     },
     "single-after": {
       "language": "pseudocode",
@@ -1697,7 +1716,7 @@ function startLinkedListSimulation() {
         "    else if (tmp->next==NULL&&tmp->data!=flag)",
         "      Cannot delete"
       ],
-      "steps": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 0, 13]
+      "steps": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 0, 12, 13]
     },
     "single-delete-after": {
       "language": "pseudocode",
@@ -1834,7 +1853,7 @@ function startLinkedListSimulation() {
         "    else if (tmp->next==head&&tmp->data!=flag)",
         "      Node does not exits!"
       ],
-      "steps": [1, 2, 3, 5, 6, 7, 13, 14, 0, 9, 8, 9, 12]
+      "steps": [1, 2, 3, 5, 6, 7, 8, 0, 9, 9, 10, 11, 12, 13, 14]
     },
     "double-define": {
       "language": "c",
@@ -1911,7 +1930,7 @@ function startLinkedListSimulation() {
         "    else if (tmp->next==NULL&&tmp->data!=flag)",
         "      Not found!"
       ],
-      "steps": [1, 2, 3, 4, 6, 7, 8, 16, 17, 9, 10, 12, 13, 14, 15]
+      "steps": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     },
     "double-before": {
       "language": "pseudocode",
@@ -1932,7 +1951,7 @@ function startLinkedListSimulation() {
         "      newNode->prev->next = newNode",
         "    else Not found!"
       ],
-      "steps": [1, 2, 3, 0, 5, 6, 7, 0, 15, 8, 9, 11, 12, 13, 14]
+      "steps": [1, 2, 3, 0, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     },
     "double-delete-head": {
       "language": "pseudocode",
@@ -1985,7 +2004,7 @@ function startLinkedListSimulation() {
         "    else",
         "      not found"
       ],
-      "steps": [1, 2, 3, 5, 6, 7, 8, 9, 14, 11, 15]
+      "steps": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17]
     }
   };
 
@@ -2437,12 +2456,7 @@ function startLinkedListSimulation() {
       const trace = traceLinkedList(program, values.map(Number), Number($('value').value), Number($('flag').value));
       steps = [trace[0]];
       for (const step of trace.slice(1)) {
-        let line = sourceCode.steps[step.line];
-        if (programId === 'circular-delete-after' && line === 12 && steps.at(-1).line === 8) line = 10;
-        if (programId === 'double-delete-after') {
-          if (line === 9 && step.nodes[step.tmp].data !== step.flag) line = 17;
-          if (line === 14 && step.nodes[step.tmp].next === null) line = 12;
-        }
+        const line = sourceCode.steps[step.line];
         if (!line) continue;
         const view = {...step, line: line - 1};
         if (steps.at(-1).line === view.line && programId === 'single-find' && line === 7) steps.pop();

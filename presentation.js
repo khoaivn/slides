@@ -1015,7 +1015,8 @@ function initPresentationLanguage() {
     for (const name of ['title', 'aria-label', 'alt', 'data-title', 'placeholder']) {
       for (const node of document.querySelectorAll('[' + name + ']')) {
         if (node === toggle || node.closest('[translate="no"]')) continue;
-        const vietnamese = name === 'aria-label' ? node.dataset.viLabel : undefined;
+        const vietnamese = name === 'aria-label' ? node.dataset.viLabel :
+          name === 'data-title' ? node.dataset.viTitle : undefined;
         register(node.getAttribute(name), value => node.setAttribute(name, value), vietnamese);
       }
     }
@@ -1227,7 +1228,7 @@ async function initRemote() {
     return {x:Math.max(0,Math.min(1280,x)),y:Math.max(0,Math.min(720,y))};
    }
    const DEFAULT_DATABASE='https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app';
-   const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-introdution':{path:'DSA-Introdution.html',title:'DSA · Introduction'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSoNet 2026'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
+   const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-introdution':{path:'DSA-Introdution.html',title:'DSA · Introduction'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-complexity':{path:'DSA-complexity.html',title:'DSA · Complexity'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSoNet 2026'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
    let loadedPresentation=null,loadedPreviewUrl='';
    const FIXED_ROOM='464f25357d6c0340eca766a44c6824ce';
    const controller = document.body.dataset.remote === 'controller';
@@ -1590,6 +1591,8 @@ if (document.documentElement.dataset.page === "redirect") {
     'soict-na.html':'soict-NA/index.html',
     'ltc-introduction.html':'LTC-introduction.html',
     'dsa-sort.html':'dsa-sort.html',
+    'dsa-complexity':'DSA-complexity.html',
+    'dsa-complexity.html':'DSA-complexity.html',
     'dsa-linked-lists':'DSA-linked-lists.html',
     'dsa-linked-lists.html':'DSA-linked-lists.html',
     'dsa-introdution':'DSA-Introdution.html',

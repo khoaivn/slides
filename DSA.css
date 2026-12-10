@@ -1607,13 +1607,13 @@ html[data-dsa-view="introduction"] {
 }
 
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view] body[data-presentation] #deck .pseudocode,
-html[data-dsa-view] body[data-presentation] #deck .pseudocode code {
+html[data-dsa-view]:not([data-dsa-view="complexity"]) body[data-presentation] #deck .pseudocode,
+html[data-dsa-view]:not([data-dsa-view="complexity"]) body[data-presentation] #deck .pseudocode code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view] #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view]:not([data-dsa-view="complexity"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 
@@ -2191,4 +2191,243 @@ body[data-presentation="dsa-linked-lists"] .linked-code-raised .sort-simulation 
   padding-inline-start: 26px;
   font-size: 26px;
   line-height: 1.75;
+}
+
+@scope (html[data-dsa-view="complexity"]) {
+  .complexity-cover {
+    display: none;
+    text-align: center;
+  }
+
+  .complexity-cover.active {
+    display: grid;
+    align-content: center;
+  }
+
+  .complexity-cover h1 {
+    font-size: 72px;
+    margin: 0;
+  }
+
+  .complexity-cover .authors a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  .complexity-question {
+    max-width: 870px;
+    margin-top: 108px;
+    padding-left: 28px;
+    border-left: 4px solid var(--teal);
+  }
+
+  .complexity-question p {
+    font-size: 40px;
+  }
+
+  .complexity-criteria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+  }
+
+  .complexity-criteria article {
+    padding: 24px;
+    border-top: 3px solid var(--teal);
+    background: #eff6f4;
+  }
+
+  .complexity-criteria h3 {
+    font-size: 30px;
+  }
+
+  .complexity-columns {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+    align-items: start;
+  }
+
+  .complexity-columns p {
+    margin-top: 20px;
+  }
+
+  .complexity-code {
+    margin: 0;
+    padding: 22px 24px;
+    border-left: 3px solid var(--teal);
+    background: #eff6f4;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  pre.complexity-code {
+    font-family: var(--dsa-code-font);
+  }
+
+  .complexity-code code {
+    font: inherit;
+  }
+
+  .complexity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 25px;
+  }
+
+  .complexity-table :is(th, td) {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .complexity-table thead {
+    color: var(--teal);
+    background: #eff6f4;
+  }
+
+  .complexity-process,
+  .complexity-list {
+    padding-left: 40px;
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .complexity-process li,
+  .complexity-list li {
+    margin-bottom: 14px;
+    padding-left: 6px;
+  }
+
+  .complexity-list {
+    max-width: 1010px;
+    margin-top: 42px;
+  }
+
+  .complexity-rules {
+    font-size: 26px;
+  }
+
+  .complexity-rules div {
+    display: grid;
+    grid-template-columns: 235px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .complexity-rules dt {
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .complexity-rules dd {
+    margin: 0;
+  }
+
+  .complexity-caption {
+    margin-top: 15px;
+    font-size: 20px;
+    color: var(--muted);
+  }
+
+  .complexity-bounds {
+    font-size: 23px;
+  }
+
+  .complexity-search {
+    grid-template-columns: 0.8fr 1fr;
+    margin-top: 20px;
+  }
+
+  .complexity-code .indent { margin-left: 1.4em; }
+  .complexity-code .indent-two { margin-left: 2.8em; }
+  .complexity-code .indent-three { margin-left: 4.2em; }
+
+  .complexity-array {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .complexity-array li {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #adcfc8;
+    border-radius: 5px;
+    background: #eff6f4;
+    font-size: 27px;
+    font-weight: 700;
+  }
+
+  .complexity-growth {
+    font-size: 22px;
+    table-layout: fixed;
+  }
+
+  .complexity-growth :is(th, td) {
+    padding-block: 9px;
+  }
+
+  .complexity-order { width: 190px; }
+  .complexity-plot { width: 390px; }
+
+  .complexity-track {
+    position: relative;
+    height: 20px;
+    background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% * 2 / 7));
+  }
+
+  .complexity-track span {
+    position: absolute;
+    inset: 50% auto auto var(--position);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--teal);
+    transform: translate(-50%, -50%);
+  }
+
+  .complexity-axis {
+    position: relative;
+    height: 26px;
+    margin: 6px 16px 0 auto;
+    width: 358px;
+    font-size: 19px;
+  }
+
+  .complexity-axis span[data-tex] {
+    position: absolute;
+    left: var(--tick);
+    transform: translateX(-50%);
+  }
+
+  .complexity-axis-label {
+    width: 390px;
+    margin: 3px 0 0 auto;
+    text-align: center;
+  }
+
+  .complexity-values {
+    table-layout: fixed;
+  }
+
+  .complexity-values :is(th, td) {
+    text-align: right;
+  }
+
+  .complexity-values :first-child:is(th, td) {
+    text-align: left;
+  }
+
+  @media print {
+    .complexity-cover {
+      display: grid;
+    }
+  }
 }

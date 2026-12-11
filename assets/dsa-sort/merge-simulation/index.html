@@ -4,24 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Merge · Trộn hai đoạn</title>
-  <link rel="stylesheet" href="../../../DSA.css?v=merge-bars">
+  <link rel="stylesheet" href="../../../DSA.css?v=merge-slide">
 
 </head>
 <body>
 <main>
   <section class="array-simulation">
     <input id="timeline" type="range" min="0" value="0" aria-label="Bước mô phỏng">
-    <div class="array-heading">
-      <h3>A · Hai đoạn đã được sắp xếp</h3>
-      <p class="legend"><span class="left">Đoạn trái</span><span class="right">Đoạn phải</span></p>
+    <div class="merge-summary">
+      <div class="merge-stats">
+        <div><b id="comparisons">0</b><span>SO SÁNH</span></div>
+        <div><b id="writes">0</b><span>GHI</span></div>
+        <div><b id="count">0 / 0</b><span>BƯỚC THỰC HIỆN</span></div>
+      </div>
+      <ul class="merge-legend">
+        <li class="neutral">Chưa xử lý</li>
+        <li class="active">Đang xét</li>
+        <li class="pivot">Mốc / ghi</li>
+        <li class="done">Đã sắp xếp</li>
+      </ul>
     </div>
+    <h3>A · Hai đoạn đã được sắp xếp</h3>
     <div id="arr" class="cells"></div>
     <h3>C · Kết quả trộn</h3>
     <div id="out" class="cells"></div>
-    <div class="merge-state"><div id="vars"></div><span id="count"></span></div>
     <p id="message" aria-live="polite"></p>
   </section>
-  <aside class="merge-code-panel"><div id="code" aria-label="Mã giả Merge"></div></aside>
   <div class="array-controls">
     <div class="transport" role="group" aria-label="Điều khiển mô phỏng">
       <button id="reset" type="button" aria-label="Về đầu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></svg></button>
@@ -48,7 +56,7 @@
   </div>
 </main>
 
-<script src="../../../presentation.js?v=merge-bars" defer></script>
-<script src="../../../DSA.js?v=merge-bars" defer></script>
+<script src="../../../presentation.js?v=merge-slide" defer></script>
+<script src="../../../DSA.js?v=merge-slide" defer></script>
 </body>
 </html>

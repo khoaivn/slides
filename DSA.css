@@ -1628,11 +1628,11 @@ html[data-dsa-view="introduction"] {
   }
 
   main {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
   .array-simulation,
-  main > .merge-code-panel,
   .array-controls > .transport {
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -1640,10 +1640,65 @@ html[data-dsa-view="introduction"] {
   }
 
   .array-simulation {
+    display: grid;
+    grid-template-rows: auto auto minmax(110px, 1fr) auto minmax(110px, 1fr);
+    padding: 16px;
+  }
+
+  .merge-summary,
+  .merge-stats,
+  .merge-legend {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .merge-summary {
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-bottom: 10px;
+  }
+
+  .merge-stats {
+    gap: 8px 26px;
+  }
+
+  .merge-stats b,
+  .merge-stats span {
+    display: block;
+  }
+
+  .merge-stats b {
+    font-size: 25px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .merge-stats span {
+    margin-top: 4px;
+    color: #526472;
+    font-size: 10px;
+    letter-spacing: .12em;
+  }
+
+  .merge-legend {
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .merge-legend li::before {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-inline-end: 5px;
+    border-radius: 2px;
+    vertical-align: -1px;
+    background: var(--bar-color);
+    content: "";
   }
 
   .array-simulation h3 {
@@ -1652,13 +1707,27 @@ html[data-dsa-view="introduction"] {
 
   .array-simulation .cells {
     --bar-color: var(--status-done);
-    gap: 4px;
-    padding: 20px 0 4px;
+    gap: 6px;
+    padding: 24px 0 4px;
+  }
+
+  #arr {
+    --bar-color: var(--status-neutral);
+  }
+
+  .array-simulation .cell {
+    display: flex;
+    flex-direction: column;
   }
 
   .merge-plot {
     position: relative;
-    height: 110px;
+    flex: 1;
+    min-height: 55px;
+  }
+
+  .range-start {
+    border-inline-start: 1px dashed #9daeb9;
   }
 
   .merge-plot::before {
@@ -1671,7 +1740,7 @@ html[data-dsa-view="introduction"] {
 
   .merge-bar {
     position: absolute;
-    inset-inline: 12%;
+    inset-inline: 2px;
     min-height: 2px;
     border-radius: 3px;
     background: var(--bar-color);
@@ -1681,8 +1750,8 @@ html[data-dsa-view="introduction"] {
     position: absolute;
     inset-inline: 0;
     padding-bottom: 3px;
-    color: var(--ink);
-    font-size: clamp(10px, 1.45vw, 18px);
+    color: var(--bar-color);
+    font-size: clamp(10px, 1.8vw, 23px);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -1693,64 +1762,22 @@ html[data-dsa-view="introduction"] {
     font-weight: 700;
   }
 
-  .cell.left,
-  .legend .left::before {
+  .merge-legend .neutral {
     --bar-color: var(--status-neutral);
   }
 
-  .cell.right,
-  .legend .right::before {
-    --bar-color: var(--status-pivot);
-  }
-
-  .cell.current {
+  .cell.current,
+  .merge-legend .active {
     --bar-color: var(--status-active);
   }
 
-  .legend :is(.left, .right) {
-    color: var(--ink);
-    font-weight: 600;
-    white-space: nowrap;
+  .cell.writing,
+  .merge-legend .pivot {
+    --bar-color: var(--status-pivot);
   }
 
-  .legend :is(.left, .right)::before {
-    content: "";
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    margin-inline-end: 5px;
-    border-radius: 2px;
-    background: var(--bar-color);
-  }
-
-  .merge-code-panel {
-    grid-column: 2;
-    grid-row: 1;
-    min-width: 0;
-    padding: 12px 8px 12px 14px;
-  }
-
-  main:has(.merge-code-panel > #code[hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .merge-code-panel:has(> #code[hidden]) {
-    display: none;
-  }
-
-  .merge-code-panel #code {
-    border-left: 0;
-    padding-left: 0;
-    overflow-x: auto;
-  }
-
-  .merge-state {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    color: #526472;
-    font-variant-numeric: tabular-nums;
+  .merge-legend .done {
+    --bar-color: var(--status-done);
   }
 
   .array-controls {
@@ -1843,21 +1870,12 @@ html[data-dsa-view="introduction"] {
   }
 
   @media (max-width: 720px) {
-    main {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .merge-code-panel {
-      grid-column: 1;
-      grid-row: 3;
-    }
-
     .array-controls {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .array-heading {
-      flex-wrap: wrap;
+    .merge-summary {
+      gap: 8px;
     }
   }
 }

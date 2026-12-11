@@ -461,10 +461,11 @@ function generateBSTSteps(input,target){
 // Merge simulation algorithm.
 const mergeCode=['Merge(A, l, mid, r)','  i = l','  j = mid + 1','  v = l','  while (i <= mid && j <= r)','    if (A[i] <= A[j])','      C[v] = A[i]','      i++','    else','      C[v] = A[j]','      j++','    v++','  while (i <= mid)','    C[v] = A[i]','    i++','    v++','  while (j <= r)','    C[v] = A[j]','    j++','    v++','  return C'];
 function mergeSteps(arr,l,mid,r){
- const out=Array(arr.length).fill(null),steps=[];let i=null,j=null,v=null;
- const emit=(line,message,messageEn)=>steps.push({line,message,messageEn,i,j,v,c:[...out]});
+ const out=Array(arr.length).fill(null),steps=[];let i=null,j=null,v=null,comparisons=0;
+ const emit=(line,message,messageEn)=>steps.push({line,message,messageEn,i,j,v,comparisons,c:[...out]});
  emit(0,'Hai đoạn đầu vào đã được sắp xếp.','Both input ranges are sorted.');i=l;emit(1,'Khởi tạo i ở đầu đoạn trái.','Initialize i at the start of the left range.');j=mid+1;emit(2,'Khởi tạo j ở đầu đoạn phải.','Initialize j at the start of the right range.');v=l;emit(3,'Khởi tạo vị trí ghi v trong C.','Initialize the write position v in C.');
  while(true){emit(4,'Kiểm tra cả hai đoạn còn phần tử.','Check whether both ranges have elements left.');if(!(i<=mid&&j<=r))break;
+ comparisons++;
  emit(5,`So sánh A[${i}] = ${arr[i]} và A[${j}] = ${arr[j]}.`,`Compare A[${i}] = ${arr[i]} and A[${j}] = ${arr[j]}.`);
  if(arr[i]<=arr[j]){out[v]=arr[i];emit(6,`Ghi ${arr[i]} từ đoạn trái vào C[${v}].`,`Write ${arr[i]} from the left range to C[${v}].`);i++;emit(7,'Tăng i.','Increment i.');}
  else{emit(8,'Phần tử ở đoạn phải nhỏ hơn.','The element in the right range is smaller.');out[v]=arr[j];emit(9,`Ghi ${arr[j]} từ đoạn phải vào C[${v}].`,`Write ${arr[j]} from the right range to C[${v}].`);j++;emit(10,'Tăng j.','Increment j.');}
@@ -889,7 +890,6 @@ function highlightPseudocode(text, isC = false){
 // Merge simulation.
 function initMergeSimulation() {
   const $=id=>document.getElementById(id);let arr=[],mid,steps=[],position=0,timer=null;
-  mergeCode.forEach((text,i)=>{const row=document.createElement('div');row.className='line';const n=document.createElement('span');n.className='number';n.textContent=i+1;row.append(n,...highlightPseudocode(text));$('code').append(row);});
   function setPlaying(playing) {
     const button = $('play');
     button.toggleAttribute('data-playing', playing);
@@ -910,11 +910,12 @@ function initMergeSimulation() {
     target.replaceChildren(...values.map((value, index) => {
       const cell = document.createElement('div');
       cell.className = 'cell';
-      if (source) cell.classList.add(index <= mid ? 'left' : 'right');
+      if (source && index === mid + 1) cell.classList.add('range-start');
       const pointer = source
         ? (index === step.i && index <= mid ? 'i' : '') + (index === step.j && index < arr.length ? 'j' : '')
         : (index === step.v ? 'v' : '');
       cell.classList.toggle('current', Boolean(pointer));
+      cell.classList.toggle('writing', !source && Boolean(pointer) && value != null);
 
       const plot = document.createElement('div');
       plot.className = 'merge-plot';
@@ -941,7 +942,18 @@ function initMergeSimulation() {
       return cell;
     }));
   }
-  function render(){const s=steps[position];cells($('arr'),arr,s,true);cells($('out'),s.c,s,false);$('vars').textContent=`l=0  mid=${mid}  r=${arr.length-1}  i=${s.i??'—'}  j=${s.j??'—'}  v=${s.v??'—'}`;showMessage();$('count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress($('timeline'), position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.line').forEach((el,i)=>el.classList.toggle('active',i===s.line));}
+  function render() {
+    const step = steps[position];
+    cells($('arr'), arr, step, true);
+    cells($('out'), step.c, step, false);
+    $('comparisons').textContent = step.comparisons;
+    $('writes').textContent = step.c.filter(value => value != null).length;
+    $('count').textContent = position + ' / ' + (steps.length - 1);
+    showMessage();
+    updateSimulationProgress($('timeline'), position);
+    $('prev').disabled = position === 0;
+    $('next').disabled = position === steps.length - 1;
+  }
   function showMessage(){
    const step=steps[position];
    $('message').textContent=document.documentElement.lang==='en'?step.messageEn:step.message;
@@ -994,18 +1006,8 @@ function initMergeSimulation() {
   $('array').addEventListener('keydown', event => {
     if (event.key === 'Enter') apply();
   });
-  function togglePseudocode(){
-   const code=$('code');
-   code.hidden=!code.hidden;
-  }
   document.addEventListener('keydown',e=>{
    if(e.target.matches('input,select,textarea')||e.target.isContentEditable)return;
-   if(e.key.toLowerCase()==='c'){
-    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
-    e.preventDefault();
-    if(!e.repeat)togglePseudocode();
-    return;
-   }
    if(['arrowleft','arrowright','e','v','p'].includes(e.key.toLowerCase())&&window.parent!==window){
     if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
@@ -1019,7 +1021,7 @@ function initMergeSimulation() {
     else move(e.key==='ArrowUp'?-1:1);
    }
   });
-  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pseudocode')togglePseudocode();if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta)){
+  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta)){
     const slider = $('speed');
     if (e.data.delta > 0) slider.stepUp(); else slider.stepDown();
     slider.dispatchEvent(new Event('input'));

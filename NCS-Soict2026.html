@@ -346,7 +346,7 @@
         </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 7">7</span>
-      <aside class="speaker-notes"><span data-vi="Ở đây, quý vị có thể nhìn sang cột bên phải. Khi một phần tử đến, ta cập nhật nghiệm một phần tử và các ước lượng phù hợp. Mỗi trạng thái thử hai tập theo mật độ và dung lượng. Cuối luồng, ta lấy ứng viên tốt nhất.">You can follow the steps on the right. Each arrival updates the best feasible singleton and the relevant guesses. An active state tries its two sets, checking density and capacity. At the end of the stream, we return the best candidate.</span></aside>
+      <aside class="speaker-notes"><span data-vi="• Đọc phần tử và kiểm tra nó vừa những ràng buộc ba lô nào.&#10;• Kích hoạt ước lượng và cập nhật các trạng thái mà thuật toán theo dõi.&#10;• Cập nhật tập ứng viên dựa trên lợi ích biên và dung lượng còn lại.&#10;• Trả về tập tốt nhất trong các ứng viên đã tìm được, kể cả nghiệm một phần tử khả thi tốt nhất.">• Read the item and check which knapsack constraints it satisfies.&#10;• Activate value guesses and update the states tracked by the algorithm.&#10;• Update candidate sets based on marginal gain and remaining capacity.&#10;• Return the best set among the candidates, including the best feasible singleton.</span></aside>
     </section>
     <section class="slide" data-title="Experimental setup" data-time="0:55" data-section="experiment">
       <h2><span data-vi="Thiết lập thực nghiệm">Experimental setup</span></h2>

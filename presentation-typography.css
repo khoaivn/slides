@@ -394,3 +394,8 @@ body[data-presentation] #deck .pseudocode :is(h1, h2, h3, p, li) {
 .slide-code-hidden :is(.pseudocode, pre, code) {
   display: none !important;
 }
+
+body[data-presentation="ncs-soict"] #noteText,
+body[data-remote="controller"] #remoteNotes {
+  white-space: pre-line;
+}

@@ -59,8 +59,20 @@
 <section id="slide-7">
 <h2><a href="NCS-Soict2026.html#7" aria-label="Mở slide 7">Slide 7</a><span class="time">1:30</span></h2>
 <div class="languages">
-<article lang="vi"><h3>Thuật toán FOCUS</h3><p>Ở đây, quý vị có thể nhìn sang cột bên phải. Khi một phần tử đến, ta cập nhật nghiệm một phần tử và các ước lượng phù hợp. Mỗi trạng thái thử hai tập theo mật độ và dung lượng. Cuối luồng, ta lấy ứng viên tốt nhất.</p></article>
-<article lang="en"><h3>FOCUS algorithm</h3><p>You can follow the steps on the right. Each arrival updates the best feasible singleton and the relevant guesses. An active state tries its two sets, checking density and capacity. At the end of the stream, we return the best candidate.</p></article>
+<article lang="vi"><h3>Thuật toán FOCUS</h3>
+<ul>
+  <li>Đọc phần tử và kiểm tra nó vừa những ràng buộc ba lô nào.</li>
+  <li>Kích hoạt ước lượng và cập nhật các trạng thái mà thuật toán theo dõi.</li>
+  <li>Cập nhật tập ứng viên dựa trên lợi ích biên và dung lượng còn lại.</li>
+  <li>Trả về tập tốt nhất trong các ứng viên đã tìm được, kể cả nghiệm một phần tử khả thi tốt nhất.</li>
+</ul></article>
+<article lang="en"><h3>FOCUS algorithm</h3>
+<ul>
+  <li>Read the item and check which knapsack constraints it satisfies.</li>
+  <li>Activate value guesses and update the states tracked by the algorithm.</li>
+  <li>Update candidate sets based on marginal gain and remaining capacity.</li>
+  <li>Return the best set among the candidates, including the best feasible singleton.</li>
+</ul></article>
 </div>
 </section>
 <section id="slide-8">

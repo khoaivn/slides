@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Counting Sort</title>
-  <link rel="stylesheet" href="../../../DSA.css?v=sort-progress-bottom">
+  <link rel="stylesheet" href="../../../DSA.css?v=sort-code-fit">
 
 </head>
 <body data-presentation="counting-simulation" data-math-output="mathml">
@@ -26,7 +26,7 @@
     <div id="output" class="cells"></div>
     <p id="vars" aria-live="polite"></p>
   </section>
-  <aside id="code" class="pseudocode" aria-label="Mã giả Counting Sort">
+  <aside class="sort-count-code-panel"><div id="code" class="pseudocode" aria-label="Mã giả Counting Sort">
     <div class="line"><span class="number">1</span><span class="code-text">countingSort(A, k)</span></div>
     <div class="line"><span class="number">2</span><span class="code-text">  for (i = 0; i &lt; length(A); i++)</span></div>
     <div class="line"><span class="number">3</span><span class="code-text">    C[A[i]]++</span></div>
@@ -36,7 +36,7 @@
     <div class="line"><span class="number">7</span><span class="code-text">      B[index] = i</span></div>
     <div class="line"><span class="number">8</span><span class="code-text">      index++</span></div>
     <div class="line"><span class="number">9</span><span class="code-text">  return B</span></div>
-  </aside>
+  </div></aside>
   <div class="array-controls">
     <header aria-label="Điều khiển mô phỏng">
       <button id="reset" type="button" aria-label="Về đầu">↺</button>
@@ -62,6 +62,6 @@
 </template>
 
 <script src="../../../presentation.js?v=collections" defer></script>
-<script src="../../../DSA.js?v=pen-code-shortcuts" defer></script>
+<script src="../../../DSA.js?v=sort-code-fit" defer></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 'use strict';
 
+const sortCodeMaxRise = 72;
+
 (() => {
 
 // Sorting and searching algorithms.
@@ -773,26 +775,13 @@ function initSelectionSimulation() {
     $('merge-message').textContent = document.documentElement.lang === 'en' ? step.messageEn : step.message;
   }
 
-  function keepMergeCodeLineVisible() {
-    const code = $('code');
-    const activeLine = code.querySelector('.highlight');
-    if (code.hidden || !activeLine) return;
-    const viewport = code.getBoundingClientRect();
-    const line = activeLine.getBoundingClientRect();
-    if (line.bottom > viewport.top + code.clientHeight) {
-      code.scrollTop += line.bottom - viewport.top - code.clientHeight;
-    } else if (line.top < viewport.top) {
-      code.scrollTop -= viewport.top - line.top;
-    }
-  }
-
   function render(){const s=steps[position];if(mergeRanges){renderMergeRanges(s);}else{const max=Math.max(...input);renderHeap(s);renderBST(s);const showPassIndices=type==='selection'||(showBubbleIndices&&(type==='bubbleBasic'||type==='bubble'))||type==='quickDivide'||type==='lomutoPartition'||type==='hoarePartition'||type==='merge';$('chart').classList.toggle('with-pass-indices',showPassIndices);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,type==='insertion'||showPassIndices?s.arrayIndices:null);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
   if(type==='insertion'||type==='lomutoPartition'||type==='hoarePartition'){
    bars.unshift(renderBoundaryIndex(-1,s.arrayIndices));
   }
   if(type==='hoarePartition')bars.push(renderBoundaryIndex(s.a.length,s.arrayIndices));
   $('chart').replaceChildren(...bars);}
-  $('comparisons').textContent=s.comparisons;$('writes').textContent=mergeRanges?s.c.filter(value=>value!==null).length:s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress(timeline, position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line));if(mergeRanges)keepMergeCodeLineVisible();}
+  $('comparisons').textContent=s.comparisons;$('writes').textContent=mergeRanges?s.c.filter(value=>value!==null).length:s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress(timeline, position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line));keepSortCodeLineVisible($('code'));}
   // Add a function heading while retaining the generator's source-line mapping.
   const pseudocodeFunctions={
    selection:'selectionSort(A, n)',
@@ -964,10 +953,11 @@ function initSelectionSimulation() {
 
   const pseudocodeToggle = document.getElementById('pseudocodeToggle');
   const pseudocode = document.getElementById('code');
+  fitSortPseudocode(pseudocode, pseudocode.closest('.panel'), controls);
   pseudocodeToggle.addEventListener('click', () => {
     pseudocode.hidden = !pseudocode.hidden;
     pseudocodeToggle.setAttribute('aria-expanded', String(!pseudocode.hidden));
-    if (mergeRanges) keepMergeCodeLineVisible();
+    keepSortCodeLineVisible(pseudocode);
   });
 
   // Mở sẵn mã giả khi slide yêu cầu.
@@ -999,6 +989,73 @@ function highlightPseudocode(text, isC = false){
   if(!kind)return document.createTextNode(token);
   const span=document.createElement('span');span.className='syntax-'+kind;span.textContent=token;return span;
  });
+}
+
+function keepSortCodeLineVisible(code) {
+  const activeLine = code.querySelector('.highlight, .line.active');
+  if (code.hidden || !activeLine || code.scrollHeight <= code.clientHeight) return;
+  const viewport = code.getBoundingClientRect();
+  const line = activeLine.getBoundingClientRect();
+  if (line.bottom > viewport.top + code.clientHeight) {
+    code.scrollTop += line.bottom - viewport.top - code.clientHeight;
+  } else if (line.top < viewport.top) {
+    code.scrollTop -= viewport.top - line.top;
+  }
+}
+
+function fitSortPseudocode(code, panel, controls) {
+  const root = document.documentElement;
+  const localFile = location.protocol === 'file:';
+  const targetOrigin = localFile ? '*' : location.origin;
+  let rise = 0;
+  let lastRequest = 0;
+  let pending = false;
+
+  function fit() {
+    pending = false;
+    let requested = 0;
+    if (!code.hidden) {
+      const panelTop = panel.getBoundingClientRect().top;
+      const controlsBottom = controls.getBoundingClientRect().bottom;
+      const panelChrome = Math.max(0, panel.offsetHeight - code.offsetHeight);
+      const border = code.offsetHeight - code.clientHeight;
+      const available = controlsBottom - panelTop - panelChrome;
+      if (available > 0) {
+        code.style.maxHeight = Math.floor(available) + 'px';
+        const naturalHeight = code.scrollHeight + border;
+        requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(naturalHeight - available + rise)));
+      } else {
+        code.style.maxHeight = '';
+      }
+      keepSortCodeLineVisible(code);
+    }
+    if (parent !== window && requested !== lastRequest) {
+      lastRequest = requested;
+      parent.postMessage({type: 'sort-code-needs-space', rise: requested}, targetOrigin);
+    }
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(fit);
+  }
+
+  new ResizeObserver(schedule).observe(controls);
+  new MutationObserver(schedule).observe(code, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  window.addEventListener('resize', schedule);
+  document.fonts.ready.then(schedule);
+  window.addEventListener('message', event => {
+    const fromParent = event.source === parent &&
+      (event.origin === location.origin || (localFile && ['null', 'file://'].includes(event.origin)));
+    if (!fromParent || event.data?.type !== 'sort-code-space') return;
+    const value = event.data.rise;
+    if (!Number.isFinite(value) || value < 0 || value > sortCodeMaxRise || value === rise) return;
+    rise = value;
+    root.style.setProperty('--sort-code-rise', rise + 'px');
+    schedule();
+  });
+  schedule();
 }
 
 // Counting Sort simulation.
@@ -1127,6 +1184,7 @@ function initCountingSimulation() {
       if (active) line.setAttribute('aria-current', 'step');
       else line.removeAttribute('aria-current');
     });
+    keepSortCodeLineVisible(code);
   }
 
   function stop() {
@@ -1203,6 +1261,7 @@ function initCountingSimulation() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
   });
+  fitSortPseudocode(code, code, document.querySelector('.array-controls'));
   render();
 }
 
@@ -2595,6 +2654,31 @@ function startLinkedListSimulation() {
   }
 }
 
+function initSortCodeSpace() {
+  const frames = [...document.querySelectorAll('#deck iframe.sort-simulation')];
+  window.addEventListener('message', event => {
+    const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
+    if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'sort-code-needs-space') return;
+    const requested = event.data.rise;
+    if (!Number.isFinite(requested) || requested < 0 || requested > sortCodeMaxRise) return;
+    const frame = frames.find(candidate => candidate.contentWindow === event.source);
+    const slide = frame?.closest('.sort-simulation-slide');
+    if (!slide) return;
+
+    // Use the space beside the title only when the title stays left of the code column.
+    const title = slide.querySelector('h2');
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    const titleEnd = (range.getBoundingClientRect().right - title.getBoundingClientRect().left) /
+      (title.getBoundingClientRect().width || 1);
+    const titleGap = parseFloat(getComputedStyle(title).marginBottom) || 0;
+    const available = titleEnd < 0.6 ? sortCodeMaxRise : Math.max(0, titleGap - 2);
+    const rise = Math.min(requested, available);
+    frame.style.setProperty('--sort-code-rise', rise + 'px');
+    event.source.postMessage({type: 'sort-code-space', rise}, localFile ? '*' : event.origin);
+  });
+}
+
 function initSortSections() {
   {
     const bar = document.querySelector('.presentation-sections');
@@ -2750,7 +2834,10 @@ function addLinkedListTranslations() {
 const dsaPresentation = document.body.dataset.presentation;
 if (document.documentElement.dataset.page === 'deck') {
   document.body.classList.toggle('preview', new URLSearchParams(location.search).has('preview'));
-  if (dsaPresentation === 'dsa-sort') initSortSections();
+  if (dsaPresentation === 'dsa-sort') {
+    initSortSections();
+    initSortCodeSpace();
+  }
   if (dsaPresentation === 'dsa-linked-lists') addLinkedListTranslations();
   initPresentationSections();
   initPresentation();

@@ -1737,9 +1737,71 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
     white-space: nowrap;
   }
 
-  .layout:has(#merge-charts:not([hidden])) #code {
-    max-height: calc(100dvh - 64px);
+}
+
+html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
+  position: relative;
+  height: calc(574px + var(--sort-code-rise, 0px));
+  margin-top: calc(-1 * var(--sort-code-rise, 0px));
+  background: transparent;
+}
+
+@scope (html:is([data-dsa-view="selection"], [data-dsa-view="counting"])) {
+  body {
+    background: transparent;
+  }
+
+  main {
+    box-sizing: border-box;
+    padding-top: var(--sort-code-rise, 0px);
+  }
+
+  #code {
+    box-sizing: border-box;
     overflow-y: auto;
+  }
+
+  .layout > aside,
+  .sort-count-code-panel {
+    min-width: 0;
+  }
+
+  .layout > aside > .panel,
+  .sort-count-code-panel {
+    transform: translateY(calc(-1 * var(--sort-code-rise, 0px)));
+  }
+
+  .sort-count-code-panel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    background: white;
+  }
+
+  .sort-count-code-panel #code {
+    background: white;
+  }
+
+  .sort-count-code-panel:has(> #code[hidden]) {
+    display: none;
+  }
+
+  main:has(> .sort-count-code-panel > #code[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 721px) {
+    .layout > aside,
+    .sort-count-code-panel {
+      contain: size;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .sort-count-code-panel {
+      grid-column: 1;
+      grid-row: 3;
+    }
   }
 }
 

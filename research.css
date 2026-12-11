@@ -614,13 +614,18 @@
     content: "";
   }
 
-  .soict-normal-example dt {
-    font-weight: 700;
+  .soict-normal-example h3 {
+    margin: 0;
+    font-size: inherit;
   }
 
-  .soict-normal-example dd {
-    margin: 6px 0 0;
-    text-wrap: balance;
+  .soict-normal-example p {
+    margin: 0;
+  }
+
+  .soict-normal-example h3 + p,
+  .soict-normal-example p + p {
+    margin-top: 6px;
   }
 }
 

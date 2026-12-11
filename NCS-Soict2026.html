@@ -199,21 +199,19 @@
             <span data-tex="\Pr(\mu-\sigma\le W_e\le\mu+\sigma)\approx68{,}27\%">Pr(μ − σ ≤ Wₑ ≤ μ + σ) ≈ 68,27%</span>
           </figcaption>
         </figure>
-        <dl class="soict-normal-example">
+        <div class="soict-normal-example">
+          <p><span data-vi="Giả định">The assumption</span> <span data-tex="W_e\sim\mathcal{N}(\mu_e,\sigma_e^2)">Wₑ ∼ 𝒩(μₑ, σₑ²)</span> <span data-vi="cho biết chi phí tập trung quanh kỳ vọng">means the cost is concentrated around the mean</span> <span data-tex="\mu_e">μₑ</span><span data-vi=", phân bố đối xứng quanh mức đó, với độ biến động đo bằng độ lệch chuẩn">, is symmetric about that mean, and has variability measured by the standard deviation</span> <span data-tex="\sigma_e">σₑ</span>.</p>
           <div>
-            <dt data-vi="Ví dụ về chi phí chọn một nút">Example cost of selecting a node</dt>
-            <dd><span data-vi="Chi phí phân bố đối xứng quanh kỳ vọng 100 nghìn đồng, với độ lệch chuẩn 10 nghìn đồng.">The cost is distributed symmetrically around a mean of 100,000 VND, with a standard deviation of 10,000 VND.</span></dd>
+            <h3 data-vi="Ví dụ chọn một nút (đơn vị nghìn đồng)">Single-node example (in thousands of VND)</h3>
+            <p><span data-tex="S=\{e\},\quad \mu_e=100,\quad \sigma_e=10">S = {e}, μₑ = 100, σₑ = 10</span></p>
+            <p><span data-tex="\Pr(90\le W_e\le110)\approx68.27\%">Pr(90 ≤ Wₑ ≤ 110) ≈ 68.27%</span></p>
           </div>
           <div>
-            <dt data-vi="Xác suất theo khoảng chi phí">Cost probabilities</dt>
-            <dd><span data-vi="Xác suất chi phí nằm trong khoảng 90–110 nghìn đồng là khoảng 68,27%.">The cost falls between 90,000 and 110,000 VND with probability about 68.27%.</span></dd>
-            <dd><span data-vi="Xác suất chi phí vượt 120 nghìn đồng (cao hơn kỳ vọng hai độ lệch chuẩn) là khoảng 2,28%.">The cost exceeds 120,000 VND (two standard deviations above the mean) with probability about 2.28%.</span></dd>
+            <h3 data-vi="Ràng buộc ngân sách">Budget constraint</h3>
+            <p><span data-tex="B=120,\quad \alpha=5\%">B = 120, α = 5%</span></p>
+            <p><span data-tex="\Pr(W_e>B)=\Pr(W_e>120)\approx2.28\%&lt;\alpha">Pr(Wₑ &gt; B) = Pr(Wₑ &gt; 120) ≈ 2.28% &lt; α</span></p>
           </div>
-          <div>
-            <dt data-vi="Ràng buộc ngân sách">Budget constraint</dt>
-            <dd><span data-vi="Nếu chỉ chọn nút này với ngân sách 120 nghìn đồng, xác suất vượt ngân sách 2,28% thấp hơn mức cho phép">If this is the only node selected and the budget is 120,000 VND, the 2.28% chance of exceeding it is below the allowed risk of</span> <span data-tex="\alpha=5\%">α = 5%</span>.</dd>
-          </div>
-        </dl>
+        </div>
       </div>
       <span class="slide-page-number" aria-label="Slide 4">4</span>
       <aside class="speaker-notes"><span data-vi="Trên đường cong này, mu là chi phí kỳ vọng, còn sigma cho biết chi phí phân tán đến mức nào. Khi xét tổng chi phí, phần diện tích bên phải ngưỡng ngân sách chính là xác suất vượt ngân sách.">On this curve, mu is the expected cost and sigma tells us how much the cost varies. For the total cost, the area to the right of the budget threshold is the probability of going over budget.</span></aside>

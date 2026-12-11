@@ -736,7 +736,6 @@ function initSelectionSimulation() {
     target.replaceChildren(...values.map((value, index) => {
       const cell = document.createElement('div');
       cell.className = 'cell';
-      if (source && index === leftCount) cell.classList.add('range-start');
       const pointer = source
         ? (index === step.i && index < leftCount ? 'i' : '') + (index === step.j && index < input.length ? 'j' : '')
         : (index === step.v ? 'v' : '');

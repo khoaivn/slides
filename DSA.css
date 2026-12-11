@@ -1663,7 +1663,7 @@ html[data-dsa-view="introduction"] {
     border-inline-start: 1px dashed #9daeb9;
   }
 
-  .merge-plot::before {
+  .merge-cells.has-negative-values .merge-plot::before {
     position: absolute;
     inset-inline: -2px;
     bottom: var(--baseline);
@@ -1690,7 +1690,8 @@ html[data-dsa-view="introduction"] {
   }
 
   .merge-pointer {
-    min-height: 18px;
+    flex: 0 0 18px;
+    line-height: 18px;
     color: var(--status-active);
     font-weight: 700;
   }

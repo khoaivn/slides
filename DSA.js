@@ -731,6 +731,7 @@ function initSelectionSimulation() {
     const high = Math.max(0, ...input) / scale;
     const range = high - low || 1;
     const baseline = -low / range;
+    target.classList.toggle('has-negative-values', low < 0);
     target.style.setProperty('--baseline', baseline * 100 + '%');
     target.replaceChildren(...values.map((value, index) => {
       const cell = document.createElement('div');

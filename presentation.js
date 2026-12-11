@@ -1219,10 +1219,10 @@ async function authorizeRemote({ controller }) {
 async function initRemote() {
   if(new URLSearchParams(location.search).has('preview'))return;
    const $ = id => document.getElementById(id);
-   // Convert a touch through the rotated iframe into the actual slide bounds.
-   function slidePoint(clientX,clientY,frame,rotated,geometry){
-    const u=rotated?(clientY-frame.top)/frame.height:(clientX-frame.left)/frame.width;
-    const v=rotated?(frame.right-clientX)/frame.width:(clientY-frame.top)/frame.height;
+   // Convert a touch through the preview iframe into the actual slide bounds.
+   function slidePoint(clientX,clientY,frame,geometry){
+    const u=(clientX-frame.left)/frame.width;
+    const v=(clientY-frame.top)/frame.height;
     const x=(u*geometry.viewportWidth-geometry.left)/geometry.width*1280;
     const y=(v*geometry.viewportHeight-geometry.top)/geometry.height*720;
     return {x:Math.max(0,Math.min(1280,x)),y:Math.max(0,Math.min(720,y))};
@@ -1336,8 +1336,7 @@ async function initRemote() {
    }
    function setupTools(){
     const surface=$('remoteSurface');
-    const rotated=()=>matchMedia('(orientation:portrait) and (pointer:coarse)').matches;
-    const point=event=>slidePoint(event.clientX,event.clientY,$('remotePreview').getBoundingClientRect(),rotated(),preview().geometry());
+    const point=event=>slidePoint(event.clientX,event.clientY,$('remotePreview').getBoundingClientRect(),preview().geometry());
     document.querySelectorAll('[data-tool]').forEach(button=>button.onclick=()=>setTool(button.dataset.tool));
     $('remoteClear').onclick=()=>{if(!connected)return;phoneInk.delete(session.state.slide);laser=null;queueAnnotation();};
     surface.addEventListener('pointerdown',event=>{
@@ -1354,7 +1353,7 @@ async function initRemote() {
     function finish(event){
      if(!gesture||gesture.id!==event.pointerId)return;
      const previous=gesture;gesture=null;stroke=null;
-     if(tool==='swipe'&&event.type==='pointerup'){const dx=rotated()?event.clientY-previous.y:event.clientX-previous.x,dy=rotated()?previous.x-event.clientX:event.clientY-previous.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)sendNavigation(dx<0?1:-1);}
+     if(tool==='swipe'&&event.type==='pointerup'){const dx=event.clientX-previous.x,dy=event.clientY-previous.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)sendNavigation(dx<0?1:-1);}
      else{laser=null;queueAnnotation();}
     }
     for(const event of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(event,finish);

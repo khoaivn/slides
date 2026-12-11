@@ -1737,10 +1737,9 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
     white-space: nowrap;
   }
 
-  .layout:has(#merge-charts:not([hidden])) #code .code-line {
-    font-size: 15px;
-    line-height: 1.35;
-    padding-block: 1px;
+  .layout:has(#merge-charts:not([hidden])) #code {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
   }
 }
 

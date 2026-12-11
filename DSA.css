@@ -1612,6 +1612,141 @@ html[data-dsa-view="introduction"] {
   }
 }
 
+@scope (html[data-dsa-view="merge"]) {
+  :scope {
+    --ink: #17242e;
+    --green: #147672;
+    --line: #e1e7ea;
+    --status-neutral: #64748b;
+    --status-active: #2563eb;
+    --status-pivot: #d97706;
+    --status-done: #166534;
+  }
+
+  body {
+    color: var(--ink);
+  }
+
+  main {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .array-simulation,
+  main > .merge-code-panel,
+  .array-controls > header {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .array-simulation {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .array-simulation h3 {
+    margin: 16px 0 28px;
+  }
+
+  .cell > .value {
+    border: 0;
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+
+  .cell.left > .value,
+  .legend .left::before {
+    background: var(--status-neutral);
+    color: #fff;
+  }
+
+  .cell.right > .value,
+  .legend .right::before {
+    background: var(--status-pivot);
+    color: #fff;
+  }
+
+  #out .cell.filled > .value {
+    background: var(--status-done);
+    color: #fff;
+  }
+
+  .cell.current > .value,
+  #out .cell.current > .value {
+    background: var(--status-active);
+    color: #fff;
+  }
+
+  .legend :is(.left, .right) {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .legend :is(.left, .right)::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-inline-end: 5px;
+    border-radius: 2px;
+  }
+
+  .merge-code-panel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-width: 0;
+    padding: 12px 8px 12px 14px;
+  }
+
+  main:has(.merge-code-panel > #code[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .merge-code-panel:has(> #code[hidden]) {
+    display: none;
+  }
+
+  .merge-code-panel #code {
+    border-left: 0;
+    padding-left: 0;
+    overflow-x: auto;
+  }
+
+  .array-controls > header > button {
+    min-width: 36px;
+  }
+
+  .array-controls #play {
+    flex: 1;
+    min-width: 38px;
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .array-controls button:disabled {
+    opacity: .45;
+    cursor: default;
+  }
+
+  @media (max-width: 720px) {
+    main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .merge-code-panel {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    .array-heading {
+      flex-wrap: wrap;
+    }
+  }
+}
+
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
 html[data-dsa-view]:not([data-dsa-view="complexity"]) body[data-presentation] #deck .pseudocode,
 html[data-dsa-view]:not([data-dsa-view="complexity"]) body[data-presentation] #deck .pseudocode code {

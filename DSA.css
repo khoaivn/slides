@@ -1484,6 +1484,13 @@ html[data-dsa-view="introduction"] {
     #dce5e0 var(--simulation-progress, 0%)) top / 100% 4px no-repeat;
 }
 
+html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .array-simulation) > #timeline {
+  top: auto;
+  bottom: 0;
+  border-radius: 0 0 3px 3px;
+  background-position: bottom;
+}
+
 :is(.lab, .array-simulation) > #timeline::-webkit-slider-thumb {
   appearance: none;
   width: 1px;

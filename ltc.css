@@ -103,33 +103,14 @@
   margin-top: 28px;
 }
 
-.ltc-images {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-}
-
-.ltc-images img {
-  display: block;
-  max-width: 100%;
-  max-height: 420px;
-  object-fit: contain;
+.ltc-illustration {
+  display: grid;
+  place-items: center;
   min-width: 0;
 }
 
 .ltc-editorial .ltc-list li {
   font-size: 25px;
-}
-
-.ltc-editorial .ltc-images {
-  flex-wrap: wrap;
-}
-
-.ltc-editorial .ltc-images img {
-  max-height: 390px;
-  max-width: 100%;
 }
 
 .ltc-example {
@@ -158,12 +139,6 @@
   gap: 25px;
   margin-top: 20px;
   align-items: center;
-}
-
-.ltc-people img {
-  width: 75px;
-  height: 75px;
-  object-fit: contain;
 }
 
 .ltc-code {
@@ -265,9 +240,255 @@
   font-size: 23px;
 }
 
-.ltc-environment img {
-  max-width: 100%;
-  max-height: 265px;
-  object-fit: contain;
+/* Illustrations built from HTML shapes and shared slide colors. */
+.ltc-person {
+  --hair: #26364d;
+  --skin: #f2bd92;
+  --shirt: #317d91;
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 66px;
+  border-radius: 22px;
+  background: #e2f0ed;
+  overflow: hidden;
+}
+
+.ltc-person--long-hair {
+  --hair: #653d43;
+  --skin: #f3ca9e;
+  --shirt: #ac5760;
+  background: #f6e9df;
+}
+
+.ltc-person::before {
+  position: absolute;
+  inset: 9px 15px auto;
+  height: 37px;
+  border-radius: 48% 48% 42% 42%;
+  background:
+    radial-gradient(circle at 35% 62%, var(--hair) 1.5px, transparent 2px),
+    radial-gradient(circle at 65% 62%, var(--hair) 1.5px, transparent 2px),
+    linear-gradient(155deg, var(--hair) 35%, var(--skin) 36%);
+  content: "";
+}
+
+.ltc-person--long-hair::before {
+  box-shadow: -4px 6px var(--hair), 4px 6px var(--hair);
+}
+
+.ltc-person::after {
+  position: absolute;
+  inset: 47px 6px 0;
+  border-radius: 50% 50% 0 0;
+  background: var(--shirt);
+  content: "";
+}
+
+.ltc-monitor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 43px;
+  margin-bottom: 11px;
+  border: 5px solid #25374c;
+  border-radius: 8px;
+  background: #a8d9d3;
+}
+
+.ltc-monitor::after {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  width: 42%;
+  height: 12px;
+  background: #25374c;
+  clip-path: polygon(36% 0, 64% 0, 75% 70%, 100% 70%, 100% 100%, 0 100%, 0 70%, 25% 70%);
+  transform: translateX(-50%);
+  content: "";
+}
+
+.ltc-people .ltc-monitor > span {
+  width: 55%;
+  height: 45%;
+  border-bottom: 3px solid #317d91;
+  border-left: 3px solid #317d91;
+  background: linear-gradient(135deg, transparent 46%, #317d91 47% 55%, transparent 56%);
+}
+
+.ltc-code-window {
+  position: relative;
+  width: 280px;
+  padding: 66px 30px 30px;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 23px 21px, #f3a577 4px, transparent 5px),
+    radial-gradient(circle at 39px 21px, #f3cc75 4px, transparent 5px),
+    radial-gradient(circle at 55px 21px, #92d7cb 4px, transparent 5px),
+    linear-gradient(#364e61 42px, #25374c 42px);
+  box-shadow: 0 12px 28px rgb(37 55 76 / 16%);
+}
+
+.ltc-code-lines {
+  display: grid;
+  gap: 13px;
+}
+
+.ltc-code-lines span {
+  height: 8px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #92d7cb 32%, transparent 32% 38%, #f3cc75 38% 80%, transparent 80%);
+}
+
+.ltc-code-lines span:nth-child(even) {
+  margin-left: 16%;
+  background: linear-gradient(90deg, #f3a577 45%, transparent 45% 53%, #d7e8ed 53% 90%, transparent 90%);
+}
+
+.ltc-code-window--checked::after {
+  position: absolute;
+  top: 55px;
+  right: -21px;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 4px solid #e2f0ed;
+  border-radius: 50%;
+  background: #236d63;
+  color: #fff;
+  font-size: 32px;
+  content: "✓";
+}
+
+.ltc-ai {
+  display: grid;
+  place-items: center;
+  width: 224px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 16px, #c0dfd9 16px 18px),
+    repeating-linear-gradient(0deg, transparent 0 16px, #c0dfd9 16px 18px),
+    #e2f0ed;
+}
+
+.ltc-ai-chip {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  aspect-ratio: 1;
+  border: 5px solid #a8d9d3;
+  border-radius: 20px;
+  background: #25374c;
+  box-shadow: 0 0 0 8px #236d63;
+  color: #fff;
+  font-size: 50px;
+  font-weight: bold;
+}
+
+.ltc-language {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 212px;
+  height: 224px;
+  padding-bottom: 8px;
+  clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  background: linear-gradient(150deg, #568f97 0 46%, #236d63 46% 69%, #214e55 69%);
+  color: #fff;
+  font-size: 112px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.ltc-language--cpp {
+  background: linear-gradient(150deg, #5389ba 0 46%, #356798 46% 69%, #253f66 69%);
+}
+
+.ltc-language span {
+  margin: 0 0 0 4px;
+  font-size: 49px;
+}
+
+.ltc-code-window--small {
+  width: 146px;
   margin-top: 25px;
+  padding: 54px 16px 16px;
+}
+
+.ltc-code-window--small .ltc-code-lines {
+  gap: 8px;
+}
+
+.ltc-code-window--small .ltc-code-lines span {
+  height: 5px;
+}
+
+.ltc-executable {
+  display: grid;
+  place-items: end center;
+  width: 94px;
+  height: 110px;
+  margin-top: 25px;
+  padding-bottom: 12px;
+  clip-path: polygon(0 0, 70% 0, 100% 26%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(#b6d8d1, #b6d8d1) top right / 30% 26% no-repeat,
+    linear-gradient(#e2f0ed 55%, #236d63 55%);
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.ltc-compiler-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 290px;
+  height: 224px;
+  border-radius: 28px;
+  background: #e2f0ed;
+}
+
+.ltc-compiler-art .ltc-monitor {
+  width: 196px;
+  height: 118px;
+  border-width: 8px;
+  background: #25374c;
+  box-shadow: inset 0 0 0 2px #538181;
+}
+
+.ltc-compiler-art .ltc-monitor::after {
+  top: 100%;
+  height: 26px;
+}
+
+.ltc-compiler-art .ltc-code-lines {
+  width: 67%;
+  gap: 9px;
+}
+
+.ltc-compiler-badge {
+  position: absolute;
+  z-index: 1;
+  top: 26px;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border: 3px solid #e2f0ed;
+  border-radius: 50%;
+  background: #236d63;
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.ltc-compiler-badge + .ltc-compiler-badge {
+  right: 20px;
+  left: auto;
+  background: #356798;
 }

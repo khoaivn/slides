@@ -358,14 +358,18 @@
     font-weight: 700;
   }
 
-  .soict-algorithm-explanation h3 {
-    font-size: 21px;
-    margin-bottom: 4px;
+  .soict-approximation {
+    text-align: center;
+  }
+
+  .soict-approximation h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
     color: var(--teal);
   }
 
-  .soict-algorithm-explanation p {
-    font-size: 18px;
+  .soict-approximation p {
+    font-size: 26px;
     line-height: 1.35;
   }
 

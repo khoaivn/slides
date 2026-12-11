@@ -636,6 +636,7 @@ function initSelectionSimulation() {
   const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
   const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
   const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','pushup','heapPushup','pushdown','heapPushdown','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
+  const mergeRanges = initialAlgorithm === 'merge' && new URLSearchParams(location.search).has('merge-ranges');
   document.body.classList.toggle('hoare-partition',initialAlgorithm==='hoarePartition');
   const usesIndexedTree=algorithm=>['pushup','heapPushup','pushdown','heapPushdown'].includes(algorithm);
   const usesHeapTree=algorithm=>algorithm==='heap'||usesIndexedTree(algorithm);
@@ -687,6 +688,19 @@ function initSelectionSimulation() {
   }
   const $=id=>document.getElementById(id);let category='sorting',target=54,lastTypes={sorting:initialAlgorithm,searching:'linear'};let type=initialAlgorithm,input=initialAlgorithm==='pushdown'?[9,67,82,60,54,31,42,23,18,12]:[42,18,67,9,54,31,82,23,60,12],steps=[],position=0,timer=null;
   if(initialAlgorithm==='pushdown')$('array').value=input.join(', ');
+  let leftCount = 4;
+  if (mergeRanges) {
+    input = [2, 5, 8, 12, 1, 5, 7, 10];
+    $('array').value = '2, 5, 8, 12 | 1, 5, 7, 10';
+    $('array').setAttribute('aria-label', 'Hai đoạn đã sắp xếp, ngăn cách bằng dấu |');
+    $('array').title = 'Hai đoạn đã sắp xếp, ngăn cách bằng dấu |';
+    $('array-count').max = 20;
+    $('array-count').value = input.length;
+    $('random-array').setAttribute('aria-label', 'Tạo hai đoạn đã sắp xếp');
+    $('random-array').title = 'Tạo hai đoạn đã sắp xếp';
+    $('chart').hidden = true;
+    $('merge-charts').hidden = false;
+  }
   function pause(){clearTimeout(timer);timer=null;setPlayIcon(position===steps.length-1?'replay':'play');$('state').textContent=position===steps.length-1?'Hoàn thành':position?'Tạm dừng':'Sẵn sàng'}
   function renderArrayIndex(position,indices){
    const index=document.createElement('small');index.textContent=position;
@@ -711,13 +725,61 @@ function initSelectionSimulation() {
    boundary.append(renderArrayIndex(position,indices));
    return boundary;
   }
-  function render(){const s=steps[position],max=Math.max(...input);renderHeap(s);renderBST(s);const showPassIndices=type==='selection'||(showBubbleIndices&&(type==='bubbleBasic'||type==='bubble'))||type==='quickDivide'||type==='lomutoPartition'||type==='hoarePartition'||type==='merge';$('chart').classList.toggle('with-pass-indices',showPassIndices);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,type==='insertion'||showPassIndices?s.arrayIndices:null);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
+  function renderMergeColumns(target, values, step, source) {
+    const scale = Math.max(1, ...input.map(Math.abs));
+    const low = Math.min(0, ...input) / scale;
+    const high = Math.max(0, ...input) / scale;
+    const range = high - low || 1;
+    const baseline = -low / range;
+    target.style.setProperty('--baseline', baseline * 100 + '%');
+    target.replaceChildren(...values.map((value, index) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      if (source && index === leftCount) cell.classList.add('range-start');
+      const pointer = source
+        ? (index === step.i && index < leftCount ? 'i' : '') + (index === step.j && index < input.length ? 'j' : '')
+        : (index === step.v ? 'v' : '');
+      cell.classList.toggle('current', Boolean(pointer));
+      cell.classList.toggle('writing', !source && Boolean(pointer) && value != null);
+
+      const plot = document.createElement('div');
+      plot.className = 'merge-plot';
+      if (value != null) {
+        const fraction = value / scale / range;
+        const bar = document.createElement('div');
+        bar.className = 'merge-bar';
+        bar.style.bottom = (baseline + Math.min(0, fraction)) * 100 + '%';
+        bar.style.height = Math.abs(fraction) * 100 + '%';
+        plot.append(bar);
+        const label = document.createElement('span');
+        label.className = 'merge-value';
+        label.style.bottom = (baseline + Math.max(0, fraction)) * 100 + '%';
+        setSortCellLabel(label, value);
+        plot.append(label);
+      }
+      const position = document.createElement('div');
+      position.className = 'index';
+      position.textContent = index;
+      const marker = document.createElement('div');
+      marker.className = 'merge-pointer';
+      marker.textContent = pointer;
+      cell.append(plot, position, marker);
+      return cell;
+    }));
+  }
+  function renderMergeRanges(step) {
+    renderMergeColumns($('merge-input'), input, step, true);
+    renderMergeColumns($('merge-output'), step.c, step, false);
+    $('merge-message').textContent = document.documentElement.lang === 'en' ? step.messageEn : step.message;
+  }
+
+  function render(){const s=steps[position];if(mergeRanges){renderMergeRanges(s);}else{const max=Math.max(...input);renderHeap(s);renderBST(s);const showPassIndices=type==='selection'||(showBubbleIndices&&(type==='bubbleBasic'||type==='bubble'))||type==='quickDivide'||type==='lomutoPartition'||type==='hoarePartition'||type==='merge';$('chart').classList.toggle('with-pass-indices',showPassIndices);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,type==='insertion'||showPassIndices?s.arrayIndices:null);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
   if(type==='insertion'||type==='lomutoPartition'||type==='hoarePartition'){
    bars.unshift(renderBoundaryIndex(-1,s.arrayIndices));
   }
   if(type==='hoarePartition')bars.push(renderBoundaryIndex(s.a.length,s.arrayIndices));
-  $('chart').replaceChildren(...bars);
-  $('comparisons').textContent=s.comparisons;$('writes').textContent=s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress(timeline, position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line))}
+  $('chart').replaceChildren(...bars);}
+  $('comparisons').textContent=s.comparisons;$('writes').textContent=mergeRanges?s.c.filter(value=>value!==null).length:s.writes;$('step-count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress(timeline, position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line))}
   // Add a function heading while retaining the generator's source-line mapping.
   const pseudocodeFunctions={
    selection:'selectionSort(A, n)',
@@ -742,7 +804,7 @@ function initSelectionSimulation() {
   simulation.querySelector('.lab-head').append(simulation.querySelector('.legend'));
   simulation.prepend(timeline);
   layout.append(controls);
-  function setup(){$('code').classList.toggle('pushup-code',usesIndexedTree(type));$('code').classList.toggle('pushdown-code',type==='pushdown');pause();position=0;steps=category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return ((type==='lomutoPartition'||usesIndexedTree(type))?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);if(usesIndexedTree(type)){const statement=document.createElement('span');statement.className='pushup-statement';statement.append(...tokens);el.append(n,statement)}else el.append(n,...tokens);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
+  function setup(){$('code').classList.toggle('pushup-code',usesIndexedTree(type));$('code').classList.toggle('pushdown-code',type==='pushdown');pause();position=0;steps=mergeRanges?mergeSteps(input,0,leftCount-1,input.length-1):category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,mergeRanges?mergeCode:algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return ((type==='lomutoPartition'||usesIndexedTree(type))?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);if(usesIndexedTree(type)){const statement=document.createElement('span');statement.className='pushup-statement';statement.append(...tokens);el.append(n,statement)}else el.append(n,...tokens);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
   function tick(){if(position<steps.length-1){position++;render()}if(position===steps.length-1){pause();return}timer=setTimeout(tick,650/Number($('speed').value))}
   function play(){if(timer){pause();return}if(position===steps.length-1)position=0;setPlayIcon('pause');$('state').textContent='Đang chạy';timer=setTimeout(tick,650/Number($('speed').value));render()}
   function move(delta){pause();position=Math.max(0,Math.min(steps.length-1,position+delta));render();pause()}
@@ -770,9 +832,43 @@ function initSelectionSimulation() {
   }
   document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;type=lastTypes[category];buildMenu();setup()});
   $('play').onclick=play;$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);$('reset').onclick=()=>{pause();position=0;render();pause()};$('timeline').oninput=()=>{pause();position=Number($('timeline').value);render();pause()};$('speed').oninput=()=>{$('speed-value').textContent=$('speed').value+'×'};
-  $('apply').onclick=()=>{const raw=$('array').value.trim(),tokens=raw.split(/[\s,;]+/);if(!raw||tokens.length<2||tokens.length>40||tokens.some(x=>!/^\d+$/.test(x)||Number(x)<1||Number(x)>999)){$('error').textContent='Nhập 2–40 số nguyên từ 1 đến 999, cách nhau bằng dấu phẩy hoặc khoảng trắng.';return}if(category==='searching'&&!readTarget())return;input=tokens.map(Number);$('error').textContent='';setup()};
+  function applyMergeRanges() {
+    const ranges = $('array').value.split('|').map(part => {
+      const text = part.trim();
+      return text ? text.split(/[\s,]+/).map(Number) : [];
+    });
+    if (ranges.length !== 2 || ranges.some(range =>
+      !range.length || range.length > 10 || range.some((value, i) =>
+        !Number.isFinite(value) || (i > 0 && value < range[i - 1])))) {
+      $('error').textContent = document.documentElement.lang === 'en'
+        ? 'Enter two sorted ranges of 1–10 numbers, separated by |.'
+        : 'Nhập hai đoạn tăng dần, mỗi đoạn 1–10 số, ngăn cách bằng dấu |.';
+      return;
+    }
+    input = ranges.flat();
+    leftCount = ranges[0].length;
+    $('array-count').value = input.length;
+    $('error').textContent = '';
+    setup();
+  }
+  $('apply').onclick=()=>{if(mergeRanges){applyMergeRanges();return;}const raw=$('array').value.trim(),tokens=raw.split(/[\s,;]+/);if(!raw||tokens.length<2||tokens.length>40||tokens.some(x=>!/^\d+$/.test(x)||Number(x)<1||Number(x)>999)){$('error').textContent='Nhập 2–40 số nguyên từ 1 đến 999, cách nhau bằng dấu phẩy hoặc khoảng trắng.';return}if(category==='searching'&&!readTarget())return;input=tokens.map(Number);$('error').textContent='';setup()};
   $('random-array').onclick=()=>{
    const raw=$('array-count').value.trim(),count=Number(raw);
+   if (mergeRanges) {
+    if (!Number.isInteger(count) || count < 2 || count > 20) {
+      $('error').textContent = document.documentElement.lang === 'en'
+        ? 'Size must be an integer from 2 to 20.'
+        : 'Số lượng phải là số nguyên từ 2 đến 20.';
+      $('array-count').focus();
+      return;
+    }
+    const sortedRange = length => Array.from({length}, () => Math.floor(Math.random() * 99) + 1)
+      .sort((a, b) => a - b).join(', ');
+    const split = Math.ceil(count / 2);
+    $('array').value = sortedRange(split) + ' | ' + sortedRange(count - split);
+    applyMergeRanges();
+    return;
+   }
    if(!/^\d+$/.test(raw)||count<2||count>40){$('error').textContent='Số lượng phải là số nguyên từ 2 đến 40.';$('array-count').focus();return}
    if(category==='searching'&&!readTarget())return;
    input=Array.from({length:count},()=>Math.floor(Math.random()*99)+1);
@@ -849,6 +945,10 @@ function initSelectionSimulation() {
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
+  if (mergeRanges) {
+    document.addEventListener('presentationlanguagechange', () => renderMergeRanges(steps[position]));
+  }
+
   const pseudocodeToggle = document.getElementById('pseudocodeToggle');
   const pseudocode = document.getElementById('code');
   pseudocodeToggle.addEventListener('click', () => {
@@ -885,170 +985,6 @@ function highlightPseudocode(text, isC = false){
   if(!kind)return document.createTextNode(token);
   const span=document.createElement('span');span.className='syntax-'+kind;span.textContent=token;return span;
  });
-}
-
-// Merge simulation.
-function initMergeSimulation() {
-  const $=id=>document.getElementById(id);let arr=[],mid,steps=[],position=0,timer=null;
-  const code = $('code');
-  const codeRows = mergeCode.map((text, index) => {
-    const row = document.createElement('div');
-    row.className = 'line';
-    const number = document.createElement('span');
-    number.className = 'number';
-    number.textContent = index + 1;
-    row.append(number, ...highlightPseudocode(text));
-    return row;
-  });
-  code.append(...codeRows);
-
-  function setPlaying(playing) {
-    const button = $('play');
-    button.toggleAttribute('data-playing', playing);
-    const english = document.documentElement.lang === 'en';
-    const label = english
-      ? (playing ? 'Pause simulation' : 'Play simulation')
-      : (playing ? 'Tạm dừng mô phỏng' : 'Chạy mô phỏng');
-    button.setAttribute('aria-label', label);
-  }
-  function stop(){clearTimeout(timer);timer=null;setPlaying(false);}
-  function cells(target, values, step, source) {
-    const scale = Math.max(1, ...arr.map(Math.abs));
-    const low = Math.min(0, ...arr) / scale;
-    const high = Math.max(0, ...arr) / scale;
-    const range = high - low || 1;
-    const baseline = -low / range;
-    target.style.setProperty('--baseline', baseline * 100 + '%');
-    target.replaceChildren(...values.map((value, index) => {
-      const cell = document.createElement('div');
-      cell.className = 'cell';
-      if (source && index === mid + 1) cell.classList.add('range-start');
-      const pointer = source
-        ? (index === step.i && index <= mid ? 'i' : '') + (index === step.j && index < arr.length ? 'j' : '')
-        : (index === step.v ? 'v' : '');
-      cell.classList.toggle('current', Boolean(pointer));
-      cell.classList.toggle('writing', !source && Boolean(pointer) && value != null);
-
-      const plot = document.createElement('div');
-      plot.className = 'merge-plot';
-      if (value != null) {
-        const fraction = value / scale / range;
-        const bar = document.createElement('div');
-        bar.className = 'merge-bar';
-        bar.style.bottom = (baseline + Math.min(0, fraction)) * 100 + '%';
-        bar.style.height = Math.abs(fraction) * 100 + '%';
-        plot.append(bar);
-        const label = document.createElement('span');
-        label.className = 'merge-value';
-        label.style.bottom = (baseline + Math.max(0, fraction)) * 100 + '%';
-        setSortCellLabel(label, value);
-        plot.append(label);
-      }
-      const position = document.createElement('div');
-      position.className = 'index';
-      position.textContent = index;
-      const marker = document.createElement('div');
-      marker.className = 'merge-pointer';
-      marker.textContent = pointer;
-      cell.append(plot, position, marker);
-      return cell;
-    }));
-  }
-  function render() {
-    const step = steps[position];
-    cells($('arr'), arr, step, true);
-    cells($('out'), step.c, step, false);
-    $('comparisons').textContent = step.comparisons;
-    $('writes').textContent = step.c.filter(value => value != null).length;
-    $('count').textContent = position + ' / ' + (steps.length - 1);
-    codeRows.forEach((row, index) => row.classList.toggle('active', index === step.line));
-    showMessage();
-    updateSimulationProgress($('timeline'), position);
-    $('prev').disabled = position === 0;
-    $('next').disabled = position === steps.length - 1;
-  }
-  function showMessage(){
-   const step=steps[position];
-   $('message').textContent=document.documentElement.lang==='en'?step.messageEn:step.message;
-  }
-  document.addEventListener('presentationlanguagechange',showMessage);
-  function showError(vi, en) {
-    $('error').textContent = document.documentElement.lang === 'en' ? en : vi;
-  }
-  function apply() {
-    const ranges = $('array').value.split('|').map(part => {
-      const input = part.trim();
-      return input ? input.split(/[\s,]+/).map(Number) : [];
-    });
-    if (ranges.length !== 2 || ranges.some(range =>
-      !range.length || range.length > 10 || range.some((value, i) =>
-        !Number.isFinite(value) || (i > 0 && value < range[i - 1])))) {
-      showError('Nhập hai đoạn tăng dần, mỗi đoạn 1–10 số, ngăn cách bằng dấu |.',
-        'Enter two sorted ranges of 1–10 numbers, separated by |.');
-      return;
-    }
-    stop();
-    $('error').textContent = '';
-    arr = ranges.flat();
-    mid = ranges[0].length - 1;
-    $('array-count').value = arr.length;
-    steps = mergeSteps(arr, 0, mid, arr.length - 1);
-    position = 0;
-    $('timeline').max = steps.length - 1;
-    render();
-  }
-  function randomize() {
-    const count = $('array-count').valueAsNumber;
-    if (!Number.isInteger(count) || count < 2 || count > 20) {
-      showError('Số lượng phải là số nguyên từ 2 đến 20.', 'Size must be an integer from 2 to 20.');
-      $('array-count').focus();
-      return;
-    }
-    const sortedRange = length => Array.from({length}, () => Math.floor(Math.random() * 99) + 1)
-      .sort((a, b) => a - b).join(', ');
-    const leftSize = Math.ceil(count / 2);
-    $('array').value = sortedRange(leftSize) + ' | ' + sortedRange(count - leftSize);
-    apply();
-  }
-  function move(delta){stop();position=Math.max(0,Math.min(steps.length-1,position+delta));render();}
-  function tick(){if(position<steps.length-1){position++;render();}if(position===steps.length-1){stop();return;}timer=setTimeout(tick,700/Number($('speed').value));}
-  function play(){if(timer){stop();return;}if(position===steps.length-1){position=0;render();}setPlaying(true);timer=setTimeout(tick,700/Number($('speed').value));}
-  $('play').onclick=play;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reset').onclick=()=>{stop();position=0;render();};$('apply').onclick=apply;$('timeline').oninput=()=>{stop();position=Number($('timeline').value);render();};
-  $('random-array').onclick = randomize;
-  $('speed').oninput = () => { $('speed-value').textContent = $('speed').value + '×'; };
-  $('array').addEventListener('keydown', event => {
-    if (event.key === 'Enter') apply();
-  });
-  function togglePseudocode() {
-    code.hidden = !code.hidden;
-  }
-  document.addEventListener('keydown',e=>{
-   if(e.target.matches('input,select,textarea')||e.target.isContentEditable)return;
-   if(e.key.toLowerCase()==='c'){
-    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
-    e.preventDefault();
-    if(!e.repeat)togglePseudocode();
-    return;
-   }
-   if(['arrowleft','arrowright','e','v','p'].includes(e.key.toLowerCase())&&window.parent!==window){
-    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
-    e.preventDefault();
-    const parentOrigin=location.protocol==='file:'||location.origin==='null'?'*':location.origin;
-    window.parent.postMessage({type:'presentation-key',key:e.key,repeat:e.repeat},parentOrigin);
-    return;
-   }
-   if(['ArrowUp','ArrowDown',' '].includes(e.key)){
-    e.preventDefault();
-    if(e.key===' ')play();
-    else move(e.key==='ArrowUp'?-1:1);
-   }
-  });
-  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pseudocode')togglePseudocode();if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta)){
-    const slider = $('speed');
-    if (e.data.delta > 0) slider.stepUp(); else slider.stepDown();
-    slider.dispatchEvent(new Event('input'));
-   }});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});apply();
 }
 
 // Counting Sort simulation.
@@ -1343,7 +1279,6 @@ if (view === 'sort' || view === 'introduction') {
   document.addEventListener('DOMContentLoaded', view === 'sort' ? initSortDeck : initIntroductionDeck, {once:true});
 } else if (view === 'selection' || view === 'merge' || view === 'counting') {
   if (view === 'selection') initSelectionSimulation();
-  else if (view === 'merge') initMergeSimulation();
   else initCountingSimulation();
   initSimulationLanguage();
 }

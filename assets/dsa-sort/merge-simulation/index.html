@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Merge · Trộn hai đoạn</title>
-  <link rel="stylesheet" href="../../../DSA.css?v=merge-layout">
+  <link rel="stylesheet" href="../../../DSA.css?v=merge-bars">
 
 </head>
 <body>
@@ -18,31 +18,37 @@
     <div id="arr" class="cells"></div>
     <h3>C · Kết quả trộn</h3>
     <div id="out" class="cells"></div>
-    <div id="vars"></div>
+    <div class="merge-state"><div id="vars"></div><span id="count"></span></div>
     <p id="message" aria-live="polite"></p>
   </section>
   <aside class="merge-code-panel"><div id="code" aria-label="Mã giả Merge"></div></aside>
   <div class="array-controls">
-    <header aria-label="Điều khiển mô phỏng">
-      <button id="reset" type="button" aria-label="Về đầu">↺</button>
-      <button id="prev" type="button" aria-label="Bước trước">↑</button>
-      <button id="play" type="button" aria-label="Chạy mô phỏng">▶</button>
-      <button id="next" type="button" aria-label="Bước tiếp theo">↓</button>
-      <label>Tốc độ <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
-      <span id="count"></span>
-    </header>
+    <div class="transport" role="group" aria-label="Điều khiển mô phỏng">
+      <button id="reset" type="button" aria-label="Về đầu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></svg></button>
+      <button id="prev" type="button" aria-label="Bước trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button>
+      <button id="play" type="button" aria-label="Chạy mô phỏng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+      </button>
+      <button id="next" type="button" aria-label="Bước tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6M4 12h12"/></svg></button>
+      <div class="speed">
+        <label for="speed">Tốc độ <b id="speed-value">1×</b></label>
+        <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1">
+      </div>
+    </div>
     <section class="merge-data" aria-label="Nhập mảng">
       <div class="inputs">
-        <input id="leftInput" value="2, 5, 8, 12" aria-label="Đoạn trái" title="Đoạn trái">
-        <input id="rightInput" value="1, 5, 7, 10" aria-label="Đoạn phải" title="Đoạn phải">
+        <input id="array" value="2, 5, 8, 12 | 1, 5, 7, 10" aria-label="Hai đoạn đã sắp xếp, ngăn cách bằng dấu |" title="Hai đoạn đã sắp xếp, ngăn cách bằng dấu |" aria-describedby="error">
         <button id="apply" type="button" aria-label="Áp dụng mảng" title="Áp dụng mảng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
+        <input id="array-count" type="number" min="2" max="20" step="1" value="8" aria-label="Số lượng">
+        <button id="random-array" type="button" title="Tạo hai đoạn đã sắp xếp" aria-label="Tạo hai đoạn đã sắp xếp"><svg class="random-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3l12 12h3m-4-4 4 4-4 4M3 18h3l4-4m4-4 4-4h3m-4-4 4 4-4 4"/></svg></button>
       </div>
       <p id="error" role="alert"></p>
     </section>
   </div>
 </main>
 
-<script src="../../../presentation.js?v=collections" defer></script>
-<script src="../../../DSA.js?v=merge-layout" defer></script>
+<script src="../../../presentation.js?v=merge-bars" defer></script>
+<script src="../../../DSA.js?v=merge-bars" defer></script>
 </body>
 </html>

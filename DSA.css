@@ -1633,7 +1633,7 @@ html[data-dsa-view="introduction"] {
 
   .array-simulation,
   main > .merge-code-panel,
-  .array-controls > header {
+  .array-controls > .transport {
     border: 1px solid var(--line);
     border-radius: 4px;
     background: #fff;
@@ -1647,36 +1647,64 @@ html[data-dsa-view="introduction"] {
   }
 
   .array-simulation h3 {
-    margin: 16px 0 28px;
+    margin: 6px 0 8px;
   }
 
-  .cell > .value {
-    border: 0;
-    background: #f1f5f9;
+  .array-simulation .cells {
+    --bar-color: var(--status-done);
+    gap: 4px;
+    padding: 20px 0 4px;
+  }
+
+  .merge-plot {
+    position: relative;
+    height: 110px;
+  }
+
+  .merge-plot::before {
+    position: absolute;
+    inset-inline: -2px;
+    bottom: var(--baseline);
+    border-bottom: 1px solid var(--line);
+    content: "";
+  }
+
+  .merge-bar {
+    position: absolute;
+    inset-inline: 12%;
+    min-height: 2px;
+    border-radius: 3px;
+    background: var(--bar-color);
+  }
+
+  .merge-value {
+    position: absolute;
+    inset-inline: 0;
+    padding-bottom: 3px;
+    color: var(--ink);
+    font-size: clamp(10px, 1.45vw, 18px);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .merge-pointer {
+    min-height: 18px;
+    color: var(--status-active);
     font-weight: 700;
   }
 
-  .cell.left > .value,
+  .cell.left,
   .legend .left::before {
-    background: var(--status-neutral);
-    color: #fff;
+    --bar-color: var(--status-neutral);
   }
 
-  .cell.right > .value,
+  .cell.right,
   .legend .right::before {
-    background: var(--status-pivot);
-    color: #fff;
+    --bar-color: var(--status-pivot);
   }
 
-  #out .cell.filled > .value {
-    background: var(--status-done);
-    color: #fff;
-  }
-
-  .cell.current > .value,
-  #out .cell.current > .value {
-    background: var(--status-active);
-    color: #fff;
+  .cell.current {
+    --bar-color: var(--status-active);
   }
 
   .legend :is(.left, .right) {
@@ -1692,11 +1720,12 @@ html[data-dsa-view="introduction"] {
     height: 12px;
     margin-inline-end: 5px;
     border-radius: 2px;
+    background: var(--bar-color);
   }
 
   .merge-code-panel {
     grid-column: 2;
-    grid-row: 1 / 3;
+    grid-row: 1;
     min-width: 0;
     padding: 12px 8px 12px 14px;
   }
@@ -1715,8 +1744,45 @@ html[data-dsa-view="introduction"] {
     overflow-x: auto;
   }
 
-  .array-controls > header > button {
-    min-width: 36px;
+  .merge-state {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: #526472;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .array-controls {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .array-controls > .transport {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px 12px;
+  }
+
+  .transport > button,
+  .merge-data .inputs > button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border-color: var(--line);
+    border-radius: 7px;
+  }
+
+  .array-controls button > svg {
+    width: 20px;
+    height: 20px;
   }
 
   .array-controls #play {
@@ -1726,9 +1792,54 @@ html[data-dsa-view="introduction"] {
     border-color: var(--green);
   }
 
+  #play:not([data-playing]) .pause-icon,
+  #play[data-playing] > svg:not(.pause-icon) {
+    display: none;
+  }
+
   .array-controls button:disabled {
     opacity: .45;
     cursor: default;
+  }
+
+  .transport .speed {
+    flex: 0 1 96px;
+    min-width: 62px;
+  }
+
+  .speed label {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    color: #526472;
+    font-size: 12px;
+  }
+
+  .speed input {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--green);
+  }
+
+  .merge-data .inputs {
+    gap: 8px;
+  }
+
+  .merge-data input {
+    border-color: var(--line);
+    border-radius: 7px;
+    background: #f7f9f8;
+  }
+
+  .merge-data #array-count {
+    flex: none;
+    width: 54px;
+  }
+
+  .merge-data .inputs > button {
+    color: var(--green);
+    border-color: var(--green);
   }
 
   @media (max-width: 720px) {
@@ -1739,6 +1850,10 @@ html[data-dsa-view="introduction"] {
     .merge-code-panel {
       grid-column: 1;
       grid-row: 3;
+    }
+
+    .array-controls {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .array-heading {

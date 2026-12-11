@@ -890,19 +890,110 @@ function highlightPseudocode(text, isC = false){
 function initMergeSimulation() {
   const $=id=>document.getElementById(id);let arr=[],mid,steps=[],position=0,timer=null;
   mergeCode.forEach((text,i)=>{const row=document.createElement('div');row.className='line';const n=document.createElement('span');n.className='number';n.textContent=i+1;row.append(n,...highlightPseudocode(text));$('code').append(row);});
-  function stop(){clearTimeout(timer);timer=null;updateArrayPlayback($('play'), false);}
-  function cells(target,values,s,source){target.replaceChildren(...values.map((value,k)=>{const el=document.createElement('div');el.className='cell'+(source?(k<=mid?' left':' right'):(value==null?'':' filled'));const pointer=source?(k===s.i&&s.i<=mid?'i':'')+(k===s.j&&s.j<arr.length?'j':''):(k===s.v?'v':'');if(pointer)el.classList.add('current');const p=document.createElement('div');p.className='pointer';p.textContent=pointer;const v=document.createElement('div');v.className='value';setSortCellLabel(v,value??'·');const index=document.createElement('div');index.className='index';index.textContent=k;el.append(p,v,index);return el;}));}
+  function setPlaying(playing) {
+    const button = $('play');
+    button.toggleAttribute('data-playing', playing);
+    const english = document.documentElement.lang === 'en';
+    const label = english
+      ? (playing ? 'Pause simulation' : 'Play simulation')
+      : (playing ? 'Tạm dừng mô phỏng' : 'Chạy mô phỏng');
+    button.setAttribute('aria-label', label);
+  }
+  function stop(){clearTimeout(timer);timer=null;setPlaying(false);}
+  function cells(target, values, step, source) {
+    const scale = Math.max(1, ...arr.map(Math.abs));
+    const low = Math.min(0, ...arr) / scale;
+    const high = Math.max(0, ...arr) / scale;
+    const range = high - low || 1;
+    const baseline = -low / range;
+    target.style.setProperty('--baseline', baseline * 100 + '%');
+    target.replaceChildren(...values.map((value, index) => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      if (source) cell.classList.add(index <= mid ? 'left' : 'right');
+      const pointer = source
+        ? (index === step.i && index <= mid ? 'i' : '') + (index === step.j && index < arr.length ? 'j' : '')
+        : (index === step.v ? 'v' : '');
+      cell.classList.toggle('current', Boolean(pointer));
+
+      const plot = document.createElement('div');
+      plot.className = 'merge-plot';
+      if (value != null) {
+        const fraction = value / scale / range;
+        const bar = document.createElement('div');
+        bar.className = 'merge-bar';
+        bar.style.bottom = (baseline + Math.min(0, fraction)) * 100 + '%';
+        bar.style.height = Math.abs(fraction) * 100 + '%';
+        plot.append(bar);
+        const label = document.createElement('span');
+        label.className = 'merge-value';
+        label.style.bottom = (baseline + Math.max(0, fraction)) * 100 + '%';
+        setSortCellLabel(label, value);
+        plot.append(label);
+      }
+      const position = document.createElement('div');
+      position.className = 'index';
+      position.textContent = index;
+      const marker = document.createElement('div');
+      marker.className = 'merge-pointer';
+      marker.textContent = pointer;
+      cell.append(plot, position, marker);
+      return cell;
+    }));
+  }
   function render(){const s=steps[position];cells($('arr'),arr,s,true);cells($('out'),s.c,s,false);$('vars').textContent=`l=0  mid=${mid}  r=${arr.length-1}  i=${s.i??'—'}  j=${s.j??'—'}  v=${s.v??'—'}`;showMessage();$('count').textContent=`${position} / ${steps.length-1}`;updateSimulationProgress($('timeline'), position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.line').forEach((el,i)=>el.classList.toggle('active',i===s.line));}
   function showMessage(){
    const step=steps[position];
    $('message').textContent=document.documentElement.lang==='en'?step.messageEn:step.message;
   }
   document.addEventListener('presentationlanguagechange',showMessage);
-  function apply(){stop();const parse=id=>$(id).value.trim().split(/[\s,]+/).map(Number);const l=parse('leftInput'),r=parse('rightInput');if([l,r].some(a=>!a.length||a.length>10||a.some(x=>!Number.isFinite(x))||a.some((x,i)=>i&&x<a[i-1]))){$('error').textContent='Mỗi đoạn cần 1–10 số theo thứ tự tăng dần.';return;}$('error').textContent='';arr=l.concat(r);mid=l.length-1;steps=mergeSteps(arr,0,mid,arr.length-1);position=0;$('timeline').max=steps.length-1;render();}
+  function showError(vi, en) {
+    $('error').textContent = document.documentElement.lang === 'en' ? en : vi;
+  }
+  function apply() {
+    const ranges = $('array').value.split('|').map(part => {
+      const input = part.trim();
+      return input ? input.split(/[\s,]+/).map(Number) : [];
+    });
+    if (ranges.length !== 2 || ranges.some(range =>
+      !range.length || range.length > 10 || range.some((value, i) =>
+        !Number.isFinite(value) || (i > 0 && value < range[i - 1])))) {
+      showError('Nhập hai đoạn tăng dần, mỗi đoạn 1–10 số, ngăn cách bằng dấu |.',
+        'Enter two sorted ranges of 1–10 numbers, separated by |.');
+      return;
+    }
+    stop();
+    $('error').textContent = '';
+    arr = ranges.flat();
+    mid = ranges[0].length - 1;
+    $('array-count').value = arr.length;
+    steps = mergeSteps(arr, 0, mid, arr.length - 1);
+    position = 0;
+    $('timeline').max = steps.length - 1;
+    render();
+  }
+  function randomize() {
+    const count = $('array-count').valueAsNumber;
+    if (!Number.isInteger(count) || count < 2 || count > 20) {
+      showError('Số lượng phải là số nguyên từ 2 đến 20.', 'Size must be an integer from 2 to 20.');
+      $('array-count').focus();
+      return;
+    }
+    const sortedRange = length => Array.from({length}, () => Math.floor(Math.random() * 99) + 1)
+      .sort((a, b) => a - b).join(', ');
+    const leftSize = Math.ceil(count / 2);
+    $('array').value = sortedRange(leftSize) + ' | ' + sortedRange(count - leftSize);
+    apply();
+  }
   function move(delta){stop();position=Math.max(0,Math.min(steps.length-1,position+delta));render();}
   function tick(){if(position<steps.length-1){position++;render();}if(position===steps.length-1){stop();return;}timer=setTimeout(tick,700/Number($('speed').value));}
-  function play(){if(timer){stop();return;}if(position===steps.length-1){position=0;render();}updateArrayPlayback($('play'), true);timer=setTimeout(tick,700/Number($('speed').value));}
+  function play(){if(timer){stop();return;}if(position===steps.length-1){position=0;render();}setPlaying(true);timer=setTimeout(tick,700/Number($('speed').value));}
   $('play').onclick=play;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reset').onclick=()=>{stop();position=0;render();};$('apply').onclick=apply;$('timeline').oninput=()=>{stop();position=Number($('timeline').value);render();};
+  $('random-array').onclick = randomize;
+  $('speed').oninput = () => { $('speed-value').textContent = $('speed').value + '×'; };
+  $('array').addEventListener('keydown', event => {
+    if (event.key === 'Enter') apply();
+  });
   function togglePseudocode(){
    const code=$('code');
    code.hidden=!code.hidden;
@@ -928,7 +1019,11 @@ function initMergeSimulation() {
     else move(e.key==='ArrowUp'?-1:1);
    }
   });
-  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pseudocode')togglePseudocode();if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta))$('speed').selectedIndex=Math.max(0,Math.min(3,$('speed').selectedIndex+e.data.delta));});
+  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pseudocode')togglePseudocode();if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta)){
+    const slider = $('speed');
+    if (e.data.delta > 0) slider.stepUp(); else slider.stepDown();
+    slider.dispatchEvent(new Event('input'));
+   }});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});apply();
 }
 

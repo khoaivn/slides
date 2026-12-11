@@ -343,6 +343,21 @@
     padding-left: 22px;
   }
 
+  .soict-algorithm-explanation ol {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding-left: 24px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .soict-algorithm-explanation li::marker,
+  .soict-algorithm-explanation strong {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
   .soict-algorithm-explanation h3 {
     font-size: 21px;
     margin-bottom: 4px;

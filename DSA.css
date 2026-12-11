@@ -1621,16 +1621,12 @@ html[data-dsa-view="introduction"] {
   #merge-charts {
     display: grid;
     flex: 1;
-    grid-template-rows: auto minmax(110px, 1fr) auto minmax(110px, 1fr);
+    grid-template-rows: repeat(2, minmax(110px, 1fr));
     gap: 5px;
   }
 
   #merge-charts[hidden] {
     display: none;
-  }
-
-  #merge-charts > h3 {
-    margin: 0;
   }
 
   .merge-cells {

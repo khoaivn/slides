@@ -183,11 +183,6 @@
     gap: 30px
   }
 
-  .cover-logos .logo-soict {
-    width: 171.6px;
-    height: auto
-  }
-
   .cover-logos img {
     display: block;
     flex: none

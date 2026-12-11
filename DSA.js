@@ -890,6 +890,18 @@ function highlightPseudocode(text, isC = false){
 // Merge simulation.
 function initMergeSimulation() {
   const $=id=>document.getElementById(id);let arr=[],mid,steps=[],position=0,timer=null;
+  const code = $('code');
+  const codeRows = mergeCode.map((text, index) => {
+    const row = document.createElement('div');
+    row.className = 'line';
+    const number = document.createElement('span');
+    number.className = 'number';
+    number.textContent = index + 1;
+    row.append(number, ...highlightPseudocode(text));
+    return row;
+  });
+  code.append(...codeRows);
+
   function setPlaying(playing) {
     const button = $('play');
     button.toggleAttribute('data-playing', playing);
@@ -949,6 +961,7 @@ function initMergeSimulation() {
     $('comparisons').textContent = step.comparisons;
     $('writes').textContent = step.c.filter(value => value != null).length;
     $('count').textContent = position + ' / ' + (steps.length - 1);
+    codeRows.forEach((row, index) => row.classList.toggle('active', index === step.line));
     showMessage();
     updateSimulationProgress($('timeline'), position);
     $('prev').disabled = position === 0;
@@ -1006,8 +1019,17 @@ function initMergeSimulation() {
   $('array').addEventListener('keydown', event => {
     if (event.key === 'Enter') apply();
   });
+  function togglePseudocode() {
+    code.hidden = !code.hidden;
+  }
   document.addEventListener('keydown',e=>{
    if(e.target.matches('input,select,textarea')||e.target.isContentEditable)return;
+   if(e.key.toLowerCase()==='c'){
+    if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+    e.preventDefault();
+    if(!e.repeat)togglePseudocode();
+    return;
+   }
    if(['arrowleft','arrowright','e','v','p'].includes(e.key.toLowerCase())&&window.parent!==window){
     if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
     e.preventDefault();
@@ -1021,7 +1043,7 @@ function initMergeSimulation() {
     else move(e.key==='ArrowUp'?-1:1);
    }
   });
-  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta)){
+  window.addEventListener('message',e=>{if(e.source!==parent)return;const local=location.protocol==='file:'&&['null','file://'].includes(e.origin);if(e.origin!==location.origin&&!local)return;if(e.data?.type==='selection-pseudocode')togglePseudocode();if(e.data?.type==='selection-pause')stop();if(e.data?.type==='selection-play')play();if(e.data?.type==='selection-step'&&[1,-1].includes(e.data.delta))move(e.data.delta);if(e.data?.type==='selection-speed'&&[1,-1].includes(e.data.delta)){
     const slider = $('speed');
     if (e.data.delta > 0) slider.stepUp(); else slider.stepDown();
     slider.dispatchEvent(new Event('input'));

@@ -176,6 +176,7 @@
    .remote-panes{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
    .remote-heading{flex-wrap:wrap;gap:6px}
    .remote-preview{width:min(100%,calc(72dvh * 16 / 9))}
+   #remotePreview{transform:scale(1.1)}
    .remote-slide-pane>.remote-control-panel{grid-template-columns:auto minmax(0,110px);justify-content:center;gap:6px}
    .remote-control-panel>.remote-tools{grid-column:1;grid-row:1}
    .remote-control-panel>.remote-page-navigation{display:contents}

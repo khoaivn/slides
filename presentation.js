@@ -8,6 +8,7 @@
 
 const presentationTranslations = {
   "en": {
+    "Ẩn hoặc hiện mã giả (C)": "Show or hide pseudocode (C)",
     "Cấu trúc dữ liệu và giải thuật": "Data Structures and Algorithms",
     "DSA — Cấu trúc dữ liệu và giải thuật": "DSA — Data Structures and Algorithms",
     "30 tiết lý thuyết, được nghỉ 20%": "30 lecture periods, with up to 20% absences allowed",

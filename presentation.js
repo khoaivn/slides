@@ -1328,18 +1328,32 @@ async function initRemote() {
    }
    function setupTools(){
     const surface=$('remoteSurface');
-    const point=event=>slidePoint(event.clientX,event.clientY,$('remotePreview').getBoundingClientRect(),preview().geometry());
+    const page=surface.closest('.remote-page');
+    const pointer=event=>page.classList.contains('remote-rotated')
+     ? {x:event.clientY,y:-event.clientX}
+     : {x:event.clientX,y:event.clientY};
+    const previewBounds=()=>{
+     const bounds=$('remotePreview').getBoundingClientRect();
+     return page.classList.contains('remote-rotated')
+      ? {left:bounds.top,top:-bounds.right,width:bounds.height,height:bounds.width}
+      : bounds;
+    };
+    const point=event=>{
+     const {x,y}=pointer(event);
+     return slidePoint(x,y,previewBounds(),preview().geometry());
+    };
     document.querySelectorAll('[data-tool]').forEach(button=>button.onclick=()=>setTool(button.dataset.tool));
     $('remoteClear').onclick=()=>{if(!connected)return;phoneInk.delete(session.state.slide);laser=null;queueAnnotation();};
     surface.addEventListener('pointerdown',event=>{
      if(!connected||busy||gesture||event.button!==0||!preview()?.geometry)return;
-     event.preventDefault();surface.setPointerCapture(event.pointerId);gesture={x:event.clientX,y:event.clientY,id:event.pointerId,slide:session.state.slide};
+     event.preventDefault();surface.setPointerCapture(event.pointerId);gesture={...pointer(event),id:event.pointerId,slide:session.state.slide};
      if(tool==='pen'){const strokes=phoneInk.get(gesture.slide)||[];if(strokes.reduce((n,s)=>n+s.length,0)>=4000){gesture=null;status('Nét vẽ đã đầy. Xóa nét trước khi vẽ tiếp.');return;}stroke=[point(event)];strokes.push(stroke);phoneInk.set(gesture.slide,strokes);queueAnnotation();}
      if(tool==='laser'){laser=point(event);queueAnnotation();}
     });
     surface.addEventListener('pointermove',event=>{
      if(!gesture||gesture.id!==event.pointerId||!preview()?.geometry)return;
-     if(tool==='interact'&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>12)gesture.moved=true;
+     const {x,y}=pointer(event);
+     if(tool==='interact'&&Math.hypot(x-gesture.x,y-gesture.y)>12)gesture.moved=true;
      if(tool==='laser'){laser=point(event);queueAnnotation();}
      if(tool==='pen'&&stroke){const strokes=phoneInk.get(gesture.slide)||[];if(strokes.reduce((n,s)=>n+s.length,0)>=4000){status('Nét vẽ đã đầy. Xóa nét trước khi vẽ tiếp.');return;}stroke.push(point(event));queueAnnotation();}
     });
@@ -1348,17 +1362,18 @@ async function initRemote() {
      const previous=gesture;gesture=null;stroke=null;
      if(tool==='interact'){
       if(event.type!=='pointerup')return;
-      const dx=event.clientX-previous.x,dy=event.clientY-previous.y;
+      const {x,y}=pointer(event);
+      const dx=x-previous.x,dy=y-previous.y;
       if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){
        sendNavigation(dx<0?1:-1);
        return;
       }
       if(previous.moved||Math.hypot(dx,dy)>12)return;
       const frame=$('remotePreview');
-      const bounds=frame.getBoundingClientRect();
+      const bounds=previewBounds();
       const action=preview()?.interactionAt?.(
-       (event.clientX-bounds.left)/bounds.width*frame.contentWindow.innerWidth,
-       (event.clientY-bounds.top)/bounds.height*frame.contentWindow.innerHeight
+       (x-bounds.left)/bounds.width*frame.contentWindow.innerWidth,
+       (y-bounds.top)/bounds.height*frame.contentWindow.innerHeight
       );
       if(action)sendSlide(previous.slide,0,action);
      }
@@ -1366,6 +1381,7 @@ async function initRemote() {
     }
     for(const event of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(event,finish);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){gesture=null;stroke=null;laser=null;queueAnnotation();}});
+    page.addEventListener('remoteorientationchange',()=>{gesture=null;stroke=null;laser=null;queueAnnotation();});
     setTool('interact');
    }
    const status = message => { $('remoteStatus').textContent=message;if(!controller){const button=$('remoteBtn');button.title=`Điều khiển điện thoại: ${message}`;button.setAttribute('aria-label',button.title);} };
@@ -1591,7 +1607,30 @@ async function initRemote() {
    }
 }
 
-if (document.body.dataset.remote === 'controller') initRemote();
+if (document.body.dataset.remote === 'controller') {
+ const page=document.querySelector('.remote-page');
+ const button=document.getElementById('remoteOrientation');
+ const viewport=matchMedia('(orientation: portrait)');
+ let selectedOrientation;
+ function updateOrientation(){
+  const natural=viewport.matches?'portrait':'landscape';
+  const orientation=selectedOrientation??natural;
+  const next=orientation==='portrait'?'ngang':'dọc';
+  page.dataset.orientation=orientation;
+  page.classList.toggle('remote-rotated',orientation!==natural);
+  button.textContent=orientation==='portrait'?'Dọc':'Ngang';
+  button.setAttribute('aria-label',`Đang hiển thị ${orientation==='portrait'?'dọc':'ngang'}. Chuyển sang chế độ ${next}`);
+  button.title=button.getAttribute('aria-label');
+  page.dispatchEvent(new Event('remoteorientationchange'));
+ }
+ button.onclick=()=>{
+  selectedOrientation=page.dataset.orientation==='portrait'?'landscape':'portrait';
+  updateOrientation();
+ };
+ viewport.addEventListener('change',updateOrientation);
+ updateOrientation();
+ initRemote();
+}
 
 if (document.documentElement.dataset.page === "redirect") {
   (() => {

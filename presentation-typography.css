@@ -238,27 +238,27 @@
   .remote-page[data-orientation="landscape"] .remote-panes:has(>#remoteNotesPane[hidden]){
    container-type:size;
    grid-template-columns:minmax(0,1fr);
-   margin-inline-end:min(0px,calc(env(safe-area-inset-right) - 12px));
+   margin-inline-start:min(0px,calc(env(safe-area-inset-left) - 12px));
 
    >.remote-slide-pane{
     display:grid;
-    grid-template-columns:minmax(0,1fr) max-content;
+    grid-template-columns:max-content minmax(0,1fr);
     grid-template-rows:minmax(0,1fr);
     gap:10px;
    }
    .remote-preview{
-    grid-column:1;
+    grid-column:2;
     grid-row:1;
     justify-self:center;
     width:min(100%,calc(100cqh * 16 / 9));
    }
    .remote-sidebar{
-    grid-column:2;
+    grid-column:1;
     grid-row:1;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
-    align-items:flex-end;
+    align-items:flex-start;
     gap:6px;
     overflow-y:auto;
     overscroll-behavior:contain;

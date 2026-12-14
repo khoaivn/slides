@@ -1322,6 +1322,7 @@ html[data-dsa-view="introduction"] {
   }
 
   .layout > .data-row .transport {
+    --transport-button-size: 40px;
     gap: 6px;
   }
 
@@ -1330,7 +1331,13 @@ html[data-dsa-view="introduction"] {
   }
 
   .layout > .data-row .transport button {
-    padding-inline: 8px;
+    height: var(--transport-button-size);
+    padding: 0;
+  }
+
+  .layout > .data-row .transport button:not(#play) {
+    flex: 0 0 var(--transport-button-size);
+    min-width: 0;
   }
 
   .layout > .data-row .transport #play {

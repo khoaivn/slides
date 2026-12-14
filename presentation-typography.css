@@ -153,12 +153,16 @@
   .remote-heading .remote-account button{margin:0;font-size:11px;padding:4px 8px}
   .remote-preview{width:min(100%,calc((var(--remote-height) - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*16/9))}
 
+  .remote-sidebar{display:contents}
+  .remote-sidebar>.remote-control-panel{order:2}
+  .remote-slide-pane>.remote-preview{order:1}
+
   /* Keep connection status and logout above the slide column. */
-  .remote-slide-pane>.remote-heading{width:100%;flex:none;box-sizing:border-box}
-  .remote-slide-pane>.remote-heading .remote-account{margin-left:auto}
+  .remote-sidebar>.remote-heading{width:100%;flex:none;box-sizing:border-box}
+  .remote-sidebar>.remote-heading .remote-account{margin-left:auto}
 
   /* Center page navigation in the free area, with drawing tools on the right. */
-  .remote-slide-pane>.remote-control-panel{
+  .remote-sidebar>.remote-control-panel{
    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
    align-content:center;gap:10px;flex:1;min-height:44px;
   }
@@ -170,7 +174,7 @@
   .remote-page-navigation select{flex:0 1 110px;width:110px}
 
   .remote-control-panel .remote-navigation button{width:84px;height:57px;flex-shrink:0}
-  .remote-slide-pane>.remote-control-panel{min-height:57px}
+  .remote-sidebar>.remote-control-panel{min-height:57px}
 
   .remote-page{
    --remote-height:100dvh;
@@ -212,13 +216,13 @@
   }
   .remote-page[data-orientation="portrait"] .remote-panes{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .remote-page[data-orientation="portrait"] .remote-heading{flex-wrap:wrap;gap:6px}
-  .remote-page[data-orientation="portrait"] .remote-slide-pane>.remote-heading,
-  .remote-page[data-orientation="portrait"] .remote-slide-pane>.remote-control-panel{
+  .remote-page[data-orientation="portrait"] .remote-sidebar>.remote-heading,
+  .remote-page[data-orientation="portrait"] .remote-sidebar>.remote-control-panel{
    width:calc(100% - var(--remote-left-gutter) - var(--remote-right-gutter));
    margin-inline:var(--remote-left-gutter) var(--remote-right-gutter);
   }
   .remote-page[data-orientation="portrait"] .remote-preview{width:100%;border:0;border-radius:0}
-  .remote-page[data-orientation="portrait"] .remote-slide-pane>.remote-control-panel{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+  .remote-page[data-orientation="portrait"] .remote-sidebar>.remote-control-panel{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
   .remote-page[data-orientation="portrait"] .remote-control-panel>.remote-tools{grid-column:2;grid-row:1;justify-self:center}
   .remote-page[data-orientation="portrait"] .remote-control-panel>.remote-page-navigation{display:contents}
   .remote-page[data-orientation="portrait"] .remote-page-navigation>#remoteSlidePicker{grid-column:3;grid-row:1;width:100%;max-width:110px;height:38px}
@@ -231,50 +235,37 @@
 
    >.remote-slide-pane{
     display:grid;
-    grid-template-columns:minmax(0,1fr) clamp(174px,25cqw,196px);
-    grid-template-rows:auto minmax(0,1fr);
-    gap:6px 10px;
+    grid-template-columns:minmax(0,1fr) 108px;
+    grid-template-rows:minmax(0,1fr);
+    gap:10px;
    }
    .remote-preview{
     grid-column:1;
-    grid-row:1 / -1;
+    grid-row:1;
     justify-self:center;
     width:min(100%,calc(100cqh * 16 / 9));
    }
-   .remote-heading{
+   .remote-sidebar{
     grid-column:2;
     grid-row:1;
-    flex-wrap:wrap;
-    justify-content:flex-end;
-    gap:6px;
+    align-self:stretch;
+    overflow-y:auto;
+    overscroll-behavior:contain;
    }
-   .remote-heading #remoteSlideName,.remote-heading #remoteStatus{
-    flex-basis:100%;
-    text-align:right;
-   }
-   .remote-control-panel{
-    grid-column:2;
-    grid-row:2;
-    align-self:start;
+   .remote-sidebar,.remote-heading,.remote-display-controls,.remote-control-panel,
+   .remote-tools,.remote-page-navigation,.remote-navigation{
     display:flex;
     flex-direction:column;
-    align-items:flex-end;
+    align-items:center;
     gap:6px;
    }
-   .remote-tools{
-    justify-content:center;
-    gap:4px;
-    width:100%;
-   }
-   .remote-tools button{flex:0 1 36px;min-width:0;padding:0}
-   .remote-page-navigation{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    gap:6px;
-   }
-   .remote-navigation button{width:44px;height:36px}
-   #remoteSlidePicker{flex:none}
+   .remote-heading{text-align:center}
+   .remote-heading #remoteSlideName{max-width:100%}
+   .remote-heading .remote-account{margin-inline:auto}
+   .remote-sidebar>.remote-control-panel{flex:none}
+   .remote-tools button,.remote-navigation button{width:40px;height:32px}
+   .remote-page-navigation{width:100%}
+   #remoteSlidePicker{width:100%;flex:none}
   }
   .remote-tools #remoteNotesToggle[aria-expanded="true"]{background:#087f81;color:#fff;border-color:#087f81}
 

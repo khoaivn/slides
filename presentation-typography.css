@@ -188,6 +188,12 @@
   }
 
   /* An in-page picker keeps slide selection inside the controller. */
+  .remote-slide-pane:has([data-tool="interact"][aria-pressed="true"]) #remoteSurface{cursor:pointer}
+  @media screen and (orientation: portrait) and (max-width:360px) {
+   .remote-control-panel .remote-tools button{width:34px}
+   .remote-page-navigation>#remoteSlidePicker{font-size:0}
+   .remote-page-navigation>#remoteSlidePicker::after{content:"▾";font-size:16px}
+  }
   .remote-page{position:relative}
   #remoteSlidePicker{width:110px;min-width:0;flex:0 1 110px;padding:8px;border:1px solid #d9dfdf;border-radius:8px;background:#fff;color:#142b3b;font:12px system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;touch-action:manipulation}
   #remoteSlideOptions{position:absolute;z-index:30;left:12px;bottom:76px;width:min(480px,calc(100% - 24px));max-height:calc(100% - 116px);overflow:auto;overscroll-behavior:contain;padding:6px;background:#fbfaf6;border:1px solid #d9dfdf;border-radius:10px;box-shadow:0 8px 24px #142b3b33}

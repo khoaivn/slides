@@ -909,10 +909,41 @@ function initPresentation() {
     document.dispatchEvent(new Event('presentationstepchange'));
    }
   }
+  const interactionSelectors = {
+   p:'button#play', n:'button#next', b:'button#prev, button#previous',
+   r:'button#reset', c:'button#pseudocodeToggle'
+  };
+  const activeSimulation = () => slides[current].querySelector('iframe.sort-simulation');
+  function interactionAt(x,y){
+   let target=document.elementFromPoint(x,y);
+   const frame=activeSimulation();
+   if(frame&&target===frame&&frame.contentDocument){
+    const bounds=frame.getBoundingClientRect();
+    target=frame.contentDocument.elementFromPoint(
+     (x-bounds.left)/bounds.width*frame.clientWidth,
+     (y-bounds.top)/bounds.height*frame.clientHeight
+    );
+   }
+   const button=target?.closest('button:not(:disabled)');
+   if(!button)return;
+   if(!frame||button.ownerDocument!==frame.contentDocument)return;
+   return Object.keys(interactionSelectors).find(action=>button.matches(interactionSelectors[action]));
+  }
+  function interact(action){
+   if(!Object.hasOwn(interactionSelectors,action))return;
+   activeSimulation()?.contentDocument?.querySelector(interactionSelectors[action])?.click();
+  }
+  function interactionState(){
+   return activeSimulation()?.contentWindow?.remoteSimulation?.read();
+  }
+  function syncInteraction(state){
+   if(!Number.isSafeInteger(state)||state<0)return;
+   activeSimulation()?.contentWindow?.remoteSimulation?.restore(state);
+  }
   window.deckRemote={
    labels:()=>slides.map(slide=>slide.dataset.title),
    notes:()=>slides[current].querySelector('.speaker-notes')?.textContent||'',
-   annotationSnapshot,resetAnnotations,hideLaser,
+   annotationSnapshot,resetAnnotations,hideLaser,interactionAt,interact,interactionState,syncInteraction,
    step:()=>presentationStepIndex,sync:syncPresentation,canNext:()=>!$('nextBtn').disabled,background:color=>{if(/^#[0-9a-f]{6}$/i.test(color))document.documentElement.style.setProperty('--slide-background',color);},go,current:()=>current,total:slides.length,annotation:receiveRemoteAnnotation,geometry:()=>{const b=annotationBounds();return {left:b.left,top:b.top,width:b.width,height:b.height,viewportWidth:innerWidth,viewportHeight:innerHeight};}};
   return presentationBounds;
 }
@@ -1290,7 +1321,9 @@ async function initRemote() {
    function setTool(value){
     tool=value;gesture=null;stroke=null;laser=null;
     document.querySelectorAll('[data-tool]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tool===value)));
-    $('remoteGestureHint').textContent=value==='swipe'?'Vuốt trái: tiếp · Vuốt phải: trước':value==='laser'?'Chạm và kéo để chỉ laser':'Chạm và kéo để vẽ · Chọn biểu tượng bàn tay để vuốt slide';
+    const hints={swipe:'Vuốt trái: tiếp · Vuốt phải: trước',laser:'Chạm và kéo để chỉ laser',pen:'Chạm và kéo để vẽ',interact:'Chạm vào nút điều khiển mô phỏng trên slide'};
+    $('remoteGestureHint').textContent=hints[value];
+    $('remoteSurface').setAttribute('aria-label',hints[value]);
     queueAnnotation();
    }
    function setupTools(){
@@ -1313,6 +1346,16 @@ async function initRemote() {
      if(!gesture||gesture.id!==event.pointerId)return;
      const previous=gesture;gesture=null;stroke=null;
      if(tool==='swipe'&&event.type==='pointerup'){const dx=event.clientX-previous.x,dy=event.clientY-previous.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)sendNavigation(dx<0?1:-1);}
+     else if(tool==='interact'){
+      if(event.type!=='pointerup'||Math.hypot(event.clientX-previous.x,event.clientY-previous.y)>12)return;
+      const frame=$('remotePreview');
+      const bounds=frame.getBoundingClientRect();
+      const action=preview()?.interactionAt?.(
+       (event.clientX-bounds.left)/bounds.width*frame.contentWindow.innerWidth,
+       (event.clientY-bounds.top)/bounds.height*frame.contentWindow.innerHeight
+      );
+      if(action)sendSlide(previous.slide,0,action);
+     }
      else{laser=null;queueAnnotation();}
     }
     for(const event of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(event,finish);
@@ -1339,7 +1382,7 @@ async function initRemote() {
    // Keep the step with the acknowledgement inside the existing validated string field.
    // Older clients that send a plain command ID remain readable.
    function readAck(ack){
-    try{const value=JSON.parse(ack);if(Array.isArray(value)&&typeof value[0]==='string'&&Number.isInteger(value[1])&&value[1]>=0&&value[1]<=1000)return {id:value[0],step:value[1],language:value[2]};}catch{}
+    try{const value=JSON.parse(ack);if(Array.isArray(value)&&typeof value[0]==='string'&&Number.isInteger(value[1])&&value[1]>=0&&value[1]<=1000)return {id:value[0],step:value[1],language:value[2],interaction:value[3]};}catch{}
     return {id:ack,step:0,language:undefined};
    }
    function showPresentationName(title){
@@ -1351,7 +1394,7 @@ async function initRemote() {
     if(!state || !Number.isInteger(state.slide))return;
     $('remoteCounter').textContent=`${state.slide+1} / ${session.total}`;
     if(controller){
-     const {step,language}=readAck(state.ack);
+     const {step,language,interaction}=readAck(state.ack);
      const deck=preview();
      const background=session.background||'#ffffff';
      $('remotePrevious').disabled=busy||(state.slide===0&&step===0);
@@ -1376,6 +1419,7 @@ async function initRemote() {
      const changedSlide=previewSlide!==state.slide;
      if(changedSlide){gesture=null;stroke=null;laser=null;previewSlide=state.slide;}
      deck.sync(state.slide,step);
+     deck.syncInteraction?.(interaction);
      if(changedSlide){
       deck.annotation({...currentAnnotation(),laser:false});
       presentedAnnotation=null;
@@ -1394,7 +1438,13 @@ async function initRemote() {
    }
    function hostState(ack){
     const deck=window.deckRemote;
-    return {slide:deck.current(),ack:JSON.stringify([ack,deck.step(),document.documentElement.lang]),heartbeat:{'.sv':'timestamp'}};
+    const state=[ack,deck.step(),document.documentElement.lang];
+    const interaction=deck.interactionState();
+    if(interaction!==undefined){
+     state.push(interaction);
+     if(JSON.stringify(state).length>64)state.pop();
+    }
+    return {slide:deck.current(),ack:JSON.stringify(state),heartbeat:{'.sv':'timestamp'}};
    }
    function publishState(ack=applied) {
     const state=hostState(ack);
@@ -1431,13 +1481,15 @@ async function initRemote() {
       }
       const live=heartbeatConfirmed&&performance.now()-lastHeartbeatAt<15000;connected=live;
       buttons(!live||busy);showState(value.state);
-      status(live?(busy?'Đang chuyển slide…':'Đã kết nối với máy tính'):(heartbeatConfirmed?'Máy tính mất kết nối. Đang chờ kết nối lại…':'Đang chờ tín hiệu từ máy tính…'));
+      status(live?(busy?'Đang chờ máy tính thực hiện…':'Đã kết nối với máy tính'):(heartbeatConfirmed?'Máy tính mất kết nối. Đang chờ kết nối lại…':'Đang chờ tín hiệu từ máy tính…'));
       if(!live){buttons(true);if(heartbeatConfirmed){preview()?.hideLaser();presentedAnnotation=null;}}
      } else {
       if(value.command && value.command.id!==applied) {
        applied=value.command.id;
        const target=value.command.slide;
-       if(!value.command.action&&Number.isInteger(target)&&target>=0&&target<value.total){
+       if(/^![pnbrc]:/.test(applied)){
+        if(target===window.deckRemote.current())window.deckRemote.interact(applied[1]);
+       }else if(!value.command.action&&Number.isInteger(target)&&target>=0&&target<value.total){
         const direction=value.command.id[0];
         window.deckRemote.go(direction==='+'?window.deckRemote.current()+1:direction==='-'?window.deckRemote.current()-1:target,direction==='+'||direction==='-');
        }
@@ -1467,9 +1519,10 @@ async function initRemote() {
      disposed=false;queuePresenterAnnotation();startAnnotationStream().catch(error=>status(error.message));poll();
     } catch(error){status(error.message+' · Đang tự thử kết nối lại…');session=null;if(!disposed)timer=setTimeout(()=>startHost(true),5000);}finally{$('remoteStart').disabled=false;}
    }
-   async function sendSlide(slide,direction=0) {
-    if(busy || !session || slide<0 || slide>=session.total)return;
-    busy=true;buttons(true);applied=(direction>0?'+':direction<0?'-':'')+crypto.randomUUID();status('Đang gửi…');
+   async function sendSlide(slide,direction=0,interaction) {
+    if(busy || !session || slide<0 || slide>=session.total || (interaction&&!connected))return;
+    const prefix=interaction?`!${interaction}:`:direction>0?'+':direction<0?'-':'';
+    busy=true;buttons(true);applied=prefix+crypto.randomUUID();status('Đang gửi…');
     try{await request('/command','PUT',{id:applied,slide});}
     catch(error){busy=false;status(error.message);showState(session.state);}
    }

@@ -2,6 +2,23 @@
 
 const sortCodeMaxRise = 72;
 
+function exposeRemoteSimulation({timeline, code, isPlaying, seek, setPlaying, toggleCode}) {
+  // Pack position, playback, and code visibility into the existing remote acknowledgement.
+  let applied;
+  window.remoteSimulation = {
+    read: () => Number(timeline.value) * 4 + (code.hidden ? 2 : 0) + Number(isPlaying()),
+    restore(state) {
+      if (state === applied) return;
+      const position = Math.floor(state / 4);
+      if (position > Number(timeline.max)) return;
+      applied = state;
+      if (position !== Number(timeline.value)) seek(position);
+      if (code.hidden !== Boolean(state & 2)) toggleCode();
+      setPlaying(Boolean(state & 1));
+    }
+  };
+}
+
 (() => {
 
 // Sorting and searching algorithms.
@@ -966,6 +983,12 @@ function initSelectionSimulation() {
     pseudocodeToggle.setAttribute('aria-expanded', 'true');
   }
 
+  exposeRemoteSimulation({
+   timeline, code:pseudocode, isPlaying:()=>timer!==null,
+   seek:next=>move(next-position), toggleCode:()=>pseudocodeToggle.click(),
+   setPlaying:playing=>setPlayIcon(playing?'pause':position===steps.length-1?'replay':'play')
+  });
+
   window.addEventListener('message', event => {
    const localFile=location.protocol==='file:'&&['null','file://'].includes(event.origin);
    if(event.source!==window.parent||(event.origin!==location.origin&&!localFile))return;
@@ -1260,6 +1283,10 @@ function initCountingSimulation() {
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
+  });
+  exposeRemoteSimulation({
+    timeline, code, isPlaying: () => timer !== null, seek: jump,
+    setPlaying: playing => updateArrayPlayback(playButton, playing), toggleCode: togglePseudocode
   });
   fitSortPseudocode(code, code, document.querySelector('.array-controls'));
   render();
@@ -2298,9 +2325,9 @@ function startLinkedListSimulation() {
       if (steps.length) render();
     }
 
-    function updatePlay() {
-      const label = translation(timer === null ? 'play' : 'pause');
-      playIcon.setAttribute('d', timer === null ? 'M5 4v16l14-8z' : 'M6 5h4v14H6z M14 5h4v14h-4z');
+    function updatePlay(playing = timer !== null) {
+      const label = translation(playing ? 'pause' : 'play');
+      playIcon.setAttribute('d', playing ? 'M6 5h4v14H6z M14 5h4v14h-4z' : 'M5 4v16l14-8z');
       play.setAttribute('aria-label', label);
       play.title = label;
     }
@@ -2614,6 +2641,10 @@ function startLinkedListSimulation() {
     const toggleCode = () => {
       code.hidden = !code.hidden;
     };
+    exposeRemoteSimulation({
+      timeline, code, isPlaying: () => timer !== null, seek,
+      setPlaying: updatePlay, toggleCode
+    });
 
     const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
     document.addEventListener('keydown', event => {

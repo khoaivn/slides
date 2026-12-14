@@ -1608,6 +1608,9 @@ async function initRemote() {
 if (document.body.dataset.remote === 'controller') {
  const page=document.querySelector('.remote-page');
  const button=document.getElementById('remoteOrientation');
+ const picker=document.getElementById('remoteSlidePicker');
+ const pageNavigation=picker.parentElement;
+ const displayControls=button.parentElement;
  const notesToggle=document.getElementById('remoteNotesToggle');
  const notesPane=document.getElementById('remoteNotesPane');
  notesToggle.onclick=()=>{
@@ -1623,6 +1626,11 @@ if (document.body.dataset.remote === 'controller') {
   const next=orientation==='portrait'?'ngang':'dọc';
   page.dataset.orientation=orientation;
   page.classList.toggle('remote-rotated',orientation!==natural);
+  if(orientation==='landscape'){
+   if(picker.previousElementSibling!==displayControls)displayControls.after(picker);
+  }else if(picker.parentElement!==pageNavigation){
+   pageNavigation.append(picker);
+  }
   button.textContent=orientation==='portrait'?'Dọc':'Ngang';
   button.setAttribute('aria-label',`Đang hiển thị ${orientation==='portrait'?'dọc':'ngang'}. Chuyển sang chế độ ${next}`);
   button.title=button.getAttribute('aria-label');

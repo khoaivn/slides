@@ -30,7 +30,7 @@
 <aside class="speaker-notes">I will start with the problem, then introduce our two algorithms. After that, I will present the experimental results and conclusions.</aside>
 </section>
 
-<section class="slide" data-title="Problem definition" data-time="1:30">
+<section class="slide" data-section-start data-title="Problem definition" data-time="1:30">
 <h2>Problem definition</h2>
 <div class="split"><div class="explanation problem-description"><h3>Input stream</h3><p>A stream of <span class="math" data-tex="n">n</span> elements, with <span class="math" data-tex="k">k</span> possible labels.</p><h3>Selection and labeling</h3><p>Assign each element to one label or leave it unlabeled. Let <span class="math" data-tex="S_i">Sᵢ</span> be the set of elements assigned to label <span class="math" data-tex="i">i</span>.</p><h3>Objective</h3><p>Find sets <span class="math" data-tex="S_1,\ldots,S_k">S₁, …, Sₖ</span> that maximize <span class="math" data-tex="f(S_1,\ldots,S_k)">f(S₁, …, Sₖ)</span>, where <span class="math" data-tex="f">f</span> is monotone and <span class="math" data-tex="k">k</span>-submodular.</p></div><div class="problem-formulas"><div class="formula hero-formula"><span class="math" data-tex="\max_{S_1,\ldots,S_k\subseteq V} f(S_1,\ldots,S_k)">maximize f(S₁, …, Sₖ)</span></div><div class="constraints"><p><span class="math" data-tex="\ell_i\le |S_i|\le u_i\quad\forall i">ℓᵢ ≤ |Sᵢ| ≤ uᵢ for all i</span></p><p><span class="math" data-tex="\sum_{i=1}^{k}|S_i|\le B">∑ᵢ |Sᵢ| ≤ B</span></p><p><span class="math" data-tex="S_i\cap S_j=\emptyset\quad(i\ne j)">Sᵢ ∩ Sⱼ = ∅ for i ≠ j</span></p></div></div></div>
 <aside class="speaker-notes">Our problem is defined as follows. We have a stream of n elements. Each element can receive one of k labels or remain unlabeled. We want to select and label at most B elements to maximize a monotone k-submodular function. At the same time, the number of elements with each label must stay within its lower and upper bounds.</aside>
@@ -67,7 +67,7 @@
 
 <aside class="speaker-notes">Our problem has two challenges. First, selecting too many elements for one label may leave too little budget for the others. Suppose the budget is six and both labels need at least two elements. If we select five for the first label, only one slot remains for the second. Second, our algorithm and an optimal solution may assign different labels to the same element. This prevents us from directly combining the two solutions in the analysis.</aside>
 </section>
-<section class="slide" data-title="Fair extendability" data-time="1:30">
+<section class="slide" data-section-start data-title="Fair extendability" data-time="1:30">
 <h2>Key idea</h2><p class="lead">A partial assignment only needs to admit a fair completion.</p>
 <div class="formula key-formula"><span class="math" data-tex="|S_i|\le u_i\ \forall i\qquad\text{and}\qquad\sum_i\max\{|S_i|,\ell_i\}\le B">|S<sub>i</sub>| ≤ u<sub>i</sub> ∀i <span>and</span> ∑<sub>i</sub> max{|S<sub>i</sub>|, ℓ<sub>i</sub>} ≤ B</span></div>
 <div class="quota-demo"><div><p class="small-label">Illustrative example · <span class="math" data-tex="k=3\;\cdot\;B=9\;\cdot\;\ell=(2,2,2)\;\cdot\;u=(6,6,6)">k = 3 · B = 9 · ℓ = (2, 2, 2) · u = (6, 6, 6)</span></p><div id="quotaCounts" class="quota-counts"></div><p id="quotaCalculation" class="quota-calculation"></p></div><div><button id="quotaToggle" class="action" hidden>Show a blocked state</button><p id="quotaStatus" role="status" hidden></p></div></div>
@@ -83,7 +83,7 @@
 <aside class="speaker-notes">Our second algorithm is MPFSA. We replay the same stream order and lower the threshold after each pass. When the best extendable gain meets the threshold, a linear program guides random label selection. The value guarantee holds in expectation, and final quotas always hold.</aside>
 </section>
 
-<section class="slide" data-title="Experimental setup" data-time="0:45">
+<section class="slide" data-section-start data-title="Experimental setup" data-time="0:45">
 <div class="eyebrow">Evaluation</div><h2>Influence maximization on two networks</h2>
 <div class="split"><div><h3 class="network-name">Email-Eu-core</h3><p>Directed input arcs</p><h3 class="network-name second">ca-GrQc</h3><p>Each undirected edge becomes two arcs</p><p class="footnote">Weighted-Cascade model<br><span class="math" data-tex="p(u,v)=1/\operatorname{indegree}(v)">p(u, v) = 1/indegree(v)</span></p></div><div class="setup"><p><span>Labels</span><strong><span class="math" data-tex="k=3">k = 3</span></strong></p><p><span>Quotas per label</span><strong><span class="math" data-tex="3\le |S_i|\le10">3 ≤ |Sᵢ| ≤ 10</span></strong></p><p><span>Budgets</span><strong>9, 12, …, 30</strong></p><p><span>Accuracy</span><strong><span class="math" data-tex="\varepsilon=0.1">ε = 0.1</span></strong></p><p><span>Monte Carlo worlds</span><strong>100 decision / 1,000 evaluation</strong></p><p><span>Runs</span><strong>One per configuration, seed 42</strong></p></div></div>
 
@@ -97,7 +97,7 @@
 
 <aside class="speaker-notes">The results show MPFSA close to both offline methods on both networks, with lower values for OPFSA. Fair-Threshold is fastest and makes the fewest calls in these runs. One pass need not be faster. Each configuration was run once, so these comparisons remain exploratory.</aside>
 </section>
-<section class="slide closing" data-title="Take-home messages" data-time="0:45">
+<section class="slide closing" data-section-start data-title="Take-home messages" data-time="0:45">
 <div class="eyebrow">Conclusion</div><h2>Exact quotas in streaming assignments</h2>
 <ol class="conclusions"><li><span>01</span><p><strong>Fair extendability</strong> keeps every partial assignment completable.</p></li><li><span>02</span><p><strong>OPFSA</strong> gives a deterministic one-pass guarantee.</p></li><li><span>03</span><p><strong>MPFSA</strong> gives a stronger expected guarantee with <span class="math" data-tex="O(B+k)">O(B + k)</span> memory.</p></li></ol>
 <p class="closing-thanks" aria-live="polite">Thank you for listening!</p>

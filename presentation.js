@@ -1429,11 +1429,18 @@ async function initRemote() {
       deck.setLanguage?.(frameLanguage);
       previewLanguage=frameLanguage;
       $('remoteSlide').replaceChildren();$('remoteSlideOptions').replaceChildren();
+      const frameDocument=$('remotePreview').contentDocument;
+      const sectionStarts=new Set([...frameDocument.querySelectorAll('.presentation-sections a[href^="#"]')]
+       .map(link=>Number(link.hash.slice(1))-1));
+      let section=0;
+      const frameSlides=frameDocument.querySelectorAll('#deck .slide');
       deck.labels().forEach((title,index)=>{
        const label=`${index+1}. ${title}`;
        $('remoteSlide').add(new Option(label,index));
        const item=document.createElement('button');
        item.type='button';item.setAttribute('role','option');item.dataset.slide=index;item.textContent=label;
+       if(index>0&&(sectionStarts.has(index)||frameSlides[index]?.hasAttribute('data-section-start')))section++;
+       item.dataset.sectionColor=String(section%5);
        item.onclick=()=>{closeSlidePicker();sendSlide(index);};
        $('remoteSlideOptions').append(item);
       });

@@ -1613,10 +1613,15 @@ if (document.body.dataset.remote === 'controller') {
  const displayControls=button.parentElement;
  const notesToggle=document.getElementById('remoteNotesToggle');
  const notesPane=document.getElementById('remoteNotesPane');
+ let selectedNotesVisibility;
+ function showNotes(show){
+  notesPane.hidden=!show;
+  notesToggle.setAttribute('aria-expanded',String(show));
+  notesToggle.title=show?'Ẩn ghi chú':'Hiện ghi chú';
+ }
  notesToggle.onclick=()=>{
-  notesPane.hidden=!notesPane.hidden;
-  notesToggle.setAttribute('aria-expanded',String(!notesPane.hidden));
-  notesToggle.title=notesPane.hidden?'Hiện ghi chú':'Ẩn ghi chú';
+  selectedNotesVisibility=notesPane.hidden;
+  showNotes(selectedNotesVisibility);
  };
  const viewport=matchMedia('(orientation: portrait)');
  let selectedOrientation;
@@ -1625,6 +1630,7 @@ if (document.body.dataset.remote === 'controller') {
   const orientation=selectedOrientation??natural;
   const next=orientation==='portrait'?'ngang':'dọc';
   page.dataset.orientation=orientation;
+  showNotes(selectedNotesVisibility??(orientation==='portrait'));
   page.classList.toggle('remote-rotated',orientation!==natural);
   if(orientation==='landscape'){
    if(picker.previousElementSibling!==displayControls)displayControls.after(picker);

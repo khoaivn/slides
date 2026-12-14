@@ -1051,7 +1051,21 @@ function fitSortPseudocode(code, panel, controls) {
         requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(requiredHeight - available + rise)));
         const limit = codeBottom === undefined ? available : codeBottom - panelTop - panelChrome;
         code.style.maxHeight = Math.floor(limit) + 'px';
-        if (code.scrollHeight > code.clientHeight) code.classList.add('sort-code-compact');
+        if (code.scrollHeight > code.clientHeight && code.firstElementChild) {
+          const row = getComputedStyle(code.firstElementChild);
+          for (const property of ['line-height', 'padding-top', 'padding-bottom']) {
+            code.style.setProperty('--sort-code-' + property, row.getPropertyValue(property));
+          }
+          code.classList.add('sort-code-compact');
+          let fits = 0, overflows = 100;
+          while (overflows - fits > 1) {
+            const spacing = Math.floor((fits + overflows) / 2);
+            code.style.setProperty('--sort-code-spacing', spacing / 100);
+            if (code.scrollHeight <= code.clientHeight) fits = spacing;
+            else overflows = spacing;
+          }
+          code.style.setProperty('--sort-code-spacing', fits / 100);
+        }
       } else {
         code.style.maxHeight = '';
       }
@@ -2712,7 +2726,7 @@ function initSortCodeSpace() {
     const available = titleEnd < 0.6 ? sortCodeMaxRise : Math.max(0, titleGap - 2);
     const previousRise = parseFloat(frame.style.getPropertyValue('--sort-code-rise')) || 0;
     const previousExtension = parseFloat(frame.style.getPropertyValue('--sort-code-extension')) || 0;
-    const inset = slide.clientHeight * 0.05;
+    const inset = slide.clientHeight * 0.03;
     const topRoom = Math.max(0, frame.offsetTop + previousRise - inset);
     const bottomRoom = Math.max(0, slide.clientHeight - inset -
       (frame.offsetTop + frame.offsetHeight - previousExtension));

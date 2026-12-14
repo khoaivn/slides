@@ -1769,9 +1769,10 @@ html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
   }
 
   #code.sort-code-compact > :is(.code-line, .line) {
-    line-height: 1.1;
-    padding-block: 0;
-    margin-block: 0;
+    line-height: min(var(--sort-code-line-height),
+      calc(1.1em + (var(--sort-code-line-height) - 1.1em) * var(--sort-code-spacing)));
+    padding-top: calc(var(--sort-code-padding-top) * var(--sort-code-spacing));
+    padding-bottom: calc(var(--sort-code-padding-bottom) * var(--sort-code-spacing));
   }
 
   .layout > aside,

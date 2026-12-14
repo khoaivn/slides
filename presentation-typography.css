@@ -157,9 +157,11 @@
   .remote-sidebar>.remote-control-panel{order:2}
   .remote-slide-pane>.remote-preview{order:1}
 
-  /* Keep connection status and logout above the slide column. */
-  .remote-sidebar>.remote-heading{width:100%;flex:none;box-sizing:border-box}
-  .remote-sidebar>.remote-heading .remote-account{margin-left:auto}
+  .remote-page>.remote-heading{flex:none}
+  .remote-page[data-orientation="landscape"]>.remote-heading{flex-wrap:nowrap;gap:8px}
+  .remote-page[data-orientation="landscape"] #remoteStatus{
+   min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
 
   /* Center page navigation in the free area, with drawing tools on the right. */
   .remote-sidebar>.remote-control-panel{
@@ -195,7 +197,6 @@
    .remote-page[data-orientation="landscape"] .remote-panes{
     grid-template-columns:minmax(0,1fr) clamp(125px,28cqw,200px);
    }
-   .remote-page[data-orientation="landscape"] .remote-heading{gap:6px;flex-wrap:wrap}
    .remote-page[data-orientation="landscape"] .remote-preview{
     width:min(100%,calc((var(--remote-height) - 145px)*16/9));
    }
@@ -216,7 +217,7 @@
   }
   .remote-page[data-orientation="portrait"] .remote-panes{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   .remote-page[data-orientation="portrait"] .remote-heading{flex-wrap:wrap;gap:6px}
-  .remote-page[data-orientation="portrait"] .remote-sidebar>.remote-heading,
+  .remote-page[data-orientation="portrait"]>.remote-heading,
   .remote-page[data-orientation="portrait"] .remote-sidebar>.remote-control-panel{
    width:calc(100% - var(--remote-left-gutter) - var(--remote-right-gutter));
    margin-inline:var(--remote-left-gutter) var(--remote-right-gutter);
@@ -231,6 +232,7 @@
   .remote-page[data-orientation="portrait"] .remote-notes-pane{border-left:0;border-top:1px solid #d9dfdf;padding:8px var(--remote-right-gutter) 0 var(--remote-left-gutter)}
   .remote-page[data-orientation="portrait"] #remoteBackgroundOptions{flex-wrap:wrap}
   .remote-page[data-orientation="landscape"] .remote-panes:has(>#remoteNotesPane[hidden]){
+   container-type:size;
    grid-template-columns:minmax(0,1fr);
 
    >.remote-slide-pane{
@@ -252,16 +254,13 @@
     overflow-y:auto;
     overscroll-behavior:contain;
    }
-   .remote-sidebar,.remote-heading,.remote-display-controls,.remote-control-panel,
+   .remote-sidebar,.remote-control-panel,
    .remote-tools,.remote-page-navigation,.remote-navigation{
     display:flex;
     flex-direction:column;
     align-items:center;
     gap:6px;
    }
-   .remote-heading{text-align:center}
-   .remote-heading #remoteSlideName{max-width:100%}
-   .remote-heading .remote-account{margin-inline:auto}
    .remote-sidebar>.remote-control-panel{flex:none}
    .remote-tools button,.remote-navigation button{width:40px;height:32px}
    .remote-page-navigation{width:100%}

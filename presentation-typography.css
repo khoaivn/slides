@@ -158,7 +158,11 @@
   .remote-slide-pane>.remote-preview{order:1}
 
   .remote-page>.remote-heading{flex:none}
-  .remote-page[data-orientation="landscape"]>.remote-heading{flex-wrap:nowrap;gap:8px}
+  .remote-page[data-orientation="landscape"]>.remote-heading{
+   flex-wrap:nowrap;justify-content:space-between;gap:6px;
+  }
+  .remote-page[data-orientation="landscape"] .remote-display-controls{display:contents}
+  .remote-page[data-orientation="landscape"] .remote-heading .remote-account{margin-left:0}
   .remote-page[data-orientation="landscape"] #remoteStatus{
    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
@@ -234,10 +238,11 @@
   .remote-page[data-orientation="landscape"] .remote-panes:has(>#remoteNotesPane[hidden]){
    container-type:size;
    grid-template-columns:minmax(0,1fr);
+   margin-inline-end:min(0px,calc(env(safe-area-inset-right) - 12px));
 
    >.remote-slide-pane{
     display:grid;
-    grid-template-columns:minmax(0,1fr) 108px;
+    grid-template-columns:minmax(0,1fr) max-content;
     grid-template-rows:minmax(0,1fr);
     gap:10px;
    }
@@ -250,19 +255,19 @@
    .remote-sidebar{
     grid-column:2;
     grid-row:1;
-    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:6px;
     overflow-y:auto;
     overscroll-behavior:contain;
    }
-   .remote-sidebar,.remote-control-panel,
-   .remote-tools,.remote-page-navigation,.remote-navigation{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:6px;
-   }
-   .remote-sidebar>.remote-control-panel{flex:none}
-   .remote-tools button,.remote-navigation button{width:40px;height:32px}
+   .remote-sidebar>.remote-control-panel,
+   .remote-control-panel>.remote-tools,.remote-control-panel>.remote-page-navigation,
+   .remote-page-navigation>.remote-navigation{display:contents}
+   .remote-tools button,.remote-navigation button{width:40px;height:32px;flex:none}
+   .remote-navigation #remoteCounter{flex:none}
   }
   .remote-tools #remoteNotesToggle[aria-expanded="true"]{background:#087f81;color:#fff;border-color:#087f81}
 

@@ -226,6 +226,10 @@
   .remote-page[data-orientation="portrait"] .remote-control-panel .remote-navigation button{width:clamp(88px,32cqw,144px);height:66px}
   .remote-page[data-orientation="portrait"] .remote-notes-pane{border-left:0;border-top:1px solid #d9dfdf;padding:8px var(--remote-right-gutter) 0 var(--remote-left-gutter)}
   .remote-page[data-orientation="portrait"] #remoteBackgroundOptions{flex-wrap:wrap}
+  .remote-page[data-orientation="landscape"] .remote-panes:has(>#remoteNotesPane[hidden]){
+   grid-template-columns:minmax(0,1fr);
+  }
+  .remote-tools #remoteNotesToggle[aria-expanded="true"]{background:#087f81;color:#fff;border-color:#087f81}
 
   /* An in-page picker keeps slide selection inside the controller. */
   .remote-slide-pane:has([data-tool="interact"][aria-pressed="true"]) #remoteSurface{cursor:pointer}

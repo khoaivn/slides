@@ -1451,11 +1451,9 @@ async function initRemote() {
      $('remoteSlide').value=String(state.slide);
      $('remoteSlidePicker').textContent=($('remoteSlide').selectedOptions[0]?.textContent||'Chọn slide')+' ▾';
      $('remoteSlideOptions').querySelectorAll('[data-slide]').forEach(item=>item.setAttribute('aria-selected',String(Number(item.dataset.slide)===state.slide)));
-     const title=deck.labels()[deck.current()]||'';
-     $('remoteTitle').textContent=title;
      const notes=deck.notes();
      if($('remoteNotes').textContent!==notes)$('remoteNotes').textContent=notes;
-     $('remoteTitle').lang=frameLanguage;$('remoteNotes').lang=frameLanguage;
+     $('remoteNotes').lang=frameLanguage;
     }
    }
    function hostState(ack){
@@ -1610,6 +1608,13 @@ async function initRemote() {
 if (document.body.dataset.remote === 'controller') {
  const page=document.querySelector('.remote-page');
  const button=document.getElementById('remoteOrientation');
+ const notesToggle=document.getElementById('remoteNotesToggle');
+ const notesPane=document.getElementById('remoteNotesPane');
+ notesToggle.onclick=()=>{
+  notesPane.hidden=!notesPane.hidden;
+  notesToggle.setAttribute('aria-expanded',String(!notesPane.hidden));
+  notesToggle.title=notesPane.hidden?'Hiện ghi chú':'Ẩn ghi chú';
+ };
  const viewport=matchMedia('(orientation: portrait)');
  let selectedOrientation;
  function updateOrientation(){

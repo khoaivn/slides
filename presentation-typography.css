@@ -231,7 +231,7 @@
 
    >.remote-slide-pane{
     display:grid;
-    grid-template-columns:minmax(0,1fr) 148px;
+    grid-template-columns:minmax(0,1fr) clamp(174px,25cqw,196px);
     grid-template-rows:auto minmax(0,1fr);
     gap:6px 10px;
    }
@@ -262,10 +262,11 @@
     gap:6px;
    }
    .remote-tools{
-    flex-wrap:wrap;
-    justify-content:flex-end;
+    justify-content:center;
+    gap:4px;
     width:100%;
    }
+   .remote-tools button{flex:0 1 36px;min-width:0;padding:0}
    .remote-page-navigation{
     display:flex;
     flex-direction:column;

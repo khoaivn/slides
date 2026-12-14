@@ -59,8 +59,7 @@
   /* Computer Modern Sans matches the Beamer-style reference typography. */
   body,button,.slide,.slide h1,.slide h2,.slide h3,.slide p,.slide li,.slide th,.slide td,.formula,.constraints p,.constraints p>span:not(.math),.explanation .formula,.labels>div>span,.tokens b,.index,.key-formula>span:not(.math),.quota-calculation,.big-stat,.big-stat>span:not(.math),.rho strong,.network-name,.conclusions li>span,.closing-bottom strong{font-family:"Computer Modern Sans","Latin Modern Sans",Arial,Helvetica,sans-serif}
 
-  :scope:has(body.preview) .toolbar,body.preview .progress{display:none!important}
-  body.preview #deck{height:100dvh}
+  :scope:has(body.preview) .toolbar{display:none!important}
 
   .toolbar .library-link{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:5px;color:var(--ink)}.toolbar .library-link:hover{background:#e0eceb}.toolbar .library-link svg{width:20px;height:20px}
 
@@ -400,7 +399,7 @@ body[data-presentation] #deck .pseudocode :is(h1, h2, h3, p, li) {
     --section-bar-height: 24px;
   }
 
-  body:has(> .presentation-sections):not(.preview) #deck {
+  body:has(> .presentation-sections) #deck {
     height: calc(var(--presentation-viewport-height, 100dvh) - var(--section-bar-height));
   }
 
@@ -450,12 +449,8 @@ body[data-presentation] #deck .pseudocode :is(h1, h2, h3, p, li) {
     font-weight: 700;
   }
 
-  body.preview .presentation-sections {
-    display: none;
-  }
-
   @media print {
-    body:has(> .presentation-sections):not(.preview) #deck {
+    body:has(> .presentation-sections) #deck {
       height: auto;
     }
 

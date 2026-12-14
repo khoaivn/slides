@@ -1219,7 +1219,7 @@ async function initRemote() {
     return {x:Math.max(0,Math.min(1280,x)),y:Math.max(0,Math.min(720,y))};
    }
    const DEFAULT_DATABASE='https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app';
-   const PRESENTATIONS={'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-introdution':{path:'DSA-Introdution.html',title:'DSA · Introduction'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-complexity':{path:'DSA-complexity.html',title:'DSA · Complexity'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSoNet 2026'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
+   const PRESENTATIONS={'ncs-fairim':{path:'NCS-fairIM.html',title:'fairIM'},'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-introdution':{path:'DSA-Introdution.html',title:'DSA · Introduction'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-complexity':{path:'DSA-complexity.html',title:'DSA · Complexity'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSoNet 2026'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
    let loadedPresentation=null,loadedPreviewUrl='';
    const FIXED_ROOM='464f25357d6c0340eca766a44c6824ce';
    const controller = document.body.dataset.remote === 'controller';
@@ -1671,6 +1671,8 @@ if (document.documentElement.dataset.page === "redirect") {
    const canonical={
     'ncs-csonet2026.html':'NCS-Csonet2026.html',
     'ncs-csonet2026-note.html':'NCS-Csonet2026-note.html',
+    'ncs-fairim':'NCS-fairIM.html',
+    'ncs-fairim.html':'NCS-fairIM.html',
     'ncs-soict2026':'NCS-Soict2026.html',
     'ncs-soict2026.html':'NCS-Soict2026.html',
     'ncs-soict2026-note.html':'NCS-Soict2026-note.html',

@@ -352,12 +352,12 @@ if (document.body.dataset.presentation) {
   const csonet = document.body.dataset.presentation === 'csonet';
   document.body.classList.toggle('preview', new URLSearchParams(location.search).has('preview'));
   if (csonet) initCsonetSteps();
-  else initSoictSteps();
+  else if (document.body.dataset.presentation === 'ncs-soict') initSoictSteps();
 
   const presentationBounds = initPresentation();
   initRemote();
   if (csonet) initCsonetSlides();
   initPresentationLanguage();
   initPresentationMath();
-  if (!csonet) initSoictAnimation(presentationBounds);
+  if (document.body.dataset.presentation === 'ncs-soict') initSoictAnimation(presentationBounds);
 }

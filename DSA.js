@@ -1031,6 +1031,7 @@ function fitSortPseudocode(code, panel, controls) {
   const localFile = location.protocol === 'file:';
   const targetOrigin = localFile ? '*' : location.origin;
   let rise = 0;
+  let codeBottom;
   let lastRequest = 0;
   let pending = false;
 
@@ -1038,6 +1039,7 @@ function fitSortPseudocode(code, panel, controls) {
     pending = false;
     let requested = 0;
     if (!code.hidden) {
+      code.classList.remove('sort-code-compact');
       const panelTop = panel.getBoundingClientRect().top;
       const controlsBottom = controls.getBoundingClientRect().bottom;
       const panelChrome = Math.max(0, panel.offsetHeight - code.offsetHeight);
@@ -1045,8 +1047,11 @@ function fitSortPseudocode(code, panel, controls) {
       const available = controlsBottom - panelTop - panelChrome;
       if (available > 0) {
         code.style.maxHeight = Math.floor(available) + 'px';
-        const naturalHeight = code.scrollHeight + border;
-        requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(naturalHeight - available + rise)));
+        const requiredHeight = code.scrollHeight + border;
+        requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(requiredHeight - available + rise)));
+        const limit = codeBottom === undefined ? available : codeBottom - panelTop - panelChrome;
+        code.style.maxHeight = Math.floor(limit) + 'px';
+        if (code.scrollHeight > code.clientHeight) code.classList.add('sort-code-compact');
       } else {
         code.style.maxHeight = '';
       }
@@ -1073,8 +1078,9 @@ function fitSortPseudocode(code, panel, controls) {
       (event.origin === location.origin || (localFile && ['null', 'file://'].includes(event.origin)));
     if (!fromParent || event.data?.type !== 'sort-code-space') return;
     const value = event.data.rise;
-    if (!Number.isFinite(value) || value < 0 || value > sortCodeMaxRise || value === rise) return;
+    if (!Number.isFinite(value) || value < 0 || value > sortCodeMaxRise) return;
     rise = value;
+    codeBottom = Number.isFinite(event.data.bottom) ? event.data.bottom : undefined;
     root.style.setProperty('--sort-code-rise', rise + 'px');
     schedule();
   });
@@ -2704,9 +2710,19 @@ function initSortCodeSpace() {
       (title.getBoundingClientRect().width || 1);
     const titleGap = parseFloat(getComputedStyle(title).marginBottom) || 0;
     const available = titleEnd < 0.6 ? sortCodeMaxRise : Math.max(0, titleGap - 2);
-    const rise = Math.min(requested, available);
+    const previousRise = parseFloat(frame.style.getPropertyValue('--sort-code-rise')) || 0;
+    const previousExtension = parseFloat(frame.style.getPropertyValue('--sort-code-extension')) || 0;
+    const inset = slide.clientHeight * 0.05;
+    const topRoom = Math.max(0, frame.offsetTop + previousRise - inset);
+    const bottomRoom = Math.max(0, slide.clientHeight - inset -
+      (frame.offsetTop + frame.offsetHeight - previousExtension));
+    const rise = Math.min(requested, available, topRoom);
+    const extension = requested > 0 ? Math.floor(bottomRoom) : 0;
+    const bottom = requested > 0 ? Math.floor(slide.clientHeight - inset -
+      (frame.offsetTop + previousRise - rise)) : undefined;
     frame.style.setProperty('--sort-code-rise', rise + 'px');
-    event.source.postMessage({type: 'sort-code-space', rise}, localFile ? '*' : event.origin);
+    frame.style.setProperty('--sort-code-extension', extension + 'px');
+    event.source.postMessage({type: 'sort-code-space', rise, bottom}, localFile ? '*' : event.origin);
   });
 }
 

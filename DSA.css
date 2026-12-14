@@ -1748,7 +1748,7 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
 
 html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
   position: relative;
-  height: calc(574px + var(--sort-code-rise, 0px));
+  height: calc(574px + var(--sort-code-rise, 0px) + var(--sort-code-extension, 0px));
   margin-top: calc(-1 * var(--sort-code-rise, 0px));
   background: transparent;
 }
@@ -1766,6 +1766,12 @@ html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
   #code {
     box-sizing: border-box;
     overflow-y: auto;
+  }
+
+  #code.sort-code-compact > :is(.code-line, .line) {
+    line-height: 1.1;
+    padding-block: 0;
+    margin-block: 0;
   }
 
   .layout > aside,

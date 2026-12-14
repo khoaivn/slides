@@ -1607,6 +1607,13 @@ async function initRemote() {
 
 if (document.body.dataset.remote === 'controller') {
  const page=document.querySelector('.remote-page');
+ const previewFrame=document.getElementById('remotePreview');
+ const previewBox=previewFrame.parentElement;
+ new ResizeObserver(([{contentRect:{width,height}}])=>{
+  if(!width||!height)return;
+  const scale=Math.min(width/previewFrame.clientWidth,height/previewFrame.clientHeight);
+  previewFrame.style.transform=`translate(-50%,-50%) scale(${scale})`;
+ }).observe(previewBox);
  const button=document.getElementById('remoteOrientation');
  const picker=document.getElementById('remoteSlidePicker');
  const pageNavigation=picker.parentElement;

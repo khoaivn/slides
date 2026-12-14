@@ -1235,7 +1235,7 @@ async function initRemote() {
    let hostSessionId='',phoneSessionId='',fixedController=false;
    let annotationStream=null,previewSlide=-1,connected=false;
    let lastHeartbeat=null,lastHeartbeatAt=0,heartbeatConfirmed=false;
-   let tool='swipe',gesture=null,stroke=null,laser=null;
+   let tool='interact',gesture=null,stroke=null,laser=null;
    const phoneInk=new Map();
    let annotationPending=null,annotationSending=false,annotationTimer;
    let previewReady=false,previewLanguage='',presenterAnnotation=null,presentedAnnotation=null;
@@ -1321,7 +1321,7 @@ async function initRemote() {
    function setTool(value){
     tool=value;gesture=null;stroke=null;laser=null;
     document.querySelectorAll('[data-tool]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tool===value)));
-    const hints={swipe:'Vuốt trái: tiếp · Vuốt phải: trước',laser:'Chạm và kéo để chỉ laser',pen:'Chạm và kéo để vẽ',interact:'Chạm vào nút điều khiển mô phỏng trên slide'};
+    const hints={interact:'Vuốt trái để sang slide tiếp, vuốt phải để quay lại. Chạm vào nút mô phỏng để điều khiển.',laser:'Chạm và kéo để chỉ laser',pen:'Chạm và kéo để vẽ'};
     $('remoteGestureHint').textContent=hints[value];
     $('remoteSurface').setAttribute('aria-label',hints[value]);
     queueAnnotation();
@@ -1339,15 +1339,21 @@ async function initRemote() {
     });
     surface.addEventListener('pointermove',event=>{
      if(!gesture||gesture.id!==event.pointerId||!preview()?.geometry)return;
+     if(tool==='interact'&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>12)gesture.moved=true;
      if(tool==='laser'){laser=point(event);queueAnnotation();}
      if(tool==='pen'&&stroke){const strokes=phoneInk.get(gesture.slide)||[];if(strokes.reduce((n,s)=>n+s.length,0)>=4000){status('Nét vẽ đã đầy. Xóa nét trước khi vẽ tiếp.');return;}stroke.push(point(event));queueAnnotation();}
     });
     function finish(event){
      if(!gesture||gesture.id!==event.pointerId)return;
      const previous=gesture;gesture=null;stroke=null;
-     if(tool==='swipe'&&event.type==='pointerup'){const dx=event.clientX-previous.x,dy=event.clientY-previous.y;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)sendNavigation(dx<0?1:-1);}
-     else if(tool==='interact'){
-      if(event.type!=='pointerup'||Math.hypot(event.clientX-previous.x,event.clientY-previous.y)>12)return;
+     if(tool==='interact'){
+      if(event.type!=='pointerup')return;
+      const dx=event.clientX-previous.x,dy=event.clientY-previous.y;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){
+       sendNavigation(dx<0?1:-1);
+       return;
+      }
+      if(previous.moved||Math.hypot(dx,dy)>12)return;
       const frame=$('remotePreview');
       const bounds=frame.getBoundingClientRect();
       const action=preview()?.interactionAt?.(
@@ -1360,7 +1366,7 @@ async function initRemote() {
     }
     for(const event of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(event,finish);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){gesture=null;stroke=null;laser=null;queueAnnotation();}});
-    setTool('swipe');
+    setTool('interact');
    }
    const status = message => { $('remoteStatus').textContent=message;if(!controller){const button=$('remoteBtn');button.title=`Điều khiển điện thoại: ${message}`;button.setAttribute('aria-label',button.title);} };
    window.addEventListener('remote-access-lost',()=>{disposed=true;connected=false;session=null;annotationPending=null;clearTimeout(timer);clearTimeout(annotationTimer);stopAnnotationStream();if(controller)buttons(true);status('Đã ngắt kết nối: cần đăng nhập lại.');});

@@ -26,7 +26,7 @@
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
 #deck .formulation ul{padding-left:30px;margin:0;font-size:26px;line-height:1.3}
 #deck .formulation li{margin:10px 0}
-#deck .formulation li strong{margin-right:10px}
+#deck .formulation li [data-tex]{display:block;text-align:center;margin-left:-30px}
 #deck .formulation .eq{text-align:center;font-size:30px;margin:14px 0}
 #deck .flyer-example .report{gap:18px;height:525px}
 #deck .flyer-example .report p{font-size:28px}
@@ -107,7 +107,7 @@
           <ul>
             <li><strong data-vi="Chuẩn hoá">Normalized</strong> <span data-tex="f(\varnothing)=0"></span></li>
             <li><strong data-vi="Đơn điệu">Monotone</strong> <span data-tex="A\subseteq B\Rightarrow f(A)\le f(B)"></span></li>
-            <li><strong>Submodular</strong><br>
+            <li><strong>Submodular</strong>
               <span data-tex="A\subseteq B,\ v\notin B\Rightarrow\Delta f(v\mid A)\ge\Delta f(v\mid B)"></span>
             </li>
           </ul>

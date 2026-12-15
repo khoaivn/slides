@@ -32,8 +32,10 @@
 #deck .flyer-example .report{width:640px;gap:18px;height:550px}
 #deck .flyer-example .report p{font-size:25px;line-height:1.22}
 #deck .flyer-example table{font-size:23px}
-#deck .flyer-example :is(th,td){padding:7px 4px}
-#deck .flyer-example :is(th,td):nth-child(2){text-align:center}
+#deck .flyer-tables{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+#deck .flyer-tables :is(th,td){padding:4px;line-height:1.15}
+#deck .flyer-tables td:last-child{color:inherit;font-weight:normal}
+#deck .flyer-tables table+p{margin-top:16px;font-size:23px}
 /* Follow the white streets around complete blocks. */
 #deck .flyer-map{position:absolute;right:33px;top:30px;width:528px;height:660px}
 #deck .flyer-map img{width:100%;height:100%;clip-path:polygon(
@@ -123,17 +125,34 @@
     <section class="slide flyer-example" data-title="Who should distribute the flyers?" data-time="1:00" data-section="problem">
       <h2><span data-vi="Chọn ai phát tờ rơi cho khu phố?">Who should distribute the flyers?</span></h2>
       <div class="report">
-        <p data-vi="Trong 8 ứng viên, mỗi khu cần chọn ít nhất một người thạo đường tại khu đó. Mỗi tuyến chỉ giao cho một người để tránh phát trùng. A và B mỗi khu có một tuyến. Hai tuyến ở C có thể giao cho một hoặc hai người.">Each area needs at least one of the 8 candidates who knows its streets. Assign one person per route to avoid repeat deliveries. A and B have one route each. One or two people can cover C’s two routes.</p>
-        <table>
-          <thead><tr><th data-vi="Khu">Area</th><th data-vi="Người phát và phí (nghìn đồng)">Distributor and fee (thousand VND)</th><th data-vi="Số người chọn">People to select</th></tr></thead>
-          <tbody>
-            <tr><td>A</td><td>c1 (30), c2 (20)</td><td>1</td></tr>
-            <tr><td>B</td><td>c3 (35), c4 (25), c5 (40)</td><td>1</td></tr>
-            <tr><td>C</td><td>c6 (45), c7 (15), c8 (10)</td><td>1–2</td></tr>
-          </tbody>
-        </table>
-        <p data-vi="Mỗi người nhận chỉ tính một lần, trị giá 1.000 đồng. Nếu c2, c4 và c7 phát cho 96 người, lợi ích ròng là 36.000 đồng sau khi trừ 60.000 đồng tiền phí.">Each recipient counts once and is worth 1,000 VND. If c2, c4 and c7 reach 96 people, the net benefit is 36,000 VND after 60,000 VND in fees.</p>
-        <p><strong data-vi="Có nên chọn thêm c8?">Should we add c8?</strong> <span data-vi="Chỉ 4 trong 100 người chưa nhận tờ rơi. Lợi ích tăng thêm tối đa là 4.000 đồng, thấp hơn phí 10.000 đồng của c8.">Only 4 of 100 people still need a flyer. The most c8 can add is 4,000 VND, less than the 10,000 VND fee.</span></p>
+        <div class="flyer-tables">
+          <div>
+            <table>
+              <thead><tr><th data-vi="Khu">Area</th><th data-vi="Tối thiểu">Minimum</th><th data-vi="Tối đa">Maximum</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td>1</td><td>1</td></tr>
+                <tr><td>B</td><td>1</td><td>1</td></tr>
+                <tr><td>C</td><td>1</td><td>2</td></tr>
+              </tbody>
+            </table>
+            <p data-vi="Mỗi khu cần ít nhất một người thạo đường. Mỗi tuyến chỉ giao cho một người để tránh phát trùng. A và B mỗi khu có một tuyến, C có hai tuyến.">Each area needs a local who knows the streets. One person covers each route to avoid repeat deliveries. A and B have one route each. C has two.</p>
+          </div>
+          <table>
+            <thead><tr><th data-vi="Người">Person</th><th data-vi="Tiền công (đồng)">Pay (VND)</th></tr></thead>
+            <tbody>
+              <tr><td>c1</td><td data-vi="30.000">30,000</td></tr>
+              <tr><td>c2</td><td data-vi="20.000">20,000</td></tr>
+              <tr><td>c3</td><td data-vi="35.000">35,000</td></tr>
+              <tr><td>c4</td><td data-vi="25.000">25,000</td></tr>
+              <tr><td>c5</td><td data-vi="40.000">40,000</td></tr>
+              <tr><td>c6</td><td data-vi="45.000">45,000</td></tr>
+              <tr><td>c7</td><td data-vi="15.000">15,000</td></tr>
+              <tr><td>c8</td><td data-vi="10.000">10,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-vi="Mỗi người nhận chỉ tính một lần, trị giá 1.000 đồng. Nếu c2, c4 và c7 phát cho 96 người, lợi ích ròng là 36.000 đồng sau khi trừ 60.000 đồng tiền công.">Each recipient counts once and is worth 1,000 VND. If c2, c4 and c7 reach 96 people, the net benefit is 36,000 VND after 60,000 VND in fees.</p>
+        <p><strong data-vi="Có nên chọn thêm c8?">Should we add c8?</strong> <span data-vi="Chỉ 4 trong 100 người chưa nhận tờ rơi. Lợi ích tăng thêm tối đa là 4.000 đồng, thấp hơn tiền công 10.000 đồng của c8.">Only 4 of 100 people still need a flyer. The most c8 can add is 4,000 VND, less than the 10,000 VND fee.</span></p>
       </div>
       <div class="flyer-map">
         <img src="assets/images/fairim-neighborhood.png" alt="" width="528" height="660">

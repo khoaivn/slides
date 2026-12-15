@@ -1,5 +1,24 @@
 'use strict';
 
+function initFairImSteps() {
+  const slide = document.querySelector('#deck .flyer-example');
+  const index = [...document.querySelectorAll('#deck > .slide')].indexOf(slide);
+  window.presentationStep = (from, to) => {
+    if (from !== index || Math.abs(to - from) !== 1) return false;
+    const step = Number(slide.dataset.step) + to - from;
+    if (step < 0 || step > 3) return false;
+    slide.dataset.step = step;
+    return true;
+  };
+  slide.addEventListener('click', event => {
+    if (event.target.closest('a,button') || document.querySelector('#penBtn[aria-pressed="true"],#laserBtn[aria-pressed="true"]')) return;
+    window.deckRemote.go(index + 1);
+  });
+  document.addEventListener('slidechange', () => {
+    if (!slide.classList.contains('active')) slide.dataset.step = 0;
+  });
+}
+
 function initCsonetSteps() {
   (()=>{
    const closing=document.querySelector('.slide.closing');
@@ -352,6 +371,7 @@ if (document.body.dataset.presentation) {
   const csonet = document.body.dataset.presentation === 'csonet';
   document.body.classList.toggle('preview', new URLSearchParams(location.search).has('preview'));
   if (csonet) initCsonetSteps();
+  else if (document.body.dataset.presentation === 'ncs-fairim') initFairImSteps();
   else if (document.body.dataset.presentation === 'ncs-soict') initSoictSteps();
 
   const presentationBounds = initPresentation();

@@ -34,7 +34,33 @@
 #deck .flyer-example table{font-size:23px}
 #deck .flyer-example :is(th,td){padding:7px 4px}
 #deck .flyer-example :is(th,td):nth-child(2){text-align:center}
-#deck .flyer-example img{position:absolute;right:46px;top:60px;width:480px;height:600px;object-fit:contain}
+/* Follow the white streets around complete blocks. Reuse the two cropped corner markers inside the boundary. */
+#deck .flyer-map{position:absolute;right:33px;top:30px;width:528px;height:660px}
+#deck .flyer-map img{width:100%;height:100%;clip-path:polygon(
+    8.91% 28.74%,11.23% 28.67%,13.64% 28.25%,16.84% 27.25%,17.02% 26.96%,23.35% 25.32%,
+    24.87% 24.32%,25.58% 24.11%,25.76% 23.47%,28.25% 21.90%,30.12% 21.04%,34.05% 19.83%,
+    37.97% 18.19%,37.34% 15.34%,36.01% 12.84%,36.19% 12.48%,37.70% 11.70%,42.25% 10.13%,
+    42.60% 10.06%,43.05% 10.34%,43.14% 10.20%,45.28% 9.77%,47.59% 8.77%,52.41% 7.28%,
+    52.67% 6.99%,56.15% 6.28%,58.11% 5.56%,58.47% 5.49%,58.73% 5.71%,59.80% 7.06%,
+    60.61% 7.70%,61.50% 7.92%,63.28% 7.77%,64.97% 11.48%,65.15% 12.34%,65.51% 12.62%,
+    67.11% 12.55%,71.39% 11.48%,74.33% 11.27%,82.00% 9.99%,85.47% 8.99%,86.36% 10.70%,
+    87.61% 14.12%,90.46% 23.89%,91.09% 27.32%,83.42% 29.17%,79.95% 29.53%,83.07% 40.01%,
+    83.51% 42.30%,85.03% 46.36%,85.65% 50.21%,87.08% 54.35%,88.24% 56.42%,88.77% 57.92%,
+    90.02% 64.41%,90.20% 64.55%,88.68% 64.48%,86.63% 64.84%,82.71% 66.26%,82.09% 66.33%,
+    81.91% 66.76%,82.35% 69.54%,84.31% 78.03%,81.11% 78.46%,75.13% 79.81%,73.53% 79.96%,
+    73.35% 80.17%,73.44% 81.17%,74.33% 84.45%,74.42% 85.59%,74.60% 85.66%,70.86% 85.73%,
+    67.38% 86.38%,68.72% 91.94%,66.84% 92.15%,64.17% 92.87%,60.34% 93.51%,51.96% 93.87%,
+    49.73% 94.15%,47.42% 94.72%,46.43% 88.66%,44.83% 88.80%,42.07% 89.37%,38.15% 90.44%,
+    37.79% 89.02%,36.19% 85.73%,36.19% 85.02%,27.63% 86.38%,26.92% 84.02%,26.38% 79.39%,
+    25.13% 75.89%,26.29% 75.46%,20.23% 76.46%,17.47% 77.10%,17.11% 77.39%,17.20% 75.32%,
+    17.02% 74.47%,16.31% 72.18%,15.86% 71.61%,14.80% 68.76%,14.44% 67.48%,14.35% 66.05%,
+    18.54% 65.55%,21.93% 64.91%,21.84% 63.91%,20.94% 60.91%,19.43% 57.35%,18.18% 54.64%,
+    17.83% 54.28%,17.38% 53.00%,16.13% 51.14%,15.42% 49.22%,15.24% 49.22%,14.08% 42.15%,
+    12.92% 39.37%,12.30% 36.95%,11.23% 34.59%,9.09% 31.24%,8.73% 30.10%
+  )}
+#deck .flyer-map::before,#deck .flyer-map::after{content:"";position:absolute;z-index:1;width:29px;height:29px;border-radius:50%;background:url("assets/images/fairim-neighborhood.png") no-repeat;background-size:528px 660px}
+#deck .flyer-map::before{left:144px;top:159px;background-position:-97.5px -133px}
+#deck .flyer-map::after{left:151px;top:506px;background-position:-93.5px -526px}
 </style></head>
 
 <body data-presentation="ncs-fairim" data-math-output="mathml">
@@ -104,7 +130,7 @@
         <p data-vi="Mỗi người nhận chỉ tính một lần, trị giá 1.000 đồng. Nếu c2, c4 và c7 phát cho 96 người, lợi ích ròng là 36.000 đồng sau khi trừ 60.000 đồng tiền phí.">Each recipient counts once and is worth 1,000 VND. If c2, c4 and c7 reach 96 people, the net benefit is 36,000 VND after 60,000 VND in fees.</p>
         <p><strong data-vi="Có nên chọn thêm c8?">Should we add c8?</strong> <span data-vi="Chỉ 4 trong 100 người chưa nhận tờ rơi. Lợi ích tăng thêm tối đa là 4.000 đồng, thấp hơn phí 10.000 đồng của c8.">Only 4 of 100 people still need a flyer. The most c8 can add is 4,000 VND, less than the 10,000 VND fee.</span></p>
       </div>
-      <img src="assets/images/fairim-neighborhood.png" alt="A, B, C" width="480" height="600">
+      <div class="flyer-map"><img src="assets/images/fairim-neighborhood.png" alt="A, B, C" width="480" height="600"></div>
       <span class="slide-page-number">2</span>
       <aside class="speaker-notes"><span data-vi="Ví dụ giả định. Hạn ngạch áp dụng theo nơi ở của người phát. Chọn đúng một người từ mỗi khu A và B, cùng một hoặc hai người từ khu C. c2, c4 và c7 có tổng phí 60.000 đồng. Chọn thêm c8 làm giảm lợi ích ròng ít nhất 6.000 đồng.">Illustrative example. Quotas apply to where distributors live. Select one person each from A and B and one or two from C. c2, c4 and c7 cost 60,000 VND in total. Adding c8 reduces net benefit by at least 6,000 VND.</span></aside>
     </section>

@@ -88,20 +88,20 @@
     <section class="slide flyer-example" data-title="Which shops should hand out flyers?" data-time="1:00" data-section="problem">
       <h2><span data-vi="Nên chọn cửa hàng nào để phát tờ rơi?">Which shops should hand out flyers?</span></h2>
       <div class="report">
-        <p data-vi="Một quán ăn cần phát tờ rơi ở cả hai khu phố. Khu 1 chỉ có cửa hàng A. Ở khu 2, quán phải chọn B, C hoặc cả hai.">A restaurant wants to distribute flyers in both neighborhoods. Only shop A serves the first. In the second, it must choose B, C or both.</p>
-        <p data-vi="Giả sử mỗi khách nhận tờ rơi mang lại 1.000 đồng, dù nhận nhiều lần. Phí phát tại A là 30.000 đồng, tại B và C là 20.000 đồng mỗi nơi.">Assume each customer reached is worth 1,000 VND, even if they receive several flyers. A charges 30,000 VND. B and C each charge 20,000 VND.</p>
+        <p data-vi="Một quán ăn chọn điểm phát tờ rơi trong số 7 cửa hàng ở 3 khu phố. Mỗi cửa hàng thu phí 20.000 đồng. Mỗi khách mang lại 1.000 đồng dù nhận nhiều tờ rơi.">A restaurant can distribute flyers through 7 shops in 3 neighborhoods. Each shop charges 20,000 VND. Each customer is worth 1,000 VND, even if they receive several flyers.</p>
         <table>
-          <thead><tr><th data-vi="Cửa hàng">Shops</th><th data-vi="Khách không trùng">Unique customers</th><th data-vi="Chi phí (đồng)">Cost (VND)</th><th data-vi="Lợi ích ròng (đồng)">Net benefit (VND)</th></tr></thead>
+          <thead><tr><th data-vi="Khu phố">Neighborhood</th><th data-vi="Cửa hàng (số khách)">Shops (customers)</th><th data-vi="Số cửa hàng cần chọn">Shops required</th><th data-vi="Lựa chọn tối ưu">Best choice</th></tr></thead>
           <tbody>
-            <tr><td>A, B</td><td>160</td><td data-vi="50.000">50,000</td><td data-vi="110.000">110,000</td></tr>
-            <tr><td>A, C</td><td>150</td><td data-vi="50.000">50,000</td><td data-vi="100.000">100,000</td></tr>
-            <tr><td>A, B, C</td><td>170</td><td data-vi="70.000">70,000</td><td data-vi="100.000">100,000</td></tr>
+            <tr><td>1</td><td>A (80), B (60)</td><td>1</td><td>A</td></tr>
+            <tr><td>2</td><td>C (70), D (50)</td><td>1</td><td>C</td></tr>
+            <tr><td>3</td><td>E (60), F (50), G (40)</td><td>1–2</td><td>E, G</td></tr>
           </tbody>
         </table>
-        <p><strong data-vi="Chọn A và B.">Choose A and B.</strong> <span data-vi="Trong 50 khách của C, 40 người đã nhận tờ rơi ở B. Thêm C chỉ tăng lợi ích 10.000 đồng nhưng tốn 20.000 đồng.">Of C’s 50 customers, 40 already get a flyer at B. Adding C brings in 10,000 VND at a cost of 20,000 VND.</span></p>
+        <p data-vi="Chỉ E và F có khách chung (40 người). Khi đã chọn E, chọn thêm F chỉ tiếp cận được 10 khách mới, còn G tiếp cận thêm 40 khách.">Only E and F share customers (40 people). Once the restaurant chooses E, adding F reaches just 10 new customers, while G reaches 40 more.</p>
+        <p><strong data-vi="Chọn A, C, E và G.">Choose A, C, E and G.</strong> <span data-vi="Quán tiếp cận 250 khách, trả 80.000 đồng tiền phí và thu được lợi ích ròng 170.000 đồng.">The restaurant reaches 250 customers and pays 80,000 VND in fees for a net benefit of 170,000 VND.</span></p>
       </div>
       <span class="slide-page-number">2</span>
-      <aside class="speaker-notes"><span data-vi="Ví dụ giả định. Khu 1 chọn đúng một cửa hàng, khu 2 chọn từ một đến hai cửa hàng. Giả sử A tiếp cận 100 khách riêng, B tiếp cận 60 khách và C tiếp cận 50 khách. B và C có chung 40 khách. Vì vậy, khi đã chọn B, C chỉ bổ sung 10 khách.">Illustrative example. Select exactly one shop in the first neighborhood and one or two in the second. Assume A reaches 100 customers exclusive to A. B reaches 60 and C reaches 50, with 40 in common. Once B participates, C adds only 10 new customers.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Ví dụ giả định. Mỗi khu 1 và 2 chọn đúng một cửa hàng. Khu 3 chọn một hoặc hai. Hãy hỏi vì sao nên chọn G thay vì F dù F đông khách hơn. Sau khi chọn E, thêm F làm giảm lợi ích ròng 10.000 đồng, còn thêm G làm tăng 20.000 đồng.">Illustrative example. Choose exactly one shop in each of the first two neighborhoods and one or two in the third. Ask why G beats F despite having fewer customers. After choosing E, adding F reduces net benefit by 10,000 VND while adding G increases it by 20,000 VND.</span></aside>
     </section>
     <section class="slide" data-title="Problem definition" data-time="1:15" data-section="problem">
       <h2><span data-vi="Định nghĩa bài toán">Problem definition</span></h2>

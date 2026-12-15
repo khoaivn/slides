@@ -23,7 +23,6 @@
 .report .eq{text-align:center;font-size:31px}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
-#deck .formulation h3{color:var(--teal);font-size:32px;font-weight:bold;margin:0 0 12px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
 #deck .formulation ul{padding-left:30px;margin:0;font-size:26px;line-height:1.3}
 #deck .formulation li{margin:10px 0}
@@ -97,7 +96,6 @@
       <h2><span data-vi="Phát biểu bài toán tổng quát">General problem formulation</span></h2>
       <div class="formulation">
         <div>
-          <h3 data-vi="1. Đầu vào">1. Inputs</h3>
           <p><span data-vi="Cho tập">Let</span> <span data-tex="V"></span> <span data-vi="phân hoạch thành">be partitioned into</span> <span data-tex="K"></span> <span data-vi="nhóm">groups</span> <span data-tex="C_1,\ldots,C_K."></span></p>
           <p><span data-vi="Nhóm">Group</span> <span data-tex="C_i"></span> <span data-vi="có giới hạn dưới">has lower quota</span> <span data-tex="\ell_i"></span> <span data-vi="và giới hạn trên">and upper quota</span> <span data-tex="u_i."></span></p>
           <p><span data-vi="Chi phí">Cost</span> <span data-tex="d_v\ge 0"></span> <span data-vi="cho mỗi">for each</span> <span data-tex="v\in V"></span>.</p>
@@ -112,7 +110,6 @@
           </ul>
         </div>
         <div>
-          <h3 data-vi="2. Hàm mục tiêu">2. Objective</h3>
           <p><span data-vi="Hãy tìm tập">Find a set</span> <span data-tex="S\subseteq V"></span> <span data-vi="sao cho">such that</span></p>
           <div class="eq" data-tex="\ell_i\le |S\cap C_i|\le u_i,\qquad i=1,\ldots,K"></div>
           <p data-vi="với hàm mục tiêu">with objective</p>

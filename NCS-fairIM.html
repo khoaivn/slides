@@ -25,6 +25,7 @@
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
 #deck .formulation h3{color:var(--teal);font-size:32px;font-weight:bold;margin:0 0 12px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
+#deck .formulation ul{display:flex;justify-content:space-between;padding:0;margin:0;list-style:disc inside;font-size:26px;line-height:1.25}
 #deck .formulation .properties{grid-column:1/-1}
 #deck .formulation .eq{text-align:center;font-size:30px;margin:14px 0}
 </style></head>
@@ -100,6 +101,12 @@
           <p><span data-vi="Nhóm">Group</span> <span data-tex="C_i"></span> <span data-vi="có giới hạn dưới">has lower quota</span> <span data-tex="\ell_i"></span> <span data-vi="và giới hạn trên">and upper quota</span> <span data-tex="u_i."></span></p>
           <p><span data-vi="Chi phí">Cost</span> <span data-tex="d_v\ge 0"></span> <span data-vi="cho mỗi">for each</span> <span data-tex="v\in V"></span>.</p>
           <p><span data-vi="Hàm lợi ích">Benefit function</span> <span data-tex="f:2^V\to\mathbb R_{\ge 0}"></span>.</p>
+          <p><span data-vi="Hàm">Function</span> <span data-tex="f"></span> <span data-vi="có các tính chất">has the following properties</span></p>
+          <ul>
+            <li data-vi="Chuẩn hoá">Normalized</li>
+            <li data-vi="Đơn điệu">Monotone</li>
+            <li>Submodular</li>
+          </ul>
         </div>
         <div>
           <h3 data-vi="2. Hàm mục tiêu">2. Objective</h3>

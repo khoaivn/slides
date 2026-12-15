@@ -34,7 +34,7 @@
 #deck .flyer-example table{font-size:23px}
 #deck .flyer-example :is(th,td){padding:7px 4px}
 #deck .flyer-example :is(th,td):nth-child(2){text-align:center}
-/* Follow the white streets around complete blocks. Reuse the two cropped corner markers inside the boundary. */
+/* Follow the white streets around complete blocks. */
 #deck .flyer-map{position:absolute;right:33px;top:30px;width:528px;height:660px}
 #deck .flyer-map img{width:100%;height:100%;clip-path:polygon(
     8.91% 28.74%,11.23% 28.67%,13.64% 28.25%,16.84% 27.25%,17.02% 26.96%,23.35% 25.32%,
@@ -58,9 +58,12 @@
     17.83% 54.28%,17.38% 53.00%,16.13% 51.14%,15.42% 49.22%,15.24% 49.22%,14.08% 42.15%,
     12.92% 39.37%,12.30% 36.95%,11.23% 34.59%,9.09% 31.24%,8.73% 30.10%
   )}
-#deck .flyer-map::before,#deck .flyer-map::after{content:"";position:absolute;z-index:1;width:29px;height:29px;border-radius:50%;background:url("assets/images/fairim-neighborhood.png") no-repeat;background-size:528px 660px}
-#deck .flyer-map::before{left:144px;top:159px;background-position:-97.5px -133px}
-#deck .flyer-map::after{left:151px;top:506px;background-position:-93.5px -526px}
+/* Cover the remaining printed B with houses from the adjacent block. */
+#deck .flyer-map::after{content:"";position:absolute;left:417px;top:110px;width:36px;height:35px;border-radius:50%;background:url("assets/images/fairim-neighborhood.png") -266px -174px / 528px 660px no-repeat}
+#deck .flyer-map strong{position:absolute;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#004b3d;color:white;font-size:30px;line-height:1}
+#deck .area-a{left:98px;top:93px}
+#deck .area-b{right:56px;top:5px}
+#deck .area-c{left:140px;bottom:41px}
 </style></head>
 
 <body data-presentation="ncs-fairim" data-math-output="mathml">
@@ -130,7 +133,12 @@
         <p data-vi="Mỗi người nhận chỉ tính một lần, trị giá 1.000 đồng. Nếu c2, c4 và c7 phát cho 96 người, lợi ích ròng là 36.000 đồng sau khi trừ 60.000 đồng tiền phí.">Each recipient counts once and is worth 1,000 VND. If c2, c4 and c7 reach 96 people, the net benefit is 36,000 VND after 60,000 VND in fees.</p>
         <p><strong data-vi="Có nên chọn thêm c8?">Should we add c8?</strong> <span data-vi="Chỉ 4 trong 100 người chưa nhận tờ rơi. Lợi ích tăng thêm tối đa là 4.000 đồng, thấp hơn phí 10.000 đồng của c8.">Only 4 of 100 people still need a flyer. The most c8 can add is 4,000 VND, less than the 10,000 VND fee.</span></p>
       </div>
-      <div class="flyer-map"><img src="assets/images/fairim-neighborhood.png" alt="A, B, C" width="480" height="600"></div>
+      <div class="flyer-map">
+        <img src="assets/images/fairim-neighborhood.png" alt="" width="528" height="660">
+        <strong class="area-a">A</strong>
+        <strong class="area-b">B</strong>
+        <strong class="area-c">C</strong>
+      </div>
       <span class="slide-page-number">2</span>
       <aside class="speaker-notes"><span data-vi="Ví dụ giả định. Hạn ngạch áp dụng theo nơi ở của người phát. Chọn đúng một người từ mỗi khu A và B, cùng một hoặc hai người từ khu C. c2, c4 và c7 có tổng phí 60.000 đồng. Chọn thêm c8 làm giảm lợi ích ròng ít nhất 6.000 đồng.">Illustrative example. Quotas apply to where distributors live. Select one person each from A and B and one or two from C. c2, c4 and c7 cost 60,000 VND in total. Adding c8 reduces net benefit by at least 6,000 VND.</span></aside>
     </section>

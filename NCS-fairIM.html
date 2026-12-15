@@ -5,19 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description"
-    content="fairIM experiments on DBLP and YouTube">
+    content="Scalable Influence Maximization with Recruitment Costs and Group-Fair Seed Selection">
   <title>fairIM</title>
   <link rel="stylesheet" href="research.css?v=collections">
 
 <style>
 .cover-content{position:absolute;inset:0 66px;display:flex;flex-direction:column;justify-content:center}
-#deck .cover h1{font-size:82px;margin:0;color:var(--teal)}
+#deck .cover h1{font-size:56px;margin:0;color:var(--teal)}
 #deck h2{color:var(--teal);font-size:48px}
-.report{display:flex;flex-direction:column;gap:32px;justify-content:center;height:485px}
+.report{display:flex;flex-direction:column;gap:26px;justify-content:center;height:485px}
 #deck .report p,.cover-content p{font-size:32px;line-height:1.3;margin:0}
-#deck .cover-content p{font-size:42px;margin-top:18px}
+#deck .cover-content p{font-size:30px;margin-top:32px}
 .report table{border-collapse:collapse;width:100%;font-size:29px}
-.report :is(th,td){padding:13px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.report :is(th,td){padding:10px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .report :is(th,td):first-child{text-align:left}
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
 .report .eq{text-align:center;font-size:31px}
@@ -78,79 +78,167 @@
           height="33">
       </div>
       <div class="cover-content">
-        <h1>fairIM</h1><p><span data-vi="Thực nghiệm DEGREE trên DBLP và YouTube">DEGREE experiments on DBLP and YouTube</span></p>
-</div><aside class="speaker-notes"><span data-vi="Xác suất lan truyền và chi phí chọn đỉnh ảnh hưởng thế nào đến lợi ích ròng?">How do propagation probabilities and seed costs affect net gain?</span> OPIM-master, fairIM, 29484a4.</aside>
-</section>
-    <section class="slide" data-title="Fairness in seed selection" data-time="0:50" data-section="problem">
-<h2><span data-vi="Ràng buộc công bằng khi chọn đỉnh nguồn">Fairness in seed selection</span></h2>
-<div class="report"><p><span data-vi="Mỗi nhóm có số đỉnh nguồn tối thiểu và tối đa. Tập đỉnh nguồn S phải thỏa cả hai giới hạn ở từng nhóm.">Each group has a minimum and maximum number of seeds. A feasible seed set S must respect both limits in every group.</span></p>
-<div class="eq" data-tex="\ell_i \leq |S\cap V_i| \leq u_i"></div>
-<p><span data-vi="Độ lan truyền là số đỉnh kích hoạt ước tính. Lợi ích ròng bằng độ lan truyền trừ tổng chi phí chọn đỉnh nguồn.">Spread estimates how many nodes become active. Net gain subtracts the total cost of the selected seeds.</span></p>
-<div class="eq" data-tex="\mathrm{net}(S)=\widehat{\sigma}(S)-\sum_{v\in S}c(v)"></div>
-</div><span class="slide-page-number">2</span><aside class="speaker-notes"><span data-vi="Hạn ngạch áp dụng cho đỉnh nguồn. Số đỉnh được kích hoạt ở từng nhóm vẫn có thể khác nhau.">The quotas govern seed selection. They do not guarantee equal reach across groups.</span> alg.cpp, Alg::SCALEFAIRRR</aside>
-</section>
-    <section class="slide" data-title="Seven configurations and 35 runs" data-time="0:50" data-section="problem">
-<h2><span data-vi="Bảy cấu hình và 35 lần chạy">Seven configurations and 35 runs</span></h2>
-<div class="report"><p><span data-vi="DBLP có 317.080 đỉnh và YouTube có 1.134.890 đỉnh. Mỗi cấu hình dùng năm giá trị khởi tạo ngẫu nhiên từ 1 đến 5.">DBLP has 317,080 nodes and YouTube has 1,134,890. Each configuration uses random seeds 1 through 5.</span></p>
-<p><span data-vi="WC chia đều tổng xác suất cho các cạnh đi vào một đỉnh. Mô hình có trọng số ưu tiên đỉnh nguồn có bậc ra cao hơn.">WC splits the incoming probability equally. The weighted model assigns more probability to sources with higher out-degree.</span></p>
-<div class="eq" data-tex="p_{uv}=\lambda\frac{w_u}{\sum_{x\to v} w_x},\qquad w_u=1\quad\text{(WC)},\qquad w_u=1+d^+(u)\quad\text{(weighted-degree)}"></div>
-<p><span data-vi="DBLP thử cả hai mô hình. YouTube dùng WC với ba hệ số chi phí 1, 4 và 16.">DBLP tests both models. YouTube uses WC and varies the cost multiplier from 1 to 4 and 16.</span></p>
-</div><span class="slide-page-number">3</span><aside class="speaker-notes"><span data-vi="Với mỗi đỉnh có cạnh đi vào, tổng xác suất trên các cạnh đó bằng lambda.">The sum of incoming probabilities equals lambda for each node with incoming edges.</span> Makefile, PAPER_CONFIGS. graphBase.h, incomingScale.</aside>
-</section>
-    <section class="slide" data-title="How DEGREE selects seeds" data-time="0:50" data-section="key-idea">
-<h2><span data-vi="Cách DEGREE chọn đỉnh nguồn">How DEGREE selects seeds</span></h2>
-<div class="report"><p><span data-vi="1. SCALEFAIRRR sinh các tập tiếp cận ngược (RR). Mỗi tập gồm những đỉnh có thể đi tới một đỉnh đích ngẫu nhiên trong đồ thị mẫu.">1. SCALEFAIRRR samples reverse reachable sets (RR sets). Each set contains nodes that can reach a randomly chosen target in a sampled graph.</span></p>
-<p><span data-vi="2. SCALEFAIRRR chọn đỉnh nguồn theo hạn ngạch từng nhóm rồi kiểm tra nghiệm trên các mẫu kiểm định riêng.">2. SCALEFAIRRR selects seeds under the group quotas and checks the solution on separate validation samples.</span></p>
-<p><span data-vi="3. DEGREE giữ nguyên số đỉnh nguồn của từng nhóm và chọn các đỉnh có bậc ra cao nhất. Nếu bằng bậc, đỉnh có mã nhỏ hơn được ưu tiên.">3. DEGREE keeps the same seed count in each group and selects the nodes with the highest out-degree. A lower node ID breaks ties.</span></p>
-</div><span class="slide-page-number">4</span><aside class="speaker-notes"><span data-vi="Hai thuật toán có thể chọn các đỉnh khác nhau dù số đỉnh trong mỗi nhóm bằng nhau.">Matching group counts leaves room for the two methods to choose different nodes.</span> alg.cpp, lines 694–857.</aside>
-</section>
-    <section class="slide" data-title="Running and evaluating the baseline" data-time="0:50" data-section="experiment">
-<h2><span data-vi="Cách chạy và đánh giá DEGREE">Running and evaluating the baseline</span></h2>
-<div class="report"><p><span data-vi="Trong OPIM-master, lệnh make experiment-plan liệt kê các lượt chạy. Lệnh make experiments biên dịch ACVM.o và chạy DEGREE cho cả bảy cấu hình.">In OPIM-master, make experiment-plan lists the runs. The command make experiments builds ACVM.o and runs DEGREE for all seven configurations.</span></p>
-<p><span data-vi="Theo mặc định trong Makefile, mỗi lượt dùng 500.000 mẫu đánh giá độc lập. Một mẫu được tính là trúng nếu tập RR chứa ít nhất một đỉnh nguồn.">The Makefile defaults to 500,000 independent evaluation samples per run. A hit means the RR set contains at least one seed.</span></p>
-<div class="eq" data-tex="\widehat{\sigma}(S)=n\,\frac{\#\{R:R\cap S\ne\varnothing\}}{\#\{R\}}"></div>
-<p><span data-vi="Trên DBLP với WC, lambda bằng 0,6 và giá trị khởi tạo 1, DEGREE đạt độ lan truyền 6.129,16 với chi phí 2.597,45, nên lợi ích ròng là 3.531,71.">For DBLP with WC at 0.6 and random seed 1, DEGREE reached an estimated 6,129.16 nodes at a cost of 2,597.45, yielding 3,531.71 net.</span></p>
-</div><span class="slide-page-number">5</span><aside class="speaker-notes"><span data-vi="Tệp kết quả ghi thời gian theo giây. Các bảng sau quy đổi sang mili giây.">The output records time in seconds. The tables convert it to milliseconds.</span> Makefile. alg.cpp, lines 857–883. dblp_equal_06, seed 1.</aside>
-</section>
-    <section class="slide" data-title="DBLP spread and net gain" data-time="0:50" data-section="experiment">
-<h2><span data-vi="Độ lan truyền và lợi ích ròng trên DBLP">DBLP spread and net gain</span></h2>
-<div class="report"><p><span data-vi="Mỗi lượt chọn 2.048 đỉnh nguồn. Bảng ghi trung bình năm lượt và độ lệch chuẩn mẫu (ĐLC) của lợi ích ròng. Thời gian chỉ tính bước chọn đỉnh của DEGREE.">Means over five runs with 2,048 seeds each. SD measures variation in net gain. Time covers only the DEGREE selection step.</span></p>
-<table><thead><tr><th><span data-vi="Mô hình">Model</span></th><th><span data-tex="\lambda"></span></th><th><span data-vi="Lan truyền">Spread</span></th><th><span data-vi="Chi phí">Cost</span></th><th><span data-vi="Ròng ± ĐLC">Net ± SD</span></th><th><span data-vi="Thời gian (ms)">Time (ms)</span></th></tr></thead><tbody>
-<tr><td>WC</td><td><span data-vi="0,6">0.6</span></td><td><span data-vi="6.124">6,124</span></td><td><span data-vi="2.597,45">2,597.45</span></td><td><span data-vi="3.526">3,526</span> ± <span data-vi="48">48</span></td><td><span data-vi="6,73">6.73</span></td></tr>
-<tr><td>WC</td><td><span data-vi="1,0">1.0</span></td><td><span data-vi="14.937">14,937</span></td><td><span data-vi="2.597,45">2,597.45</span></td><td><span data-vi="12.340">12,340</span> ± <span data-vi="72">72</span></td><td><span data-vi="6,69">6.69</span></td></tr>
-<tr><td>weighted-degree</td><td><span data-vi="0,6">0.6</span></td><td><span data-vi="14.317">14,317</span></td><td><span data-vi="2.597,45">2,597.45</span></td><td><span data-vi="11.719">11,719</span> ± <span data-vi="57">57</span></td><td><span data-vi="8,14">8.14</span></td></tr>
-</tbody></table>
-<p><span data-vi="Ở cùng mức 0,6, mô hình có trọng số theo bậc cho lợi ích ròng trung bình cao hơn WC, từ 3.526 lên 11.719. Chi phí giữ nguyên.">At the same propagation level of 0.6, weighting by degree raised mean net gain from 3,526 to 11,719. Seed cost stayed constant.</span></p>
-</div><span class="slide-page-number">6</span><aside class="speaker-notes"><span data-vi="Thời gian chỉ tính bước chọn đỉnh của DEGREE, không gồm SCALEFAIRRR và đánh giá cuối.">Timing covers DEGREE selection only. It excludes SCALEFAIRRR and final evaluation.</span> OPIM-master/output/261202</aside>
-</section>
-    <section class="slide" data-title="YouTube spread and net gain" data-time="0:50" data-section="experiment">
-<h2><span data-vi="Độ lan truyền và lợi ích ròng trên YouTube">YouTube spread and net gain</span></h2>
-<div class="report"><p><span data-vi="Mỗi lượt chọn 2.048 đỉnh nguồn. Bảng ghi trung bình năm lượt và độ lệch chuẩn mẫu (ĐLC) của lợi ích ròng. Thời gian chỉ tính bước chọn đỉnh của DEGREE.">Means over five runs with 2,048 seeds each. SD measures variation in net gain. Time covers only the DEGREE selection step.</span></p>
-<table><thead><tr><th><span data-vi="Mô hình">Model</span></th><th><span data-tex="\lambda"></span></th><th><span data-vi="Lan truyền">Spread</span></th><th><span data-vi="Chi phí">Cost</span></th><th><span data-vi="Ròng ± ĐLC">Net ± SD</span></th><th><span data-vi="Thời gian (ms)">Time (ms)</span></th></tr></thead><tbody>
-<tr><td>WC</td><td><span data-vi="0,6">0.6</span></td><td><span data-vi="86.514">86,514</span></td><td><span data-vi="3.578,70">3,578.70</span></td><td><span data-vi="82.935">82,935</span> ± <span data-vi="662">662</span></td><td><span data-vi="18,06">18.06</span></td></tr>
-<tr><td>WC</td><td><span data-vi="1,0">1.0</span></td><td><span data-vi="206.688">206,688</span></td><td><span data-vi="3.578,70">3,578.70</span></td><td><span data-vi="203.109">203,109</span> ± <span data-vi="517">517</span></td><td><span data-vi="15,57">15.57</span></td></tr>
-</tbody></table>
-<p><span data-vi="Khi tăng tham số WC từ 0,6 lên 1, độ lan truyền trung bình tăng lên gấp 2,39 lần với cùng chi phí.">Raising the WC parameter from 0.6 to 1 increased mean spread by a factor of 2.39 at the same cost.</span></p>
-</div><span class="slide-page-number">7</span><aside class="speaker-notes"><span data-vi="Thời gian chỉ tính bước chọn đỉnh của DEGREE, không gồm SCALEFAIRRR và đánh giá cuối.">Timing covers DEGREE selection only. It excludes SCALEFAIRRR and final evaluation.</span> OPIM-master/output/261202</aside>
-</section>
-    <section class="slide" data-title="Higher costs reduce net gain on YouTube" data-time="0:50" data-section="experiment">
-<h2><span data-vi="Chi phí cao làm giảm lợi ích ròng trên YouTube">Higher costs reduce net gain on YouTube</span></h2>
-<div class="report"><p><span data-vi="Với WC ở mức 0,6, khi chi phí tăng gấp bốn, độ lan truyền giữ nguyên. Phần chi phí tăng thêm làm lợi ích ròng trung bình giảm 10.736.">With WC fixed at 0.6, quadrupling seed costs left spread unchanged. The extra cost reduced mean net gain by 10,736.</span></p>
-<table><thead><tr><th><span data-vi="Hệ số">Multiplier</span></th><th><span data-vi="Số đỉnh nguồn TB">Mean seeds</span></th><th><span data-vi="Lan truyền">Spread</span></th><th><span data-vi="Chi phí">Cost</span></th><th><span data-vi="Ròng ± ĐLC">Net ± SD</span></th></tr></thead><tbody>
-<tr><td>1×</td><td><span data-vi="2.048">2,048</span></td><td><span data-vi="86.514">86,514</span></td><td><span data-vi="3.578,70">3,578.70</span></td><td><span data-vi="82.935">82,935</span> ± <span data-vi="662">662</span></td></tr>
-<tr><td>4×</td><td><span data-vi="2.048">2,048</span></td><td><span data-vi="86.514">86,514</span></td><td><span data-vi="14.314,80">14,314.80</span></td><td><span data-vi="72.199">72,199</span> ± <span data-vi="662">662</span></td></tr>
-<tr><td>16×</td><td><span data-vi="240,2">240.2</span></td><td><span data-vi="82.021">82,021</span></td><td><span data-vi="28.133,28">28,133.28</span></td><td><span data-vi="53.888">53,888</span> ± <span data-vi="805">805</span></td></tr>
-</tbody></table>
-<p><span data-vi="Ở mức chi phí gấp 16 lần, DEGREE chọn từ 234 đến 245 đỉnh mỗi lượt. So với chi phí gốc, độ lan truyền trung bình giảm 5,2% và lợi ích ròng trung bình giảm 35,0%.">At 16× cost, DEGREE selected 234 to 245 seeds per run. Mean spread fell by 5.2% and mean net gain fell by 35.0% relative to the original cost.</span></p>
-</div><span class="slide-page-number">8</span><aside class="speaker-notes"><span data-vi="Số đỉnh nguồn trung bình có phần thập phân do năm lượt chọn số đỉnh khác nhau.">The mean seed count is fractional because it averages five different counts.</span> OPIM-master/output/261202</aside>
-</section>
-    <section class="slide" data-title="What the results establish" data-time="0:50" data-section="conclusion">
-<h2><span data-vi="Kết luận và giới hạn so sánh">What the results establish</span></h2>
-<div class="report"><p><span data-vi="Khi chia đều xác suất cho các cạnh đi vào, tăng tham số lan truyền từ 0,6 lên 1 giúp độ lan truyền trung bình tăng hơn gấp đôi trên cả hai mạng.">With equal incoming probabilities, raising the propagation parameter from 0.6 to 1 more than doubled mean spread on both networks.</span></p>
-<p><span data-vi="Trên YouTube, ở mức chi phí gấp 16 lần, độ lan truyền còn gần 95% nhưng lợi ích ròng chỉ còn 65% so với mức gốc.">On YouTube, the 16× cost setting retained nearly 95% of the original spread but only 65% of the original net gain.</span></p>
-<p><span data-vi="Cả 35 tệp chỉ ghi kết quả DEGREE. Để so sánh hai thuật toán theo từng cặp trên cùng mẫu đánh giá, có thể chạy lệnh make paper-table để lưu kết quả của cả hai.">All 35 records report DEGREE alone. Running make paper-table would save both methods for a paired comparison on the same evaluation samples.</span></p>
-</div><span class="slide-page-number">9</span><aside class="speaker-notes"><span data-vi="Cần ghép kết quả theo cùng cấu hình và cùng giá trị khởi tạo ngẫu nhiên.">Compare the two methods within each configuration and random seed.</span> Makefile, paper-table. OPIM-master/output/261202.</aside>
-</section>
+        <h1><span data-vi="Tối đa hóa ảnh hưởng trên mạng lớn với chi phí tuyển chọn và hạn ngạch đỉnh nguồn theo nhóm">Scalable Influence Maximization with Recruitment Costs and Group-Fair Seed Selection</span></h1>
+        <p>Dung T. Pham, Canh V. Pham, Phong D.T. Nguyen</p>
+      </div>
+      <aside class="speaker-notes"><span data-vi="Khi mọi nhóm đã có đủ đại diện, nên chọn thêm những ai để bù được chi phí?">Which recruits justify their cost once every group has a representative?</span> (Pham et al., §1)</aside>
+    </section>
+    <section class="slide" data-title="When is another seed worth recruiting?" data-time="0:50" data-section="problem">
+      <h2><span data-vi="Khi nào nên chọn thêm đỉnh nguồn?">When is another seed worth recruiting?</span></h2>
+      <div class="report">
+        <p><span data-vi="Một trường đại học trả thù lao cho sinh viên làm đại sứ tuyển sinh. Mỗi cơ sở có quy định về số đại sứ tối thiểu và tối đa.">A university pays student ambassadors to recruit applicants. Each campus must supply a minimum number of ambassadors and has a cap.</span></p>
+        <p><span data-vi="Hai đại sứ có thể tiếp cận cùng một nhóm học sinh. Thù lao cho người thứ hai có thể vượt quá giá trị của số học sinh tiếp cận thêm.">Two ambassadors may reach many of the same students. The second stipend can cost more than the extra reach is worth.</span></p>
+        <p><span data-vi="Trường cần chọn những ai để đủ hạn ngạch và có thể bỏ qua những ứng viên nào?">Which appointments must the university make to meet its quotas, and which should it skip?</span></p>
+      </div>
+      <span class="slide-page-number">2</span>
+      <aside class="speaker-notes"><span data-vi="Hạn ngạch áp dụng cho đại sứ. Số học sinh tiếp cận được ở mỗi cơ sở vẫn có thể khác nhau.">Quotas apply to the recruits. They do not guarantee equal reach across campuses.</span> (Pham et al., §1)</aside>
+    </section>
+    <section class="slide" data-title="Net influence under group quotas" data-time="0:50" data-section="problem">
+      <h2><span data-vi="Ảnh hưởng ròng với hạn ngạch theo nhóm">Net influence under group quotas</span></h2>
+      <div class="report">
+        <p><span data-vi="Mỗi cung truyền ảnh hưởng độc lập. Độ lan truyền là số đỉnh kỳ vọng mà tập nguồn tiếp cận được, kể cả các đỉnh nguồn.">Each directed arc transmits independently. Expected spread counts all vertices the seeds reach, including the seeds themselves.</span></p>
+        <div class="eq" data-tex="\max_{S\subseteq V}\ \pi(S)=\sigma(S)-c(S),\qquad c(S)=\sum_{v\in S}c_v"></div>
+        <p><span data-vi="Chi phí tuyển chọn quy đổi theo số đỉnh kích hoạt. Mỗi nhóm trong phân hoạch quy định cận dưới và cận trên cho số đỉnh nguồn.">Recruitment costs use the same units as activations. Each group in the partition sets its own lower and upper limits on seed counts.</span></p>
+        <div class="eq" data-tex="\ell_i\le |S\cap C_i|\le u_i\qquad (i=1,\ldots,K)"></div>
+      </div>
+      <span class="slide-page-number">3</span>
+      <aside class="speaker-notes"><span data-vi="Tổng số đỉnh nguồn có thể thay đổi. Chi phí cho các đỉnh bắt buộc có thể khiến ảnh hưởng ròng âm.">The total number of seeds can vary. Mandatory recruits can even make net influence negative.</span> (Pham et al., §3.1)</aside>
+    </section>
+    <section class="slide" data-title="Reverse sampling estimates spread" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Ước lượng độ lan truyền bằng lấy mẫu ngược">Reverse sampling estimates spread</span></h2>
+      <div class="report">
+        <p><span data-vi="Chọn đều ngẫu nhiên một đỉnh đích. Duyệt ngược các cung hoạt động để tìm mọi đỉnh có thể đi tới đích. Các đỉnh này tạo thành tập tiếp cận ngược (RR).">Choose a target uniformly at random. Follow live arcs backwards to find every vertex that can reach it. These vertices form a reverse-reachable (RR) set.</span></p>
+        <div class="eq" data-tex="\Pr(S\cap R\ne\varnothing)=\frac{\sigma(S)}{n}"></div>
+        <p><span data-vi="Nhân tỷ lệ tập RR chứa ít nhất một đỉnh nguồn với số đỉnh của mạng. Mỗi tập chỉ được tính một lần dù nhiều đỉnh nguồn cùng tiếp cận đích.">Multiply the fraction of RR sets that contain a seed by the network size. Each set counts once, even if several seeds reach its target.</span></p>
+        <div class="eq" data-tex="\widehat{\sigma}_T(S)=\frac{n}{T}\sum_{j=1}^{T}\mathbf{1}\{S\cap R_j\ne\varnothing\}"></div>
+      </div>
+      <span class="slide-page-number">4</span>
+      <aside class="speaker-notes"><span data-vi="Đỉnh nguồn mới chỉ đóng góp qua các tập RR mà các đỉnh nguồn trước chưa phủ.">An additional seed contributes only through RR sets that earlier seeds missed.</span> (Pham et al., §3.2)</aside>
+    </section>
+    <section class="slide" data-title="How QuotaGreedy fills each group" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Cách QuotaGreedy chọn đỉnh trong từng nhóm">How QuotaGreedy fills each group</span></h2>
+      <div class="report">
+        <p><span data-vi="Xét các nhóm theo thứ tự cố định. Điểm của mỗi ứng viên bằng lợi ích tăng thêm cho tập hiện tại trừ hai lần chi phí được gán.">Process groups in a fixed order. Rank candidates by the extra benefit they bring to the current set minus twice their assigned cost.</span></p>
+        <div class="eq" data-tex="\Delta f(v\mid S)-2d_v=f(S\cup\{v\})-f(S)-2d_v"></div>
+        <p><span data-vi="Chọn ứng viên có điểm cao nhất còn lại cho đến khi đủ mức tối thiểu, kể cả khi lỗ. Sau đó chỉ chọn thêm nếu điểm dương và chưa đạt mức tối đa.">Take the best remaining candidate until the minimum is met, even at a loss. Then add only candidates with positive scores, up to the cap.</span></p>
+        <div class="eq" data-tex="f(S)-d(S)\ge \tfrac12 f(Y)-d(Y)\qquad (Y\in\mathcal F)"></div>
+      </div>
+      <span class="slide-page-number">5</span>
+      <aside class="speaker-notes"><span data-vi="Với hàm lợi ích đơn điệu dưới môđun, bất đẳng thức đúng với mọi phương án khả thi. Phần tử giả có điểm bằng không lấp các vị trí còn trống.">For monotone submodular benefit, the bound holds for every feasible alternative. Zero-score dummy choices fill unused slots.</span> (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
+    </section>
+    <section class="slide" data-title="Indexed updates preserve greedy choices" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Chọn tham lam bằng chỉ mục RR">Indexed updates preserve greedy choices</span></h2>
+      <div class="report">
+        <p><span data-vi="Với mỗi đỉnh, đếm số tập RR chưa phủ chứa đỉnh đó. Khi một đỉnh nguồn phủ một tập lần đầu, giảm bộ đếm của từng đỉnh trong tập.">For each vertex, count the uncovered RR sets that contain it. When a seed covers a set for the first time, decrement the counts of its members.</span></p>
+        <p><span data-vi="Sắp xếp các điểm có thể có của nhóm hiện tại một lần. Bỏ qua mục có bộ đếm đã thay đổi và dùng mã đỉnh để phân xử khi bằng điểm.">Order possible scores for the current group once. Skip entries whose counts have changed and break ties by vertex ID.</span></p>
+        <p><span data-vi="Kết quả trùng với cách chọn tham lam trực tiếp. Thời gian và bộ nhớ phụ thuộc vào số mẫu T và tổng số lượt xuất hiện I của các đỉnh.">The scan matches direct greedy selection. Time and space depend on the sample count T and total vertex occurrences I.</span></p>
+        <div class="eq" data-tex="O(n\log(n+1)+T+I),\qquad O(n+T+I)"></div>
+      </div>
+      <span class="slide-page-number">6</span>
+      <aside class="speaker-notes"><span data-vi="Hai cách chọn cho kết quả trùng nhau trên 160 bộ thử nhỏ.">Direct scans matched the indexed implementation on 160 small instances.</span> (Pham et al., §5, Theorem 2)</aside>
+    </section>
+    <section class="slide" data-title="When ScaleFairRR can stop early" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Khi nào ScaleFairRR có thể dừng sớm?">When ScaleFairRR can stop early</span></h2>
+      <div class="report">
+        <p><span data-vi="Ở mỗi lần kiểm tra, mở rộng mẫu huấn luyện và chạy lại thuật toán tham lam theo chỉ mục với chi phí đã điều chỉnh.">At each pilot, extend the training sample and rerun indexed greedy selection with scaled costs.</span></p>
+        <div class="eq" data-tex="d_v=(1+\eta)c_v,\qquad T\in\{\lceil n/4\rceil,n,4n,16n\},\quad T<N"></div>
+        <p><span data-vi="Mẫu kiểm định mới cho cận dưới của ảnh hưởng ròng của nghiệm. Dữ liệu huấn luyện cho cận trên của các phương án đối chiếu ứng với từng hệ số thử.">Fresh validation samples give a lower bound on the candidate’s net influence. Training data give an upper bound for competing sets at each trial coefficient.</span></p>
+        <p><span data-vi="Dừng với hệ số lớn nhất vượt qua phép kiểm tra. Nếu mọi lần kiểm tra đều thất bại, dùng hệ số cơ sở khi đạt giới hạn mẫu.">Stop at the largest coefficient that passes the bound check. If no pilot succeeds, use the base coefficient at the sample cap.</span></p>
+      </div>
+      <span class="slide-page-number">7</span>
+      <aside class="speaker-notes"><span data-vi="Kiểm tra thành công khi cận dưới đạt hoặc vượt cận trên. Số mẫu kiểm định mỗi lần bằng số mẫu huấn luyện.">The test passes when the lower bound reaches the upper bound. Each validation batch has as many draws as the training sample.</span> (Pham et al., §6, Algorithm 3)</aside>
+    </section>
+    <section class="slide" data-title="What the certificate guarantees" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Ý nghĩa của hệ số được chứng nhận">What the certificate guarantees</span></h2>
+      <div class="report">
+        <p><span data-vi="ScaleFairRR luôn thỏa mọi hạn ngạch. Với xác suất ít nhất 1 − δ, bất đẳng thức sau đúng với mọi phương án khả thi Y, kể cả nghiệm tối ưu.">ScaleFairRR always meets every quota. With probability at least 1 − δ, the following bound holds for every fair alternative Y, including the optimum.</span></p>
+        <div class="eq" data-tex="\sigma(S)-c(S)\ge\widehat\alpha\,\sigma(Y)-c(Y),\qquad \widehat\alpha\ge\tfrac12-\varepsilon,\quad \eta=\frac{\varepsilon}{1-\varepsilon}"></div>
+        <p><span data-vi="Trong thực nghiệm, hệ số cơ sở là 0,40. Hệ số chỉ nhân với độ lan truyền kỳ vọng. Chi phí của phương án đối chiếu vẫn được trừ toàn bộ.">The base coefficient is 0.40 in these experiments. It scales expected spread while the full cost of the alternative is deducted.</span></p>
+        <p><span data-vi="Với độ chính xác cố định và xác suất lỗi nhỏ theo nghịch đảo đa thức, thời gian kỳ vọng gần tuyến tính nếu tổng xác suất đi vào mỗi đỉnh không vượt quá một hằng số nhỏ hơn 1.">For fixed accuracy and polynomially small failure probability, expected time is near-linear if every vertex’s incoming probabilities sum to at most a fixed constant below one.</span></p>
+      </div>
+      <span class="slide-page-number">8</span>
+      <aside class="speaker-notes"><span data-vi="Với mô hình lan truyền tổng quát, thời gian chạy phụ thuộc vào số đỉnh mà các lượt duyệt ngược đi qua.">For arbitrary cascades, runtime depends on how many vertices reverse searches visit.</span> (Pham et al., §§6–7, Theorems 3–5)</aside>
+    </section>
+    <section class="slide" data-title="A comparison with equal group counts" data-time="0:50" data-section="experiment">
+      <h2><span data-vi="So sánh với cùng số đỉnh nguồn ở từng nhóm">A comparison with equal group counts</span></h2>
+      <div class="report">
+        <table>
+          <thead><tr><th><span data-vi="Mạng">Network</span></th><th><span data-vi="Số đỉnh">Vertices</span></th><th><span data-vi="Số cung">Directed arcs</span></th></tr></thead>
+          <tbody>
+            <tr><td>DBLP</td><td>317,080</td><td>2,099,732</td></tr>
+            <tr><td>YouTube</td><td>1,134,890</td><td>5,975,248</td></tr>
+          </tbody>
+        </table>
+        <p><span data-vi="Mỗi mạng có 16 nhóm theo thứ hạng bậc, mỗi nhóm chọn từ 8 đến 128 đỉnh nguồn. Phương pháp đối chứng chọn các đỉnh có bậc ra cao nhất sao cho từng nhóm có cùng số đỉnh nguồn như ScaleFairRR.">Each network has 16 groups by degree rank, with 8 to 128 seeds per group. The degree baseline takes the highest out-degree vertices to match each group’s ScaleFairRR count.</span></p>
+        <div class="eq" data-tex="c_v=0.65+0.25\lfloor\sqrt{\deg^+(v)}\rfloor,\qquad \eta=1/9,\quad\delta=0.05"></div>
+        <p><span data-vi="Mỗi lần chạy dùng chung 500.000 mẫu RR mới để đánh giá hai phương pháp. Mỗi cấu hình có năm lần chạy độc lập.">Each run evaluates both methods on the same 500,000 fresh RR samples. Each setting has five independent runs.</span></p>
+      </div>
+      <span class="slide-page-number">9</span>
+      <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
+    </section>
+    <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
+      <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>
+      <div class="report">
+        <table>
+          <thead><tr><th><span data-vi="Mạng">Network</span></th><th><span data-vi="Cấu hình">Setting</span></th><th><span data-vi="Theo bậc">Degree</span></th><th>ScaleFairRR</th><th><span data-tex="\widehat\alpha"></span></th></tr></thead>
+          <tbody>
+            <tr><td>DBLP</td><td><span data-vi="Đồng đều 0,6">Equal 0.6</span></td><td>3,483</td><td>5,333</td><td>0.50–0.55</td></tr>
+            <tr><td>DBLP</td><td><span data-vi="Đồng đều 1,0">Equal 1.0</span></td><td>12,335</td><td>14,788</td><td>0.40</td></tr>
+            <tr><td>DBLP</td><td><span data-vi="Không đều 0,6">Heterogeneous 0.6</span></td><td>11,722</td><td>14,796</td><td>0.40–0.50</td></tr>
+            <tr><td>YouTube</td><td><span data-vi="Đồng đều 0,6">Equal 0.6</span></td><td>82,692</td><td>88,873</td><td>0.60</td></tr>
+            <tr><td>YouTube</td><td><span data-vi="Đồng đều 1,0">Equal 1.0</span></td><td>203,972</td><td>214,674</td><td>0.55</td></tr>
+          </tbody>
+        </table>
+        <p><span data-vi="Mỗi cấu hình ghi tổng xác suất đi vào mỗi đỉnh. Bảng so sánh ảnh hưởng ròng trung bình trên mẫu độc lập và ghi hệ số được chứng nhận.">The setting gives total incoming probability per vertex. The table compares mean net influence on fresh samples and lists the certified coefficients.</span></p>
+      </div>
+      <span class="slide-page-number">10</span>
+      <aside class="speaker-notes"><span data-vi="Con số là tổng xác suất đi vào. Các cung đi vào chia đều tổng này hoặc chia theo tỷ lệ với bậc ra của đỉnh xuất phát cộng một. Hệ số cơ sở là 0,40.">The number gives total incoming probability. Incoming arcs share it equally or in proportion to one plus the source’s out-degree. The base coefficient is 0.40.</span> (Pham et al., §8.1, Table 1)</aside>
+    </section>
+    <section class="slide" data-title="All 25 main runs stopped before the cap" data-time="0:50" data-section="experiment">
+      <h2><span data-vi="Cả 25 lần chạy chính đều dừng sớm">All 25 main runs stopped before the cap</span></h2>
+      <div class="report">
+        <table>
+          <thead><tr><th><span data-vi="Mạng">Network</span></th><th><span data-vi="Cấu hình">Setting</span></th><th><span data-vi="RR huấn luyện">Training RR</span></th><th><span data-vi="Thời gian (s)">Time (s)</span></th><th><span data-vi="Bộ nhớ (MiB)">Peak MiB</span></th></tr></thead>
+          <tbody>
+            <tr><td>DBLP</td><td><span data-vi="Đồng đều 0,6">Equal 0.6</span></td><td>1,268,320</td><td>0.97</td><td>104</td></tr>
+            <tr><td>DBLP</td><td><span data-vi="Đồng đều 1,0">Equal 1.0</span></td><td>317,080</td><td>0.70</td><td>73</td></tr>
+            <tr><td>DBLP</td><td><span data-vi="Không đều 0,6">Heterogeneous 0.6</span></td><td>317,080</td><td>0.61</td><td>116</td></tr>
+            <tr><td>YouTube</td><td><span data-vi="Đồng đều 0,6">Equal 0.6</span></td><td>283,723</td><td>0.50</td><td>180</td></tr>
+            <tr><td>YouTube</td><td><span data-vi="Đồng đều 1,0">Equal 1.0</span></td><td>283,723</td><td>1.11</td><td>196</td></tr>
+          </tbody>
+        </table>
+        <p><span data-vi="YouTube đạt yêu cầu ngay lần kiểm tra đầu ở cả hai cấu hình. DBLP cần hai hoặc ba lần kiểm tra. Thời gian và bộ nhớ cực đại là trung vị của năm lần chạy.">YouTube passed the first check in both settings. DBLP needed two or three checks. Time and peak memory are medians over five runs.</span></p>
+      </div>
+      <span class="slide-page-number">11</span>
+      <aside class="speaker-notes"><span data-vi="Thời gian tính từ lúc đọc đồ thị đã xử lý đến khi chứng nhận, không tính chuyển đổi dữ liệu thô và đánh giá cuối. Thử nghiệm dùng một tiến trình C++20 trên AMD EPYC 9V74.">Timing includes reading the prepared graph through certification. It excludes raw data conversion and final evaluation. Tests used one C++20 process on an AMD EPYC 9V74.</span> (Pham et al., §8.2, Table 1)</aside>
+    </section>
+    <section class="slide" data-title="Higher costs reduced recruitment on YouTube" data-time="0:50" data-section="experiment">
+      <h2><span data-vi="Chi phí cao làm giảm số đỉnh nguồn trên YouTube">Higher costs reduced recruitment on YouTube</span></h2>
+      <div class="report">
+        <p><span data-vi="Với các xác suất đi vào bằng nhau và có tổng 0,6, nhóm tác giả lặp lại năm lần thử ở hai mức chi phí cao hơn.">With equal incoming probabilities totaling 0.6, the study repeated the same five trials at two higher cost levels.</span></p>
+        <table>
+          <thead><tr><th><span data-vi="Hệ số chi phí">Cost multiplier</span></th><th><span data-vi="Số đỉnh nguồn">ScaleFairRR seeds</span></th><th><span data-vi="Ảnh hưởng ròng trung bình">Mean net influence</span></th></tr></thead>
+          <tbody>
+            <tr><td>1×</td><td>2,048</td><td>88,873</td></tr>
+            <tr><td>4×</td><td>2,048</td><td>78,473</td></tr>
+            <tr><td>16×</td><td>240–246</td><td>59,805</td></tr>
+          </tbody>
+        </table>
+        <p><span data-vi="Khi chi phí tăng 16 lần, cả năm lần chạy đều thỏa mọi hạn ngạch và đạt hệ số 0,60. Với cùng số đỉnh nguồn từng nhóm, phương pháp theo bậc đạt trung bình 53.910.">At 16× cost, every run met all quotas and certified 0.60. The degree baseline averaged 53,910 with the same group counts.</span></p>
+      </div>
+      <span class="slide-page-number">12</span>
+      <aside class="speaker-notes"><span data-vi="Cả mười lần chạy bổ sung đều dừng ngay lần kiểm tra đầu. Tổng số đỉnh nguồn tối thiểu là 128.">All ten additional runs stopped at the first check. The minimum across groups was 128 seeds.</span> (Pham et al., §8.2)</aside>
+    </section>
+    <section class="slide" data-title="What the experiments establish" data-time="0:50" data-section="conclusion">
+      <h2><span data-vi="Kết luận từ thực nghiệm">What the experiments establish</span></h2>
+      <div class="report">
+        <p><span data-vi="ScaleFairRR thỏa mọi hạn ngạch nhóm trong cả 35 lần chạy. Khi chi phí tuyển chọn tăng cao, thuật toán có thể bỏ trống các vị trí không bắt buộc.">ScaleFairRR met every group quota in all 35 runs. When recruitment became expensive, it could leave optional positions open.</span></p>
+        <p><span data-vi="Ở mức chi phí gốc, cả hai phương pháp đều chọn đủ mức tối đa ở từng nhóm. Chênh lệch ảnh hưởng ròng trung bình vì thế đến từ việc chọn đỉnh nào.">At baseline costs, both methods filled every group. ScaleFairRR’s higher mean net influence therefore came from which vertices it chose.</span></p>
+        <p><span data-vi="Thử nghiệm phân nhóm theo bậc và dùng chi phí mô phỏng. Cần đánh giá thêm khi phân nhóm theo nhân khẩu học hoặc dùng chi phí tuyển chọn thực tế.">The tests used degree groups and modeled costs. They leave open how the methods compare with demographic groups or actual recruitment prices.</span></p>
+      </div>
+      <span class="slide-page-number">13</span>
+      <aside class="speaker-notes"><span data-vi="Các đợt lan truyền lớn có thể làm tăng chi phí duyệt ngược. Thời gian đo được phản ánh việc dừng sớm trên hai mạng này.">Large cascades can make reverse searches more expensive. The measured times reflect early stopping on these two networks.</span> (Pham et al., §§8–9)</aside>
+    </section>
   </main>
   <aside id="notesPanel" hidden aria-label="Speaker notes">
     <div class="notes-header"><strong data-vi="Ghi chú thuyết trình">Speaker notes</strong>
@@ -174,8 +262,8 @@
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#2" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
-    <a href="#5" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#9" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#9" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#13" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

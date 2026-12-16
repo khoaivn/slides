@@ -28,6 +28,14 @@
 #deck .formulation li{margin:10px 0}
 #deck .formulation li [data-tex]{display:block;text-align:center;margin-left:-30px}
 #deck .formulation .eq{text-align:center;font-size:30px;margin:14px 0}
+#deck .rr-example{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;font-size:26px;line-height:1.25;margin-top:32px}
+#deck .rr-example h3{font-size:29px;margin:0 0 10px;color:var(--teal);font-weight:bold}
+#deck .rr-example p{font-size:26px;line-height:1.25;margin:0 0 21px}
+#deck .rr-example table{width:100%;border-collapse:collapse;margin:16px 0 29px;text-align:center}
+#deck .rr-example :is(th,td){border-bottom:1px solid var(--line);padding:9px 3px}
+#deck .rr-example th{font-size:23px}
+#deck .rr-example .covered{color:var(--teal);font-weight:bold}
+#deck .rr-example .eq{text-align:center;font-size:30px}
 #deck .flyer-example h2{font-size:36px;width:max-content}
 #deck .flyer-example .report{width:446px;gap:14px;height:560px}
 #deck .flyer-example .report > :is(.flyer-tables,p[data-show="2"]){transform:translateY(22px);}
@@ -282,16 +290,36 @@
       <span class="slide-page-number">3</span>
       <aside class="speaker-notes"><span data-vi="Chi phí của mỗi phần tử không phụ thuộc vào tập đã chọn. Trừ cùng một chi phí ở hai vế vẫn giữ bất đẳng thức lợi ích biên giảm dần.">An element costs the same regardless of the current set. Subtracting that cost from both sides preserves diminishing returns.</span> (Pham et al., §§3–4)</aside>
     </section>
-    <section class="slide" data-title="Reverse sampling estimates spread" data-time="0:50" data-section="key-idea">
-      <h2><span data-vi="Ước lượng độ lan truyền bằng lấy mẫu ngược">Reverse sampling estimates spread</span></h2>
-      <div class="report">
-        <p><span data-vi="Chọn đều ngẫu nhiên một đỉnh đích. Duyệt ngược các cung hoạt động để tìm mọi đỉnh có thể đi tới đích. Các đỉnh này tạo thành tập tiếp cận ngược (RR).">Choose a target uniformly at random. Follow live arcs backwards to find every vertex that can reach it. These vertices form a reverse-reachable (RR) set.</span></p>
-        <div class="eq" data-tex="\Pr(S\cap R\ne\varnothing)=\frac{\sigma(S)}{n}"></div>
-        <p><span data-vi="Nhân tỷ lệ tập RR chứa ít nhất một đỉnh nguồn với số đỉnh của mạng. Mỗi tập chỉ được tính một lần dù nhiều đỉnh nguồn cùng tiếp cận đích.">Multiply the fraction of RR sets that contain a seed by the network size. Each set counts once, even if several seeds reach its target.</span></p>
-        <div class="eq" data-tex="\widehat{\sigma}_T(S)=\frac{n}{T}\sum_{j=1}^{T}\mathbf{1}\{S\cap R_j\ne\varnothing\}"></div>
+    <section class="slide" data-title="Estimating spread with RR sets" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Ước lượng độ lan truyền bằng các tập RR">Estimating spread with RR sets</span></h2>
+      <div class="rr-example">
+        <div>
+          <h3 data-vi="1. Tạo các tập RR">1. Generate RR sets</h3>
+          <p data-vi="Chọn ngẫu nhiên đều một đỉnh đích. Từ đích, duyệt ngược các cung đang hoạt động. Tập tiếp cận ngược (RR) gồm đỉnh đích và mọi đỉnh có thể đi tới nó.">Choose a target vertex uniformly at random. Traverse live edges backwards from the target. The reverse-reachable (RR) set contains the target and every vertex that can reach it.</p>
+          <h3 data-vi="2. Đếm số tập được phủ">2. Count covered sets</h3>
+          <p><span data-vi="Lặp lại độc lập">Repeat independently for</span> <span data-tex="T"></span> <span data-vi="lần. Tập nguồn">samples. The seed set</span> <span data-tex="S"></span> <span data-vi="phủ">covers</span> <span data-tex="R_j"></span> <span data-vi="nếu">if</span> <span data-tex="S\cap R_j\ne\varnothing."></span> <span data-vi="Mỗi tập chỉ tính một lần.">Count each set only once.</span></p>
+          <h3 data-vi="3. Ước lượng độ lan truyền">3. Estimate spread</h3>
+          <p><span data-vi="Nhân tỷ lệ tập RR được phủ với số đỉnh">Multiply the fraction of covered RR sets by the number of vertices</span> <span data-tex="n=|V|."></span></p>
+          <div class="eq" data-tex="\displaystyle\widehat{\sigma}_T(S)=n\cdot\frac{|\{j:S\cap R_j\ne\varnothing\}|}{T}"></div>
+        </div>
+        <div>
+          <h3><span data-vi="Ví dụ với">Example with</span> <span data-tex="n=10,\ S=\{2,5\}"></span></h3>
+          <table>
+            <thead><tr><th data-vi="Mẫu">Sample</th><th data-vi="Tập RR">RR set</th><th data-tex="S\cap R_j"></th><th data-vi="Được phủ">Covered</th></tr></thead>
+            <tbody>
+              <tr><td data-tex="R_1"></td><td data-tex="\{1,2,4\}"></td><td data-tex="\{2\}"></td><td class="covered" data-vi="Có">Yes</td></tr>
+              <tr><td data-tex="R_2"></td><td data-tex="\{3,7\}"></td><td data-tex="\varnothing"></td><td data-vi="Không">No</td></tr>
+              <tr><td data-tex="R_3"></td><td data-tex="\{2,5,8\}"></td><td data-tex="\{2,5\}"></td><td class="covered" data-vi="Có">Yes</td></tr>
+              <tr><td data-tex="R_4"></td><td data-tex="\{6,9,10\}"></td><td data-tex="\varnothing"></td><td data-vi="Không">No</td></tr>
+              <tr><td data-tex="R_5"></td><td data-tex="\{4,5\}"></td><td data-tex="\{5\}"></td><td class="covered" data-vi="Có">Yes</td></tr>
+            </tbody>
+          </table>
+          <p><span data-tex="S"></span> <span data-vi="phủ 3 trong 5 tập RR.">covers 3 of the 5 RR sets.</span></p>
+          <div class="eq covered"><span data-tex="\displaystyle\widehat{\sigma}_5(S)=10\cdot\frac{3}{5}=6"></span> <span data-vi="đỉnh">vertices</span></div>
+        </div>
       </div>
       <span class="slide-page-number">4</span>
-      <aside class="speaker-notes"><span data-vi="Đỉnh nguồn mới chỉ đóng góp qua các tập RR mà các đỉnh nguồn trước chưa phủ.">An additional seed contributes only through RR sets that earlier seeds missed.</span> (Pham et al., §3.2)</aside>
+      <aside class="speaker-notes"><span data-vi="Mỗi lần lấy mẫu, sinh lại các cung hoạt động theo mô hình lan truyền. Xác suất tập nguồn phủ một tập RR bằng độ lan truyền kỳ vọng chia cho số đỉnh. Mẫu thứ ba chứa cả hai đỉnh nguồn nhưng chỉ được tính một lần. Sáu đỉnh là giá trị ước lượng từ năm mẫu.">Resample the live edges under the diffusion model for each draw. The probability of covering an RR set equals expected spread divided by the number of vertices. The third sample contains both seeds but counts only once. Six vertices is an estimate based on five samples.</span> (Pham et al., §3.2)</aside>
     </section>
     <section class="slide" data-title="How QuotaGreedy fills each group" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Cách QuotaGreedy chọn đỉnh trong từng nhóm">How QuotaGreedy fills each group</span></h2>

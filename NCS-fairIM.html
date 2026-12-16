@@ -37,6 +37,7 @@
 #deck .rr-example .covered{color:var(--teal)}
 #deck .rr-example .eq{text-align:center;font-size:30px}
 #deck .quota-example{display:grid;grid-template-columns:60% 1fr;gap:44px;align-items:center;min-height:600px}
+#deck .quota-example .opfsa-code-title{white-space:normal}
 #deck .quota-example :is(.opfsa-io,.opfsa-code-lines li){white-space:normal}
 #deck .quota-example h3{color:var(--teal);font-size:28px;margin:0 0 8px;font-weight:bold}
 #deck .quota-example p{font-size:25px;line-height:1.26;margin:0 0 22px}
@@ -328,8 +329,8 @@
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
         <div class="opfsa-code pseudocode">
-          <div class="opfsa-code-title"><strong data-vi="Thuật toán 1:">Algorithm 1:</strong> QuotaGreedy</div>
-          <div class="opfsa-io"><b data-vi="Đầu vào:">Input:</b> <span data-vi="Các nhóm">Groups</span> <span data-tex="C_i"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="(\ell_i,u_i)"></span>, <span data-vi="hàm lợi ích đơn điệu">monotone benefit</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="d_v"></span>, <span data-vi="và thứ tự cố định của các nhóm.">and a fixed group order.</span></div>
+          <div class="opfsa-code-title"><strong data-vi="Thuật toán 1:">Algorithm 1:</strong> <span style="font-variant:small-caps">QuotaGreedy</span> <span data-vi="cho hàm lợi ích đơn điệu với hạn ngạch theo nhóm">for a monotone benefit under group quotas</span></div>
+          <div class="opfsa-io"><b data-vi="Đầu vào:">Input:</b> <span data-vi="Các nhóm">Groups</span> <span data-tex="C_i"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="(\ell_i,u_i)"></span>, <span data-vi="hàm lợi ích">benefit</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="d_v"></span>, <span data-vi="và thứ tự cố định của các nhóm.">and a fixed group order.</span></div>
           <div class="opfsa-io"><b data-vi="Đầu ra:">Output:</b> <span data-vi="Tập đỉnh nguồn thực">A set of real seeds</span> <span data-tex="S\in\mathcal F"></span>.</div>
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-vi="Thêm">Introduce</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="phần tử giả vào mỗi nhóm và đặt">dummies in each group and set</span> <span data-tex="A\gets\varnothing"></span></li>

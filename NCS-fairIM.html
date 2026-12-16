@@ -66,12 +66,10 @@
     12.92% 39.37%,12.30% 36.95%,11.23% 34.59%,9.09% 31.24%,8.73% 30.10%
   )}
 .flyer-walkers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;offset-distance:calc(var(--phase,0) * 100% / 3)}
-.flyer-walkers use:nth-child(2){--phase:1}
-.flyer-walkers use:nth-child(3){--phase:2}
+.flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;offset-distance:calc(var(--start) * 100%)}
 .flyer-example:is([data-step="2"],[data-step="3"]) .flyer-walkers use{
   animation:walk-route var(--period) linear infinite;
-  animation-delay:calc(var(--period) * var(--phase,0) / -3)
+  animation-delay:calc(var(--period) * var(--start) * -1)
 }
 .flyer-example:is([data-step="2"],[data-step="3"]) .walker-legs{animation:stride .425s linear infinite alternate}
 @keyframes stride{to{transform:scaleX(-1)}}
@@ -197,7 +195,7 @@
       </div>
       <div class="flyer-map">
         <img src="assets/images/fairim-neighborhood.png" alt="" width="528" height="660">
-        <!-- Routes follow the streets in the unrotated image. Each origin is at the feet. -->
+        <!-- Routes follow the streets in the unrotated image. Each walker starts at a fraction of the route inside their home area. -->
         <svg class="flyer-walkers" viewBox="0 0 528 660" aria-hidden="true">
           <defs>
             <g id="pedestrian" stroke-linecap="round" stroke-linejoin="round">
@@ -212,35 +210,35 @@
               <path d="M-3 -18Q0 -21 3 -19" stroke="#352d35" stroke-width="2.5"/>
             </g>
           </defs>
-          <g data-area="a" style="--period:34s;--route:path('M108 239 Q144 229 188 204 L264 175 Q295 165 319 169 L338 251 L285 261 L211 282 L128 309 Z')">
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
+          <g style="--period:34s;--route:path('M108 239 Q144 229 188 204 L264 175 Q295 165 319 169 L338 251 L285 261 L211 282 L128 309 Z')">
+            <use href="#pedestrian" data-area="a" style="--start:0.02"/>
+            <use href="#pedestrian" data-area="a" style="--start:0.16"/>
+            <use href="#pedestrian" data-area="b" style="--start:0.39"/>
           </g>
-          <g data-area="b" style="--period:32s;--route:path('M264 175 L220 191 L210 153 L175 169 L164 135 L201 119 L244 102 L294 87 L345 83 L370 163 Q346 176 319 169 Z')">
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
+          <g style="--period:32s;--route:path('M264 175 L220 191 L210 153 L175 169 L164 135 L201 119 L244 102 L294 87 L345 83 L370 163 Q346 176 319 169 Z')">
+            <use href="#pedestrian" data-area="a" style="--start:0.17"/>
+            <use href="#pedestrian" data-area="b" style="--start:0.72"/>
+            <use href="#pedestrian" data-area="b" style="--start:0.79"/>
           </g>
-          <g data-area="b" style="--period:33s;--route:path('M430 235 L387 243 L338 251 L355 327 L365 368 L369 402 L422 398 L468 385 L450 311 Z')">
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
+          <g style="--period:33s;--route:path('M430 235 L387 243 L338 251 L355 327 L365 368 L369 402 L422 398 L468 385 L450 311 Z')">
+            <use href="#pedestrian" data-area="b" style="--start:0.06"/>
+            <use href="#pedestrian" data-area="b" style="--start:0.36"/>
+            <use href="#pedestrian" data-area="c" style="--start:0.54"/>
           </g>
-          <g data-area="a" style="--period:30s;--route:path('M181 330 L166 291 L211 282 L251 272 L260 311 L268 350 L279 384 L240 397 L197 405 Z')">
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
+          <g style="--period:30s;--route:path('M181 330 L166 291 L211 282 L251 272 L260 311 L268 350 L279 384 L240 397 L197 405 Z')">
+            <use href="#pedestrian" data-area="a" style="--start:0.12"/>
+            <use href="#pedestrian" data-area="a" style="--start:0.26"/>
+            <use href="#pedestrian" data-area="c" style="--start:0.67"/>
           </g>
-          <g data-area="c" style="--period:42s;--route:path('M422 398 L432 442 Q400 462 374 457 L341 458 L297 464 L279 384 L260 311 L292 299 L347 286 L394 278 L403 320 L409 361 Z')">
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
+          <g style="--period:42s;--route:path('M422 398 L432 442 Q400 462 374 457 L341 458 L297 464 L279 384 L260 311 L292 299 L347 286 L394 278 L403 320 L409 361 Z')">
+            <use href="#pedestrian" data-area="c" style="--start:0.21"/>
+            <use href="#pedestrian" data-area="c" style="--start:0.35"/>
+            <use href="#pedestrian" data-area="b" style="--start:0.71"/>
           </g>
-          <g data-area="c" style="--period:32s;--route:path('M143 342 L128 309 L166 291 L181 330 L197 405 L213 482 L171 491 L133 500 L116 428 L96 360 Z')">
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
-            <use href="#pedestrian"/>
+          <g style="--period:32s;--route:path('M143 342 L128 309 L166 291 L181 330 L197 405 L213 482 L171 491 L133 500 L116 428 L96 360 Z')">
+            <use href="#pedestrian" data-area="a" style="--start:0.06"/>
+            <use href="#pedestrian" data-area="c" style="--start:0.55"/>
+            <use href="#pedestrian" data-area="c" style="--start:0.79"/>
           </g>
         </svg>
         <strong data-show="1" class="area-a">A</strong>

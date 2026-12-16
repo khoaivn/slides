@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="DSA — Độ phức tạp thuật toán">
 <title>DSA · Complexity</title>
-<link rel="stylesheet" href="dsa.css?v=complexity">
+<link rel="stylesheet" href="dsa.css?v=complexity2">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -16,146 +16,163 @@
   <p class="authors"><a href="mailto:dung.phamtrung@phenikaa-uni.edu.vn">dung.phamtrung@phenikaa-uni.edu.vn</a></p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 1. Giới thiệu chương đo và ước lượng chi phí của thuật toán.">Source: 1.1 slide Complexity.pptx, slide 1. Introduce the chapter on measuring and estimating algorithm cost.</aside>
 </section>
-<section class="slide" data-title="What makes an algorithm good?" data-time="—" data-original-slide="2">
-  <h2 data-vi="Thế nào là một thuật toán tốt?">What makes an algorithm good?</h2>
-  <div class="complexity-question"><p data-vi="Hai thuật toán giải cùng một bài toán. Bạn sẽ so sánh chúng thế nào khi kích thước đầu vào tăng?">Two algorithms solve the same problem. How would you compare them as the inputs get larger?</p></div>
+<section class="slide" data-title="What makes an algorithm good?" data-vi-title="Thế nào là thuật toán tốt?" data-time="—" data-original-slide="2">
+  <h2 data-vi="Thế nào là thuật toán tốt?">What makes an algorithm good?</h2>
+
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 2. Hỏi sinh viên cần biết những thông tin gì trước khi chọn thuật toán.">Source: 1.1 slide Complexity.pptx, slide 2. Ask students which information they would need before choosing an algorithm.</aside>
 </section>
-<section class="slide" data-title="Correctness, time and memory" data-time="—" data-original-slide="3">
-  <h2 data-vi="Tính đúng, thời gian và bộ nhớ">Correctness, time and memory</h2>
-  <div class="complexity-criteria">
-    <article><h3 data-vi="Tính đúng">Correctness</h3><p data-vi="Thuật toán có thỏa mãn đặc tả với mọi đầu vào hợp lệ không?">Does the algorithm satisfy the specification on every valid input?</p></article>
-    <article><h3 data-vi="Thời gian">Time</h3><p data-vi="Số thao tác tăng như thế nào theo kích thước đầu vào?">How does the amount of work grow with the input size?</p></article>
-    <article><h3 data-vi="Bộ nhớ">Memory</h3><p data-vi="Thuật toán cần thêm bao nhiêu bộ nhớ?">How much additional storage does the algorithm need?</p></article>
-  </div>
+<section class="slide" data-title="What makes an algorithm good?" data-vi-title="Thế nào là thuật toán tốt?" data-time="—" data-original-slide="3">
+  <h2 data-vi="Thế nào là thuật toán tốt?">What makes an algorithm good?</h2>
+  <ul class="complexity-list">
+    <li data-vi="Trên cùng một bộ kiểm thử, thuật toán cho kết quả đúng với tỷ lệ cao hơn.">On the same test suite, the algorithm returns correct results more often.</li>
+    <li data-vi="Thuật toán sử dụng ít tài nguyên máy tính hơn.">The algorithm uses fewer computing resources.</li>
+  </ul>
+  <ul class="complexity-list resources">
+    <li data-vi="Thời gian chạy càng ngắn càng tốt.">The shorter the running time, the better.</li>
+    <li data-vi="Bộ nhớ sử dụng càng ít càng tốt.">The less memory it uses, the better.</li>
+  </ul>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 3. Vượt qua nhiều ca kiểm thử là bằng chứng thực nghiệm. Chứng minh tính đúng cần bao quát mọi đầu vào hợp lệ.">Source: 1.1 slide Complexity.pptx, slide 3. Passing more test cases is evidence of correctness. A proof establishes correctness for all valid inputs.</aside>
 </section>
-<section class="slide" data-title="Test a primality checker" data-time="—" data-original-slide="4">
-  <h2 data-vi="Kiểm thử hàm kiểm tra số nguyên tố">Test a primality checker</h2>
+<section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
+  <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>
   <div class="complexity-columns">
     <pre class="complexity-code"><code lang="en">bool primeCheck(int n) {
     if (n == 2 || n == 3)
         return true;
     if (n &lt; 3 || n % 2 == 0 || n % 3 == 0)
         return false;
-    for (int i = 5; i &lt;= n / i; i += 6)
+    for (int i = 5; 1LL * i * i &lt;= n; i += 6)
         if (n % i == 0 || n % (i + 2) == 0)
             return false;
     return true;
 }</code></pre>
     <div>
       <table class="complexity-table">
-        <thead><tr><th scope="col" data-vi="Đầu vào">Input</th><th scope="col" data-vi="Kết quả mong đợi">Expected output</th></tr></thead>
+        <thead><tr><th scope="col" data-vi="Đầu vào">Input</th><th scope="col" data-vi="Mong đợi">Expected output</th><th scope="col" data-vi="Thực tế">Actual output</th></tr></thead>
         <tbody>
-        <tr><th scope="row">5</th><td><code>true</code></td></tr>
-        <tr><th scope="row">100&#8239;000</th><td><code>false</code></td></tr>
-        <tr><th scope="row">1&#8239;984&#8239;737</th><td><code>false</code></td></tr>
-        <tr><th scope="row">1&#8239;000&#8239;000&#8239;007</th><td><code>true</code></td></tr>
+        <tr><th scope="row">5</th><td><code>true</code></td><td class="complexity-reveal"><code>true</code></td></tr>
+        <tr><th scope="row">100&#8239;000</th><td><code>false</code></td><td class="complexity-reveal"><code>false</code></td></tr>
+        <tr><th scope="row">1&#8239;984&#8239;737</th><td><code>false</code></td><td class="complexity-reveal"><code>false</code></td></tr>
+        <tr><th scope="row">1&#8239;000&#8239;000&#8239;007</th><td><code>true</code></td><td class="complexity-reveal"><code>true</code></td></tr>
         </tbody>
       </table>
-      <p data-vi="Chạy từng bản cài đặt trên cùng bộ đầu vào rồi đối chiếu với kết quả mong đợi.">Run each implementation on the same inputs and compare with the expected outputs.</p>
     </div>
   </div>
-  <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 4. Vòng lặp thử các ước dạng 6k ± 1. Với số nguyên dương, i &lt;= n / i tương đương i * i &lt;= n và tránh tràn số.">Source: 1.1 slide Complexity.pptx, slide 4. The loop tests candidates of the form 6k ± 1. For positive integers, i &lt;= n / i gives the same threshold as i * i &lt;= n and avoids overflow.</aside>
+  <p class="takeaway complexity-reveal"><span data-vi="Chạy các chương trình với cùng một bộ kiểm thử trên cùng một máy tính.">Run all implementations on the same test suite and the same computer.</span></p>
+  <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 4. Vòng lặp thử các ước dạng 6k ± 1. Phép nhân với 1LL giúp tránh tràn số nguyên 32 bit.">Source: 1.1 slide Complexity.pptx, slide 4. The loop tests candidates of the form 6k ± 1. The 1LL factor prevents 32-bit integer overflow.</aside>
 </section>
-<section class="slide" data-title="Measure an implementation" data-time="—" data-original-slide="5">
-  <h2 data-vi="Đo thực nghiệm một bản cài đặt">Measure an implementation</h2>
-  <ol class="complexity-process">
-    <li data-vi="Cài đặt thuật toán">Implement the algorithm</li>
-    <li data-vi="Chạy bộ kiểm thử trên cùng một máy">Run the test suite on a fixed machine</li>
-    <li data-vi="Ghi kết quả và mức sử dụng tài nguyên">Record results and resource use</li>
-  </ol>
-  <div class="complexity-criteria">
-    <article><h3 data-vi="Tỷ lệ vượt kiểm thử">Pass rate</h3><p data-vi="Tỷ lệ ca kiểm thử cho kết quả mong đợi.">Share of tests with the expected result.</p></article>
-    <article><h3 data-vi="Thời gian chạy">Elapsed time</h3><p data-vi="Thời gian thực tế của các lượt chạy.">Duration of the measured runs.</p></article>
-    <article><h3 data-vi="Bộ nhớ cực đại">Peak memory</h3><p data-vi="Mức bộ nhớ cao nhất trong một lượt chạy.">Highest memory usage during a run.</p></article>
+<section class="slide" data-title="Measuring performance with tests" data-vi-title="Đánh giá chính xác bằng kiểm thử" data-time="—" data-original-slide="5">
+  <h2 data-vi="Đánh giá chính xác bằng kiểm thử">Measuring performance with tests</h2>
+  <div class="complexity-process">
+    <div><span data-vi="Thuật toán">Algorithm</span><div>↓</div><div class="complexity-reveal"><span data-vi="Mã nguồn">Code</span></div></div>
+    <div class="complexity-reveal"><span data-vi="Bộ kiểm thử">Test suite</span></div>
+    <div class="complexity-machine" role="img" aria-label="Test server" data-vi-label="Máy chủ kiểm thử"></div>
+    <ul>
+      <li class="complexity-reveal" data-vi="Tỷ lệ kết quả đúng là bao nhiêu?">What fraction of tests pass?</li>
+      <li class="complexity-reveal" data-vi="Chương trình chạy bao lâu?">How long does the program run?</li>
+      <li class="complexity-reveal" data-vi="Chương trình dùng bao nhiêu bộ nhớ?">How much memory does it use?</li>
+    </ul>
   </div>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 5. Giữ cố định bộ đầu vào và môi trường kiểm thử khi so sánh các bản cài đặt.">Source: 1.1 slide Complexity.pptx, slide 5. Keep the input set and test environment fixed when comparing implementations.</aside>
 </section>
-<section class="slide" data-title="What benchmarking can miss" data-time="—" data-original-slide="6">
-  <h2 data-vi="Giới hạn của đo thực nghiệm">What benchmarking can miss</h2>
+<section class="slide" data-title="Limitations of testing" data-vi-title="Nhược điểm của đánh giá chính xác" data-time="—" data-original-slide="6">
+  <h2 data-vi="Nhược điểm của đánh giá chính xác">Limitations of testing</h2>
   <ul class="complexity-list">
-    <li data-vi="Mỗi biến thể bài toán có thể cần một bộ kiểm thử riêng.">Each problem variant can require a different test suite.</li>
-    <li data-vi="Bộ kiểm thử cần bao quát đầu vào lớn và các trường hợp biên.">The test suite must cover large inputs and edge cases.</li>
-    <li data-vi="Phần cứng, trình biên dịch và môi trường chạy ảnh hưởng tới thời gian và bộ nhớ đo được.">Hardware, compilers and runtime environments affect measured time and memory.</li>
+    <li data-vi="Các biến thể của cùng một bài toán có thể có đầu vào và đầu ra khác nhau nên cần nhiều bộ kiểm thử.">Variants of a problem can have different inputs and outputs, so each may need its own test suite.</li>
+    <li data-vi="Để đánh giá tính đúng và tốc độ, bộ kiểm thử cần đủ nhiều ca, bao gồm cả các trường hợp đặc biệt.">Testing correctness and speed requires enough test cases, including edge cases.</li>
+    <li data-vi="Khi đánh giá ở hai môi trường khác nhau, ta khó bảo đảm cấu hình máy tính giống hệt nhau.">It is difficult to reproduce the same computer configuration in two different environments.</li>
   </ul>
-  <p class="takeaway" data-vi="Đếm thao tác cơ bản để ước lượng mức tăng chi phí theo kích thước đầu vào.">Count basic operations to estimate how the work grows with input size.</p>
+  <p class="takeaway complexity-reveal" data-vi="Vì vậy, ta cần một phương pháp ước lượng chi phí của thuật toán.">We therefore need a way to estimate the cost of an algorithm.</p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 6. Dùng đo thực nghiệm để đánh giá bản cài đặt cụ thể và phân tích tiệm cận để so sánh tốc độ tăng.">Source: 1.1 slide Complexity.pptx, slide 6. Use benchmarks to evaluate concrete implementations and asymptotic analysis to compare growth.</aside>
 </section>
-<section class="slide" data-title="Counting basic operations" data-time="—" data-original-slide="7">
-  <h2 data-vi="Đếm thao tác cơ bản">Counting basic operations</h2>
+<section class="slide" data-title="Principles of cost estimation" data-vi-title="Nguyên tắc ước lượng" data-time="—" data-original-slide="7">
+  <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>
   <dl class="complexity-rules">
     <div><dt data-vi="Thao tác cơ bản">Basic operation</dt><dd data-vi="Xem thao tác đọc, ghi, gán và so sánh trên dữ liệu kích thước cố định là chi phí hằng số.">Treat fixed-size reads, writes, assignments and comparisons as constant cost.</dd></div>
     <div><dt data-vi="Tuần tự">Sequence</dt><dd data-vi="Cộng chi phí của các câu lệnh được thực hiện.">Add the costs of the statements that execute.</dd></div>
     <div><dt data-vi="Rẽ nhánh">Branch</dt><dd data-vi="Tính chi phí kiểm tra điều kiện và nhánh được chạy. Khi xét trường hợp xấu nhất, lấy chi phí lớn nhất có thể.">Count the condition and the selected branch. Use the highest feasible cost for worst-case analysis.</dd></div>
     <div><dt data-vi="Vòng lặp">Loop</dt><dd data-vi="Cộng chi phí của tất cả các lần lặp, kể cả kiểm tra điều kiện và cập nhật biến lặp.">Add the costs of all iterations, including loop checks and updates.</dd></div>
   </dl>
+  <p class="complexity-prompt" data-vi="Ta đếm hoặc ước lượng số lệnh cơ bản để so sánh các thuật toán.">We compare algorithms by counting or estimating the number of basic operations.</p>
+  <p class="complexity-prompt" data-vi="Làm thế nào để kết quả ít phụ thuộc vào cách viết mã nguồn hay mã giả?">How can we make the comparison less sensitive to how we write the code or pseudocode?</p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 7. Xác định cách đo kích thước đầu vào và mô hình chi phí trước khi áp dụng các quy tắc.">Source: 1.1 slide Complexity.pptx, slide 7. Choose an input-size measure and a cost model before applying these rules.</aside>
 </section>
-<section class="slide" data-title="Asymptotic notation" data-time="—" data-original-slide="8">
-  <h2 data-vi="Ký hiệu độ phức tạp tiệm cận">Asymptotic notation</h2>
-  <table class="complexity-table complexity-bounds">
-    <thead><tr><th scope="col" data-vi="Ký hiệu">Notation</th><th scope="col" data-vi="Ý nghĩa">Meaning</th><th scope="col" data-vi="Điều kiện">Condition</th></tr></thead>
-    <tbody>
-      <tr><th scope="row"><span data-tex="O(g(n))">O(g(n))</span></th><td><span data-vi="Cận trên tiệm cận">Asymptotic upper bound</span></td><td><span data-tex="T(n)\le cg(n)">T(n)\le cg(n)</span></td></tr>
-      <tr><th scope="row"><span data-tex="\Omega(g(n))">\Omega(g(n))</span></th><td><span data-vi="Cận dưới tiệm cận">Asymptotic lower bound</span></td><td><span data-tex="T(n)\ge cg(n)">T(n)\ge cg(n)</span></td></tr>
-      <tr><th scope="row"><span data-tex="\Theta(g(n))">\Theta(g(n))</span></th><td><span data-vi="Cận tiệm cận chặt">Asymptotically tight bound</span></td><td><span data-tex="c_1g(n)\le T(n)\le c_2g(n)">c_1g(n)\le T(n)\le c_2g(n)</span></td></tr>
-    </tbody>
-  </table>
-  <p class="complexity-caption"><span data-vi="Các bất đẳng thức đúng với mọi">The inequalities hold for all sufficiently large</span> <span data-tex="n">n</span> <span data-vi="đủ lớn và các hằng số đều dương.">for some positive constants.</span></p>
+<section class="slide" data-title="Complexity notation" data-vi-title="Ký hiệu độ phức tạp" data-time="—" data-original-slide="8">
+  <h2 data-vi="Ký hiệu độ phức tạp">Complexity notation</h2>
   <div class="complexity-columns complexity-search">
-    <div class="pseudocode complexity-code" lang="en">
-      <div><strong>search</strong>(<span data-tex="A,n,x">A,n,x</span>)</div>
-      <div class="indent"><strong>for</strong> <span data-tex="i = 0, 1, \ldots, n-1">i = 0, 1, \ldots, n-1</span></div>
-      <div class="indent-two"><strong>if</strong> <span data-tex="A[i] = x">A[i] = x</span></div>
-      <div class="indent-three"><strong>return</strong> <span data-tex="i">i</span></div>
-      <div class="indent"><strong>return</strong> <span data-tex="-1">-1</span></div>
-    </div>
     <div>
       <h3 data-vi="Tìm kiếm tuyến tính">Linear search</h3>
+      <pre class="complexity-code"><code lang="en" translate="no">int search(int Arr[], int n, int x) {
+    for (int i = 0; i &lt; n; i++)
+        if (Arr[i] == x)
+            return i;
+    return -1;
+}</code></pre>
       <ol class="complexity-array" aria-label="Sample array" data-vi-label="Mảng ví dụ"><li>3</li><li>2</li><li>7</li><li>4</li><li>1</li><li>6</li><li>9</li><li>5</li></ol>
-      <p><span data-vi="Tốt nhất">Best case</span> · <span data-tex="\Theta(1)">\Theta(1)</span><br><span data-vi="Xấu nhất">Worst case</span> · <span data-tex="\Theta(n)">\Theta(n)</span></p>
+    </div>
+    <div>
+      <h3 data-vi="Các cận tiệm cận">Asymptotic bounds</h3>
+      <p><span data-tex="O(g(n))"></span> — <span data-vi="cận trên">upper bound</span><br>
+      <span data-tex="\Omega(g(n))"></span> — <span data-vi="cận dưới">lower bound</span><br>
+      <span data-tex="\Theta(g(n))"></span> — <span data-vi="cận chặt">tight bound</span></p>
+      <h3 data-vi="Số phép so sánh với khóa cần tìm">Comparisons with the search key</h3>
+      <p><span data-vi="Tốt nhất, tìm 3">Best case, search for 3</span> — <span data-tex="1\in\Theta(1)"></span><br>
+      <span data-vi="Xấu nhất, tìm 5">Worst case, search for 5</span> — <span data-tex="n\in\Theta(n)"></span><br>
+      <span data-vi="Trung bình">Average case</span> — <span data-tex="(n+1)/2\in\Theta(n)"></span></p>
+      <p class="complexity-caption" data-vi="Giả sử khóa xuất hiện đúng một lần và mọi vị trí đều có xác suất như nhau.">For the average, assume the key occurs once and is equally likely to occupy any position.</p>
     </div>
   </div>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 8. Tìm 3 cần một phép so sánh. Tìm 5 hoặc giá trị không có trong mảng cần tám phép so sánh. Mỗi ký hiệu đều có thể áp dụng cho trường hợp tốt nhất, xấu nhất hoặc trung bình sau khi chọn hàm chi phí.">Source: 1.1 slide Complexity.pptx, slide 8. Searching for 3 takes one comparison. Searching for 5 or for an absent value makes eight comparisons here. Each notation can describe best-, worst- or average-case time once the cost function is specified.</aside>
 </section>
-<section class="slide" data-title="Common orders of growth" data-time="—" data-original-slide="9">
-  <h2 data-vi="Các bậc tăng trưởng thường gặp">Common orders of growth</h2>
-  <table class="complexity-table complexity-growth">
-    <colgroup><col class="complexity-order"><col><col class="complexity-plot"></colgroup>
-    <thead><tr><th scope="col" data-vi="Ký hiệu">Notation</th><th scope="col" data-vi="Ví dụ">Example</th>
-      <th scope="col"><span data-vi="Giá trị hàm tại">Function value at</span> <span data-tex="n=10">n=10</span></th></tr></thead>
-    <tbody>
-        <tr><th scope="row"><span data-tex="O(1)">O(1)</span></th><td><span data-vi="Truy cập mảng theo chỉ số">Array access by index</span></td><td><div class="complexity-track" role="img" aria-label="1"><span style="--position:0.00%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(\ln\,n)">O(\ln\,n)</span></th><td><span data-vi="Tìm kiếm nhị phân trên dữ liệu đã sắp xếp">Binary search on sorted data</span></td><td><div class="complexity-track" role="img" aria-label="2.30"><span style="--position:5.17%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(n)">O(n)</span></th><td><span data-vi="Duyệt mảng một lượt">A single pass over the array</span></td><td><div class="complexity-track" role="img" aria-label="10"><span style="--position:14.29%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(n\,\ln\,n)">O(n\,\ln\,n)</span></th><td><span data-vi="Sắp xếp trộn">Merge sort</span></td><td><div class="complexity-track" role="img" aria-label="23.03"><span style="--position:19.46%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(n^2)">O(n^2)</span></th><td><span data-vi="Hai vòng lặp lồng nhau">Two full nested loops</span></td><td><div class="complexity-track" role="img" aria-label="100"><span style="--position:28.57%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(n^3)">O(n^3)</span></th><td><span data-vi="Ba vòng lặp lồng nhau">Three full nested loops</span></td><td><div class="complexity-track" role="img" aria-label="1000"><span style="--position:42.86%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(2^n)">O(2^n)</span></th><td><span data-vi="Đệ quy hai nhánh tới độ sâu n, không cắt tỉa">Binary recursion to depth n without pruning</span></td><td><div class="complexity-track" role="img" aria-label="1024"><span style="--position:43.00%"></span></div></td></tr>
-        <tr><th scope="row"><span data-tex="O(n!)">O(n!)</span></th><td><span data-vi="Duyệt mỗi hoán vị một lần với chi phí hằng số mỗi lượt">Visiting each permutation with constant work per visit</span></td><td><div class="complexity-track" role="img" aria-label="3628800"><span style="--position:93.71%"></span></div></td></tr>
-    </tbody>
-  </table>
-  <div class="complexity-axis" aria-hidden="true"><span data-tex="1" style="--tick:0.000%">1</span><span data-tex="10^2" style="--tick:28.571%">10^2</span><span data-tex="10^4" style="--tick:57.143%">10^4</span><span data-tex="10^6" style="--tick:85.714%">10^6</span></div>
-  <p class="complexity-caption complexity-axis-label"><span data-vi="Thang logarit">Logarithmic scale</span></p>
-  <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 9. Các điểm biểu diễn giá trị của hàm tăng trưởng, độc lập với phần cứng. Liệt kê hoán vị cần ít nhất n! lượt, và in n phần tử cho mỗi hoán vị làm tăng chi phí thêm một hệ số n.">Source: 1.1 slide Complexity.pptx, slide 9. The dots plot the growth functions themselves. They are independent of hardware. Listing permutations needs at least n! visits, and printing n entries per permutation adds a factor of n.</aside>
+<section class="slide" data-title="Common orders of growth" data-vi-title="Các giá trị độ phức tạp thường gặp" data-time="—" data-original-slide="9">
+  <h2 data-vi="Các giá trị độ phức tạp thường gặp">Common orders of growth</h2>
+  <div class="complexity-columns complexity-growth">
+    <table class="complexity-table"><tbody>
+      <tr><th scope="row"><span data-tex="O(1)"></span></th><td data-vi="Một phép tính">One arithmetic operation</td></tr>
+      <tr><th scope="row"><span data-tex="O(\log n)"></span></th><td data-vi="Chia đôi phạm vi tìm kiếm">Halve the search range each time</td></tr>
+      <tr><th scope="row"><span data-tex="O(n)"></span></th><td data-vi="Duyệt từ 1 đến n">Scan from 1 to n</td></tr>
+      <tr><th scope="row"><span data-tex="O(n\log n)"></span></th><td data-vi="Nhân hai số nguyên lớn bằng thuật toán nhanh">Fast multiplication of large integers</td></tr>
+      <tr><th scope="row"><span data-tex="O(n^2)"></span></th><td data-vi="Hai vòng lặp lồng nhau">Two nested loops</td></tr>
+      <tr><th scope="row"><span data-tex="O(n^3)"></span></th><td data-vi="Ba vòng lặp lồng nhau">Three nested loops</td></tr>
+      <tr><th scope="row"><span data-tex="O(2^n)"></span></th><td data-vi="Hai lời gọi đệ quy mỗi bước, sâu n mức">Two recursive calls at each step to depth n</td></tr>
+      <tr><th scope="row"><span data-tex="O(n!)"></span></th><td data-vi="Liệt kê hoán vị">Visit all permutations</td></tr>
+    </tbody></table>
+    <figure class="growth-chart">
+      <figcaption data-vi="Thời gian chạy">Running time</figcaption>
+      <svg viewBox="0 0 500 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+        <path d="M20 8V377H492 M13 16L20 8L27 16 M484 370L492 377L484 384" stroke-width="2"/>
+        <path d="M20 344H403 M20 375Q55 290 403 284 M20 375L403 200 M20 375Q240 333 403 107"/>
+        <path d="M20 375Q185 375 340 51 M20 375C165 375 224 294 249 51 M20 375C148 375 158 285 165 51 M20 375C89 375 83 292 86 51"/>
+      </svg>
+      <span style="left:410px;top:328px" data-tex="O(1)"></span>
+      <span style="left:410px;top:268px" data-tex="O(\log n)"></span>
+      <span style="left:410px;top:184px" data-tex="O(n)"></span>
+      <span style="left:379px;top:74px" data-tex="O(n\log n)"></span>
+      <span style="left:316px;top:15px" data-tex="O(n^2)"></span>
+      <span style="left:225px;top:15px" data-tex="O(n^3)"></span>
+      <span style="left:141px;top:15px" data-tex="O(2^n)"></span>
+      <span style="left:63px;top:15px" data-tex="O(n!)"></span>
+      <div data-vi="Kích thước đầu vào">Input size</div>
+    </figure>
+  </div>
+  <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 9. Đồ thị minh họa xu hướng tăng, không theo tỷ lệ. Mỗi vòng lặp lồng nhau chạy n lần. Liệt kê hoán vị cần ít nhất n! lượt, và in n phần tử cho mỗi hoán vị làm tăng chi phí thêm một hệ số n.">Source: 1.1 slide Complexity.pptx, slide 9. The curves are schematic. Each nested loop runs n times. Listing permutations needs at least n! visits, and printing n entries per permutation adds a factor of n.</aside>
 </section>
 <section class="slide" data-title="How fast do the functions grow?" data-time="—" data-original-slide="10">
   <h2 data-vi="Các hàm tăng nhanh đến mức nào?">How fast do the functions grow?</h2>
   <table class="complexity-table complexity-values">
-    <thead><tr><th scope="col" data-vi="Hàm số">Function</th><th scope="col"><span data-tex="n=1">n=1</span></th><th scope="col"><span data-tex="n=10">n=10</span></th><th scope="col"><span data-tex="n=100">n=100</span></th><th scope="col"><span data-tex="n=1000">n=1000</span></th></tr></thead>
+    <thead><tr><th scope="col" data-vi="Độ phức tạp">Complexity</th><th scope="col"><span data-tex="n=1">n=1</span></th><th scope="col"><span data-tex="n=10">n=10</span></th><th scope="col"><span data-tex="n=100">n=100</span></th><th scope="col"><span data-tex="n=1000">n=1000</span></th></tr></thead>
     <tbody>
-        <tr><th scope="row"><span data-tex="1">1</span></th><td><span data-tex="1">1</span></td><td><span data-tex="1">1</span></td><td><span data-tex="1">1</span></td><td><span data-tex="1">1</span></td></tr>
-        <tr><th scope="row"><span data-tex="\ln\,n">\ln\,n</span></th><td><span data-tex="0">0</span></td><td><span data-tex="2.3">2.3</span></td><td><span data-tex="4.61">4.61</span></td><td><span data-tex="6.91">6.91</span></td></tr>
-        <tr><th scope="row"><span data-tex="n">n</span></th><td><span data-tex="1">1</span></td><td><span data-tex="10">10</span></td><td><span data-tex="100">100</span></td><td><span data-tex="1000">1000</span></td></tr>
-        <tr><th scope="row"><span data-tex="n\,\ln\,n">n\,\ln\,n</span></th><td><span data-tex="0">0</span></td><td><span data-tex="23.03">23.03</span></td><td><span data-tex="460.52">460.52</span></td><td><span data-tex="6907.76">6907.76</span></td></tr>
-        <tr><th scope="row"><span data-tex="n^2">n^2</span></th><td><span data-tex="1">1</span></td><td><span data-tex="100">100</span></td><td><span data-tex="10^{4}">10^{4}</span></td><td><span data-tex="10^{6}">10^{6}</span></td></tr>
-        <tr><th scope="row"><span data-tex="n^3">n^3</span></th><td><span data-tex="1">1</span></td><td><span data-tex="1000">1000</span></td><td><span data-tex="10^{6}">10^{6}</span></td><td><span data-tex="10^{9}">10^{9}</span></td></tr>
-        <tr><th scope="row"><span data-tex="2^n">2^n</span></th><td><span data-tex="2">2</span></td><td><span data-tex="1024">1024</span></td><td><span data-tex="1.27\times10^{30}">1.27\times10^{30}</span></td><td><span data-tex="1.07\times10^{301}">1.07\times10^{301}</span></td></tr>
-        <tr><th scope="row"><span data-tex="n!">n!</span></th><td><span data-tex="1">1</span></td><td><span data-tex="3.63\times10^{6}">3.63\times10^{6}</span></td><td><span data-tex="9.33\times10^{157}">9.33\times10^{157}</span></td><td><span data-tex="4.02\times10^{2567}">4.02\times10^{2567}</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(1)"></span></th><td><span data-tex="1">1</span></td><td><span data-tex="1">1</span></td><td><span data-tex="1">1</span></td><td><span data-tex="1">1</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(\ln\,n)"></span></th><td><span data-tex="0">0</span></td><td><span data-tex="2.3">2.3</span></td><td><span data-tex="4.61">4.61</span></td><td><span data-tex="6.91">6.91</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(n)"></span></th><td><span data-tex="1">1</span></td><td><span data-tex="10">10</span></td><td><span data-tex="100">100</span></td><td><span data-tex="1000">1000</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(n\,\ln\,n)"></span></th><td><span data-tex="0">0</span></td><td><span data-tex="23.03">23.03</span></td><td><span data-tex="460.52">460.52</span></td><td><span data-tex="6907.76">6907.76</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(n^2)"></span></th><td><span data-tex="1">1</span></td><td><span data-tex="100">100</span></td><td><span data-tex="10^{4}">10^{4}</span></td><td><span data-tex="10^{6}">10^{6}</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(n^3)"></span></th><td><span data-tex="1">1</span></td><td><span data-tex="1000">1000</span></td><td><span data-tex="10^{6}">10^{6}</span></td><td><span data-tex="10^{9}">10^{9}</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(2^n)"></span></th><td><span data-tex="2">2</span></td><td><span data-tex="1024">1024</span></td><td><span data-tex="1.27\times10^{30}">1.27\times10^{30}</span></td><td><span data-tex="1.07\times10^{301}">1.07\times10^{301}</span></td></tr>
+        <tr><th scope="row"><span data-tex="O(n!)"></span></th><td><span data-tex="1">1</span></td><td><span data-tex="3\,628\,800">3\,628\,800</span></td><td><span data-tex="9.33\times10^{157}">9.33\times10^{157}</span></td><td><span data-tex="4.02\times10^{2567}">4.02\times10^{2567}</span></td></tr>
     </tbody>
   </table>
-  <p class="complexity-caption"><span data-tex="\ln">\ln</span> <span data-vi="là logarit tự nhiên. Các giá trị không nguyên và hệ số trong ký pháp khoa học được làm tròn.">is the natural logarithm. Noninteger values and the coefficients in scientific notation are rounded.</span></p>
+  <p class="complexity-caption"><span data-vi="Mỗi hàng ghi giá trị của hàm trong ngoặc.">Each row gives the values of the function in parentheses.</span> <span data-tex="\ln"></span> <span data-vi="là logarit tự nhiên.">denotes the natural logarithm.</span></p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 10. Bảng cho biết giá trị của các hàm tăng trưởng đại diện. So sánh n log n với n bình phương khi n tăng. Các số làm tròn được tính từ chính các hàm trong bảng.">Source: 1.1 slide Complexity.pptx, slide 10. These are values of representative growth functions. Compare n log n with n squared as n grows. Rounded values are computed from the functions shown.</aside>
 </section>
 </main>
@@ -174,6 +191,6 @@
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="presentation.js?v=remote-interaction" defer></script>
-<script src="dsa.js?v=remote-interaction" defer></script>
+<script src="dsa.js?v=complexity2" defer></script>
 </body>
 </html>

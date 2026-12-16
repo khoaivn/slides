@@ -588,11 +588,14 @@ function initIntroductionDeck() {
       if (node.nodeType === Node.TEXT_NODE) node.replaceWith(...highlightPseudocode(node.data, isC));
     }
   }
-  {
+  initSlideReveals();
+}
+
+function initSlideReveals() {
     const slides = [...document.querySelectorAll('#deck .slide')];
     const reveals = new Map(slides.flatMap((slide, index) => {
       const illustrations = [...slide.querySelectorAll('.intro-property-visual')];
-      const parts = [...slide.querySelectorAll('.intro-reveal, .intro-property-copy')];
+      const parts = [...slide.querySelectorAll('.intro-reveal, .intro-property-copy, .complexity-reveal')];
       if (!parts.length) return [];
       return [[index, {parts, illustrations, lastStep: parts.length - Number(illustrations.length > 0)}]];
     }));
@@ -630,7 +633,6 @@ function initIntroductionDeck() {
         if (index !== window.deckRemote.current()) showStep(sequence, 0);
       }
     });
-  }
 }
 
 function updateArrayPlayback(button, playing) {
@@ -1392,7 +1394,9 @@ if (typeof module !== 'undefined' && typeof document === 'undefined') {
 }
 
 const view = document.documentElement.dataset.dsaView;
-if (view === 'sort' || view === 'introduction') {
+if (view === 'complexity') {
+  document.addEventListener('DOMContentLoaded', initSlideReveals, {once:true});
+} else if (view === 'sort' || view === 'introduction') {
   if (new URLSearchParams(location.search).has('preview')) {
     document.body.classList.add('preview');
   }

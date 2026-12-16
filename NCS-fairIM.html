@@ -34,7 +34,10 @@
 #deck .flyer-example .report p{font-size:23px;line-height:1.22;text-wrap:pretty}
 #deck .flyer-example .report p[data-show="3"]{width:max-content;margin-top:50px;transform:translateY(-28.8px);font-size:46px;font-weight:400;line-height:1.08;white-space:nowrap;color:var(--teal)}
 #deck .flyer-example table{font-size:23px}
-#deck .flyer-tables{display:grid;gap:18px;width:256px}
+#deck .flyer-tables{display:grid;gap:14px;width:380px}
+#deck .flyer-tables table[data-show="1"]{width:256px}
+#deck .flyer-tables table[data-show="2"]{table-layout:fixed;width:100%}
+#deck .flyer-tables tr > :nth-child(3):not(:last-child){border-left:2px solid var(--line);text-align:left;padding-left:18px}
 #deck .flyer-tables th{font-size:20px;font-weight:400}
 #deck .flyer-tables :is(th,td){padding:2px 3px;line-height:1.1}
 #deck .flyer-tables td:last-child{color:inherit;font-weight:normal}
@@ -170,16 +173,17 @@
             </table>
           </div>
           <table data-show="2">
-            <thead><tr><th data-vi="Người">Person</th><th data-vi="Công">Pay</th></tr></thead>
+            <thead><tr><th data-vi="Người">Person</th><th data-vi="Chi phí">Cost</th><th data-vi="Người">Person</th><th data-vi="Chi phí">Cost</th></tr></thead>
             <tbody>
-              <tr><td>c1</td><td data-vi="30.000">30,000</td></tr>
-              <tr><td>c2</td><td data-vi="20.000">20,000</td></tr>
-              <tr><td>c3</td><td data-vi="35.000">35,000</td></tr>
-              <tr><td>c4</td><td data-vi="25.000">25,000</td></tr>
-              <tr><td>c5</td><td data-vi="40.000">40,000</td></tr>
-              <tr><td>c6</td><td data-vi="45.000">45,000</td></tr>
-              <tr><td>c7</td><td data-vi="15.000">15,000</td></tr>
-              <tr><td>c8</td><td data-vi="10.000">10,000</td></tr>
+              <tr><td>c1</td><td data-vi="30.000">30,000</td><td>c10</td><td data-vi="35.000">35,000</td></tr>
+              <tr><td>c2</td><td data-vi="20.000">20,000</td><td>c11</td><td data-vi="20.000">20,000</td></tr>
+              <tr><td>c3</td><td data-vi="35.000">35,000</td><td>c12</td><td data-vi="30.000">30,000</td></tr>
+              <tr><td>c4</td><td data-vi="25.000">25,000</td><td>c13</td><td data-vi="15.000">15,000</td></tr>
+              <tr><td>c5</td><td data-vi="40.000">40,000</td><td>c14</td><td data-vi="40.000">40,000</td></tr>
+              <tr><td>c6</td><td data-vi="45.000">45,000</td><td>c15</td><td data-vi="25.000">25,000</td></tr>
+              <tr><td>c7</td><td data-vi="15.000">15,000</td><td>c16</td><td data-vi="20.000">20,000</td></tr>
+              <tr><td>c8</td><td data-vi="10.000">10,000</td><td>c17</td><td data-vi="30.000">30,000</td></tr>
+              <tr><td>c9</td><td data-vi="25.000">25,000</td><td>c18</td><td data-vi="35.000">35,000</td></tr>
             </tbody>
           </table>
         </div>
@@ -208,32 +212,32 @@
               <path d="M-3 -18Q0 -21 3 -19" stroke="#352d35" stroke-width="2.5"/>
             </g>
           </defs>
-          <g data-area="a" style="--period:22s;--route:path('M108 239 Q144 229 188 204 L211 282 L128 309 Z')">
+          <g data-area="a" style="--period:34s;--route:path('M108 239 Q144 229 188 204 L264 175 Q295 165 319 169 L338 251 L285 261 L211 282 L128 309 Z')">
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
           </g>
-          <g data-area="b" style="--period:21s;--route:path('M264 175 L244 102 L294 87 L345 83 L370 163 Q346 176 319 169 Q295 165 264 175 Z')">
+          <g data-area="b" style="--period:32s;--route:path('M264 175 L220 191 L210 153 L175 169 L164 135 L201 119 L244 102 L294 87 L345 83 L370 163 Q346 176 319 169 Z')">
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
           </g>
-          <g data-area="b" style="--period:26s;--route:path('M430 235 L387 243 L338 251 L355 327 L403 320 L450 311 Z')">
+          <g data-area="b" style="--period:33s;--route:path('M430 235 L387 243 L338 251 L355 327 L365 368 L369 402 L422 398 L468 385 L450 311 Z')">
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
           </g>
-          <g data-area="c" style="--period:23s;--route:path('M213 482 L204 443 L240 435 L250 473 L297 464 L314 537 L271 544 L260 506 L221 515 Z')">
+          <g data-area="a" style="--period:30s;--route:path('M181 330 L166 291 L211 282 L251 272 L260 311 L268 350 L279 384 L240 397 L197 405 Z')">
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
           </g>
-          <g data-area="c" style="--period:24s;--route:path('M422 398 L369 402 L319 410 L311 378 L365 368 L409 361 L455 352 L468 385 Z')">
+          <g data-area="c" style="--period:42s;--route:path('M422 398 L432 442 Q400 462 374 457 L341 458 L297 464 L279 384 L260 311 L292 299 L347 286 L394 278 L403 320 L409 361 Z')">
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
           </g>
-          <g data-area="c" style="--period:20s;--route:path('M143 342 L181 330 L197 405 L154 413 L116 428 L96 360 Z')">
+          <g data-area="c" style="--period:32s;--route:path('M143 342 L128 309 L166 291 L181 330 L197 405 L213 482 L171 491 L133 500 L116 428 L96 360 Z')">
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
             <use href="#pedestrian"/>
@@ -250,9 +254,19 @@
         <span data-show="2" class="distributor" style="left:169px;top:442px">c6</span>
         <span data-show="2" class="distributor" style="left:269px;top:402px">c7</span>
         <span data-show="2" class="distributor" style="left:315px;top:548px">c8</span>
+        <span data-show="2" class="distributor" style="left:97px;top:208px">c9</span>
+        <span data-show="2" class="distributor" style="left:158px;top:188px">c10</span>
+        <span data-show="2" class="distributor" style="left:212px;top:256px">c11</span>
+        <span data-show="2" class="distributor" style="left:170px;top:310px">c12</span>
+        <span data-show="2" class="distributor" style="left:278px;top:76px">c13</span>
+        <span data-show="2" class="distributor" style="left:375px;top:114px">c14</span>
+        <span data-show="2" class="distributor" style="left:412px;top:310px">c15</span>
+        <span data-show="2" class="distributor" style="left:124px;top:475px">c16</span>
+        <span data-show="2" class="distributor" style="left:225px;top:544px">c17</span>
+        <span data-show="2" class="distributor" style="left:376px;top:482px">c18</span>
       </div>
       <span class="slide-page-number">2</span>
-      <aside class="speaker-notes"><span data-vi="Ví dụ giả định. Hạn ngạch áp dụng theo nơi ở của người phát. Chọn đúng một người ở khu A. Ở mỗi khu B và C, chọn một hoặc hai người. c2, c4 và c7 có tổng phí 60.000 đồng. Chọn thêm c8 làm giảm lợi ích ròng ít nhất 6.000 đồng.">Illustrative example. Quotas apply to where distributors live. Select exactly one person from A and one or two people from each of B and C. c2, c4 and c7 cost 60,000 VND in total. Adding c8 reduces net benefit by at least 6,000 VND.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Ví dụ giả định. Nhãn và màu áo cho biết nơi cư trú, kể cả khi người đó đi sang khu khác. Hạn ngạch áp dụng theo nơi ở của người phát. Chọn đúng một người ở khu A. Ở mỗi khu B và C, chọn một hoặc hai người. c2, c4 và c7 có tổng phí 60.000 đồng. Chọn thêm c8 làm giảm lợi ích ròng ít nhất 6.000 đồng.">Illustrative example. Labels and shirt colors indicate home areas even when people visit other areas. Quotas apply to where distributors live. Select exactly one person from A and one or two people from each of B and C. c2, c4 and c7 cost 60,000 VND in total. Adding c8 reduces net benefit by at least 6,000 VND.</span></aside>
     </section>
     <section class="slide" data-title="Problem definition" data-time="1:15" data-section="problem">
       <h2><span data-vi="Định nghĩa bài toán">Problem definition</span></h2>

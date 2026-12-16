@@ -37,6 +37,7 @@
 #deck .rr-example .covered{color:var(--teal)}
 #deck .rr-example .eq{text-align:center;font-size:30px}
 #deck .quota-example{display:grid;grid-template-columns:60% 1fr;gap:44px;align-items:center;min-height:600px}
+#deck .quota-example .opfsa-code{width:100%}
 #deck .quota-example .opfsa-code-title{white-space:normal;color:var(--teal)}
 #deck .quota-example :is(.opfsa-io,.opfsa-code-lines li){white-space:normal}
 #deck .quota-example h3{color:var(--teal);font-size:28px;margin:0 0 8px;font-weight:400}
@@ -353,24 +354,69 @@
       <span class="slide-page-number">5</span>
       <aside class="speaker-notes"><span data-vi="QuotaGreedy áp dụng cho hàm lợi ích đơn điệu. Ví dụ, nếu một nhóm cần từ 1 đến 3 đỉnh, ta thêm 2 phần tử giả. Sau 3 lượt chọn, ít nhất 1 đỉnh thực phải được chọn dù điểm âm. Với mọi tập khả thi Y, Định lý 1 cho">QuotaGreedy applies to a monotone benefit function. For a group requiring one to three seeds, add two dummies. Three selections must include at least one real seed, even if its score is negative. For any feasible set Y, Theorem 1 gives</span> <span data-tex="f(S)-d(S)\ge\tfrac12 f(Y)-d(Y)"></span>. (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
-    <section class="slide" data-title="Indexed updates preserve greedy choices" data-time="0:50" data-section="key-idea">
-      <h2><span data-vi="Chọn tham lam bằng chỉ mục RR">Indexed updates preserve greedy choices</span></h2>
-      <div class="report">
-        <p><span data-vi="Với mỗi đỉnh, đếm số tập RR chưa phủ chứa đỉnh đó. Khi một đỉnh nguồn phủ một tập lần đầu, giảm bộ đếm của từng đỉnh trong tập.">For each vertex, count the uncovered RR sets that contain it. When a seed covers a set for the first time, decrement the counts of its members.</span></p>
-        <p><span data-vi="Sắp xếp các điểm có thể có của nhóm hiện tại một lần. Bỏ qua mục có bộ đếm đã thay đổi và dùng mã đỉnh để phân xử khi bằng điểm.">Order possible scores for the current group once. Skip entries whose counts have changed and break ties by vertex ID.</span></p>
-        <p><span data-vi="Kết quả trùng với cách chọn tham lam trực tiếp. Thời gian và bộ nhớ phụ thuộc vào số mẫu T và tổng số lượt xuất hiện I của các đỉnh.">The scan matches direct greedy selection. Time and space depend on the sample count T and total vertex occurrences I.</span></p>
-        <div class="eq" data-tex="O(n\log(n+1)+T+I),\qquad O(n+T+I)"></div>
+    <section class="slide" data-title="Algorithm 2 – IndexedFairGreedy" data-time="0:50" data-section="key-idea">
+      <div class="quota-example">
+        <div class="opfsa-code pseudocode" translate="no">
+          <div class="opfsa-code-title"><strong>Algorithm 2:</strong> <span style="font-variant:small-caps">IndexedFairGreedy</span> with an RR index</div>
+          <div class="opfsa-io"><b>Input:</b> Ordered groups <span data-tex="C_i"></span>, quotas <span data-tex="(\ell_i,u_i)"></span>, costs <span data-tex="d_v"></span> and <span data-tex="T"></span> RR sets on <span data-tex="n"></span> vertices.</div>
+          <div class="opfsa-io"><b>Output:</b> A feasible seed set <span data-tex="S"></span>.</div>
+          <ol class="opfsa-code-lines">
+            <li style="--indent:0">Set <span data-tex="S\gets\varnothing"></span> and mark all RR sets uncovered</li>
+            <li style="--indent:0">Index the RR sets by vertex and set <span data-tex="g_v"></span> to the number containing <span data-tex="v"></span></li>
+            <li style="--indent:0"><b>foreach</b> group <span data-tex="C_i"></span> in order <b>do</b></li>
+            <li style="--indent:1">Create entries <span data-tex="(v,k)"></span> for <span data-tex="v\in C_i"></span> and <span data-tex="0\le k\le g_v"></span></li>
+            <li style="--indent:1">Add <span data-tex="u_i-\ell_i"></span> dummy entries with score zero</li>
+            <li style="--indent:1">Order entries by decreasing score, breaking ties as in Algorithm 1</li>
+            <li style="--indent:1"><b>for</b> <span data-tex="t\gets 1"></span> <b>to</b> <span data-tex="u_i"></span> <b>do</b></li>
+            <li style="--indent:2">Scan forward to the next dummy or entry with <span data-tex="v\notin S"></span> and <span data-tex="k=g_v"></span></li>
+            <li style="--indent:2"><b>if</b> the entry is a dummy <b>then continue</b></li>
+            <li style="--indent:2">Set <span data-tex="S\gets S\cup\{v\}"></span></li>
+            <li style="--indent:2"><b>foreach</b> uncovered RR set <span data-tex="R"></span> containing <span data-tex="v"></span> <b>do</b></li>
+            <li style="--indent:3">Mark <span data-tex="R"></span> covered and decrement <span data-tex="g_w"></span> for every <span data-tex="w\in R"></span></li>
+            <li style="--indent:0"><b>return</b> <span data-tex="S"></span></li>
+          </ol>
+        </div>
+        <div>
+          <h3 data-vi="Cách tính điểm">Scoring candidates</h3>
+          <p><span data-vi="Một đỉnh thuộc ">A vertex in </span><span data-tex="k"></span><span data-vi=" tập RR chưa phủ có điểm "> uncovered RR sets scores </span><span data-tex="nk/T-2d_v"></span>.</p>
+          <h3 data-vi="Vì sao chỉ cần quét một lần?">Why one scan suffices</h3>
+          <p><span data-vi="Số tập chưa phủ chỉ giảm. Vì vậy, mục hợp lệ đầu tiên cho cùng lựa chọn với Thuật toán 1.">Counts only decrease. The first valid entry therefore gives the same choice as Algorithm 1.</span></p>
+          <h3 data-vi="Thời gian và bộ nhớ">Time and space</h3>
+          <p><span data-vi="Với ">With </span><span data-tex="I"></span><span data-vi=" lượt xuất hiện của các đỉnh trong các tập RR, thời gian là "> total vertex occurrences in RR sets, time is </span><span data-tex="O(n\log(n+1)+T+I)"></span><span data-vi=" và bộ nhớ là "> and space is </span><span data-tex="O(n+T+I)"></span>.</p>
+        </div>
       </div>
       <span class="slide-page-number">6</span>
       <aside class="speaker-notes"><span data-vi="Hai cách chọn cho kết quả trùng nhau trên 160 bộ thử nhỏ.">Direct scans matched the indexed implementation on 160 small instances.</span> (Pham et al., §5, Theorem 2)</aside>
     </section>
-    <section class="slide" data-title="When ScaleFairRR can stop early" data-time="0:50" data-section="key-idea">
-      <h2><span data-vi="Khi nào ScaleFairRR có thể dừng sớm?">When ScaleFairRR can stop early</span></h2>
-      <div class="report">
-        <p><span data-vi="Ở mỗi lần kiểm tra, mở rộng mẫu huấn luyện và chạy lại thuật toán tham lam theo chỉ mục với chi phí đã điều chỉnh.">At each pilot, extend the training sample and rerun indexed greedy selection with scaled costs.</span></p>
-        <div class="eq" data-tex="d_v=(1+\eta)c_v,\qquad T\in\{\lceil n/4\rceil,n,4n,16n\},\quad T<N"></div>
-        <p><span data-vi="Mẫu kiểm định mới cho cận dưới của ảnh hưởng ròng của nghiệm. Dữ liệu huấn luyện cho cận trên của các phương án đối chiếu ứng với từng hệ số thử.">Fresh validation samples give a lower bound on the candidate’s net influence. Training data give an upper bound for competing sets at each trial coefficient.</span></p>
-        <p><span data-vi="Dừng với hệ số lớn nhất vượt qua phép kiểm tra. Nếu mọi lần kiểm tra đều thất bại, dùng hệ số cơ sở khi đạt giới hạn mẫu.">Stop at the largest coefficient that passes the bound check. If no pilot succeeds, use the base coefficient at the sample cap.</span></p>
+    <section class="slide" data-title="Algorithm 3 – ScaleFairRR" data-time="0:50" data-section="key-idea">
+      <div class="quota-example">
+        <div class="opfsa-code pseudocode" translate="no">
+          <div class="opfsa-code-title"><strong>Algorithm 3:</strong> <span style="font-variant:small-caps">ScaleFairRR</span> with early stopping</div>
+          <div class="opfsa-io"><b>Input:</b> Graph <span data-tex="G"></span>, groups and quotas, costs <span data-tex="c_v"></span>, accuracy <span data-tex="\varepsilon"></span>, failure budget <span data-tex="\delta"></span>, sample cap <span data-tex="N"></span> and coefficient grid <span data-tex="A"></span>.</div>
+          <div class="opfsa-io"><b>Output:</b> Seeds <span data-tex="S"></span> and a certified coefficient <span data-tex="\widehat\alpha"></span>.</div>
+          <ol class="opfsa-code-lines">
+            <li style="--indent:0">Set <span data-tex="\eta\gets\varepsilon/(1-\varepsilon)"></span> and <span data-tex="d_v\gets(1+\eta)c_v"></span> for every vertex</li>
+            <li style="--indent:0">Start with an empty training sample <span data-tex="\mathcal R"></span></li>
+            <li style="--indent:0"><b>foreach</b> <span data-tex="T\in\{\lceil n/4\rceil,n,4n,16n\}"></span> with <span data-tex="T<N"></span> in increasing order <b>do</b></li>
+            <li style="--indent:1">Extend <span data-tex="\mathcal R"></span> to <span data-tex="T"></span> independent RR sets</li>
+            <li style="--indent:1">Run Algorithm 2 on <span data-tex="\mathcal R"></span> with costs <span data-tex="d_v"></span> to obtain <span data-tex="S"></span></li>
+            <li style="--indent:1">Draw <span data-tex="T"></span> fresh RR sets for validation</li>
+            <li style="--indent:1">Compute a lower bound <span data-tex="L"></span> on <span data-tex="\sigma(S)-c(S)"></span> from validation</li>
+            <li style="--indent:1"><b>foreach</b> <span data-tex="\alpha\in A"></span> in decreasing order <b>do</b></li>
+            <li style="--indent:2">Use <span data-tex="\mathcal R"></span> to bound <span data-tex="\max_{Y\in\mathcal F}\{\alpha\sigma(Y)-c(Y)\}"></span> from above by <span data-tex="U_\alpha"></span></li>
+            <li style="--indent:2"><b>if</b> <span data-tex="L\ge U_\alpha"></span> <b>then return</b> <span data-tex="(S,\alpha)"></span></li>
+            <li style="--indent:0">Extend <span data-tex="\mathcal R"></span> to <span data-tex="N"></span> RR sets and rerun Algorithm 2 with costs <span data-tex="d_v"></span> to obtain <span data-tex="S"></span></li>
+            <li style="--indent:0"><b>return</b> <span data-tex="(S,\tfrac12-\varepsilon)"></span></li>
+          </ol>
+        </div>
+        <div>
+          <h3 data-vi="Huấn luyện và kiểm định">Training and validation</h3>
+          <p><span data-vi="Dùng lại mẫu huấn luyện để chọn đỉnh nguồn. Kiểm định mỗi nghiệm trên một mẫu độc lập có cùng kích thước.">Reuse training samples to select seeds. Test each new seed set on an independent sample of the same size.</span></p>
+          <h3 data-vi="Khi nào dừng?">When to stop</h3>
+          <p><span data-vi="Dừng khi cận dưới đạt hoặc vượt cận trên. Trả về hệ số lớn nhất thỏa điều kiện.">Stop when the lower bound reaches the upper bound. Report the largest coefficient that passes.</span></p>
+          <h3 data-vi="Khi đạt giới hạn mẫu">At the sample cap</h3>
+          <p><span data-vi="Nếu mọi lần kiểm tra đều thất bại, chọn lại đỉnh nguồn từ toàn bộ ">If every test fails, select seeds again using all </span><span data-tex="N"></span><span data-vi=" tập huấn luyện và trả về "> training sets and report </span><span data-tex="\tfrac12-\varepsilon"></span>.</p>
+        </div>
       </div>
       <span class="slide-page-number">7</span>
       <aside class="speaker-notes"><span data-vi="Kiểm tra thành công khi cận dưới đạt hoặc vượt cận trên. Số mẫu kiểm định mỗi lần bằng số mẫu huấn luyện.">The test passes when the lower bound reaches the upper bound. Each validation batch has as many draws as the training sample.</span> (Pham et al., §6, Algorithm 3)</aside>

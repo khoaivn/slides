@@ -282,17 +282,16 @@
       <span class="slide-page-number">3</span>
       <aside class="speaker-notes"><span data-vi="Chi phí của mỗi phần tử không phụ thuộc vào tập đã chọn. Trừ cùng một chi phí ở hai vế vẫn giữ bất đẳng thức lợi ích biên giảm dần.">An element costs the same regardless of the current set. Subtracting that cost from both sides preserves diminishing returns.</span> (Pham et al., §§3–4)</aside>
     </section>
-    <section class="slide" data-title="Net benefit under group quotas" data-time="1:00" data-section="problem">
-      <h2><span data-vi="Bài toán tổng quát với hạn ngạch theo nhóm">Net benefit under group quotas</span></h2>
+    <section class="slide" data-title="Reverse sampling estimates spread" data-time="0:50" data-section="key-idea">
+      <h2><span data-vi="Ước lượng độ lan truyền bằng lấy mẫu ngược">Reverse sampling estimates spread</span></h2>
       <div class="report">
-        <p><span data-vi="Thay độ lan truyền kỳ vọng bằng hàm lợi ích đơn điệu dưới môđun. Tập rỗng có lợi ích bằng 0. Mỗi phần tử có chi phí không âm.">Replace expected spread with a monotone submodular benefit function. The empty set has zero benefit. Each element has a nonnegative cost.</span></p>
-        <div class="eq" data-tex="\max_{S\in\mathcal F}\left[f(S)-\sum_{v\in S}d_v\right],\qquad \mathcal F=\{S\subseteq V:\ell_i\le |S\cap C_i|\le u_i,\ \forall i\}"></div>
-        <p><span data-vi="Khi tập đã chọn lớn hơn, lợi ích tăng thêm từ cùng một phần tử không thể tăng.">As the selected set grows, the extra benefit from adding the same element can only stay the same or decrease.</span></p>
-        <div class="eq" data-tex="A\subseteq B,\ v\notin B\quad\Longrightarrow\quad \Delta f(v\mid A)\ge\Delta f(v\mid B)\ge 0"></div>
-        <p><span data-vi="Nếu chi phí vượt lợi ích tăng thêm, chọn phần tử đó làm giảm lợi ích ròng. Hạn ngạch tối thiểu vẫn có thể buộc ta chọn thêm.">If an element costs more than its extra benefit, selecting it reduces net benefit. A group minimum can still require another selection.</span></p>
+        <p><span data-vi="Chọn đều ngẫu nhiên một đỉnh đích. Duyệt ngược các cung hoạt động để tìm mọi đỉnh có thể đi tới đích. Các đỉnh này tạo thành tập tiếp cận ngược (RR).">Choose a target uniformly at random. Follow live arcs backwards to find every vertex that can reach it. These vertices form a reverse-reachable (RR) set.</span></p>
+        <div class="eq" data-tex="\Pr(S\cap R\ne\varnothing)=\frac{\sigma(S)}{n}"></div>
+        <p><span data-vi="Nhân tỷ lệ tập RR chứa ít nhất một đỉnh nguồn với số đỉnh của mạng. Mỗi tập chỉ được tính một lần dù nhiều đỉnh nguồn cùng tiếp cận đích.">Multiply the fraction of RR sets that contain a seed by the network size. Each set counts once, even if several seeds reach its target.</span></p>
+        <div class="eq" data-tex="\widehat{\sigma}_T(S)=\frac{n}{T}\sum_{j=1}^{T}\mathbf{1}\{S\cap R_j\ne\varnothing\}"></div>
       </div>
       <span class="slide-page-number">4</span>
-      <aside class="speaker-notes"><span data-vi="Trong bài toán gốc, f là độ lan truyền kỳ vọng và d là chi phí tuyển chọn. ScaleFairRR dùng độ phủ ước lượng từ mẫu RR và chi phí đã điều chỉnh. Các nhóm vẫn tạo thành một phân hoạch của tập đỉnh.">In the original problem, f is expected spread and d is recruitment cost. ScaleFairRR uses empirical RR coverage and scaled costs. The groups still partition the vertex set.</span> (Pham et al., §§3–4, 6)</aside>
+      <aside class="speaker-notes"><span data-vi="Đỉnh nguồn mới chỉ đóng góp qua các tập RR mà các đỉnh nguồn trước chưa phủ.">An additional seed contributes only through RR sets that earlier seeds missed.</span> (Pham et al., §3.2)</aside>
     </section>
     <section class="slide" data-title="How QuotaGreedy fills each group" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Cách QuotaGreedy chọn đỉnh trong từng nhóm">How QuotaGreedy fills each group</span></h2>
@@ -440,7 +439,7 @@
     <div id="progressFill" aria-hidden="true"></div>
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
-    <a href="#5" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
+    <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
     <a href="#9" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
     <a href="#13" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>

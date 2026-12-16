@@ -62,6 +62,12 @@
     17.83% 54.28%,17.38% 53.00%,16.13% 51.14%,15.42% 49.22%,15.24% 49.22%,14.08% 42.15%,
     12.92% 39.37%,12.30% 36.95%,11.23% 34.59%,9.09% 31.24%,8.73% 30.10%
   )}
+.flyer-walkers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;animation:walk-route var(--period) linear infinite}
+@keyframes walk-route{to{offset-distance:100%}}
+@media print,(prefers-reduced-motion:reduce){
+  .flyer-walkers{display:none}
+}
 /* Cover the remaining printed B with houses from the adjacent block. */
 #deck .flyer-map::after{content:"";position:absolute;left:417px;top:110px;width:36px;height:35px;border-radius:50%;background:url("assets/images/fairim-neighborhood.png") -266px -174px / 528px 660px no-repeat}
 #deck .flyer-map strong{position:absolute;transform:rotate(90deg);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#004b3d;color:white;font-size:30px;line-height:1}
@@ -177,6 +183,31 @@
       </div>
       <div class="flyer-map">
         <img src="assets/images/fairim-neighborhood.png" alt="" width="528" height="660">
+        <!-- Routes follow the streets in the unrotated image. Each origin is at the feet. -->
+        <svg class="flyer-walkers" viewBox="0 0 528 660" aria-hidden="true">
+          <defs>
+            <g id="pedestrian" stroke-linecap="round" stroke-linejoin="round">
+              <g fill="none" stroke="#172c46" stroke-width="3">
+                <path d="M0 -8L-3 0">
+                  <animate attributeName="d" values="M0 -8L-3 0;M0 -8L3 0;M0 -8L-3 0" dur="0.85s" repeatCount="indefinite"/>
+                </path>
+                <path d="M0 -8L3 0">
+                  <animate attributeName="d" values="M0 -8L3 0;M0 -8L-3 0;M0 -8L3 0" dur="0.85s" repeatCount="indefinite"/>
+                </path>
+                <path d="M-5 -8L0 -14L5 -8" stroke="currentColor"/>
+                <path d="M0 -13V-8" stroke="currentColor" stroke-width="6"/>
+              </g>
+              <circle cy="-18" r="3.3" fill="#f5ba83" stroke="#352d35"/>
+              <path d="M-3 -18Q0 -21 3 -19" stroke="#352d35" stroke-width="2.5"/>
+            </g>
+          </defs>
+          <use href="#pedestrian" color="#9c3050" style="--period:22s;--route:path('M108 239 Q144 229 188 204 L211 282 L128 309 Z')"/>
+          <use href="#pedestrian" color="#154e98" style="--period:21s;--route:path('M264 175 L253 138 Q235 143 210 153 L201 119 Q222 108 244 102 L294 87 L319 169 Q295 165 264 175 Z')"/>
+          <use href="#pedestrian" color="#006353" style="--period:26s;--route:path('M430 235 L387 243 L338 251 L355 327 L403 320 L450 311 Z')"/>
+          <use href="#pedestrian" color="#632e88" style="--period:23s;--route:path('M213 482 L204 443 L240 435 L250 473 L297 464 L314 537 L271 544 L260 506 L221 515 Z')"/>
+          <use href="#pedestrian" color="#94303b" style="--period:24s;--route:path('M422 398 L369 402 L319 410 L311 378 L365 368 L409 361 L455 352 L468 385 Z')"/>
+          <use href="#pedestrian" color="#1c4696" style="--period:20s;--route:path('M143 342 L181 330 L197 405 L154 413 L116 428 L96 360 Z')"/>
+        </svg>
         <strong data-show="1" class="area-a">A</strong>
         <strong data-show="1" class="area-b">B</strong>
         <strong data-show="1" class="area-c">C</strong>

@@ -1,14 +1,22 @@
 # Thư viện bài thuyết trình
 
-Mở trực tiếp trang danh sách của bộ cần dùng. Mỗi bộ có trang danh sách, CSS và JavaScript riêng ở thư mục gốc.
+Mở trực tiếp trang danh sách của bộ cần dùng. Các trang HTML giữ nguyên đường dẫn để liên kết cũ tiếp tục hoạt động.
 
 | Bộ slide | Danh sách | CSS | JavaScript |
 | --- | --- | --- | --- |
-| Nghiên cứu | [research.html](research.html) | `research.css` | `research.js` |
+| Nghiên cứu | [research.html](research.html) | `research.css` | `js/research/` |
 | Lập trình C/C++ | [ltc.html](ltc.html) | `ltc.css` | `ltc.js` |
 | Cấu trúc dữ liệu & Giải thuật | [dsa.html](dsa.html) | `dsa.css` | `dsa.js` |
 
-Các bộ dùng chung `presentation-typography.css` và `presentation.js` cho khung trình chiếu, font, chuyển ngôn ngữ, công thức và điều khiển qua [remote.html](remote.html). Mỗi bài vẫn mở trực tiếp bằng URL hiện tại. Ảnh, font và các trang mô phỏng giữ nguyên trong `assets/`.
+## Cấu trúc mã nguồn
+
+- `presentation.js` khởi tạo bài trình chiếu, xử lý điều hướng, chuyển ngôn ngữ và công cụ vẽ. Các trang dùng chung `presentation-typography.css`.
+- `js/translations.js` chứa từ điển dùng chung. `js/remote.js` xử lý Firebase và [điều khiển từ xa](remote.html).
+- Các bài có công thức nạp KaTeX từ `assets/katex/` trước `js/math.js`. Giữ thứ tự các thẻ `script defer` để mở bài trực tiếp mà không cần bước biên dịch.
+- `js/dsa/` tách mã trình chiếu khỏi các thuật toán và mô phỏng. Các trang mô phỏng trong `assets/` chỉ nạp mã cần cho từng loại.
+- `js/research/` có một tệp cho mỗi bài nghiên cứu. `css/` chứa phông chữ, bố cục danh sách, mô phỏng và kiểu riêng cho các bài DSA.
+- Ghi chú song ngữ cho [CSoNet 2026](NCS-Csonet2026-note.html) và [SOICT 2026](NCS-Soict2026-note.html) có thể mở riêng khi trình bày.
+- [Bản PDF tiếng Việt của SOICT 2026](NCS-Soict2026-vi.pdf) là bản xuất tĩnh.
 
 Thư viện được phục vụ từ cùng repo GitHub Pages tại https://khoaivn.github.io/slides/.
 
@@ -33,13 +41,13 @@ Asset paths are relative, so the decks work in a repository subpath.
 - Escape: close notes or overview
 - Swipe horizontally on touch devices
 - Print: use the browser dialog to print or save as PDF, landscape, with browser headers and footers disabled. Print layout is provided, but rendering can vary by browser.
-- Direct links: `#1` through `#12`
+- Direct links use the slide number, for example `#2`
 
 ## Content editing
 
 - Slide content and speaker notes: the HTML file for each deck
 - Shared layout and typography: `presentation-typography.css`
-- Navigation: `presentation.js`. CSONET quota example and chart data: `research.js`
+- Navigation: `presentation.js`. CSoNet quota example: `js/research/csonet.js`
 - Suggested speaking time totals 15 minutes. Adjust this for your assigned slot.
 - The title lists manuscript authors without assuming which author will present. Add a presenter name if desired.
 
@@ -61,7 +69,7 @@ No PDF manuscript or analytics is bundled. Fonts are served from `assets/fonts/`
 
 See [REMOTE-SETUP.md](REMOTE-SETUP.md) for Firebase setup and Internet control. Open the phone icon on the presentation toolbar to create a room, then open its private link on iPhone.
 
-Remote access requires Google sign-in as the owner account. Firebase Authentication Web config is in `presentation.js`; publish the matching `firebase.rules.json` to enforce access server-side. See REMOTE-SETUP.md for setup.
+Remote access requires Google sign-in as the owner account. Firebase Authentication Web config is in `js/remote.js`; publish the matching `firebase.rules.json` to enforce access server-side. See REMOTE-SETUP.md for setup.
 
 Tên file trong liên kết có thể nhập hoa/thường nhờ `404.html` tự chuyển về tên chuẩn. Ví dụ `ncs-csonet2026.html`, `NCS-CSONET2026.HTML` đều chuyển về `NCS-Csonet2026.html`; tham số và số trang sau dấu # được giữ nguyên. Cần bật JavaScript trên trình duyệt.
 

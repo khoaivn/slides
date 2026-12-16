@@ -3,12 +3,23 @@
 function initFairImSteps() {
   initPresentationSections();
   const slide = document.querySelector('#deck .flyer-example');
+  const walkers = slide.querySelector('.flyer-walkers');
+  function setStep(step) {
+    slide.dataset.step = step;
+    if (step < 2) {
+      walkers.pauseAnimations();
+      walkers.setCurrentTime(0);
+    } else {
+      walkers.unpauseAnimations();
+    }
+  }
+  setStep(0);
   const index = [...document.querySelectorAll('#deck > .slide')].indexOf(slide);
   window.presentationStep = (from, to) => {
     if (from !== index || Math.abs(to - from) !== 1) return false;
     const step = Number(slide.dataset.step) + to - from;
     if (step < 0 || step > 3) return false;
-    slide.dataset.step = step;
+    setStep(step);
     return true;
   };
   slide.addEventListener('click', event => {
@@ -16,7 +27,7 @@ function initFairImSteps() {
     window.deckRemote.go(index + 1);
   });
   document.addEventListener('slidechange', () => {
-    if (!slide.classList.contains('active')) slide.dataset.step = 0;
+    if (!slide.classList.contains('active')) setStep(0);
   });
 }
 

@@ -68,11 +68,18 @@
 .flyer-walkers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;offset-distance:calc(var(--start) * 100%)}
 .flyer-example:is([data-step="2"],[data-step="3"]) .flyer-walkers use{
+  --gait:stride;
   animation:walk-route var(--period) linear infinite;
   animation-delay:calc(var(--period) * var(--start) * -1)
 }
-.flyer-example:is([data-step="2"],[data-step="3"]) .walker-legs{animation:stride .425s linear infinite alternate}
-@keyframes stride{to{transform:scaleX(-1)}}
+.walker-leg{animation:var(--gait,none) .85s linear infinite}
+.walker-leg.back{animation-delay:-.425s}
+@keyframes stride{
+  0%,100%{d:path("M0 -8 L-1 -4 L-4 0")}
+  25%{d:path("M0 -8 L2 -5 L-1 -2")}
+  50%{d:path("M0 -8 L3 -4 L4 0")}
+  75%{d:path("M0 -8 L0 -4 L0 0")}
+}
 .flyer-walkers [data-area="a"]{color:#00d8a5}
 .flyer-walkers [data-area="b"]{color:#fd6e56}
 .flyer-walkers [data-area="c"]{color:#fdc208}
@@ -200,7 +207,8 @@
           <defs>
             <g id="pedestrian" stroke-linecap="round" stroke-linejoin="round">
               <g fill="none" stroke="#172c46" stroke-width="3">
-                <path class="walker-legs" d="M-3 0L0 -8L3 0"/>
+                <path class="walker-leg back" stroke="#39557a" d="M0 -8 L1 -4 L2 0"/>
+                <path class="walker-leg" d="M0 -8 L-1 -4 L-2 0"/>
                 <path d="M-5 -8L0 -14L5 -8" stroke-width="5"/>
                 <path d="M0 -13V-8" stroke-width="8"/>
                 <path d="M-5 -8L0 -14L5 -8" stroke="currentColor"/>

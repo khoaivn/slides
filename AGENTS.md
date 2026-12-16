@@ -17,3 +17,13 @@ Load `presentation-typography.css` for slide decks. Mark pseudocode containers w
 Keep the English and Vietnamese versions of each bilingual slide deck in sync. Apply changes to both versions in the same update and verify that slide order, content, formulas, figures, and animations match across languages.
 
 Always display pseudocode in English across LTC, DSA, and Research, whether the selected language is English or Vietnamese.
+
+# Browser testing
+
+Before committing slide changes, run the affected slides in both Safari and Google Chrome. For bilingual decks, test both English and Vietnamese in each browser.
+
+- Check layout, fonts, clipping, and overflow.
+- Verify that mathematical formulas and pseudocode render correctly.
+- Run transitions and animations, and test navigation and interactive controls.
+
+Fix any issues introduced by the changes and repeat the affected checks in both browsers before committing. Report which browsers and languages were tested and disclose any checks that could not be completed.

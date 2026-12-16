@@ -65,28 +65,12 @@
 #deck .flyer-tables td:last-child{color:inherit;font-weight:normal}
 /* Follow the white streets around complete blocks. */
 #deck .flyer-map{position:absolute;left:calc(70% - 264px);top:30px;width:528px;height:660px;transform:rotate(-90deg) scale(1.163636)}
-#deck .flyer-map img{width:100%;height:100%;clip-path:polygon(
-    8.91% 28.74%,11.23% 28.67%,13.64% 28.25%,16.84% 27.25%,17.02% 26.96%,23.35% 25.32%,
-    24.87% 24.32%,25.58% 24.11%,25.76% 23.47%,28.25% 21.90%,30.12% 21.04%,34.05% 19.83%,
-    37.97% 18.19%,37.34% 15.34%,36.01% 12.84%,36.19% 12.48%,37.70% 11.70%,42.25% 10.13%,
-    42.60% 10.06%,43.05% 10.34%,43.14% 10.20%,45.28% 9.77%,47.59% 8.77%,52.41% 7.28%,
-    52.67% 6.99%,56.15% 6.28%,58.11% 5.56%,58.47% 5.49%,58.73% 5.71%,59.80% 7.06%,
-    60.61% 7.70%,61.50% 7.92%,63.28% 7.77%,64.97% 11.48%,65.15% 12.34%,65.51% 12.62%,
-    67.11% 12.55%,71.39% 11.48%,74.33% 11.27%,82.00% 9.99%,85.47% 8.99%,86.36% 10.70%,
-    87.61% 14.12%,90.46% 23.89%,91.09% 27.32%,83.42% 29.17%,79.95% 29.53%,83.07% 40.01%,
-    83.51% 42.30%,85.03% 46.36%,85.65% 50.21%,87.08% 54.35%,88.24% 56.42%,88.77% 57.92%,
-    90.02% 64.41%,90.20% 64.55%,88.68% 64.48%,86.63% 64.84%,82.71% 66.26%,82.09% 66.33%,
-    81.91% 66.76%,82.35% 69.54%,84.31% 78.03%,81.11% 78.46%,75.13% 79.81%,73.53% 79.96%,
-    73.35% 80.17%,73.44% 81.17%,74.33% 84.45%,74.42% 85.59%,74.60% 85.66%,70.86% 85.73%,
-    67.38% 86.38%,68.72% 91.94%,66.84% 92.15%,64.17% 92.87%,60.34% 93.51%,51.96% 93.87%,
-    49.73% 94.15%,47.42% 94.72%,46.43% 88.66%,44.83% 88.80%,42.07% 89.37%,38.15% 90.44%,
-    37.79% 89.02%,36.19% 85.73%,36.19% 85.02%,27.63% 86.38%,26.92% 84.02%,26.38% 79.39%,
-    25.13% 75.89%,26.29% 75.46%,20.23% 76.46%,17.47% 77.10%,17.11% 77.39%,17.20% 75.32%,
-    17.02% 74.47%,16.31% 72.18%,15.86% 71.61%,14.80% 68.76%,14.44% 67.48%,14.35% 66.05%,
-    18.54% 65.55%,21.93% 64.91%,21.84% 63.91%,20.94% 60.91%,19.43% 57.35%,18.18% 54.64%,
-    17.83% 54.28%,17.38% 53.00%,16.13% 51.14%,15.42% 49.22%,15.24% 49.22%,14.08% 42.15%,
-    12.92% 39.37%,12.30% 36.95%,11.23% 34.59%,9.09% 31.24%,8.73% 30.10%
-  )}
+#deck .neighborhood{display:block;width:100%;height:100%}
+.neighborhood polygon{stroke:white;stroke-width:4;stroke-linejoin:round}
+.neighborhood .a{fill:#00cda2}
+.neighborhood .b{fill:#ff725c}
+.neighborhood .c{fill:#ffc62e}
+.neighborhood .park{fill:#b4e77b}
 .flyer-walkers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;offset-distance:calc(var(--start) * 100%)}
 .flyer-example:is([data-step="2"],[data-step="3"]) .flyer-walkers use{
@@ -101,15 +85,12 @@
 @media print,(prefers-reduced-motion:reduce){
   .flyer-walkers{display:none}
 }
-/* Cover the remaining printed B with houses from the adjacent block. */
-#deck .flyer-map::after{content:"";position:absolute;left:417px;top:110px;width:36px;height:35px;border-radius:50%;background:url("assets/images/fairim-neighborhood.png") -266px -174px / 528px 660px no-repeat}
 #deck .flyer-map strong{position:absolute;transform:rotate(90deg);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#004b3d;color:white;font-size:30px;line-height:1}
-#deck .area-a{left:98px;top:93px}
+#deck .area-a{left:78px;top:137px}
 #deck .area-b{right:32px;top:208px}
-#deck .area-c{left:140px;bottom:41px}
+#deck .area-c{left:96px;bottom:32px}
 @media screen {
-  .flyer-example[data-step="0"] .flyer-map img,
-  .flyer-example[data-step="0"] .flyer-map::after{filter:url(#unified-neighborhood)}
+  .flyer-example[data-step="0"] .neighborhood polygon:not(.park){fill:#5cc2b8}
   .flyer-example[data-step="0"] [data-show="1"],
   .flyer-example:is([data-step="0"],[data-step="1"]) [data-show="2"],
   .flyer-example:not([data-step="3"]) [data-show="3"]{visibility:hidden}
@@ -117,20 +98,6 @@
 </style></head>
 
 <body data-presentation="ncs-fairim" data-math-output="mathml">
-  <!-- The three fill colors have low blue values. Keep the light buildings and white streets distinct. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <filter id="unified-neighborhood" color-interpolation-filters="sRGB">
-        <feColorMatrix values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues=".36 .36 .36 .36 .36 .36 .36 .36 .80 .90 1"/>
-          <feFuncG type="table" tableValues=".76 .76 .76 .76 .76 .76 .76 .76 .80 .90 1"/>
-          <feFuncB type="table" tableValues=".72 .72 .72 .72 .72 .72 .72 .72 .80 .90 1"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
-
   <header class="toolbar"><a class="brand" href="#1" aria-label="First slide">fairIM <span>Research
         presentation</span></a>
     <div class="tools"><a id="languageToggle" class="library-link" href="?lang=vi" lang="vi" hreflang="vi"
@@ -214,8 +181,29 @@
         <p data-show="3" data-vi="Chọn ai để tối&nbsp;đa&nbsp;hoá lợi nhuận?">Who should we choose to maximize profit?</p>
       </div>
       <div class="flyer-map">
-        <img src="assets/images/fairim-neighborhood.png" alt="" width="528" height="660">
-        <!-- Routes follow the streets in the unrotated image. Each walker starts at a fraction of the route inside their home area. -->
+        <svg class="neighborhood" viewBox="0 0 528 660" aria-hidden="true">
+          <defs>
+            <g id="roof">
+              <rect x="-3" y="-2" width="7" height="8" rx="1" fill="#26394e" opacity=".16"/>
+              <rect x="-4" y="-4" width="7" height="8" rx="1" fill="#fff8e7"/>
+              <path d="M-4 0h7v4h-7z" fill="#d9e0df"/>
+            </g>
+            <g id="tree">
+              <circle cx="1" cy="1" r="4" fill="#338565"/>
+              <circle cx="-1" cy="-1" r="3.5" fill="#78c652"/>
+            </g>
+            <g id="grove">
+              <path d="M-14 7Q-4 9 0 0T14 -7" stroke="#ffffdc" stroke-width="2.5" fill="none"/>
+              <use href="#tree" x="-8" y="-5"/><use href="#tree" x="-1" y="-9"/>
+              <use href="#tree" x="8" y="5"/>
+            </g>
+            <g id="pond">
+              <path fill="#20b8dc" stroke="#e7f7c3" stroke-width="2" d="M-14 -6C-10 -19 7 -9 16 -10S30 5 19 9S4 5 -4 6S-18 2 -14 -6Z"/>
+              <use href="#tree" x="-23" y="-7"/><use href="#tree" x="-27" y="1"/>
+              <use href="#tree" x="-19" y="5"/>
+            </g>
+          </defs>
+        </svg>
         <svg class="flyer-walkers" viewBox="0 0 528 660" aria-hidden="true">
           <defs>
             <g id="pedestrian" transform="scale(1.25)" stroke-linecap="round" stroke-linejoin="round">
@@ -237,32 +225,32 @@
               <path d="M-3 -18Q0 -21 3 -19" stroke="#352d35" stroke-width="2.5"/>
             </g>
           </defs>
-          <g style="--period:34s;--route:path('M108 239 Q144 229 188 204 L264 175 Q295 165 319 169 L338 251 L285 261 L211 282 L128 309 Z')">
+          <g style="--period:34s" data-streets="4,1 4,2 4,3 4,4 4,5 4,6 5,6 5,5 5,4 5,3 5,2 5,1">
             <use href="#pedestrian" data-area="a" style="--start:0.02"/>
             <use href="#pedestrian" data-area="a" style="--start:0.16"/>
             <use href="#pedestrian" data-area="b" style="--start:0.39"/>
           </g>
-          <g style="--period:32s;--route:path('M264 175 L220 191 L210 153 L175 169 L164 135 L201 119 L244 102 L294 87 L345 83 L370 163 Q346 176 319 169 Z')">
+          <g style="--period:32s" data-streets="3,5 3,4 2,4 1,4 1,5 1,6 1,7 2,7 3,7 3,6">
             <use href="#pedestrian" data-area="a" style="--start:0.17"/>
             <use href="#pedestrian" data-area="b" style="--start:0.72"/>
             <use href="#pedestrian" data-area="b" style="--start:0.79"/>
           </g>
-          <g style="--period:33s;--route:path('M430 235 L387 243 L338 251 L355 327 L365 368 L369 402 L422 398 L468 385 L450 311 Z')">
+          <g style="--period:33s" data-streets="5,8 5,7 5,6 6,6 7,6 8,6 9,6 9,7 9,8 8,8 7,8 6,8">
             <use href="#pedestrian" data-area="b" style="--start:0.06"/>
             <use href="#pedestrian" data-area="b" style="--start:0.36"/>
             <use href="#pedestrian" data-area="c" style="--start:0.54"/>
           </g>
-          <g style="--period:30s;--route:path('M181 330 L166 291 L211 282 L251 272 L260 311 L268 350 L279 384 L240 397 L197 405 Z')">
+          <g style="--period:30s" data-streets="7,2 6,2 6,3 6,4 7,4 8,4 9,4 9,3 9,2 8,2">
             <use href="#pedestrian" data-area="a" style="--start:0.12"/>
             <use href="#pedestrian" data-area="a" style="--start:0.26"/>
             <use href="#pedestrian" data-area="c" style="--start:0.67"/>
           </g>
-          <g style="--period:42s;--route:path('M422 398 L432 442 Q400 462 374 457 L341 458 L297 464 L279 384 L260 311 L292 299 L347 286 L394 278 L403 320 L409 361 Z')">
+          <g style="--period:42s" data-streets="9,7 10,7 10,6 10,5 10,4 9,4 8,4 7,4 7,5 7,6 7,7 8,7">
             <use href="#pedestrian" data-area="c" style="--start:0.21"/>
             <use href="#pedestrian" data-area="c" style="--start:0.35"/>
             <use href="#pedestrian" data-area="b" style="--start:0.71"/>
           </g>
-          <g style="--period:32s;--route:path('M143 342 L128 309 L166 291 L181 330 L197 405 L213 482 L171 491 L133 500 L116 428 L96 360 Z')">
+          <g style="--period:32s" data-streets="7,1 6,1 6,2 7,2 8,2 9,2 10,2 11,2 11,1 11,0 10,0 9,0 8,0 7,0">
             <use href="#pedestrian" data-area="a" style="--start:0.06"/>
             <use href="#pedestrian" data-area="c" style="--start:0.55"/>
             <use href="#pedestrian" data-area="c" style="--start:0.79"/>
@@ -578,7 +566,7 @@
   </dialog>
 
 <script src="presentation.js?v=fairim" defer></script>
-<script src="research.js?v=fairim-walk" defer></script>
+<script src="research.js?v=fairim-map2" defer></script>
 </body>
 
 </html>

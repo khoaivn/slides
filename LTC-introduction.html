@@ -269,19 +269,19 @@ int main(){
     </section>
     <section class="slide ltc-slide ltc-code-slide" data-section-start data-title="Chương trình C" data-time="—">
       <div class="eyebrow">LTC · Introduction <span>12 / 14</span></div>
-      <pre class="ltc-code"><code>#include &lt;stdio.h&gt;  // 1️⃣ Thư viện tiêu chuẩn
-#define PI 3.14159   // 2️⃣ Định nghĩa hằng số
-// 3️⃣ Khai báo hàm
-double tinhChuVi(double r);
-// 4️⃣ Hàm main (bắt đầu chương trình)
+      <pre class="ltc-code"><code>#include &lt;stdio.h&gt;  // 1️⃣ Standard library
+#define PI 3.14159   // 2️⃣ Define a constant
+// 3️⃣ Function declaration
+double circumference(double r);
+// 4️⃣ Program entry point
 int main() {
-   double banKinh = 5.0;
-   double chuVi = tinhChuVi(banKinh);
-   printf(&quot;Chu vi hình tròn có bán kính %.2f là %.2f\n&quot;, banKinh, chuVi);
-   return 0;  // Kết thúc chương trình
+   double radius = 5.0;
+   double result = circumference(radius);
+   printf(&quot;Circumference for radius %.2f is %.2f\n&quot;, radius, result);
+   return 0;  // End of program
 }
-// 5️⃣ chương trình con
-double tinhChuVi(double r) {
+// 5️⃣ Function definition
+double circumference(double r) {
    return 2 * PI * r;
 }</code></pre>
       <aside class="speaker-notes"></aside>

@@ -1339,7 +1339,7 @@ function initSimulationLanguage() {
 
     function translate(node) {
       if (node.nodeType === Node.TEXT_NODE) {
-        if (!node.parentElement?.closest('script, style')) {
+        if (!node.parentElement?.closest('script, style, .pseudocode, #code')) {
           localize(node, 'text', node.data, value => { node.data = value; });
         }
       } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches('script, style')) {

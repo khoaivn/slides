@@ -997,6 +997,12 @@ function initPresentationLanguage() {
       }
     }
 
+    // Algorithm listings stay in English when the surrounding slide changes language.
+    for (const listing of document.querySelectorAll('#deck .pseudocode, #deck pre')) {
+      listing.lang = 'en';
+      listing.translate = false;
+    }
+
     const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const parent = node.parentElement;

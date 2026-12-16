@@ -66,14 +66,20 @@
     12.92% 39.37%,12.30% 36.95%,11.23% 34.59%,9.09% 31.24%,8.73% 30.10%
   )}
 .flyer-walkers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;animation:walk-route var(--period) linear infinite}
-.flyer-walkers use:nth-child(2){animation-delay:calc(var(--period) / -3)}
-.flyer-walkers use:nth-child(3){animation-delay:calc(var(--period) * -2 / 3)}
+.flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;offset-distance:calc(var(--phase,0) * 100% / 3)}
+.flyer-walkers use:nth-child(2){--phase:1}
+.flyer-walkers use:nth-child(3){--phase:2}
+.flyer-example:is([data-step="2"],[data-step="3"]) .flyer-walkers use{
+  animation:walk-route var(--period) linear infinite;
+  animation-delay:calc(var(--period) * var(--phase,0) / -3)
+}
+.flyer-example:is([data-step="2"],[data-step="3"]) .walker-legs{animation:stride .425s linear infinite alternate}
+@keyframes stride{to{transform:scaleX(-1)}}
 .flyer-walkers [data-area="a"]{color:#00d8a5}
 .flyer-walkers [data-area="b"]{color:#fd6e56}
 .flyer-walkers [data-area="c"]{color:#fdc208}
 .flyer-example[data-step="0"] .flyer-walkers use{color:#154e98}
-@keyframes walk-route{to{offset-distance:100%}}
+@keyframes walk-route{from{offset-distance:0}to{offset-distance:100%}}
 @media print,(prefers-reduced-motion:reduce){
   .flyer-walkers{display:none}
 }
@@ -196,12 +202,7 @@
           <defs>
             <g id="pedestrian" stroke-linecap="round" stroke-linejoin="round">
               <g fill="none" stroke="#172c46" stroke-width="3">
-                <path d="M0 -8L-3 0">
-                  <animate attributeName="d" values="M0 -8L-3 0;M0 -8L3 0;M0 -8L-3 0" dur="0.85s" repeatCount="indefinite"/>
-                </path>
-                <path d="M0 -8L3 0">
-                  <animate attributeName="d" values="M0 -8L3 0;M0 -8L-3 0;M0 -8L3 0" dur="0.85s" repeatCount="indefinite"/>
-                </path>
+                <path class="walker-legs" d="M-3 0L0 -8L3 0"/>
                 <path d="M-5 -8L0 -14L5 -8" stroke-width="5"/>
                 <path d="M0 -13V-8" stroke-width="8"/>
                 <path d="M-5 -8L0 -14L5 -8" stroke="currentColor"/>

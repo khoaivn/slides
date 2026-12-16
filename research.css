@@ -1,5 +1,20 @@
 @import url("presentation-typography.css");
 
+@scope (html[data-research="csonet"], html[data-research="fairim"]) {
+  body[data-presentation] .opfsa-code{color:#111;font-size:16px;padding-bottom:6px;position:relative;width:max-content;max-width:100%}
+  body[data-presentation] .opfsa-code-title{font-size:19px;line-height:1.35;padding:5px 0;margin-bottom:6px;white-space:nowrap;position:relative}
+  body[data-presentation] .opfsa-code-title::before,
+  body[data-presentation] .opfsa-code-title::after,
+  body[data-presentation] .opfsa-code::after{content:"";position:absolute;left:0;width:100%;height:2px;background:#111}
+  body[data-presentation] .opfsa-code-title::before{top:0}
+  body[data-presentation] .opfsa-code-title::after,
+  body[data-presentation] .opfsa-code::after{bottom:0}
+  body[data-presentation] .opfsa-io{line-height:24px;padding-left:26px;white-space:nowrap}
+  body[data-presentation] .opfsa-code-lines{margin:5px 0 0;padding-left:27px;font-size:16px;line-height:25px}
+  body[data-presentation] .opfsa-code-lines li{padding-left:calc(var(--indent)*17px + 3px);white-space:nowrap}
+  body[data-presentation] .opfsa-code-lines li::marker{font-size:13px}
+}
+
 @scope (html[data-research="csonet"]) {
   /* Balance the cover content between the top and bottom of the slide. */
   body[data-presentation="csonet"] .cover-content{position:absolute;inset:0 66px;display:flex;flex-direction:column;justify-content:center}
@@ -93,18 +108,6 @@
   /* OPFSA: full pseudocode beside the explanation. */
   body[data-presentation="csonet"] .opfsa-slide{padding:40px 36px 40px}
   body[data-presentation="csonet"] .opfsa-columns{display:grid;grid-template-columns:700px minmax(0,1fr);gap:36px;min-height:630px;align-items:center}
-  body[data-presentation="csonet"] .opfsa-code{color:#111;font-size:16px;padding-bottom:6px;position:relative;width:max-content;max-width:100%}
-  body[data-presentation="csonet"] .opfsa-code-title{font-size:19px;line-height:1.35;padding:5px 0;margin-bottom:6px;white-space:nowrap;position:relative}
-  body[data-presentation="csonet"] .opfsa-code-title::before,
-  body[data-presentation="csonet"] .opfsa-code-title::after,
-  body[data-presentation="csonet"] .opfsa-code::after{content:"";position:absolute;left:0;width:100%;height:2px;background:#111}
-  body[data-presentation="csonet"] .opfsa-code-title::before{top:0}
-  body[data-presentation="csonet"] .opfsa-code-title::after,
-  body[data-presentation="csonet"] .opfsa-code::after{bottom:0}
-  body[data-presentation="csonet"] .opfsa-io{line-height:24px;padding-left:26px;white-space:nowrap}
-  body[data-presentation="csonet"] .opfsa-code-lines{margin:5px 0 0;padding-left:27px;font-size:16px;line-height:25px}
-  body[data-presentation="csonet"] .opfsa-code-lines li{padding-left:calc(var(--indent)*17px + 3px);white-space:nowrap}
-  body[data-presentation="csonet"] .opfsa-code-lines li::marker{font-size:13px}
   body[data-presentation="csonet"] .opfsa-explanation .lead{font-size:21px;line-height:1.35;margin:0 0 20px;color:var(--muted)}
   body[data-presentation="csonet"] .opfsa-explanation{width:100%;max-width:440px;justify-self:center;align-self:center;transform:translateX(-10%)}
   body[data-presentation="csonet"] .opfsa-explanation .steps{margin:0;padding:0}

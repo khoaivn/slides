@@ -7,7 +7,7 @@
   <meta name="description"
     content="Scalable Influence Maximization with Recruitment Costs and Group-Fair Seed Selection">
   <title>fairIM</title>
-  <link rel="stylesheet" href="research.css?v=collections">
+  <link rel="stylesheet" href="research.css?v=quota-code">
 
 <style>
 .cover-content{position:absolute;inset:0 66px;display:flex;flex-direction:column;justify-content:center}
@@ -36,14 +36,8 @@
 #deck .rr-example th{font-size:23px;font-weight:400}
 #deck .rr-example .covered{color:var(--teal)}
 #deck .rr-example .eq{text-align:center;font-size:30px}
-#deck .quota-example{display:grid;grid-template-columns:60% 1fr;gap:44px;align-items:start;margin-top:32px}
-#deck .quota-example .pseudocode{border-block:2px solid var(--teal);font-size:22px;line-height:1.35;padding:12px 0}
-#deck .quota-example .pseudocode p{font-size:inherit;line-height:inherit;margin:0 0 6px}
-#deck .quota-example ol{margin:12px 0 0;border-top:1px solid var(--line);padding:6px 0 0 36px}
-#deck .quota-example li{margin:7px 0}
-#deck .quota-example li::marker{color:var(--muted);font-size:18px}
-#deck .quota-example .indent{padding-left:26px}
-#deck .quota-example .inner{padding-left:52px}
+#deck .quota-example{display:grid;grid-template-columns:60% 1fr;gap:44px;align-items:center;min-height:600px}
+#deck .quota-example :is(.opfsa-io,.opfsa-code-lines li){white-space:normal}
 #deck .quota-example h3{color:var(--teal);font-size:28px;margin:0 0 8px;font-weight:bold}
 #deck .quota-example p{font-size:25px;line-height:1.26;margin:0 0 22px}
 #deck .flyer-example h2{font-size:36px;width:max-content}
@@ -332,20 +326,18 @@
       <aside class="speaker-notes"><span data-vi="Mỗi lần lấy mẫu, sinh lại các cung hoạt động theo mô hình lan truyền. Xác suất tập nguồn phủ một tập RR bằng độ lan truyền kỳ vọng chia cho số đỉnh. Mẫu thứ ba chứa cả hai đỉnh nguồn nhưng chỉ được tính một lần. Sáu đỉnh là giá trị ước lượng từ năm mẫu.">Resample the live edges under the diffusion model for each draw. The probability of covering an RR set equals expected spread divided by the number of vertices. The third sample contains both seeds but counts only once. Six vertices is an estimate based on five samples.</span> (Pham et al., §3.2)</aside>
     </section>
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
-      <h2><span data-vi="Thuật toán 1 – QuotaGreedy">Algorithm 1 – QuotaGreedy</span></h2>
       <div class="quota-example">
-        <div class="pseudocode">
-          <p><b data-vi="Đầu vào">Input</b> <span data-vi="Các nhóm">Groups</span> <span data-tex="C_i"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="(\ell_i,u_i)"></span>, <span data-vi="hàm lợi ích đơn điệu">monotone benefit</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="d_v"></span>, <span data-vi="và thứ tự cố định của các nhóm.">and a fixed group order.</span></p>
-          <p><b data-vi="Đầu ra">Output</b> <span data-vi="Tập đỉnh nguồn thực">A set of real seeds</span> <span data-tex="S\in\mathcal F"></span>.</p>
-          <ol>
-            <li><span data-vi="Thêm">Introduce</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="phần tử giả vào mỗi nhóm và đặt">dummies in each group and set</span> <span data-tex="A\gets\varnothing"></span></li>
-            <li><b data-vi="Với mỗi">foreach</b> <i><span data-vi="nhóm">group</span> <span data-tex="i"></span> <span data-vi="theo thứ tự đã cho">in the prescribed order</span></i> <b data-vi="thực hiện">do</b></li>
-            <li class="indent"><b data-vi="Cho">for</b> <span data-tex="t\gets 1"></span> <b data-vi="đến">to</b> <span data-tex="u_i"></span> <b data-vi="thực hiện">do</b></li>
-            <li class="inner"><span data-vi="Chọn">Choose</span> <span data-tex="a\in P_i\setminus A"></span> <span data-vi="để tối đa hóa">maximizing</span>
-              <div data-tex="\Delta_{\bar f}(a\mid A)-2\bar d(\{a\})"></div>
-              <span data-vi="Khi hòa ở điểm 0, ưu tiên phần tử giả, rồi xét ID tăng dần.">using dummy-first ties at zero, then increasing ID</span></li>
-            <li class="inner"><span data-tex="A\gets A\cup\{a\}"></span>, <span data-vi="kể cả khi điểm cao nhất còn lại là số âm">even if the best remaining score is negative</span></li>
-            <li><b data-vi="Trả về">return</b> <span data-tex="A\cap V"></span></li>
+        <div class="opfsa-code pseudocode">
+          <div class="opfsa-code-title"><strong data-vi="Thuật toán 1:">Algorithm 1:</strong> QuotaGreedy</div>
+          <div class="opfsa-io"><b data-vi="Đầu vào:">Input:</b> <span data-vi="Các nhóm">Groups</span> <span data-tex="C_i"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="(\ell_i,u_i)"></span>, <span data-vi="hàm lợi ích đơn điệu">monotone benefit</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="d_v"></span>, <span data-vi="và thứ tự cố định của các nhóm.">and a fixed group order.</span></div>
+          <div class="opfsa-io"><b data-vi="Đầu ra:">Output:</b> <span data-vi="Tập đỉnh nguồn thực">A set of real seeds</span> <span data-tex="S\in\mathcal F"></span>.</div>
+          <ol class="opfsa-code-lines">
+            <li style="--indent:0"><span data-vi="Thêm">Introduce</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="phần tử giả vào mỗi nhóm và đặt">dummies in each group and set</span> <span data-tex="A\gets\varnothing"></span></li>
+            <li style="--indent:0"><b data-vi="Với mỗi">foreach</b> <i><span data-vi="nhóm">group</span> <span data-tex="i"></span> <span data-vi="theo thứ tự đã cho">in the prescribed order</span></i> <b data-vi="thực hiện">do</b></li>
+            <li style="--indent:1"><b data-vi="Cho">for</b> <span data-tex="t\gets 1"></span> <b data-vi="đến">to</b> <span data-tex="u_i"></span> <b data-vi="thực hiện">do</b></li>
+            <li style="--indent:2"><span data-vi="Chọn">Choose</span> <span data-tex="a\in P_i\setminus A"></span> <span data-vi="để tối đa hóa">maximizing</span> <span data-tex="\Delta_{\bar f}(a\mid A)-2\bar d(\{a\})"></span><span data-vi=". Khi hòa ở điểm 0, ưu tiên phần tử giả, rồi xét ID tăng dần."> using dummy-first ties at zero, then increasing ID</span></li>
+            <li style="--indent:2"><span data-tex="A\gets A\cup\{a\}"></span>, <span data-vi="kể cả khi điểm cao nhất còn lại là số âm">even if the best remaining score is negative</span></li>
+            <li style="--indent:0"><b data-vi="Trả về">return</b> <span data-tex="A\cap V"></span></li>
           </ol>
         </div>
         <div>

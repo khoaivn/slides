@@ -66,7 +66,20 @@
   <div class="complexity-process">
     <div><span data-vi="Thuật toán">Algorithm</span><div>↓</div><div class="complexity-reveal"><span data-vi="Mã nguồn">Code</span></div></div>
     <div class="complexity-reveal"><span data-vi="Bộ kiểm thử">Test suite</span></div>
-    <div class="complexity-machine" role="img" aria-label="Test server" data-vi-label="Máy chủ kiểm thử"></div>
+    <div class="complexity-machine" role="img" aria-label="Test server" data-vi-label="Máy chủ kiểm thử">
+      <svg viewBox="0 0 200 210" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5">
+        <rect x="25" y="5" width="150" height="200" rx="10" fill="#eff6f4"/>
+        <path d="M25 45H175 M25 85H175 M25 125H175 M25 165H175"/>
+        <g id="server-bay">
+          <path d="M42 20v10 M54 20v10 M66 20v10" stroke-linecap="round"/>
+          <circle cx="151" cy="25" r="5" fill="currentColor" stroke="none"/>
+        </g>
+        <use href="#server-bay" y="40"/>
+        <use href="#server-bay" y="80"/>
+        <use href="#server-bay" y="120"/>
+        <use href="#server-bay" y="160"/>
+      </svg>
+    </div>
     <ul>
       <li class="complexity-reveal" data-vi="Tỷ lệ kết quả đúng là bao nhiêu?">What fraction of tests pass?</li>
       <li class="complexity-reveal" data-vi="Chương trình chạy bao lâu?">How long does the program run?</li>

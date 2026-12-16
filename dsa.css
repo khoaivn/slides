@@ -2486,12 +2486,10 @@ body[data-presentation="dsa-linked-lists"] .linked-code-raised .sort-simulation 
     height: 210px;
   }
 
-  .complexity-machine::before {
-    content: "";
+  .complexity-machine svg {
     display: block;
     height: 100%;
-    background: var(--teal);
-    mask: url("complexity-server.png") center / contain no-repeat;
+    color: var(--teal);
   }
 
   .complexity-process ul {

@@ -36,13 +36,16 @@
 #deck .rr-example th{font-size:23px;font-weight:400}
 #deck .rr-example .covered{color:var(--teal)}
 #deck .rr-example .eq{text-align:center;font-size:30px}
-#deck .quota-example{margin-top:28px;border-block:2px solid var(--teal);font-size:24px;line-height:1.48;padding:10px 0}
-#deck .quota-example p{font-size:inherit;line-height:inherit;margin:0 0 4px}
-#deck .quota-example ol{margin:10px 0 0;border-top:1px solid var(--line);padding:10px 0 0 54px}
-#deck .quota-example li::marker{color:var(--muted);font-size:19px}
-#deck .quota-example .indent{padding-left:36px}
-#deck .quota-example .inner{padding-left:72px}
-#deck .quota-example b{color:var(--teal)}
+#deck .quota-example{display:grid;grid-template-columns:60% 1fr;gap:44px;align-items:start;margin-top:32px}
+#deck .quota-example .pseudocode{border-block:2px solid var(--teal);font-size:22px;line-height:1.35;padding:12px 0}
+#deck .quota-example .pseudocode p{font-size:inherit;line-height:inherit;margin:0 0 6px}
+#deck .quota-example ol{margin:12px 0 0;border-top:1px solid var(--line);padding:6px 0 0 36px}
+#deck .quota-example li{margin:7px 0}
+#deck .quota-example li::marker{color:var(--muted);font-size:18px}
+#deck .quota-example .indent{padding-left:26px}
+#deck .quota-example .inner{padding-left:52px}
+#deck .quota-example h3{color:var(--teal);font-size:28px;margin:0 0 8px;font-weight:bold}
+#deck .quota-example p{font-size:25px;line-height:1.26;margin:0 0 22px}
 #deck .flyer-example h2{font-size:36px;width:max-content}
 #deck .flyer-example .report{width:446px;gap:14px;height:560px}
 #deck .flyer-example .report > :is(.flyer-tables,p[data-show="2"]){transform:translateY(22px);}
@@ -330,26 +333,32 @@
     </section>
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Thuật toán 1 – QuotaGreedy">Algorithm 1 – QuotaGreedy</span></h2>
-      <div class="quota-example pseudocode">
-        <p><b data-vi="Đầu vào">Input</b> <span data-vi="Hàm lợi ích">Benefit function</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="(d_v)_{v\in V}"></span>, <span data-vi="phân hoạch">partition</span> <span data-tex="(C_i)_{i=1}^K"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="0\le\ell_i\le u_i\le|C_i|"></span>.</p>
-        <p><b data-vi="Đầu ra">Output</b> <span data-vi="Tập">A set</span> <span data-tex="S\subseteq V"></span> <span data-vi="thỏa mãn">satisfying</span> <span data-tex="\ell_i\le |S\cap C_i|\le u_i,\ \forall i=1,\ldots,K"></span>.</p>
-        <ol>
-          <li><span data-tex="S\gets\varnothing"></span></li>
-          <li><b data-vi="Với mỗi">For each</b> <span data-tex="i=1,\ldots,K"></span></li>
-          <li class="indent"><span data-tex="U\gets C_i"></span></li>
-          <li class="indent"><b data-vi="Trong khi">While</b> <span data-tex="|S\cap C_i|<u_i"></span> <span data-vi="và">and</span> <span data-tex="U\ne\varnothing"></span></li>
-          <li class="inner"><span data-tex="g(x)\gets f(S\cup\{x\})-f(S)-2d_x,\quad\forall x\in U"></span></li>
-          <li class="inner"><span data-tex="v\gets\min\bigl(\operatorname*{arg\,max}_{x\in U}g(x)\bigr)"></span> <i data-vi="Nếu bằng điểm, chọn đỉnh có chỉ số nhỏ nhất.">Break ties by smallest vertex ID.</i></li>
-          <li class="inner"><b data-vi="Nếu">If</b> <span data-tex="|S\cap C_i|\ge\ell_i"></span> <span data-vi="và">and</span> <span data-tex="g(v)\le 0"></span> <b data-vi="thì thoát vòng lặp trong">then break</b></li>
-          <li class="inner"><span data-tex="S\gets S\cup\{v\}"></span></li>
-          <li class="inner"><span data-tex="U\gets U\setminus\{v\}"></span></li>
-          <li class="indent"><b data-vi="Kết thúc vòng lặp trong">End while</b></li>
-          <li><b data-vi="Kết thúc vòng lặp ngoài">End for</b></li>
-          <li><b data-vi="Trả về">Return</b> <span data-tex="S"></span></li>
-        </ol>
+      <div class="quota-example">
+        <div class="pseudocode">
+          <p><b data-vi="Đầu vào">Input</b> <span data-vi="Các nhóm">Groups</span> <span data-tex="C_i"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="(\ell_i,u_i)"></span>, <span data-vi="hàm lợi ích đơn điệu">monotone benefit</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="d_v"></span>, <span data-vi="và thứ tự cố định của các nhóm.">and a fixed group order.</span></p>
+          <p><b data-vi="Đầu ra">Output</b> <span data-vi="Tập đỉnh nguồn thực">A set of real seeds</span> <span data-tex="S\in\mathcal F"></span>.</p>
+          <ol>
+            <li><span data-vi="Thêm">Introduce</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="phần tử giả vào mỗi nhóm và đặt">dummies in each group and set</span> <span data-tex="A\gets\varnothing"></span></li>
+            <li><b data-vi="Với mỗi">foreach</b> <i><span data-vi="nhóm">group</span> <span data-tex="i"></span> <span data-vi="theo thứ tự đã cho">in the prescribed order</span></i> <b data-vi="thực hiện">do</b></li>
+            <li class="indent"><b data-vi="Cho">for</b> <span data-tex="t\gets 1"></span> <b data-vi="đến">to</b> <span data-tex="u_i"></span> <b data-vi="thực hiện">do</b></li>
+            <li class="inner"><span data-vi="Chọn">Choose</span> <span data-tex="a\in P_i\setminus A"></span> <span data-vi="để tối đa hóa">maximizing</span>
+              <div data-tex="\Delta_{\bar f}(a\mid A)-2\bar d(\{a\})"></div>
+              <span data-vi="Khi hòa ở điểm 0, ưu tiên phần tử giả, rồi xét ID tăng dần.">using dummy-first ties at zero, then increasing ID</span></li>
+            <li class="inner"><span data-tex="A\gets A\cup\{a\}"></span>, <span data-vi="kể cả khi điểm cao nhất còn lại là số âm">even if the best remaining score is negative</span></li>
+            <li><b data-vi="Trả về">return</b> <span data-tex="A\cap V"></span></li>
+          </ol>
+        </div>
+        <div>
+          <h3 data-vi="Mục tiêu">Purpose</h3>
+          <p data-vi="Chọn đỉnh nguồn để tăng lợi ích ròng và đáp ứng hạn ngạch từng nhóm.">Choose seeds to increase net benefit while meeting each group’s quotas.</p>
+          <h3 data-vi="Cách tính điểm">Scoring candidates</h3>
+          <p><span data-tex="P_i"></span> <span data-vi="gồm nhóm">contains group</span> <span data-tex="C_i"></span> <span data-vi="và các phần tử giả. Điểm của một đỉnh thực bằng lợi ích tăng thêm trừ hai lần chi phí. Phần tử giả có điểm 0.">and its dummies. A real seed’s score equals its marginal benefit minus twice its cost. A dummy scores zero.</span></p>
+          <h3 data-vi="Vì sao đủ hạn ngạch?">Why are quotas met?</h3>
+          <p><span data-vi="Trong">Of the</span> <span data-tex="u_i"></span> <span data-vi="lượt chọn, tối đa">selections, at most</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="lượt dành cho phần tử giả. Khi loại chúng, còn ít nhất">can be dummies. Removing them leaves at least</span> <span data-tex="\ell_i"></span> <span data-vi="và nhiều nhất">and at most</span> <span data-tex="u_i"></span> <span data-vi="đỉnh thực.">real seeds.</span></p>
+        </div>
       </div>
       <span class="slide-page-number">5</span>
-      <aside class="speaker-notes"><span data-vi="Mã giả diễn giải QuotaGreedy. Quy tắc xử lý trường hợp bằng điểm theo hàm fairGreedy. Khi chưa đủ hạn ngạch tối thiểu, vẫn chọn đỉnh tốt nhất dù điểm âm. Với mọi tập khả thi Y, bảo đảm của Định lý 1 là">This pseudocode restates QuotaGreedy using the tie rule from fairGreedy. Until the minimum quota is met, select the best vertex even if its score is negative. For any feasible set Y, Theorem 1 gives</span> <span data-tex="f(S)-d(S)\ge\tfrac12 f(Y)-d(Y)"></span>. (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
+      <aside class="speaker-notes"><span data-vi="QuotaGreedy áp dụng cho hàm lợi ích đơn điệu. Ví dụ, nếu một nhóm cần từ 1 đến 3 đỉnh, ta thêm 2 phần tử giả. Sau 3 lượt chọn, ít nhất 1 đỉnh thực phải được chọn dù điểm âm. Với mọi tập khả thi Y, Định lý 1 cho">QuotaGreedy applies to a monotone benefit function. For a group requiring one to three seeds, add two dummies. Three selections must include at least one real seed, even if its score is negative. For any feasible set Y, Theorem 1 gives</span> <span data-tex="f(S)-d(S)\ge\tfrac12 f(Y)-d(Y)"></span>. (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
     <section class="slide" data-title="Indexed updates preserve greedy choices" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Chọn tham lam bằng chỉ mục RR">Indexed updates preserve greedy choices</span></h2>

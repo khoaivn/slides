@@ -36,6 +36,14 @@
 #deck .rr-example th{font-size:23px;font-weight:400}
 #deck .rr-example .covered{color:var(--teal)}
 #deck .rr-example .eq{text-align:center;font-size:30px}
+#deck .quota-example{display:grid;grid-template-columns:58% 1fr;gap:40px;margin-top:40px}
+#deck .quota-example ol{margin:0;border-block:2px solid var(--teal);padding:16px 0 16px 48px;font-size:24px;line-height:2.1}
+#deck .quota-example li::marker{color:var(--muted);font-size:19px}
+#deck .quota-example li:nth-child(3){padding-left:28px}
+#deck .quota-example li:nth-child(n+4):nth-child(-n+7){padding-left:56px}
+#deck .quota-example b{color:var(--teal)}
+#deck .quota-example p{font-size:26px;line-height:1.28;margin:0 0 18px}
+#deck .quota-example .eq{text-align:center;font-size:27px;margin:0 0 22px}
 #deck .flyer-example h2{font-size:36px;width:max-content}
 #deck .flyer-example .report{width:446px;gap:14px;height:560px}
 #deck .flyer-example .report > :is(.flyer-tables,p[data-show="2"]){transform:translateY(22px);}
@@ -323,14 +331,28 @@
     </section>
     <section class="slide" data-title="How QuotaGreedy fills each group" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Cách QuotaGreedy chọn đỉnh trong từng nhóm">How QuotaGreedy fills each group</span></h2>
-      <div class="report">
-        <p><span data-vi="Xét các nhóm theo thứ tự cố định. Điểm của mỗi ứng viên bằng lợi ích tăng thêm cho tập hiện tại trừ hai lần chi phí được gán.">Process groups in a fixed order. Rank candidates by the extra benefit they bring to the current set minus twice their assigned cost.</span></p>
-        <div class="eq" data-tex="\Delta f(v\mid S)-2d_v=f(S\cup\{v\})-f(S)-2d_v"></div>
-        <p><span data-vi="Chọn ứng viên có điểm cao nhất còn lại cho đến khi đủ mức tối thiểu, kể cả khi lỗ. Sau đó chỉ chọn thêm nếu điểm dương và chưa đạt mức tối đa.">Take the best remaining candidate until the minimum is met, even at a loss. Then add only candidates with positive scores, up to the cap.</span></p>
-        <div class="eq" data-tex="f(S)-d(S)\ge \tfrac12 f(Y)-d(Y)\qquad (Y\in\mathcal F)"></div>
+      <div class="quota-example">
+        <ol class="pseudocode">
+          <li><span data-tex="S\gets\varnothing"></span></li>
+          <li><b data-vi="Với mỗi">For each</b> <span data-tex="i=1,\ldots,K"></span></li>
+          <li><b data-vi="Với mỗi">For each</b> <span data-tex="j=1,\ldots,\min(u_i,|C_i|)"></span></li>
+          <li><span data-tex="U\gets C_i\setminus S"></span></li>
+          <li><span data-tex="v\gets\operatorname*{arg\,max}_{x\in U}\ g(x\mid S)"></span></li>
+          <li><b data-vi="Nếu">If</b> <span data-tex="j>\ell_i"></span> <span data-vi="và">and</span> <span data-tex="g(v\mid S)\le 0"></span><b data-vi=" thì dừng nhóm này"> then break</b></li>
+          <li><span data-tex="S\gets S\cup\{v\}"></span></li>
+          <li><b data-vi="Trả về">Return</b> <span data-tex="S"></span></li>
+        </ol>
+        <div>
+          <p data-vi="Tính lại điểm của từng ứng viên sau mỗi lần chọn.">Recompute each candidate’s score after every selection.</p>
+          <div class="eq" data-tex="g(v\mid S)=\Delta f(v\mid S)-2d_v"></div>
+          <p><span data-tex="\Delta f(v\mid S)"></span> <span data-vi="là lợi ích tăng thêm khi chọn">is the extra benefit of adding</span> <span data-tex="v"></span><span data-vi=", còn">, and</span> <span data-tex="d_v"></span> <span data-vi="là chi phí của đỉnh đó.">is its cost.</span></p>
+          <p><span data-vi="Chọn đủ">Select at least</span> <span data-tex="\ell_i"></span> <span data-vi="đỉnh dù điểm âm. Sau đó chỉ chọn thêm nếu điểm dương.">vertices even if scores are negative. Then add only vertices with positive scores.</span></p>
+          <p><span data-vi="Với mọi tập khả thi">For any feasible set</span> <span data-tex="Y"></span></p>
+          <div class="eq" data-tex="f(S)-d(S)\ge \tfrac12 f(Y)-d(Y)"></div>
+        </div>
       </div>
       <span class="slide-page-number">5</span>
-      <aside class="speaker-notes"><span data-vi="Với hàm lợi ích đơn điệu dưới môđun, bất đẳng thức đúng với mọi phương án khả thi. Phần tử giả có điểm bằng không lấp các vị trí còn trống.">For monotone submodular benefit, the bound holds for every feasible alternative. Zero-score dummy choices fill unused slots.</span> (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
+      <aside class="speaker-notes"><span data-vi="Mã giả diễn giải quy tắc chọn của QuotaGreedy. Với hàm lợi ích đơn điệu dưới môđun, bất đẳng thức đúng với mọi phương án khả thi. Phần tử giả có điểm bằng không lấp các vị trí còn trống.">This pseudocode summarizes the QuotaGreedy selection rule. For monotone submodular benefit, the bound holds for every feasible alternative. Zero-score dummy choices fill unused slots.</span> (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
     <section class="slide" data-title="Indexed updates preserve greedy choices" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Chọn tham lam bằng chỉ mục RR">Indexed updates preserve greedy choices</span></h2>

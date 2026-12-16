@@ -15,3 +15,5 @@ Load `presentation-typography.css` for slide decks. Mark pseudocode containers w
 # Bilingual slide decks
 
 Keep the English and Vietnamese versions of each bilingual slide deck in sync. Apply changes to both versions in the same update and verify that slide order, content, formulas, figures, and animations match across languages.
+
+Always display pseudocode in English across LTC, DSA, and Research, whether the selected language is English or Vietnamese.

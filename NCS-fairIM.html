@@ -260,14 +260,14 @@
           <p><span data-vi="Cho một đồ thị">Consider a graph</span> <span data-tex="G=(V,E)."></span></p>
           <p><span data-vi="Tập các đỉnh">The vertex set</span> <span data-tex="V"></span> <span data-vi="được phân hoạch thành">is partitioned into</span> <span data-tex="K"></span> <span data-vi="nhóm">groups</span> <span data-tex="C_1,\ldots,C_K."></span></p>
           <p><span data-vi="Nhóm">Group</span> <span data-tex="C_i"></span> <span data-vi="có giới hạn dưới">has lower quota</span> <span data-tex="\ell_i"></span> <span data-vi="và giới hạn trên">and upper quota</span> <span data-tex="u_i."></span></p>
-          <p><span data-vi="Chi phí">Cost</span> <span data-tex="d_v\ge 0"></span> <span data-vi="cho mỗi">for each</span> <span data-tex="v\in V"></span>.</p>
-          <p><span data-vi="Hàm lợi ích">Benefit function</span> <span data-tex="f:2^V\to\mathbb R_{\ge 0}"></span>.</p>
-          <p><span data-vi="Hàm">Function</span> <span data-tex="f"></span> <span data-vi="có các tính chất">has the following properties</span></p>
+          <p><span data-vi="Chi phí">Cost</span> <span data-tex="c_v\ge 0"></span> <span data-vi="cho mỗi">for each</span> <span data-tex="v\in V"></span>.</p>
+          <p><span data-vi="Hàm lợi ích">Benefit function</span> <span data-tex="\sigma:2^V\to\mathbb R_{\ge 0}"></span>.</p>
+          <p><span data-vi="Hàm">Function</span> <span data-tex="\sigma"></span> <span data-vi="có các tính chất">has the following properties</span></p>
           <ul>
-            <li><span data-vi="Chuẩn hoá">Normalized</span> <span data-tex="f(\varnothing)=0"></span></li>
-            <li><span data-vi="Đơn điệu">Monotone</span> <span data-tex="A\subseteq B\Rightarrow f(A)\le f(B)"></span></li>
+            <li><span data-vi="Chuẩn hoá">Normalized</span> <span data-tex="\sigma(\varnothing)=0"></span></li>
+            <li><span data-vi="Đơn điệu">Monotone</span> <span data-tex="A\subseteq B\Rightarrow \sigma(A)\le \sigma(B)"></span></li>
             <li><span>Submodular</span>
-              <span data-tex="A\subseteq B,\ v\notin B\Rightarrow\Delta f(v\mid A)\ge\Delta f(v\mid B)"></span>
+              <span data-tex="A\subseteq B,\ v\notin B\Rightarrow\Delta \sigma(v\mid A)\ge\Delta \sigma(v\mid B)"></span>
             </li>
           </ul>
         </div>
@@ -275,7 +275,7 @@
           <p style="color:var(--teal)"><span data-vi="Hãy tìm tập">Find a set</span> <span data-tex="S\subseteq V"></span> <span data-vi="sao cho">such that</span></p>
           <div class="eq" data-tex="\ell_i\le |S\cap C_i|\le u_i,\qquad i=1,\ldots,K"></div>
           <p data-vi="với hàm mục tiêu">with objective</p>
-          <div class="eq" data-tex="\displaystyle\max_{S}\left\{f(S)-\sum_{v\in S}d_v\right\}"></div>
+          <div class="eq" data-tex="\displaystyle\max_{S}\left\{\sigma(S)-\sum_{v\in S}c_v\right\}"></div>
           <p data-vi="Hàm mục tiêu vẫn có tính submodular nhưng có thể không đơn điệu và nhận giá trị âm.">The objective remains submodular but may be nonmonotone and take negative values.</p>
         </div>
       </div>

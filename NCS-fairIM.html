@@ -294,17 +294,6 @@
       <span class="slide-page-number">4</span>
       <aside class="speaker-notes"><span data-vi="Trong bài toán gốc, f là độ lan truyền kỳ vọng và d là chi phí tuyển chọn. ScaleFairRR dùng độ phủ ước lượng từ mẫu RR và chi phí đã điều chỉnh. Các nhóm vẫn tạo thành một phân hoạch của tập đỉnh.">In the original problem, f is expected spread and d is recruitment cost. ScaleFairRR uses empirical RR coverage and scaled costs. The groups still partition the vertex set.</span> (Pham et al., §§3–4, 6)</aside>
     </section>
-    <section class="slide" data-title="Reverse sampling estimates spread" data-time="0:50" data-section="key-idea">
-      <h2><span data-vi="Ước lượng độ lan truyền bằng lấy mẫu ngược">Reverse sampling estimates spread</span></h2>
-      <div class="report">
-        <p><span data-vi="Chọn đều ngẫu nhiên một đỉnh đích. Duyệt ngược các cung hoạt động để tìm mọi đỉnh có thể đi tới đích. Các đỉnh này tạo thành tập tiếp cận ngược (RR).">Choose a target uniformly at random. Follow live arcs backwards to find every vertex that can reach it. These vertices form a reverse-reachable (RR) set.</span></p>
-        <div class="eq" data-tex="\Pr(S\cap R\ne\varnothing)=\frac{\sigma(S)}{n}"></div>
-        <p><span data-vi="Nhân tỷ lệ tập RR chứa ít nhất một đỉnh nguồn với số đỉnh của mạng. Mỗi tập chỉ được tính một lần dù nhiều đỉnh nguồn cùng tiếp cận đích.">Multiply the fraction of RR sets that contain a seed by the network size. Each set counts once, even if several seeds reach its target.</span></p>
-        <div class="eq" data-tex="\widehat{\sigma}_T(S)=\frac{n}{T}\sum_{j=1}^{T}\mathbf{1}\{S\cap R_j\ne\varnothing\}"></div>
-      </div>
-      <span class="slide-page-number">5</span>
-      <aside class="speaker-notes"><span data-vi="Đỉnh nguồn mới chỉ đóng góp qua các tập RR mà các đỉnh nguồn trước chưa phủ.">An additional seed contributes only through RR sets that earlier seeds missed.</span> (Pham et al., §3.2)</aside>
-    </section>
     <section class="slide" data-title="How QuotaGreedy fills each group" data-time="0:50" data-section="key-idea">
       <h2><span data-vi="Cách QuotaGreedy chọn đỉnh trong từng nhóm">How QuotaGreedy fills each group</span></h2>
       <div class="report">
@@ -313,7 +302,7 @@
         <p><span data-vi="Chọn ứng viên có điểm cao nhất còn lại cho đến khi đủ mức tối thiểu, kể cả khi lỗ. Sau đó chỉ chọn thêm nếu điểm dương và chưa đạt mức tối đa.">Take the best remaining candidate until the minimum is met, even at a loss. Then add only candidates with positive scores, up to the cap.</span></p>
         <div class="eq" data-tex="f(S)-d(S)\ge \tfrac12 f(Y)-d(Y)\qquad (Y\in\mathcal F)"></div>
       </div>
-      <span class="slide-page-number">6</span>
+      <span class="slide-page-number">5</span>
       <aside class="speaker-notes"><span data-vi="Với hàm lợi ích đơn điệu dưới môđun, bất đẳng thức đúng với mọi phương án khả thi. Phần tử giả có điểm bằng không lấp các vị trí còn trống.">For monotone submodular benefit, the bound holds for every feasible alternative. Zero-score dummy choices fill unused slots.</span> (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
     <section class="slide" data-title="Indexed updates preserve greedy choices" data-time="0:50" data-section="key-idea">
@@ -324,7 +313,7 @@
         <p><span data-vi="Kết quả trùng với cách chọn tham lam trực tiếp. Thời gian và bộ nhớ phụ thuộc vào số mẫu T và tổng số lượt xuất hiện I của các đỉnh.">The scan matches direct greedy selection. Time and space depend on the sample count T and total vertex occurrences I.</span></p>
         <div class="eq" data-tex="O(n\log(n+1)+T+I),\qquad O(n+T+I)"></div>
       </div>
-      <span class="slide-page-number">7</span>
+      <span class="slide-page-number">6</span>
       <aside class="speaker-notes"><span data-vi="Hai cách chọn cho kết quả trùng nhau trên 160 bộ thử nhỏ.">Direct scans matched the indexed implementation on 160 small instances.</span> (Pham et al., §5, Theorem 2)</aside>
     </section>
     <section class="slide" data-title="When ScaleFairRR can stop early" data-time="0:50" data-section="key-idea">
@@ -335,7 +324,7 @@
         <p><span data-vi="Mẫu kiểm định mới cho cận dưới của ảnh hưởng ròng của nghiệm. Dữ liệu huấn luyện cho cận trên của các phương án đối chiếu ứng với từng hệ số thử.">Fresh validation samples give a lower bound on the candidate’s net influence. Training data give an upper bound for competing sets at each trial coefficient.</span></p>
         <p><span data-vi="Dừng với hệ số lớn nhất vượt qua phép kiểm tra. Nếu mọi lần kiểm tra đều thất bại, dùng hệ số cơ sở khi đạt giới hạn mẫu.">Stop at the largest coefficient that passes the bound check. If no pilot succeeds, use the base coefficient at the sample cap.</span></p>
       </div>
-      <span class="slide-page-number">8</span>
+      <span class="slide-page-number">7</span>
       <aside class="speaker-notes"><span data-vi="Kiểm tra thành công khi cận dưới đạt hoặc vượt cận trên. Số mẫu kiểm định mỗi lần bằng số mẫu huấn luyện.">The test passes when the lower bound reaches the upper bound. Each validation batch has as many draws as the training sample.</span> (Pham et al., §6, Algorithm 3)</aside>
     </section>
     <section class="slide" data-title="What the certificate guarantees" data-time="0:50" data-section="key-idea">
@@ -346,7 +335,7 @@
         <p><span data-vi="Trong thực nghiệm, hệ số cơ sở là 0,40. Hệ số chỉ nhân với độ lan truyền kỳ vọng. Chi phí của phương án đối chiếu vẫn được trừ toàn bộ.">The base coefficient is 0.40 in these experiments. It scales expected spread while the full cost of the alternative is deducted.</span></p>
         <p><span data-vi="Với độ chính xác cố định và xác suất lỗi nhỏ theo nghịch đảo đa thức, thời gian kỳ vọng gần tuyến tính nếu tổng xác suất đi vào mỗi đỉnh không vượt quá một hằng số nhỏ hơn 1.">For fixed accuracy and polynomially small failure probability, expected time is near-linear if every vertex’s incoming probabilities sum to at most a fixed constant below one.</span></p>
       </div>
-      <span class="slide-page-number">9</span>
+      <span class="slide-page-number">8</span>
       <aside class="speaker-notes"><span data-vi="Với mô hình lan truyền tổng quát, thời gian chạy phụ thuộc vào số đỉnh mà các lượt duyệt ngược đi qua.">For arbitrary cascades, runtime depends on how many vertices reverse searches visit.</span> (Pham et al., §§6–7, Theorems 3–5)</aside>
     </section>
     <section class="slide" data-title="A comparison with equal group counts" data-time="0:50" data-section="experiment">
@@ -363,7 +352,7 @@
         <div class="eq" data-tex="c_v=0.65+0.25\lfloor\sqrt{\deg^+(v)}\rfloor,\qquad \eta=1/9,\quad\delta=0.05"></div>
         <p><span data-vi="Mỗi lần chạy dùng chung 500.000 mẫu RR mới để đánh giá hai phương pháp. Mỗi cấu hình có năm lần chạy độc lập.">Each run evaluates both methods on the same 500,000 fresh RR samples. Each setting has five independent runs.</span></p>
       </div>
-      <span class="slide-page-number">10</span>
+      <span class="slide-page-number">9</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
@@ -381,7 +370,7 @@
         </table>
         <p><span data-vi="Mỗi cấu hình ghi tổng xác suất đi vào mỗi đỉnh. Bảng so sánh ảnh hưởng ròng trung bình trên mẫu độc lập và ghi hệ số được chứng nhận.">The setting gives total incoming probability per vertex. The table compares mean net influence on fresh samples and lists the certified coefficients.</span></p>
       </div>
-      <span class="slide-page-number">11</span>
+      <span class="slide-page-number">10</span>
       <aside class="speaker-notes"><span data-vi="Con số là tổng xác suất đi vào. Các cung đi vào chia đều tổng này hoặc chia theo tỷ lệ với bậc ra của đỉnh xuất phát cộng một. Hệ số cơ sở là 0,40.">The number gives total incoming probability. Incoming arcs share it equally or in proportion to one plus the source’s out-degree. The base coefficient is 0.40.</span> (Pham et al., §8.1, Table 1)</aside>
     </section>
     <section class="slide" data-title="All 25 main runs stopped before the cap" data-time="0:50" data-section="experiment">
@@ -399,7 +388,7 @@
         </table>
         <p><span data-vi="YouTube đạt yêu cầu ngay lần kiểm tra đầu ở cả hai cấu hình. DBLP cần hai hoặc ba lần kiểm tra. Thời gian và bộ nhớ cực đại là trung vị của năm lần chạy.">YouTube passed the first check in both settings. DBLP needed two or three checks. Time and peak memory are medians over five runs.</span></p>
       </div>
-      <span class="slide-page-number">12</span>
+      <span class="slide-page-number">11</span>
       <aside class="speaker-notes"><span data-vi="Thời gian tính từ lúc đọc đồ thị đã xử lý đến khi chứng nhận, không tính chuyển đổi dữ liệu thô và đánh giá cuối. Thử nghiệm dùng một tiến trình C++20 trên AMD EPYC 9V74.">Timing includes reading the prepared graph through certification. It excludes raw data conversion and final evaluation. Tests used one C++20 process on an AMD EPYC 9V74.</span> (Pham et al., §8.2, Table 1)</aside>
     </section>
     <section class="slide" data-title="Higher costs reduced recruitment on YouTube" data-time="0:50" data-section="experiment">
@@ -416,7 +405,7 @@
         </table>
         <p><span data-vi="Khi chi phí tăng 16 lần, cả năm lần chạy đều thỏa mọi hạn ngạch và đạt hệ số 0,60. Với cùng số đỉnh nguồn từng nhóm, phương pháp theo bậc đạt trung bình 53.910.">At 16× cost, every run met all quotas and certified 0.60. The degree baseline averaged 53,910 with the same group counts.</span></p>
       </div>
-      <span class="slide-page-number">13</span>
+      <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Cả mười lần chạy bổ sung đều dừng ngay lần kiểm tra đầu. Tổng số đỉnh nguồn tối thiểu là 128.">All ten additional runs stopped at the first check. The minimum across groups was 128 seeds.</span> (Pham et al., §8.2)</aside>
     </section>
     <section class="slide" data-title="What the experiments establish" data-time="0:50" data-section="conclusion">
@@ -426,7 +415,7 @@
         <p><span data-vi="Ở mức chi phí gốc, cả hai phương pháp đều chọn đủ mức tối đa ở từng nhóm. Chênh lệch ảnh hưởng ròng trung bình vì thế đến từ việc chọn đỉnh nào.">At baseline costs, both methods filled every group. ScaleFairRR’s higher mean net influence therefore came from which vertices it chose.</span></p>
         <p><span data-vi="Thử nghiệm phân nhóm theo bậc và dùng chi phí mô phỏng. Cần đánh giá thêm khi phân nhóm theo nhân khẩu học hoặc dùng chi phí tuyển chọn thực tế.">The tests used degree groups and modeled costs. They leave open how the methods compare with demographic groups or actual recruitment prices.</span></p>
       </div>
-      <span class="slide-page-number">14</span>
+      <span class="slide-page-number">13</span>
       <aside class="speaker-notes"><span data-vi="Các đợt lan truyền lớn có thể làm tăng chi phí duyệt ngược. Thời gian đo được phản ánh việc dừng sớm trên hai mạng này.">Large cascades can make reverse searches more expensive. The measured times reflect early stopping on these two networks.</span> (Pham et al., §§8–9)</aside>
     </section>
   </main>
@@ -452,8 +441,8 @@
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#5" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
-    <a href="#10" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#14" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#9" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#13" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

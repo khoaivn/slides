@@ -64,7 +64,12 @@
   )}
 .flyer-walkers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .flyer-walkers use{offset-path:var(--route);offset-rotate:90deg;offset-anchor:0 0;animation:walk-route var(--period) linear infinite}
-.flyer-walkers use + use{animation-delay:calc(var(--period) / -2)}
+.flyer-walkers use:nth-child(2){animation-delay:calc(var(--period) / -3)}
+.flyer-walkers use:nth-child(3){animation-delay:calc(var(--period) * -2 / 3)}
+.flyer-walkers [data-area="a"]{color:#00d8a5}
+.flyer-walkers [data-area="b"]{color:#fd6e56}
+.flyer-walkers [data-area="c"]{color:#fdc208}
+.flyer-example[data-step="0"] .flyer-walkers use{color:#154e98}
 @keyframes walk-route{to{offset-distance:100%}}
 @media print,(prefers-reduced-motion:reduce){
   .flyer-walkers{display:none}
@@ -75,8 +80,7 @@
 #deck .area-a{left:98px;top:93px}
 #deck .area-b{right:32px;top:208px}
 #deck .area-c{left:140px;bottom:41px}
-#deck .flyer-map .distributor{position:absolute;z-index:2;transform:translate(-50%,-50%) translateY(-26px) rotate(90deg) translateY(26px);padding:0 6px;border-radius:5px;background:#102549;color:white;font-size:20px;line-height:23px;font-weight:bold}
-#deck .flyer-map .distributor::before{content:"";position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:54px;height:54px;background:center/contain no-repeat url("assets/images/fairim-distributor.png")}
+#deck .flyer-map .distributor{position:absolute;z-index:2;transform:translate(-50%,-50%) rotate(90deg);padding:0 6px;border-radius:5px;background:#102549;color:white;font-size:20px;line-height:23px;font-weight:bold}
 @media screen {
   .flyer-example[data-step="0"] .flyer-map img,
   .flyer-example[data-step="0"] .flyer-map::after{filter:url(#unified-neighborhood)}
@@ -195,6 +199,8 @@
                 <path d="M0 -8L3 0">
                   <animate attributeName="d" values="M0 -8L3 0;M0 -8L-3 0;M0 -8L3 0" dur="0.85s" repeatCount="indefinite"/>
                 </path>
+                <path d="M-5 -8L0 -14L5 -8" stroke-width="5"/>
+                <path d="M0 -13V-8" stroke-width="8"/>
                 <path d="M-5 -8L0 -14L5 -8" stroke="currentColor"/>
                 <path d="M0 -13V-8" stroke="currentColor" stroke-width="6"/>
               </g>
@@ -202,29 +208,35 @@
               <path d="M-3 -18Q0 -21 3 -19" stroke="#352d35" stroke-width="2.5"/>
             </g>
           </defs>
-          <g style="--period:22s;--route:path('M108 239 Q144 229 188 204 L211 282 L128 309 Z')">
-            <use href="#pedestrian" color="#9c3050"/>
-            <use href="#pedestrian" color="#154e98"/>
+          <g data-area="a" style="--period:22s;--route:path('M108 239 Q144 229 188 204 L211 282 L128 309 Z')">
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
           </g>
-          <g style="--period:21s;--route:path('M264 175 L253 138 Q235 143 210 153 L201 119 Q222 108 244 102 L294 87 L319 169 Q295 165 264 175 Z')">
-            <use href="#pedestrian" color="#154e98"/>
-            <use href="#pedestrian" color="#94303b"/>
+          <g data-area="b" style="--period:21s;--route:path('M264 175 L244 102 L294 87 L345 83 L370 163 Q346 176 319 169 Q295 165 264 175 Z')">
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
           </g>
-          <g style="--period:26s;--route:path('M430 235 L387 243 L338 251 L355 327 L403 320 L450 311 Z')">
-            <use href="#pedestrian" color="#006353"/>
-            <use href="#pedestrian" color="#632e88"/>
+          <g data-area="b" style="--period:26s;--route:path('M430 235 L387 243 L338 251 L355 327 L403 320 L450 311 Z')">
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
           </g>
-          <g style="--period:23s;--route:path('M213 482 L204 443 L240 435 L250 473 L297 464 L314 537 L271 544 L260 506 L221 515 Z')">
-            <use href="#pedestrian" color="#632e88"/>
-            <use href="#pedestrian" color="#006353"/>
+          <g data-area="c" style="--period:23s;--route:path('M213 482 L204 443 L240 435 L250 473 L297 464 L314 537 L271 544 L260 506 L221 515 Z')">
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
           </g>
-          <g style="--period:24s;--route:path('M422 398 L369 402 L319 410 L311 378 L365 368 L409 361 L455 352 L468 385 Z')">
-            <use href="#pedestrian" color="#94303b"/>
-            <use href="#pedestrian" color="#1c4696"/>
+          <g data-area="c" style="--period:24s;--route:path('M422 398 L369 402 L319 410 L311 378 L365 368 L409 361 L455 352 L468 385 Z')">
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
           </g>
-          <g style="--period:20s;--route:path('M143 342 L181 330 L197 405 L154 413 L116 428 L96 360 Z')">
-            <use href="#pedestrian" color="#1c4696"/>
-            <use href="#pedestrian" color="#9c3050"/>
+          <g data-area="c" style="--period:20s;--route:path('M143 342 L181 330 L197 405 L154 413 L116 428 L96 360 Z')">
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
+            <use href="#pedestrian"/>
           </g>
         </svg>
         <strong data-show="1" class="area-a">A</strong>

@@ -6,7 +6,7 @@ Mở trực tiếp trang danh sách của bộ cần dùng. Mỗi bộ có trang
 | --- | --- | --- | --- |
 | Nghiên cứu | [research.html](research.html) | `research.css` | `research.js` |
 | Lập trình C/C++ | [ltc.html](ltc.html) | `ltc.css` | `ltc.js` |
-| Cấu trúc dữ liệu & Giải thuật | [dsa.html](dsa.html) | `DSA.css` | `DSA.js` |
+| Cấu trúc dữ liệu & Giải thuật | [dsa.html](dsa.html) | `dsa.css` | `dsa.js` |
 
 Các bộ dùng chung `presentation-typography.css` và `presentation.js` cho khung trình chiếu, font, chuyển ngôn ngữ, công thức và điều khiển qua [remote.html](remote.html). Mỗi bài vẫn mở trực tiếp bằng URL hiện tại. Ảnh, font và các trang mô phỏng giữ nguyên trong `assets/`.
 

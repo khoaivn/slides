@@ -1,6 +1,7 @@
 'use strict';
 
 function initFairImSteps() {
+  initPresentationSections();
   const slide = document.querySelector('#deck .flyer-example');
   const index = [...document.querySelectorAll('#deck > .slide')].indexOf(slide);
   window.presentationStep = (from, to) => {

@@ -95,6 +95,16 @@
   <h1 data-vi="Phương pháp thực nghiệm">Experimental method</h1>
   <aside class="speaker-notes" data-vi="Dùng hàm primeCheck để minh họa cách đo thời gian chạy.">Use primeCheck to illustrate how to measure running time.</aside>
 </section>
+<section class="slide" data-title="How do we measure performance experimentally?" data-vi-title="Đo hiệu năng bằng thực nghiệm như thế nào?" data-time="—">
+  <h2 data-vi="Đo hiệu năng bằng thực nghiệm như thế nào?">How do we measure performance experimentally?</h2>
+  <p data-vi="Ta cài đặt thuật toán rồi chạy chương trình để đo thời gian thực thi và lượng bộ nhớ sử dụng.">We implement the algorithm and run the program to measure its running time and memory use.</p>
+  <dl class="complexity-rules">
+    <div><dt data-vi="1. Chọn dữ liệu">1. Choose inputs</dt><dd data-vi="Chọn nhiều kích thước đầu vào. Với mỗi kích thước, chuẩn bị vài bộ dữ liệu đại diện.">Choose several input sizes. For each size, prepare a few representative test cases.</dd></div>
+    <div><dt data-vi="2. Chạy và đo">2. Run and measure</dt><dd data-vi="Chạy mỗi trường hợp nhiều lần trên cùng một máy, giữ nguyên cấu hình và ghi lại kết quả từng lần.">Run each case several times on the same machine with the same settings. Record each measurement.</dd></div>
+    <div><dt data-vi="3. So sánh">3. Compare</dt><dd data-vi="Tính trung vị của từng chỉ số theo kích thước đầu vào. Khi kích thước tăng gấp đôi, thời gian chạy và lượng bộ nhớ thay đổi ra sao?">Find the median of each metric for each input size. When the input size doubles, how do running time and memory use change?</dd></div>
+  </dl>
+  <aside class="speaker-notes" data-vi="Với primeCheck, hãy thử một số chẵn và một số nguyên tố có cùng số chữ số. Vì sao thời gian chạy có thể khác nhau?">For primeCheck, try an even number and a prime with the same number of digits. Why might the running times differ?</aside>
+</section>
 <section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
   <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>
   <div class="complexity-columns">
@@ -262,7 +272,7 @@
   <div id="progressFill" aria-hidden="true"></div>
   <a href="#1" data-vi="Giới thiệu">Introduction</a>
   <a href="#5" data-vi="Phương pháp thực nghiệm">Experimental method</a>
-  <a href="#9" data-vi="Phương pháp ước lượng">Estimation method</a>
+  <a href="#10" data-vi="Phương pháp ước lượng">Estimation method</a>
 </nav>
 <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
 

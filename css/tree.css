@@ -17,23 +17,41 @@
 .tree-body img { width: 100%; object-fit: contain }
 .tree-body:has(> :only-child) { grid-template-columns: 1fr }
 .tree-body .pseudocode {
-  font-size: 23px;
-  line-height: 1.48;
+  font-size: 20px;
+  line-height: 1.55;
   padding-left: 24px;
   border-left: 3px solid var(--teal);
   white-space: pre-wrap;
 }
-.tree-body output { display: block; margin-top: 24px; font-size: 28px; min-height: 50px }
+.tree-body output { display: block; margin-top: 24px; font-size: 27px; min-height: 50px }
 .tree-body circle { fill: #edf6f4; stroke: var(--teal); stroke-width: 2; transition: fill .25s }
 .tree-body .visited circle { fill: #9ddcd4 }
 .tree-body .current circle { fill: #ffcf78; stroke: #976019 }
-.tree-body text { font-size: 24px; fill: var(--ink); text-anchor: middle }
+.tree-body text { font-size: 25px; fill: var(--ink); text-anchor: middle }
 .tree-body line { stroke: #607786; stroke-width: 2 }
 .tree-cover { text-align: center; padding-top: 260px }
-.tree-cover h1 { font-size: 90px; margin: 0 }
-.tree-cover .authors { font-size: 34px }
+.tree-cover h1 { font-size: 96px; margin: 0 }
+.tree-cover .authors { font-size: 36px }
 .tree-body .math { font-size: 27px }
 .tree-body .pseudocode .math { font-size: inherit }
 
 .tree-body .kinship { stroke: #61828c; stroke-width: 3; fill: none }
 .tree-body .directory text { text-anchor: start; font-size: 22px }
+
+.tree-body li { font-size: 27px; line-height: 1.45 }
+.tree-body .pseudocode + p { margin-top: 32px; word-spacing: 16px }
+.tree-body .pseudocode { margin-block: 18px }
+.tree-body .bst-cost { margin-left: 46px }
+.tree-body .bst-cost,
+.slide:is([data-source-slide="11"], [data-source-slide="12"], [data-source-slide="27"]) .tree-body > div {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 22px 35px;
+  align-items: baseline;
+}
+.slide[data-source-slide="27"] .tree-body :is(.bst-cost, p:nth-child(3)) { grid-column: 1 / -1 }
+.slide[data-source-slide="13"] svg { height: 375px }
+.slide[data-source-slide="15"] svg { height: 350px }
+.tree-array { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 27px; text-align: center }
+.tree-array td { padding: 6px }
+.tree-array tr:first-child td { border: 1px solid #73999b; background: #edf6f4 }

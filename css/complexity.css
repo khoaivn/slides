@@ -151,6 +151,12 @@
     line-height: 1.45;
     text-align: left;
   }
+  .prime-demo .syntax-keyword { color: #6d28d9; }
+  .prime-demo .syntax-variable { color: #1e40af; }
+  .prime-demo .syntax-number,
+  .prime-demo .syntax-literal { color: #92400e; }
+  .prime-demo .syntax-operator { color: #be123c; }
+  .prime-demo .syntax-function { color: #047857; }
   .prime-call span { display: inline-block; }
   .prime-demo, .prime-call span, .prime-results dd { position: relative; }
   .prime-tests .complexity-reveal { transition: none; }

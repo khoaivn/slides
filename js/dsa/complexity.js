@@ -43,3 +43,86 @@
     ));
   });
 })();
+
+(() => {
+  const demo = document.querySelector('.prime-demo');
+  if (!demo) return;
+  const input = demo.querySelector('.prime-call span');
+  const results = [...demo.querySelectorAll('dd')];
+  const [comparison, time, count] = demo.querySelectorAll('.prime-checks > div > div');
+  const limit = 1000;
+  const tests = [...demo.querySelectorAll('tbody tr')].map(row => {
+    const n = Number(row.cells[0].textContent.replace(/\s/g, ''));
+    const output = String(primeCheck(n));
+    const expected = row.cells[1].textContent;
+    const ms = Number(row.dataset.ms);
+    return {row, mark: row.querySelector('.complexity-reveal'), output, expected, ms,
+      passed: output === expected && ms <= limit};
+  });
+
+  function primeCheck(n) {
+    if (n === 2 || n === 3) return true;
+    if (n < 3 || n % 2 === 0 || n % 3 === 0) return false;
+    for (let i = 5; i * i <= n; i += 6) {
+      if (n % i === 0 || n % (i + 2) === 0) return false;
+    }
+    return true;
+  }
+
+  let previous = 0;
+  let timer;
+  function render() {
+    const step = tests.filter(test => !test.mark.hasAttribute('aria-hidden')).length;
+    const run = step > previous && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    previous = step;
+    clearTimeout(timer);
+    for (const element of [input, ...results, comparison, time]) {
+      element.getAnimations().forEach(animation => animation.cancel());
+    }
+    const active = tests[step - 1];
+    function score(completed) {
+      let passed = 0;
+      tests.forEach((test, index) => {
+        test.row.toggleAttribute('aria-current', test === active);
+        test.mark.textContent = index < completed ? (test.passed ? '✓' : '×') : '';
+        if (index < completed && test.passed) passed++;
+      });
+      count.textContent = passed + ' / ' + tests.length;
+    }
+    score(run ? step - 1 : step);
+    if (!active) {
+      input.textContent = 'n';
+      for (const element of [...results, comparison, time]) element.textContent = '—';
+      return;
+    }
+
+    const {row, output, expected, ms} = active;
+    input.textContent = row.cells[0].textContent;
+    results[0].textContent = output;
+    results[1].textContent = ms + ' ms';
+    results[2].textContent = row.dataset.mb + ' MB';
+    comparison.textContent = output + (output === expected ? ' = ' : ' ≠ ') + expected;
+    time.textContent = ms + ' ms ' + (ms <= limit ? '≤' : '>') + ' 1 s';
+    if (!run) return;
+
+    const source = row.cells[0].getBoundingClientRect();
+    const target = input.getBoundingClientRect();
+    const scale = demo.getBoundingClientRect().width / demo.offsetWidth;
+    const dx = (source.left + source.width / 2 - target.left - target.width / 2) / scale;
+    const dy = (source.top - target.top) / scale;
+    input.animate([{transform: `translate(${dx}px, ${dy}px)`, background: '#d6ece8'},
+      {transform: 'none', background: '#d6ece8'}], {duration: 600, easing: 'ease-in-out'});
+    for (const result of results) {
+      result.animate([{opacity: 0, transform: 'translateX(-150px)'}, {opacity: 1, transform: 'none'}],
+        {delay: 650, duration: 400, fill: 'backwards', easing: 'ease-out'});
+    }
+    comparison.animate([{opacity: 0}, {opacity: 1}], {delay: 1150, duration: 250, fill: 'backwards'});
+    time.animate([{opacity: 0}, {opacity: 1}], {delay: 1500, duration: 250, fill: 'backwards'});
+    timer = setTimeout(() => score(step), 1900);
+  }
+
+  // Follow the deck's existing click, keyboard and remote reveal steps.
+  const observer = new MutationObserver(render);
+  for (const {mark} of tests) observer.observe(mark, {attributeFilter: ['aria-hidden']});
+  render();
+})();

@@ -29,14 +29,20 @@
   }
 
   .computer-resources { text-align: center; }
-  .computer-resources p, .resources { font-size: 28px; }
+  .computer-resources > p { font-size: 28px; }
   .hardware-tree { position: relative; width: 900px; margin: 15px auto 24px; }
   .desktop { display: block; width: 190px; margin: auto; }
   .hardware-parts { display: grid; grid-template-columns: repeat(3, 1fr); }
   .branches { grid-column: 1 / -1; width: 100%; margin: 5px 0; }
   .hardware-parts figure { margin: 0; font-size: 26px; }
   .hardware-parts figure svg { display: block; width: 160px; margin: 0 auto 8px; }
-  .resources { display: flex; justify-content: space-evenly; margin: 0; padding: 0; }
+  .hardware-parts figcaption span {
+    display: block;
+    margin: 10px 8px 0;
+    font-size: 24px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
 
   @media screen {
     .hardware-tree:has(.hardware-parts[aria-hidden="true"]) .desktop {

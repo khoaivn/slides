@@ -19,7 +19,7 @@
     text-decoration: none;
   }
 
-  [data-original-slide="2"].active {
+  [data-original-slide="2"]:is(.active, .measuring) {
     display: grid;
     place-items: center;
   }

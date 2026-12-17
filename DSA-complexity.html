@@ -260,19 +260,17 @@ if (x &gt; 0) {
     <li class="complexity-reveal">
       <span data-vi="Thời gian thực hiện vòng lặp là tổng thời gian thực hiện thân vòng lặp qua tất cả các lần lặp.">The running time of a loop is the sum of the time spent executing its body across all iterations.</span>
       <div class="cost-example">
-        <div data-vi="Cộng bình phương các số chẵn từ 1 đến 6">Sum of even squares from 1 to 6</div>
-        <code lang="en" translate="no">sum = 0;
-for (int i = 1; i &lt;= 6; i = i + 1) {
-    if (i % 2 == 0)
-        sum = sum + i * i;
+        <div><span data-vi="Thời gian thực hiện khi">Running time for</span> <span data-tex="a = 5"></span></div>
+        <code lang="en" translate="no">int sum = 0;
+for (int i = 1; i &lt;= a; ++i) {
+    sum += i;
 }</code>
         <dl>
-          <div><dt data-vi="Khởi tạo hai biến và kiểm tra vòng lặp">Initialize two variables and test the loop</dt><dd data-tex="2 + 7"></dd></div>
-          <div><dt data-vi="Tăng biến đếm 6 lần">Increment the counter 6 times</dt><dd data-tex="6 \times 2"></dd></div>
-          <div><dt data-vi="Kiểm tra chẵn lẻ 6 lần">Test parity 6 times</dt><dd data-tex="6 \times 2"></dd></div>
-          <div><dt data-vi="Cộng bình phương của 2, 4 và 6">Add the squares of 2, 4 and 6</dt><dd data-tex="3 \times 3"></dd></div>
+          <div><dt data-vi="Giá trị của biến lặp">Loop variable values</dt><dd data-tex="i = 1, 2, 3, 4, 5"></dd></div>
+          <div><dt data-vi="Số lần thực hiện thân vòng lặp">Loop body executions</dt><dd data-tex="a = 5"></dd></div>
+          <div><dt data-vi="Thời gian quy ước cho mỗi lần">Time units per execution</dt><dd data-tex="1"></dd></div>
         </dl>
-        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 7 + 12 + 12 + 9 = 42"></span></div>
+        <div class="cost-total"><span data-vi="Tổng thời gian">Total time</span><span data-tex="1 + 1 + 1 + 1 + 1 = 5"></span></div>
       </div>
     </li>
   </ol>

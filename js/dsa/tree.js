@@ -129,8 +129,8 @@
     }));
     const captions = labels ? `
       <text x="340" y="50" data-vi="Gốc">Root</text>
-      <text x="132" y="221" data-vi="Lá">Leaf</text>` : '';
-    return `<svg viewBox="0 0 560 440">${edges}${nodes}${captions}</svg>`;
+      <text x="130" y="450" data-vi="Lá">Leaf</text>` : '';
+    return `<svg viewBox="0 0 560 ${labels ? 470 : 440}">${edges}${nodes}${captions}</svg>`;
   }
 
   function arrayLinks() {

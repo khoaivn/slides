@@ -7,7 +7,7 @@
 <title>DSA · Complexity</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/complexity.css?v=compare-ab">
+<link rel="stylesheet" href="css/complexity.css?v=time-ram">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -97,7 +97,7 @@
 </section>
 <section class="slide" data-title="How do we measure performance experimentally?" data-vi-title="Đo hiệu năng bằng thực nghiệm như thế nào?" data-time="—">
   <h2 data-vi="Đo hiệu năng bằng thực nghiệm như thế nào?">How do we measure performance experimentally?</h2>
-  <p data-vi="Dùng cùng một bộ dữ liệu và một máy tính. Lần lượt chạy mỗi thuật toán ba lần, rồi so sánh thời gian chạy trung vị.">Use the same dataset and computer for both algorithms. Run each algorithm three times, one run at a time, then compare median running times.</p>
+  <p data-vi="Lần lượt chạy hai thuật toán trên cùng một máy với cùng một bộ dữ liệu. Đo thời gian chạy và lượng RAM tối đa mỗi thuật toán sử dụng.">Run both algorithms one at a time on the same computer with the same dataset. Measure each algorithm’s running time and peak RAM usage.</p>
   <figure class="experiment-flow">
     <svg viewBox="0 0 1148 320" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round">
       <defs>
@@ -124,17 +124,28 @@
     </div>
     <span class="experiment-machine" data-vi="Cùng một máy tính">Same computer</span>
     <div class="experiment-algorithm" data-vi="Thuật toán A">Algorithm A</div>
-    <div class="experiment-result"><span data-vi="Kết quả A">Results A</span><span>8 ms · 9 ms · 7 ms</span></div>
-    <div class="experiment-algorithm" data-vi="Thuật toán B">Algorithm B</div>
-    <div class="experiment-result"><span data-vi="Kết quả B">Results B</span><span>5 ms · 4 ms · 3 ms</span></div>
-    <div class="experiment-comparison">
-      <span data-vi="Thời gian trung vị">Median running time</span>
-      <div>A <i></i> 8 ms</div>
-      <div>B <i></i> 4 ms</div>
+    <div class="experiment-result">
+      <span data-vi="Kết quả A">Results A</span>
+      <span data-vi="Thời gian chạy 8 ms">Running time 8 ms</span>
+      <span data-vi="RAM tối đa 32 MB">Peak RAM 32 MB</span>
     </div>
-    <figcaption data-vi="Trong ví dụ minh họa này, thời gian chạy trung vị của B bằng một nửa của A.">In this example, B’s median running time is half that of A.</figcaption>
+    <div class="experiment-algorithm" data-vi="Thuật toán B">Algorithm B</div>
+    <div class="experiment-result">
+      <span data-vi="Kết quả B">Results B</span>
+      <span data-vi="Thời gian chạy 4 ms">Running time 4 ms</span>
+      <span data-vi="RAM tối đa 64 MB">Peak RAM 64 MB</span>
+    </div>
+    <div class="experiment-comparison">
+      <span data-vi="Thời gian chạy">Running time</span>
+      <div>A <i></i> 8 ms</div>
+      <div>B <i class="half"></i> 4 ms</div>
+      <span data-vi="RAM tối đa">Peak RAM</span>
+      <div>A <i class="half"></i> 32 MB</div>
+      <div>B <i></i> 64 MB</div>
+    </div>
+    <figcaption data-vi="Trong ví dụ này, B chạy trong một nửa thời gian của A nhưng dùng gấp đôi lượng RAM.">In this example, B takes half as long as A but uses twice as much RAM.</figcaption>
   </figure>
-  <aside class="speaker-notes" data-vi="Kiểm tra cả hai thuật toán cho kết quả đúng trước khi so sánh. Các số đo chỉ dùng để minh họa cho bộ dữ liệu này.">Verify that both algorithms produce correct outputs before comparing them. The timings are illustrative and specific to this dataset.</aside>
+  <aside class="speaker-notes" data-vi="Các số liệu chỉ để minh họa. Nếu chỉ có 48 MB RAM cho thuật toán, ta nên chọn A hay B?">These figures are illustrative. Which algorithm would you choose if only 48 MB of RAM were available?</aside>
 </section>
 <section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
   <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>

@@ -200,27 +200,29 @@
   }
 
   .experiment-algorithm { grid-column: 3; }
-  .experiment-result { grid-column: 5; display: grid; gap: 6px; }
+  .experiment-result { grid-column: 5; display: grid; gap: 3px; font-size: 21px; padding: 10px 0; }
   .experiment-algorithm, .experiment-result { grid-row: 2; }
   .experiment-result ~ :is(.experiment-algorithm, .experiment-result) { grid-row: 3; }
 
   .experiment-comparison {
     grid-area: 2 / 7 / 4;
-    padding: 24px 12px;
+    padding: 14px 12px;
+    font-size: 22px;
     background: #eff6f4;
     border-radius: 10px;
   }
 
   .experiment-comparison div {
     display: grid;
-    grid-template-columns: 26px 1fr 58px;
+    grid-template-columns: 26px 1fr 75px;
     align-items: center;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 6px;
   }
 
+  .experiment-comparison div + span { display: block; margin-top: 16px; }
   .experiment-comparison i { height: 24px; background: var(--teal); }
-  .experiment-comparison div + div i { width: 50%; }
+  .experiment-comparison i.half { width: 50%; }
 
   .experiment-flow figcaption {
     grid-area: 5 / 1 / 6 / -1;

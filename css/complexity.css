@@ -152,6 +152,8 @@
     text-align: left;
   }
   .prime-call span { display: inline-block; }
+  .prime-demo, .prime-call span, .prime-results dd { position: relative; }
+  .prime-tests .complexity-reveal { transition: none; }
   .prime-call, .prime-tests caption { padding-bottom: 14px; font-size: 26px; }
   table.prime-tests { font-size: 22px; white-space: nowrap; }
   table.prime-tests :is(th, td) { padding: 10px 5px; text-align: center; }

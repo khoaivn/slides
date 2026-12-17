@@ -105,19 +105,22 @@
     time.textContent = ms + ' ms ' + (ms <= limit ? '≤' : '>') + ' 1 s';
     if (!run) return;
 
-    const source = row.cells[0].getBoundingClientRect();
-    const target = input.getBoundingClientRect();
-    const scale = demo.getBoundingClientRect().width / demo.offsetWidth;
-    const dx = (source.left + source.width / 2 - target.left - target.width / 2) / scale;
-    const dy = (source.top - target.top) / scale;
-    input.animate([{transform: `translate(${dx}px, ${dy}px)`, background: '#d6ece8'},
-      {transform: 'none', background: '#d6ece8'}], {duration: 600, easing: 'ease-in-out'});
+    // Animate layout and paint only. Compositing descendants of the scaled
+    // slide can temporarily rasterize all its text at the unscaled size.
+    const cell = row.cells[0];
+    const table = cell.closest('table');
+    const dx = table.offsetLeft + cell.offsetLeft + (cell.offsetWidth - input.offsetWidth) / 2 - input.offsetLeft;
+    const dy = table.offsetTop + cell.offsetTop + (cell.offsetHeight - input.offsetHeight) / 2 - input.offsetTop;
+    input.animate([{left: dx + 'px', top: dy + 'px', backgroundColor: '#d6ece8'},
+      {left: '0px', top: '0px', backgroundColor: '#d6ece8'}],
+      {duration: 600, easing: 'ease-in-out'});
     for (const result of results) {
-      result.animate([{opacity: 0, transform: 'translateX(-150px)'}, {opacity: 1, transform: 'none'}],
+      result.animate([{color: 'transparent', left: '-150px'}, {color: 'var(--ink)', left: '0px'}],
         {delay: 650, duration: 400, fill: 'backwards', easing: 'ease-out'});
     }
-    comparison.animate([{opacity: 0}, {opacity: 1}], {delay: 1150, duration: 250, fill: 'backwards'});
-    time.animate([{opacity: 0}, {opacity: 1}], {delay: 1500, duration: 250, fill: 'backwards'});
+    const reveal = [{color: 'transparent'}, {color: 'var(--ink)'}];
+    comparison.animate(reveal, {delay: 1150, duration: 250, fill: 'backwards'});
+    time.animate(reveal, {delay: 1500, duration: 250, fill: 'backwards'});
     timer = setTimeout(() => score(step), 1900);
   }
 

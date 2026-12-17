@@ -24,6 +24,10 @@
     place-items: center;
   }
 
+  [data-original-slide="2"] > h2 {
+    font-size: 58.5px;
+  }
+
   .complexity-list.resources {
     margin-top: 0;
     margin-left: 48px;

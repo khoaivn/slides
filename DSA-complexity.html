@@ -217,13 +217,13 @@ j = i + g;
 k = j + h;
 m = k + i;</code>
         </div>
-        <div class="cost-total"><span data-vi="Độ phức tạp của cả ba ví dụ">Time complexity of all three examples</span><span data-tex="\Theta(1)"></span></div>
+        <div class="cost-total"><span data-vi="Độ phức tạp là 1">The complexity is 1</span></div>
       </div>
     </li>
     <li class="complexity-reveal">
       <span data-vi="Độ phức tạp của một đoạn lệnh là tổng độ phức tạp của từng lệnh.">The time complexity of a sequence of statements is the sum of their individual time complexities.</span>
       <div class="cost-example">
-        <div><span data-vi="Số lần lặp khi">Iteration count for</span> <span data-tex="a = 5,\ b = 8"></span></div>
+        <div data-vi="Hai vòng lặp nối tiếp">Two consecutive loops</div>
         <code lang="en" translate="no">int sum = 0;
 for (int i = 1; i &lt;= a; ++i) {
     sum += i;
@@ -232,16 +232,16 @@ for (int j = 1; j &lt;= b; ++j) {
     sum += j;
 }</code>
         <dl>
-          <div><dt data-vi="Vòng lặp thứ nhất">First loop</dt><dd data-tex="a = 5"></dd></div>
-          <div><dt data-vi="Vòng lặp thứ hai">Second loop</dt><dd data-tex="b = 8"></dd></div>
+          <div><dt data-vi="Vòng lặp thứ nhất">First loop</dt><dd data-tex="a"></dd></div>
+          <div><dt data-vi="Vòng lặp thứ hai">Second loop</dt><dd data-tex="b"></dd></div>
         </dl>
-        <div class="cost-total"><span data-vi="Tổng số lần lặp">Total iterations</span><span data-tex="a + b = 5 + 8 = 13"></span></div>
+        <div class="cost-total"><span data-vi="Tổng số lần lặp">Total iterations</span><span data-tex="a + b"></span></div>
       </div>
     </li>
     <li class="complexity-reveal">
       <span data-vi="Độ phức tạp của cấu trúc rẽ nhánh là độ phức tạp lớn nhất của lệnh">The complexity of a conditional is the maximum complexity of its branch statements.</span>
       <div class="cost-example">
-        <div><span data-vi="Số lần lặp khi">Iteration count for</span> <span data-tex="a = 5"></span></div>
+        <div data-vi="Số lần lặp theo từng nhánh">Iterations per branch</div>
         <code lang="en" translate="no">int sum = 0;
 if (x &gt; 0) {
     for (int i = 1; i &lt;= a; ++i)
@@ -251,26 +251,26 @@ if (x &gt; 0) {
         sum += i;
 }</code>
         <dl>
-          <div><dt data-vi="Điều kiện đúng">Condition is true</dt><dd data-tex="a = 5"></dd></div>
-          <div><dt data-vi="Điều kiện sai">Condition is false</dt><dd data-tex="2a = 10"></dd></div>
+          <div><dt data-vi="Điều kiện đúng">Condition is true</dt><dd data-tex="a"></dd></div>
+          <div><dt data-vi="Điều kiện sai">Condition is false</dt><dd data-tex="2a"></dd></div>
         </dl>
-        <div class="cost-total"><span data-vi="Số lần lặp lớn nhất">Maximum iterations</span><span data-tex="\max(a, 2a) = 2a = 10"></span></div>
+        <div class="cost-total"><span data-vi="Số lần lặp lớn nhất">Maximum iterations</span><span data-tex="\max(a, 2a) = 2a"></span></div>
       </div>
     </li>
     <li class="complexity-reveal">
       <span data-vi="Thời gian thực hiện vòng lặp là tổng thời gian thực hiện thân vòng lặp qua tất cả các lần lặp.">The running time of a loop is the sum of the time spent executing its body across all iterations.</span>
       <div class="cost-example">
-        <div><span data-vi="Thời gian thực hiện khi">Running time for</span> <span data-tex="a = 5"></span></div>
+        <div data-vi="Thời gian thực hiện vòng lặp">Loop running time</div>
         <code lang="en" translate="no">int sum = 0;
 for (int i = 1; i &lt;= a; ++i) {
     sum += i;
 }</code>
         <dl>
-          <div><dt data-vi="Giá trị của biến lặp">Loop variable values</dt><dd data-tex="i = 1, 2, 3, 4, 5"></dd></div>
-          <div><dt data-vi="Số lần thực hiện thân vòng lặp">Loop body executions</dt><dd data-tex="a = 5"></dd></div>
+          <div><dt data-vi="Giá trị của biến lặp">Loop variable values</dt><dd data-tex="i = 1, 2, \ldots, a"></dd></div>
+          <div><dt data-vi="Số lần thực hiện thân vòng lặp">Loop body executions</dt><dd data-tex="a"></dd></div>
           <div><dt data-vi="Thời gian quy ước cho mỗi lần">Time units per execution</dt><dd data-tex="1"></dd></div>
         </dl>
-        <div class="cost-total"><span data-vi="Tổng thời gian">Total time</span><span data-tex="1 + 1 + 1 + 1 + 1 = 5"></span></div>
+        <div class="cost-total"><span data-vi="Tổng thời gian">Total time</span><span data-tex="a \times 1 = a"></span></div>
       </div>
     </li>
   </ol>

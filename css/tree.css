@@ -47,7 +47,6 @@
 }
 .slide[data-source-slide="27"] .tree-body :is(.bst-cost, p:nth-child(3)) { grid-column: 1 / -1 }
 .slide[data-source-slide="13"] svg { height: 375px }
-.slide[data-source-slide="15"] svg { height: 350px }
 .tree-array { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 27px; text-align: center }
 .tree-array td { padding: 6px }
 .tree-array tr:first-child td { border: 1px solid #73999b; background: #edf6f4 }
@@ -120,3 +119,19 @@ body[data-presentation] #deck .slide.tree-simulation-slide h2 { margin-bottom: 2
 .org-staff { font-size: 17px; background: #ffecd7; border-color: #d38a3c }
 .org-group { background: #c7edf6 }
 html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
+
+.preorder-example {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Source Sans Pro", Arial, sans-serif;
+}
+.preorder-example .pseudocode text {
+  font: 12px "Courier New", monospace;
+  white-space: pre;
+}
+.preorder-result { font-size: 24px; fill: #009688; text-anchor: middle }
+@media screen {
+  .preorder-step:not(.revealed) { visibility: hidden }
+}

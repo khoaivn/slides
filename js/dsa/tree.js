@@ -4,7 +4,6 @@
   const deck = document.getElementById('deck');
   const p = (vi, en) => `<p data-vi="${vi}">${en}</p>`;
   const math = tex => `<span data-tex="${tex}"></span>`;
-  const code = text => `<div class="pseudocode">${text}</div>`;
 
   function slide(vi, en, left, right = '') {
     const section = document.createElement('section');
@@ -303,6 +302,85 @@
     reset.onclick = () => show(0);
   }
 
+  // The original PowerPoint uses a 960 × 600 canvas. Each entry is one click,
+  // including the connector that appears with the corresponding recursive call.
+  function preorderExample() {
+    const values = [34, 17, 66, null, 68, 71, null, null];
+    function call(i, x, y, width, link = '') {
+      const gap = i < 3 ? ' ' : '';
+      const fn = '<tspan fill="#795e26">pre_order</tspan>';
+      const arr = '<tspan fill="#001080">Arr</tspan>';
+      const num = n => `<tspan fill="#098658">${n}</tspan>`;
+      const lines = [
+        `<tspan fill="blue">void</tspan> ${fn}(<tspan fill="blue">${i}</tspan>)`,
+        `  <tspan fill="#af00db">if</tspan> (${i}${gap}&lt;${gap}Max${gap}&amp;&amp;${gap}${arr}[${i}]${gap}!=${gap}Null)`,
+        `    <tspan fill="#795e26">printf</tspan>(${arr}[${i}])`,
+        ...[1, 2].map(offset => `    ${fn}(${num(2)} * ${i} + ${num(offset)})`)
+      ];
+      return `${link ? `<path d="${link}" stroke="#009688" fill="none"/>` : ''}
+        <g class="pseudocode" transform="translate(${x} ${y})">
+          <rect width="${width}" height="121.2" stroke="#009688" fill="none"/>
+          ${lines.map((line, n) => `<text x="9.6" y="${24 + 20.4*n}">${line}</text>`).join('')}
+        </g>`;
+    }
+    const print = (i, x) => `<text class="preorder-result" x="${x}" y="586">${values[i]}</text>`;
+    const steps = [
+      call(0, 109.09, 0, 266.33),
+      print(0, 219.25),
+      call(1, 3.85, 148.83, 250.58, 'M142.43 85.11L129.14 148.83'),
+      print(1, 349.6),
+      call(3, 17.52, 287.14, 214.33, 'M37.64 232.46C37.64 269 3.6 260 3.6 287S3.6 347.74 17.52 347.74'),
+      call(4, 245.5, 287.14, 208.25, 'M187.46 254.58L349.63 287.15'),
+      print(4, 480),
+      call(9, 17.52, 425.46, 208.25, 'M280.76 376.36L121.64 425.46'),
+      call(10, 231.85, 425.46, 221.92, 'M442.59 391.26C442.59 411 464 403 464 422V466Q464 486.06 453.77 486.06'),
+      call(2, 433.32, 148.83, 266.33, 'M293.86 106.41L566.49 148.84'),
+      print(2, 610.4),
+      call(5, 472, 287.14, 208.25, 'M467.4 234.1Q467.4 347.74 472 347.74'),
+      print(5, 740.75),
+      call(11, 472, 425.46, 221.92, 'M659.3 369.9C659.3 385 696 375 696 405V468Q696 486.06 693.92 486.06'),
+      call(12, 712.15, 425.46, 227.56, 'M654.93 391.66Q825.92 391.66 825.92 425.46'),
+      call(6, 699.65, 287.14, 208.25, 'M617.2 251.3L803.78 287.14')
+    ];
+    const cells = values.map((v, i) => `
+      <g transform="translate(${399.31 + 46.26*i} 2.49)">
+        <rect width="46.26" height="40.15" fill="none" stroke="black"/>
+        <text x="23.13" y="27" font-size="${v == null ? 17.33 : 18.67}">${v ?? 'null'}</text>
+        <text x="23.13" y="62" font-size="13.33" fill="#611bb8">${i}</text>
+      </g>`).join('');
+    const nodes = [[842,64,0],[776,160,1],[935,159,2],[823,262,4],[916,262,5]];
+    const graphic = `<svg class="preorder-example" viewBox="0 0 960 600" translate="no">
+      <g text-anchor="middle" fill="#009688">
+        ${cells}
+        <text x="720" y="107" font-size="24">Max = 8</text>
+        <path stroke="black" stroke-width="2" fill="none" d="M823 262L776 160L842 64L935 159L916 262"/>
+        ${nodes.map(([x,y,i]) => `<circle cx="${x}" cy="${y}" r="19" fill="#70e1ce"/>
+          <text x="${x}" y="${y+5}" fill="white" font-size="15">${values[i]}</text>`).join('')}
+      </g>
+      <rect x="110.88" y="555.94" width="738.24" height="44" rx="7.3" stroke="black" fill="none"/>
+      ${steps.map(content => `<g class="preorder-step">${content}</g>`).join('')}
+    </svg>`;
+    const index = deck.children.length;
+    const example = slide('Duyệt tiền thứ tự', 'Preorder traversal', graphic);
+    example.querySelector('h2').remove();
+    example.querySelector('.tree-body').replaceWith(example.querySelector('svg'));
+    const groups = example.querySelectorAll('.preorder-step');
+    function reveal(count) {
+      groups.forEach((group, n) => group.classList.toggle('revealed', n < count));
+    }
+    window.presentationStep = (from, to) => {
+      if (from !== index || Math.abs(to - from) !== 1) return false;
+      const count = window.deckRemote.step() + to - from;
+      if (count < 0 || count > groups.length) return false;
+      reveal(count);
+      return true;
+    };
+    example.addEventListener('click', () => window.deckRemote.go(index + 1));
+    document.addEventListener('slidechange', () => {
+      if (!example.classList.contains('active')) reveal(0);
+    });
+  }
+
   const letters = [...'ABCDEFG'];
   for (const [position, vi, en, order] of [
     [0, 'tiền thứ tự', 'Preorder', [0,1,3,4,2,5,6]],
@@ -310,32 +388,7 @@
     [2, 'hậu thứ tự', 'Postorder', [3,4,1,7,8,5,6,2,0]]
   ]) {
     simulation('Duyệt ' + vi, en + ' traversal', en);
-    if (!position) {
-      const array = [34,17,66,null,68,71,null,null];
-      const calls = [0,1,3,4,9,10,2,5,11,12,6];
-      const example = slide('Duyệt tiền thứ tự', 'Preorder traversal',
-        math('\\mathrm{Max}=8') +
-        '<div class="call"></div><button data-vi="Bước tiếp">Next step</button> <button data-vi="Làm lại">Reset</button><output aria-live="polite"></output>',
-        '<div>' + diagram(array) + arrayTable(array) + '</div>');
-      const [next, reset] = example.querySelectorAll('button');
-      let step = 0;
-      function call(index) {
-        step = index;
-        const i = calls[index];
-        example.querySelector('.call').innerHTML = code(`pre_order(${i})
-    if ${math(i + ' < \\mathrm{Max}')} and Arr[${i}] ≠ null
-        Visit(Arr[${i}])
-        pre_order(${math('2 \\cdot ' + i + '+1')})
-        pre_order(${math('2 \\cdot ' + i + '+2')})`);
-        window.renderPresentationMath?.(example.querySelector('.call'));
-        example.querySelectorAll('g').forEach(node => node.classList.toggle('current', +node.dataset.index === i));
-        example.querySelector('output').textContent = calls.slice(0,index+1).map(k => array[k]).filter(v => v != null).join(' → ');
-        next.disabled = index === calls.length - 1;
-      }
-      next.onclick = () => call(step + 1);
-      reset.onclick = () => call(0);
-      call(0);
-    }
+    if (!position) preorderExample();
     const values = letters.slice();
     if (position === 2) {
       values[11] = 'X';

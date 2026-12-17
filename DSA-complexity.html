@@ -202,26 +202,75 @@
 </section>
 <section class="slide" data-title="Principles of cost estimation" data-vi-title="Nguyên tắc ước lượng" data-time="—" data-original-slide="7">
   <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>
+  <div class="cost-model" data-vi="Mỗi phép tính số học, so sánh hoặc gán được tính là 1 thao tác. Không tính riêng việc đọc biến.">Count each arithmetic operation, comparison or assignment as one operation. Exclude variable reads.</div>
   <ol class="complexity-rules">
     <li class="complexity-reveal">
       <span data-vi="Với dữ liệu có kích thước cố định, mỗi phép đọc, ghi, gán hay so sánh có chi phí hằng số.">For fixed-size data, each read, write, assignment or comparison takes constant time.</span>
-      <div><code lang="en" translate="no">x = 0;</code>
-        <span data-vi="1 phép gán">1 assignment</span></div>
+      <div class="cost-example">
+        <div data-vi="Tính điểm trung bình có trọng số">Weighted average</div>
+        <code lang="en" translate="no">score = (2*a + 3*b + 5*c) / 10.0;</code>
+        <dl>
+          <div><dt data-vi="Nhân với ba trọng số">Multiply by three weights</dt><dd data-tex="3"></dd></div>
+          <div><dt data-vi="Cộng ba tích">Add the three products</dt><dd data-tex="2"></dd></div>
+          <div><dt data-vi="Chia cho tổng trọng số">Divide by the sum of the weights</dt><dd data-tex="1"></dd></div>
+          <div><dt data-vi="Gán kết quả cho score">Assign the result to score</dt><dd data-tex="1"></dd></div>
+        </dl>
+        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="3 + 2 + 1 + 1 = 7"></span></div>
+      </div>
     </li>
     <li class="complexity-reveal">
       <span data-vi="Khi các câu lệnh chạy nối tiếp nhau, cộng chi phí của từng câu lệnh.">When statements run in sequence, add their individual costs.</span>
-      <div><code lang="en" translate="no">x = 0; y = 1; z = 2;</code>
-        <span data-vi="3 phép gán">3 assignments</span></div>
+      <div class="cost-example">
+        <div data-vi="Tính chi phí làm sân và hàng rào">Cost of paving and fencing a yard</div>
+        <code lang="en" translate="no">width = x2 - x1;
+height = y2 - y1;
+area = width * height;
+border = 2 * (width + height);
+cost = area*p + border*q;</code>
+        <dl>
+          <div><dt data-vi="Tính chiều rộng và chiều cao">Compute width and height</dt><dd data-tex="2 + 2"></dd></div>
+          <div><dt data-vi="Tính diện tích và chu vi">Compute area and perimeter</dt><dd data-tex="2 + 3"></dd></div>
+          <div><dt data-vi="Tính tổng chi phí">Compute the total cost</dt><dd data-tex="4"></dd></div>
+        </dl>
+        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 2 + 3 + 4 = 13"></span></div>
+      </div>
     </li>
     <li class="complexity-reveal">
       <span data-vi="Cộng chi phí kiểm tra điều kiện với chi phí của nhánh được chạy. Trong trường hợp xấu nhất, chọn nhánh có chi phí lớn nhất có thể.">Add the cost of the condition to the cost of the branch taken. For the worst case, use the most expensive reachable branch.</span>
-      <div><code lang="en" translate="no">if (x &lt; 0) x = 0;</code>
-        <span data-vi="Nếu x âm, có 1 phép so sánh và 1 phép gán.">If x is negative, count 1 comparison and 1 assignment.</span></div>
+      <div class="cost-example">
+        <div data-vi="Tính tiền khi mua 8 món, mỗi món giá 100">Checkout for 8 items at 100 each</div>
+        <code lang="en" translate="no">base = 8 * 100;
+if (base &gt;= 1000)
+    discount = base * 10 / 100;
+else if (base &gt;= 500)
+    discount = base * 5 / 100;
+else
+    discount = 0;
+total = base - discount + fee;</code>
+        <dl>
+          <div><dt data-vi="Tính tiền hàng và so sánh hai lần">Compute the subtotal and test both thresholds</dt><dd data-tex="2 + 2"></dd></div>
+          <div><dt data-vi="Giảm 5% rồi tính tiền phải trả">Apply 5% off and compute the total</dt><dd data-tex="3 + 3"></dd></div>
+        </dl>
+        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 3 + 3 = 10"></span></div>
+      </div>
     </li>
     <li class="complexity-reveal">
       <span data-vi="Cộng chi phí của các lần lặp, kể cả khởi tạo, kiểm tra điều kiện và cập nhật biến lặp.">Add the costs of all iterations, including initialization, condition checks and updates.</span>
-      <div><code lang="en" translate="no">for (int i = 0; i &lt; 5; i++) a[i] = 0;</code>
-        <span data-vi="1 lần khởi tạo, 6 lần kiểm tra, 5 lần gán vào mảng và 5 lần tăng i.">1 initialization, 6 checks, 5 array assignments and 5 increments.</span></div>
+      <div class="cost-example">
+        <div data-vi="Cộng bình phương các số chẵn từ 1 đến 6">Sum of even squares from 1 to 6</div>
+        <code lang="en" translate="no">sum = 0;
+for (int i = 1; i &lt;= 6; i = i + 1) {
+    if (i % 2 == 0)
+        sum = sum + i * i;
+}</code>
+        <dl>
+          <div><dt data-vi="Khởi tạo hai biến và kiểm tra vòng lặp">Initialize two variables and test the loop</dt><dd data-tex="2 + 7"></dd></div>
+          <div><dt data-vi="Tăng biến đếm 6 lần">Increment the counter 6 times</dt><dd data-tex="6 \times 2"></dd></div>
+          <div><dt data-vi="Kiểm tra chẵn lẻ 6 lần">Test parity 6 times</dt><dd data-tex="6 \times 2"></dd></div>
+          <div><dt data-vi="Cộng bình phương của 2, 4 và 6">Add the squares of 2, 4 and 6</dt><dd data-tex="3 \times 3"></dd></div>
+        </dl>
+        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 7 + 12 + 12 + 9 = 42"></span></div>
+      </div>
     </li>
   </ol>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 7. Xác định cách đo kích thước đầu vào và mô hình chi phí trước khi áp dụng các quy tắc.">Source: 1.1 slide Complexity.pptx, slide 7. Choose an input-size measure and a cost model before applying these rules.</aside>

@@ -5,15 +5,17 @@
   const p = (vi, en) => `<p data-vi="${vi}">${en}</p>`;
   const math = tex => `<span data-tex="${tex}"></span>`;
 
+  // Keep PowerPoint references independent of the displayed page number.
+  let sourcePage = 1;
   function slide(vi, en, left, right = '') {
     const section = document.createElement('section');
     section.className = 'slide';
     section.dataset.title = en;
     section.dataset.viTitle = vi;
-    section.dataset.sourceSlide = deck.children.length + 1;
+    section.dataset.sourceSlide = sourcePage++;
     section.dataset.time = '—';
     section.innerHTML = left
-      ? `<h2 data-vi="${vi}">${en}</h2><div class="tree-body"><div>${typeof left === 'string' ? left : ''}</div>${right}</div><span class="slide-page-number">${section.dataset.sourceSlide}</span>`
+      ? `<h2 data-vi="${vi}">${en}</h2><div class="tree-body"><div>${typeof left === 'string' ? left : ''}</div>${right}</div><span class="slide-page-number">${deck.children.length + 1}</span>`
       : `<h1 data-vi="${vi}">${en}</h1><p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>`;
     if (!left) section.classList.add('tree-cover');
     if (left instanceof HTMLIFrameElement) {
@@ -270,15 +272,14 @@
       <tbody><tr><td>NULL</td><td>11</td><td>NULL</td></tr></tbody>
     </table>`, diagram(binaryValues, [10]));
 
-  for (const base of [1, 0]) {
-    slide('Lưu trữ bằng mảng', 'Array representation',
-      p('Với nút cha ở vị trí', 'For a parent at index') + math('n') +
-      p('Vị trí con trái', 'Left child index') + math(base ? '2n' : '2n+1') +
-      p('Vị trí con phải', 'Right child index') + math(base ? '2n+1' : '2n+2') +
-      p('Với nút con ở vị trí', 'For a child at index') + math('n') +
-      p('Vị trí nút cha', 'Parent index') + math(base ? '\\lfloor n/2 \\rfloor' : '\\lfloor (n-1)/2 \\rfloor'),
-      base ? diagram([1,2,3,4,5,6,7]) : arrayLinks());
-  }
+  sourcePage = 12;
+  slide('Lưu trữ bằng mảng', 'Array representation',
+    p('Với nút cha ở vị trí', 'For a parent at index') + math('n') +
+    p('Vị trí con trái', 'Left child index') + math('2n+1') +
+    p('Vị trí con phải', 'Right child index') + math('2n+2') +
+    p('Với nút con ở vị trí', 'For a child at index') + math('n') +
+    p('Vị trí nút cha', 'Parent index') + math('\\lfloor (n-1)/2 \\rfloor'),
+    arrayLinks());
   slide('Lưu trữ bằng mảng', 'Array representation', binaryTree + arrayTable(binaryValues));
 
   function trace(vi, en, values, order, intro) {
@@ -381,22 +382,14 @@
     });
   }
 
-  const letters = [...'ABCDEFG'];
-  for (const [position, vi, en, order] of [
-    [0, 'tiền thứ tự', 'Preorder', [0,1,3,4,2,5,6]],
-    [1, 'trung thứ tự', 'Inorder', [3,1,4,0,5,2,6]],
-    [2, 'hậu thứ tự', 'Postorder', [3,4,1,7,8,5,6,2,0]]
-  ]) {
-    simulation('Duyệt ' + vi, en + ' traversal', en);
-    if (!position) preorderExample();
-    const values = letters.slice();
-    if (position === 2) {
-      values[11] = 'X';
-      values[12] = 'U';
-    }
-    trace('Duyệt ' + vi, en + ' traversal', values, order.map(i => i > 6 ? i + 4 : i), '');
-  }
+  simulation('Duyệt tiền thứ tự', 'Preorder traversal', 'Preorder');
+  preorderExample();
+  sourcePage = 17;
+  simulation('Duyệt trung thứ tự', 'Inorder traversal', 'Inorder');
+  trace('Duyệt trung thứ tự', 'Inorder traversal', [...'ABCDEFG'], [3,1,4,0,5,2,6], '');
+  simulation('Duyệt hậu thứ tự', 'Postorder traversal', 'Postorder');
 
+  sourcePage = 21;
   const bst = treeExamples.bst;
   const bstTitle = ['Cây nhị phân tìm kiếm', 'Binary search trees'];
   const buildTitle = ['Xây dựng cây nhị phân tìm kiếm', 'Building a binary search tree'];

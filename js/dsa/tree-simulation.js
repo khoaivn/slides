@@ -28,13 +28,13 @@
       '        return node'
     ],
     Insert: [
-      'InsertNode(ref treeN, newN)',
-      '    if treeN = null then',
-      '        treeN ← newN',
-      '    else if newN.value < treeN.value then',
-      '        InsertNode(treeN.left, newN)',
-      '    else if newN.value > treeN.value then',
-      '        InsertNode(treeN.right, newN)'
+      'InsertNode(ref t, x)',
+      '    if t = null then',
+      '        t ← x',
+      '    else if x.value < t.value then',
+      '        InsertNode(t.left, x)',
+      '    else if x.value > t.value then',
+      '        InsertNode(t.right, x)'
     ],
     Delete: [
       'DeleteNode(ref nodeD)',

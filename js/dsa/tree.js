@@ -14,33 +14,35 @@
     section.dataset.sourceSlide = deck.children.length + 1;
     section.dataset.time = '—';
     section.innerHTML = left
-      ? `<h2 data-vi="${vi}">${en}</h2><div class="tree-body"><div>${left}</div>${right}</div><span class="slide-page-number">${section.dataset.sourceSlide}</span>`
+      ? `<h2 data-vi="${vi}">${en}</h2><div class="tree-body"><div>${typeof left === 'string' ? left : ''}</div>${right}</div><span class="slide-page-number">${section.dataset.sourceSlide}</span>`
       : `<h1 data-vi="${vi}">${en}</h1><p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>`;
     if (!left) section.classList.add('tree-cover');
+    if (left instanceof HTMLIFrameElement) {
+      section.classList.add('tree-simulation-slide');
+      section.querySelector('.tree-body').replaceWith(left);
+    }
     section.insertAdjacentHTML("beforeend", `<aside class="speaker-notes" data-vi="4. slide Tree.pptx, trang ${section.dataset.sourceSlide}">4. slide Tree.pptx, slide ${section.dataset.sourceSlide}</aside>`);
     deck.append(section);
     return section;
   }
 
-  // Array positions identify nodes even when values repeat.
-  function diagram(values, path = []) {
-    const points = values.map((value, i) => {
-      const level = Math.floor(Math.log2(i + 1));
-      const width = 560 / 2 ** level;
-      return [(i + 1.5 - 2 ** level) * width, 42 + level * 116];
-    });
-    let edges = '', nodes = '';
-    values.forEach((value, i) => {
-      if (value == null) return;
-      const [x, y] = points[i];
-      if (i) {
-        const [a, b] = points[Math.floor((i - 1) / 2)];
-        edges += `<line x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`;
-      }
-      nodes += `<g data-index="${i}" class="${path.includes(i) ? 'visited' : ''}"><circle cx="${x}" cy="${y}" r="29"/><text x="${x}" y="${y + 8}">${value}</text></g>`;
-    });
-    return `<svg viewBox="0 0 560 ${values.length > 15 ? 550 : 440}">${edges}${nodes}</svg>`;
+  const diagram = treeDiagram;
+
+  function simulation(vi, en, algorithm) {
+    const frame = document.createElement('iframe');
+    frame.className = 'sort-simulation';
+    frame.src = 'assets/tree/simulation.html?algorithm=' + algorithm;
+    frame.title = en;
+    frame.dataset.viLabel = vi;
+    frame.setAttribute('aria-label', en);
+    slide(vi, en, frame);
   }
+
+  document.addEventListener('slidechange', () => {
+    for (const frame of deck.querySelectorAll('.tree-simulation-slide:not(.active) iframe')) {
+      frame.contentWindow?.postMessage({type: 'selection-pause'}, location.protocol === 'file:' ? '*' : location.origin);
+    }
+  });
 
   function familyTree() {
     const people = [
@@ -152,7 +154,7 @@
     return `<svg viewBox="0 0 560 360">${cells}${arcs}</svg>`;
   }
 
-  const binaryValues = [2,7,5,2,6,null,9,null,null,5,11,null,null,4];
+  const binaryValues = treeExamples.binary;
   const binaryTree = diagram(binaryValues);
 
   function arrayTable(values) {
@@ -222,11 +224,7 @@
     [1, 'trung thứ tự', 'Inorder', [3,1,4,0,5,2,6]],
     [2, 'hậu thứ tự', 'Postorder', [3,4,1,7,8,5,6,2,0]]
   ]) {
-    const steps = [en + '(node.left)', en + '(node.right)'];
-    steps.splice(position, 0, 'Visit(node)');
-    slide('Duyệt ' + vi, en + ' traversal',
-      code(en + '(node)\n    if node = null then return\n    ' + steps.join('\n    ')) +
-      '<p>' + ['2 7 2 6 5 11 5 9 4', '2 7 5 6 11 2 5 4 9', '2 5 11 6 7 4 9 5 2'][position] + '</p>', binaryTree);
+    simulation('Duyệt ' + vi, en + ' traversal', en);
     if (!position) {
       const array = [34,17,66,null,68,71,null,null];
       const calls = [0,1,3,4,9,10,2,5,11,12,6];
@@ -261,7 +259,7 @@
     trace('Duyệt ' + vi, en + ' traversal', values, order.map(i => i > 6 ? i + 4 : i), '');
   }
 
-  const bst = [34,17,66,null,25,50,71,null,null,null,null,null,null,68,94];
+  const bst = treeExamples.bst;
   const bstTitle = ['Cây nhị phân tìm kiếm', 'Binary search trees'];
   const buildTitle = ['Xây dựng cây nhị phân tìm kiếm', 'Building a binary search tree'];
   slide(...bstTitle,
@@ -271,49 +269,18 @@
       'Every value in the left subtree is less than the node’s value.') +
     p('Mọi giá trị trong cây con phải đều lớn hơn hoặc bằng giá trị của nút.',
       'Every value in the right subtree is greater than or equal to the node’s value.'), diagram(bst));
-  trace(...bstTitle, bst, [0,2,5],
-    math('\\mathrm{key}=50') + code(`BST(node, key)
-    if node is null then
-        return None
-    if key &lt; node.value then
-        return BST(node.left, key)
-    else if key &gt; node.value then
-        return BST(node.right, key)
-    else
-        return node`));
-  const inserted = bst.slice();
-  inserted[11] = 45;
-  slide(...buildTitle,
-    code(`InsertNode(ref treeN, newN)
-    if treeN = null then
-        treeN ← newN
-    else if newN.value &lt; treeN.value then
-        InsertNode(treeN.left, newN)
-    else if newN.value &gt; treeN.value then
-        InsertNode(treeN.right, newN)`), diagram(inserted,[0,2,5,11]));
+  simulation(...bstTitle, 'Search');
+  simulation(...buildTitle, 'Insert');
   slide(...buildTitle,
     '<p>45, 47, 36, 31, 29, 48, 9, 73, 32, 46</p><p>34, 47, 50, 11, 87, 85, 91, 71, 32</p>');
-  const deletion = inserted.slice();
-  deletion[12] = 56;
-  deletion[28] = 70;
+  const deletion = treeExamples.deletion;
   slide(...buildTitle,
     p('Xóa nút lá', 'Delete a leaf') +
     p('Xóa nút có một con', 'Delete a node with one child') +
     p('Xóa nút có hai con', 'Delete a node with two children') +
     '<ul><li data-vi="Nút trái nhất của cây con phải">Leftmost node in the right subtree</li>' +
     '<li data-vi="Nút phải nhất của cây con trái">Rightmost node in the left subtree</li></ul>', diagram(deletion));
-  slide('Xóa nút', 'Node deletion',
-    code(`DeleteNode(ref nodeD)
-    if nodeD.left = null then
-        nodeD ← nodeD.right
-    else if nodeD.right = null then
-        nodeD ← nodeD.left
-    else
-        ref temp ← nodeD.right
-        while temp.left ≠ null
-            rebind temp to temp.left
-        nodeD.value ← temp.value
-        DeleteNode(temp)`));
+  simulation('Xóa nút', 'Node deletion', 'Delete');
   slide('So sánh độ phức tạp', 'Time complexity comparison',
     p('Tìm kiếm tuần tự', 'Linear search') + math('O(n)') +
     p('Cây nhị phân tìm kiếm', 'Binary search tree') +

@@ -89,3 +89,7 @@ body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
 .node-fields th { padding-bottom: 8px }
 .node-fields td { padding: 12px; border: 2px solid var(--teal) }
 .node-fields td:nth-child(2) { background: #9ddcd4 }
+
+.tree-simulation-slide { padding-inline: 33px; padding-bottom: 22px }
+.tree-simulation-slide h2 { margin-bottom: 20px }
+.tree-simulation-slide iframe { display: block; width: 100%; height: 568px; border: 0 }

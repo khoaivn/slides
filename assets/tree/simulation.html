@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi" data-dsa-view="selection">
+<head>
+  <meta charset="utf-8">
+  <title>Tree</title>
+  <link rel="stylesheet" href="../../css/sorting-simulation.css">
+  <link rel="stylesheet" href="../../css/simulations.css">
+  <link rel="stylesheet" href="../../css/tree-simulation.css">
+</head>
+<body>
+<main>
+  <div class="layout">
+    <section class="lab">
+      <header>
+        <span id="step-count"></span>
+        <div class="legend">
+          <span><i class="active"></i><span id="current"></span></span>
+          <span><i class="done"></i><span id="visited"></span></span>
+        </div>
+      </header>
+      <div id="tree"></div>
+      <output aria-live="polite"></output>
+    </section>
+    <div class="data-row">
+      <div class="simulation-controls" role="group" aria-label="Điều khiển mô phỏng"><div class="transport">
+        <button id="reset" title="Về đầu" aria-label="Về đầu"><span class="transport-size" aria-hidden="true">↺</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></svg></button>
+        <button id="prev" title="Bước trước (↑)" aria-label="Bước trước"><span class="transport-size" aria-hidden="true">←</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button>
+        <button id="play" class="primary" aria-label="Chạy mô phỏng" title="Chạy mô phỏng"><span class="transport-size" aria-hidden="true">▶ Chạy mô phỏng</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button>
+        <button id="next" title="Bước tiếp theo (↓)" aria-label="Bước tiếp theo"><span class="transport-size" aria-hidden="true">→</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6M4 12h12"/></svg></button>
+        <div class="speed"><label for="speed">Tốc độ <b id="speed-value">1×</b></label><input id="speed" type="range" min="0.25" max="3" value="1" step="0.25"></div></div>
+        <input id="timeline" aria-label="Chọn bước mô phỏng" type="range" min="0" value="0"></div>
+      <div class="parameters">
+        <span id="operation"></span>
+        <label id="key-label" for="key"></label>
+        <select id="key"></select>
+      </div>
+    </div>
+    <aside>
+      <div class="panel">
+        <button id="pseudocodeToggle" class="pseudocode-toggle" aria-controls="code" aria-expanded="true">Pseudocode (C)</button>
+        <div id="code" class="pseudocode" lang="en" translate="no"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="../../js/dsa/highlight.js"></script>
+<script src="../../js/dsa/simulation-remote.js"></script>
+<script src="../../js/dsa/tree-data.js"></script>
+<script src="../../js/dsa/tree-simulation.js"></script>
+</body>
+</html>

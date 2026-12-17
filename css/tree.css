@@ -61,3 +61,13 @@
 .tree-cover h1,
 .tree-cover .authors { font-family: inherit }
 body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
+
+.slide-page-number {
+  position: absolute;
+  right: 24px;
+  bottom: 14px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  pointer-events: none;
+}

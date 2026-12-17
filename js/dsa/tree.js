@@ -14,7 +14,7 @@
     section.dataset.sourceSlide = deck.children.length + 1;
     section.dataset.time = '—';
     section.innerHTML = left
-      ? `<h2 data-vi="${vi}">${en}</h2><div class="tree-body"><div>${left}</div>${right}</div>`
+      ? `<h2 data-vi="${vi}">${en}</h2><div class="tree-body"><div>${left}</div>${right}</div><span class="slide-page-number">${section.dataset.sourceSlide}</span>`
       : `<h1 data-vi="${vi}">${en}</h1><p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>`;
     if (!left) section.classList.add('tree-cover');
     section.insertAdjacentHTML("beforeend", `<aside class="speaker-notes" data-vi="4. slide Tree.pptx, trang ${section.dataset.sourceSlide}">4. slide Tree.pptx, slide ${section.dataset.sourceSlide}</aside>`);

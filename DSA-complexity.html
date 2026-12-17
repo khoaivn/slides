@@ -342,8 +342,7 @@ for (int i = 1; i &lt;= a; ++i) {
   </div>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 9. Đồ thị minh họa xu hướng tăng, không theo tỷ lệ. Mỗi vòng lặp lồng nhau chạy n lần. Liệt kê hoán vị cần ít nhất n! lượt, và in n phần tử cho mỗi hoán vị làm tăng chi phí thêm một hệ số n.">Source: 1.1 slide Complexity.pptx, slide 9. The curves are schematic. Each nested loop runs n times. Listing permutations needs at least n! visits, and printing n entries per permutation adds a factor of n.</aside>
 </section>
-<section class="slide" data-title="How fast do the functions grow?" data-time="—" data-original-slide="10">
-  <h2 data-vi="Các hàm tăng nhanh đến mức nào?">How fast do the functions grow?</h2>
+<section class="slide" data-title="Function growth" data-vi-title="Tốc độ tăng của hàm" data-time="—" data-original-slide="10">
   <table class="complexity-table complexity-values">
     <thead><tr><th scope="col" data-vi="Độ phức tạp">Complexity</th><th scope="col"><span data-tex="n=1">n=1</span></th><th scope="col"><span data-tex="n=10">n=10</span></th><th scope="col"><span data-tex="n=100">n=100</span></th><th scope="col"><span data-tex="n=1000">n=1000</span></th></tr></thead>
     <tbody>
@@ -357,6 +356,16 @@ for (int i = 1; i &lt;= a; ++i) {
         <tr><th scope="row"><span data-tex="O(n!)"></span></th><td><span data-tex="1">1</span></td><td><span data-tex="3\,628\,800">3\,628\,800</span></td><td><span data-tex="9.33\times10^{157}">9.33\times10^{157}</span></td><td><span data-tex="4.02\times10^{2567}">4.02\times10^{2567}</span></td></tr>
     </tbody>
   </table>
+  <div class="supercomputer-speed">
+    <div>
+      <div data-vi="LineShine · Siêu máy tính nhanh nhất thế giới">LineShine · World’s fastest supercomputer</div>
+      <a href="https://top500.org/lists/top500/list/2026/11/" target="_blank" rel="noopener" data-vi="Hạng 1 TOP500, tháng 11/2026">No. 1 on the TOP500, November 2026</a>
+    </div>
+    <div>
+      <div><span data-tex="2.1984 \times 10^{18}"></span> FLOPS</div>
+      <span data-vi="Phép tính dấu phẩy động mỗi giây trên HPL">Floating-point operations per second on HPL</span>
+    </div>
+  </div>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 10. Bảng cho biết giá trị của các hàm tăng trưởng đại diện. So sánh n log n với n bình phương khi n tăng. Các số làm tròn được tính từ chính các hàm trong bảng.">Source: 1.1 slide Complexity.pptx, slide 10. These are values of representative growth functions. Compare n log n with n squared as n grows. Rounded values are computed from the functions shown.</aside>
 </section>
 </main>

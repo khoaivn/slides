@@ -282,27 +282,6 @@
     arrayLinks());
   slide('Lưu trữ bằng mảng', 'Array representation', binaryTree + arrayTable(binaryValues));
 
-  function trace(vi, en, values, order, intro) {
-    const section = slide(vi, en, intro +
-      '<button data-vi="Bước tiếp">Next step</button> <button data-vi="Làm lại">Reset</button><output aria-live="polite"></output>',
-      diagram(values));
-    const [next, reset] = section.querySelectorAll('button');
-    let count = 0;
-    function show(n) {
-      count = n;
-      next.disabled = count === order.length;
-      const visited = order.slice(0, count);
-      for (const node of section.querySelectorAll('g')) {
-        const index = Number(node.dataset.index);
-        node.classList.toggle('visited', visited.includes(index));
-        node.classList.toggle('current', visited.at(-1) === index);
-      }
-      section.querySelector('output').textContent = visited.map(i => values[i]).join(' → ');
-    }
-    next.onclick = () => show(count + 1);
-    reset.onclick = () => show(0);
-  }
-
   // The original PowerPoint uses a 960 × 600 canvas. Each entry is one click,
   // including the connector that appears with the corresponding recursive call.
   function preorderExample() {
@@ -386,7 +365,7 @@
   preorderExample();
   sourcePage = 17;
   simulation('Duyệt trung thứ tự', 'Inorder traversal', 'Inorder');
-  trace('Duyệt trung thứ tự', 'Inorder traversal', [...'ABCDEFG'], [3,1,4,0,5,2,6], '');
+  sourcePage = 19;
   simulation('Duyệt hậu thứ tự', 'Postorder traversal', 'Postorder');
 
   sourcePage = 21;

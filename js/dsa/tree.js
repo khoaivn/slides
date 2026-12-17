@@ -174,7 +174,15 @@
     `<p><span data-vi="Trong cây nhị phân, mỗi nút có tối đa hai nút con,">Each node in a binary tree has at most two children,</span><br>
       <span data-vi="gồm một nút con trái và một nút con phải.">one on the left and one on the right.</span></p>`, binaryTree);
   slide('Lưu trữ bằng con trỏ', 'Pointer representation',
-    code('class node {\n    node* left;\n    int value;\n    node* right;\n};'), binaryTree);
+    `<pre class="node-code" translate="no"><code lang="en">typedef struct Node {
+    struct Node *left;
+    int value;
+    struct Node *right;
+} Node;</code></pre>
+    <table class="node-fields" translate="no">
+      <thead><tr><th>left</th><th>value</th><th>right</th></tr></thead>
+      <tbody><tr><td>NULL</td><td>11</td><td>NULL</td></tr></tbody>
+    </table>`, diagram(binaryValues, [10]));
 
   for (const base of [1, 0]) {
     slide('Lưu trữ bằng mảng', 'Array representation',

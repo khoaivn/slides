@@ -31,7 +31,7 @@
   function simulation(vi, en, algorithm) {
     const frame = document.createElement('iframe');
     frame.className = 'sort-simulation';
-    frame.src = 'assets/tree/simulation.html?algorithm=' + algorithm;
+    frame.src = 'assets/tree/simulation.html?v=38&algorithm=' + algorithm;
     frame.title = en;
     frame.dataset.viLabel = vi;
     frame.setAttribute('aria-label', en);
@@ -354,8 +354,8 @@
       'Every value in the left subtree is less than the node’s value.') +
     p('Mọi giá trị trong cây con phải đều lớn hơn hoặc bằng giá trị của nút.',
       'Every value in the right subtree is greater than or equal to the node’s value.'), diagram(bst));
-  simulation(...bstTitle, 'Search');
-  simulation(...buildTitle, 'Insert');
+  simulation('Tìm kiếm trên cây BST', 'Binary search tree lookup', 'Search');
+  simulation('Chèn nút vào cây tìm kiếm', 'Binary search tree insertion', 'Insert');
   slide(...buildTitle,
     '<p>45, 47, 36, 31, 29, 48, 9, 73, 32, 46</p><p>34, 47, 50, 11, 87, 85, 91, 71, 32</p>');
   const deletion = treeExamples.deletion;

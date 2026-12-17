@@ -5,7 +5,7 @@
   const algorithm = new URLSearchParams(location.search).get('algorithm');
   const visitAt = ['Preorder', 'Inorder', 'Postorder'].indexOf(algorithm);
   const traversal = visitAt >= 0;
-  const source = traversal ? treeExamples.binary :
+  let source = traversal ? treeExamples.binary :
     algorithm === 'Delete' ? treeExamples.deletion : treeExamples.bst;
   const key = $('key');
   const timeline = $('timeline');
@@ -62,7 +62,10 @@
     const number = document.createElement('span');
     number.className = 'code-number';
     number.textContent = index + 1;
-    row.append(number, ...highlightPseudocode(line));
+    const statement = document.createElement('span');
+    statement.className = 'pushup-statement';
+    statement.append(...highlightPseudocode(line));
+    row.append(number, statement);
     code.append(row);
   });
 
@@ -71,8 +74,12 @@
     const values = source.slice(), path = [], result = [];
     const target = Number(key.value);
     frames = [];
-    function step(line, index, status = '') {
-      frames.push({line, index, values: values.slice(), path: path.slice(), result: result.slice(), status});
+    let comparisons = 0, writes = 0;
+    function step(line, index, status = '', child = -1) {
+      const text = programs[algorithm][line - 1]?.trim() || '';
+      if (/^(if |else if |while )/.test(text)) comparisons++;
+      if (traversal ? text === 'Visit(node)' : algorithm === 'Delete' ? [3,5,10].includes(line) : status === 'inserted') writes++;
+      frames.push({line, index, child, comparisons, writes, values: values.slice(), path: path.slice(), result: result.slice(), status});
     }
     function walk(i) {
       if (values[i] == null) return;
@@ -85,7 +92,7 @@
           step(action + 3, i);
         } else {
           const child = 2*i + (action < visitAt ? action + 1 : action);
-          step(action + 3, i);
+          step(action + 3, i, '', child);
           if (values[child] == null) step(2, i, 'null');
           else walk(child);
         }
@@ -104,12 +111,12 @@
       path.push(i);
       step(4, i);
       if (target < values[i]) {
-        step(5, i);
+        step(5, i, '', 2*i+1);
         descend(2*i+1);
       } else {
         step(6, i);
         if (target > values[i]) {
-          step(7, i);
+          step(7, i, '', 2*i+2);
           descend(2*i+2);
         } else if (insert) {
           step(6, i, 'duplicate');
@@ -144,15 +151,15 @@
         step(5, i, 'deleted');
         return;
       }
-      step(6, i);
+      step(6, i, '', right);
       path.push(i);
       let temp = right;
       step(7, temp);
-      step(8, temp);
+      step(8, temp, '', 2*temp+1);
       while (values[2*temp+1] != null) {
         temp = 2*temp+1;
         step(9, temp);
-        step(8, temp);
+        step(8, temp, '', 2*temp+1);
       }
       values[i] = values[temp];
       step(10, i);
@@ -168,23 +175,77 @@
     timeline.max = frames.length - 1;
   }
 
+  // Compact level-order indices keep the array and sparse tree in sync.
+  function draw(frame) {
+    const svg = $('heap-tree');
+    const slots = [];
+    frame.values.forEach((v, i) => { if (v != null) slots.push(i); });
+    const levels = Math.floor(Math.log2(slots.at(-1) + 1)) + 1;
+    const points = [];
+    if (levels <= 4) {
+      for (const i of slots) {
+        const level = Math.floor(Math.log2(i + 1));
+        points[i] = [(i + 1.5 - 2 ** level) * 600 / 2 ** level, 36 + level * 80];
+      }
+    } else {
+      // For deeper, sparse trees, allocate one horizontal position per node.
+      let rank = 0;
+      function place(i, depth) {
+        if (frame.values[i] == null) return;
+        place(2*i+1, depth+1);
+        points[i] = [(rank++ + .5) * 720 / slots.length, 36 + depth * 80];
+        place(2*i+2, depth+1);
+      }
+      place(0, 0);
+    }
+    const width = levels <= 4 ? 600 : 720;
+    svg.setAttribute('viewBox', `0 0 ${width} ${levels*80+24}`);
+    const signature = frame.values.join(',');
+    if (svg.dataset.values !== signature) {
+      let edges = '', nodes = '';
+      const cells = slots.map((i, index) => {
+        const [x,y] = points[i];
+        if (i) {
+          const [a,b] = points[Math.floor((i-1)/2)];
+          edges += `<line class="heap-edge" x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`;
+        }
+        const value = frame.values[i];
+        nodes += `<g class="heap-node"><title>A[${index}] = ${value}</title>
+          <circle cx="${x}" cy="${y}" r="22"/>
+          <text class="heap-value" x="${x}" y="${y+5}" text-anchor="middle">${value}</text>
+          <text class="heap-index" x="${x}" y="${y+36}" text-anchor="middle">${index}</text></g>`;
+        const cell = document.createElement('li');
+        const number = document.createElement('b');
+        setSortCellLabel(number, value);
+        const label = document.createElement('small');
+        label.textContent = index;
+        cell.append(number, label);
+        return cell;
+      });
+      svg.innerHTML = edges + nodes;
+      $('pushup-array').replaceChildren(...cells);
+      svg.dataset.values = signature;
+    }
+    const nodes = svg.querySelectorAll('g');
+    slots.forEach((i, index) => {
+      const state = i === frame.index && !frame.status ? 'active' :
+        i === frame.child ? 'pivot' :
+        frame.path.includes(i) || (i === frame.index && frame.status && frame.status !== 'null') ? 'done' : '';
+      nodes[index].setAttribute('class', 'heap-node ' + (state === 'done' ? 'found' : state));
+      $('pushup-array').children[index].firstChild.className = state;
+    });
+  }
+
   function render() {
     const n = Number(timeline.value);
     const frame = frames[n];
     $('step-count').textContent = n + ' / ' + timeline.max;
     $('prev').disabled = n === 0;
     $('next').disabled = n === frames.length - 1;
-    const tree = $('tree');
-    const signature = frame.values.join(',');
-    if (tree.dataset.values !== signature) {
-      tree.innerHTML = treeDiagram(frame.values, [], true);
-      tree.dataset.values = signature;
-    }
-    for (const node of tree.querySelectorAll('g')) {
-      const i = Number(node.dataset.index);
-      node.classList.toggle('visited', frame.path.includes(i));
-      node.classList.toggle('current', i === frame.index);
-    }
+    updateSimulationProgress(timeline, n);
+    $('comparisons').textContent = frame.comparisons;
+    $('writes').textContent = frame.writes;
+    draw(frame);
     Array.from(code.children).forEach((line, i) => line.classList.toggle('highlight', frame.line === i+1));
     const status = {
       found: t('Đã tìm thấy', 'Found'), missing: t('Không tìm thấy', 'Not found'),
@@ -231,13 +292,18 @@
     language = lang;
     document.documentElement.lang = lang;
     $('visited').textContent = t('Đã thăm', 'Visited');
-    $('operation').textContent = {
-      Preorder: t('Tiền thứ tự', 'Preorder'), Inorder: t('Trung thứ tự', 'Inorder'),
-      Postorder: t('Hậu thứ tự', 'Postorder'), Search: t('Tìm', 'Search'),
-      Insert: t('Chèn', 'Insert'), Delete: t('Xóa', 'Delete')
-    }[algorithm];
-    $('key-label').textContent = t('khóa', 'key');
-    $('pseudocodeToggle').textContent = t('Mã giả (C)', 'Pseudocode (C)');
+    $('neutral').textContent = t('Chưa xử lý', 'Unprocessed');
+    $('pivot').textContent = t('Con đã chọn', 'Selected child');
+    $('checks-label').textContent = t('SO SÁNH', 'COMPARISONS');
+    $('writes-label').textContent = traversal ? t('ĐÃ THĂM', 'VISITED') : t('GHI', 'WRITES');
+    $('steps-label').textContent = t('BƯỚC THỰC HIỆN', 'STEPS');
+    $('operation').textContent = {Search:t('Tìm khóa', 'Search key'), Insert:t('Chèn khóa', 'Insert key'),
+      Delete:t('Xóa khóa', 'Delete key')}[algorithm] || '';
+    label('heap-tree', t('Cây nhị phân', 'Binary tree'));
+    label('array', traversal ? t('Giá trị theo tầng', 'Level-order values') : t('Thứ tự chèn khóa', 'Key insertion order'));
+    label('array-count', t('Số lượng', 'Count'));
+    label('apply', t('Áp dụng mảng', 'Apply array'));
+    label('random-array', t('Sinh ngẫu nhiên', 'Randomize'));
     document.querySelector('.speed label').firstChild.data = t('Tốc độ ', 'Speed ');
     document.querySelector('.simulation-controls').setAttribute('aria-label', t('Điều khiển mô phỏng', 'Simulation controls'));
     label('prev', t('Bước trước', 'Previous step'));
@@ -248,13 +314,83 @@
     render();
   }
 
-  if (traversal) key.hidden = $('key-label').hidden = true;
-  else {
-    const options = source.filter(v => v != null);
-    if (algorithm !== 'Delete') options.push(9, 32, 45, 56, 70, 87);
-    options.sort((a,b) => a-b).forEach(value => key.add(new Option(value, value)));
-    key.value = {Search:50, Insert:45, Delete:66}[algorithm];
+  const input = $('array');
+  const count = $('array-count');
+  function setTree(values) {
+    source = values;
+    const numbers = values.filter(v => v != null);
+    input.value = numbers.join(', ');
+    count.value = numbers.length;
+    if (!traversal) {
+      const preferred = Number(key.value) || {Search:50, Insert:45, Delete:66}[algorithm];
+      const options = algorithm === 'Delete' ? numbers.slice().sort((a,b) => a-b) :
+        Array.from({length:99}, (_, i) => i+1);
+      key.replaceChildren(...options.map(v => new Option(v, v)));
+      key.value = options.includes(preferred) ? preferred : numbers[0];
+    }
+    setPlaying(false);
+    buildFrames();
+    seek(0);
   }
+
+  function apply() {
+    const numbers = input.value.trim().split(/[,\s]+/).map(Number);
+    setPlaying(false);
+    if (numbers.length < 2 || numbers.length > 15 || numbers.some(v => !Number.isInteger(v) || v < 1 || v > 99)) {
+      output.textContent = t('Nhập 2–15 số nguyên từ 1 đến 99.', 'Enter 2–15 integers from 1 to 99.');
+      return;
+    }
+    if (traversal) {
+      // Preserve the example's missing children when editing its values.
+      let next = 0;
+      const shape = treeExamples.binary;
+      setTree(numbers.length === shape.filter(v => v != null).length ?
+        shape.map(v => v == null ? null : numbers[next++]) : numbers);
+      return;
+    }
+    const values = [];
+    for (const n of numbers) {
+      let i = 0;
+      while (values[i] != null) {
+        if (values[i] === n) {
+          output.textContent = t('Các khóa phải khác nhau.', 'Keys must be distinct.');
+          return;
+        }
+        i = 2*i + (n < values[i] ? 1 : 2);
+      }
+      if (i >= 31) {
+        output.textContent = t('Cây vượt quá 5 tầng. Hãy đổi thứ tự chèn.', 'Tree exceeds 5 levels. Change the insertion order.');
+        return;
+      }
+      values[i] = n;
+    }
+    setTree(values);
+  }
+
+  $('apply').onclick = apply;
+  input.onkeydown = event => {
+    if (event.key === 'Enter') { event.preventDefault(); apply(); }
+  };
+  $('random-array').onclick = () => {
+    if (!count.reportValidity()) return;
+    const pool = Array.from({length:99}, (_,i) => i+1);
+    const numbers = Array.from({length:Number(count.value)}, () =>
+      pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+    if (!traversal) {
+      // Assign sorted keys in inorder to generate a complete search tree.
+      const sorted = numbers.slice().sort((a,b) => a-b);
+      let next = 0;
+      function fill(i) {
+        if (i >= numbers.length) return;
+        fill(2*i+1);
+        numbers[i] = sorted[next++];
+        fill(2*i+2);
+      }
+      fill(0);
+    }
+    setTree(numbers);
+  };
+  if (traversal) key.parentElement.hidden = true;
   key.onchange = () => { setPlaying(false); buildFrames(); seek(0); };
   $('play').onclick = () => setPlaying(!timer);
   $('reset').onclick = () => { setPlaying(false); seek(0); };
@@ -280,12 +416,12 @@
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.target === key || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.matches('select,textarea,input[type=number]') || event.ctrlKey || event.metaKey || event.altKey) return;
     if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','c','C','-','=','Home','End','PageDown','PageUp'].includes(event.key)) return;
     event.preventDefault();
     parent.postMessage({type:'presentation-key', key:event.key, repeat:event.repeat}, '*');
   });
-  buildFrames();
+  setTree(source);
   translate(language);
   exposeRemoteSimulation({timeline, code, isPlaying: () => Boolean(timer), seek, setPlaying, toggleCode});
 })();

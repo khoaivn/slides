@@ -5,22 +5,41 @@
   <title>Tree</title>
   <link rel="stylesheet" href="../../css/sorting-simulation.css">
   <link rel="stylesheet" href="../../css/simulations.css">
-  <link rel="stylesheet" href="../../css/tree-simulation.css">
+  <link rel="stylesheet" href="../../css/tree-simulation.css?v=38">
 </head>
-<body>
+<body class="heap-simulation indexed-heap-simulation">
 <main>
   <div class="layout">
     <section class="lab">
-      <header>
-        <span id="step-count"></span>
+      <input id="timeline" aria-label="Chọn bước mô phỏng" type="range" min="0" value="0">
+      <div class="lab-head">
         <div class="legend">
+          <span><i class="neutral"></i><span id="neutral"></span></span>
           <span><i class="active"></i><span id="current"></span></span>
+          <span><i class="pivot"></i><span id="pivot"></span></span>
           <span><i class="done"></i><span id="visited"></span></span>
         </div>
-      </header>
-      <div id="tree"></div>
-      <output aria-live="polite"></output>
+      </div>
+      <div class="stats">
+        <div><b id="comparisons"></b><span id="checks-label"></span></div>
+        <div><b id="writes"></b><span id="writes-label"></span></div>
+        <div><b id="step-count"></b><span id="steps-label"></span></div>
+      </div>
+      <section id="heap-view">
+        <div class="heap-scroll">
+          <svg id="heap-tree" role="img" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <ol id="pushup-array"></ol>
+      </section>
     </section>
+    <aside>
+      <section class="panel">
+        <button id="pseudocodeToggle" hidden aria-controls="code" aria-expanded="true"></button>
+        <div id="code" class="pseudocode pushup-code" lang="en" translate="no"></div>
+      </section>
+      <div class="parameters"><label id="operation" for="key"></label> <select id="key"></select></div>
+      <output aria-live="polite"></output>
+    </aside>
     <div class="data-row">
       <div class="simulation-controls" role="group" aria-label="Điều khiển mô phỏng"><div class="transport">
         <button id="reset" title="Về đầu" aria-label="Về đầu"><span class="transport-size" aria-hidden="true">↺</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></svg></button>
@@ -28,24 +47,35 @@
         <button id="play" class="primary" aria-label="Chạy mô phỏng" title="Chạy mô phỏng"><span class="transport-size" aria-hidden="true">▶ Chạy mô phỏng</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button>
         <button id="next" title="Bước tiếp theo (↓)" aria-label="Bước tiếp theo"><span class="transport-size" aria-hidden="true">→</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6M4 12h12"/></svg></button>
         <div class="speed"><label for="speed">Tốc độ <b id="speed-value">1×</b></label><input id="speed" type="range" min="0.25" max="3" value="1" step="0.25"></div></div>
-        <input id="timeline" aria-label="Chọn bước mô phỏng" type="range" min="0" value="0"></div>
-      <div class="parameters">
-        <span id="operation"></span>
-        <label id="key-label" for="key"></label>
-        <select id="key"></select>
-      </div>
+        </div>
+      <div class="data-inputs">
+        <div class="array-generator">
+        <label for="array-count">Số lượng</label>
+        <input id="array-count" type="number" aria-label="Số lượng" min="2" max="15" step="1" value="10">
+        <button id="random-array" type="button" title="Sinh số ngẫu nhiên từ 1 đến 99, có thể trùng nhau" aria-label="Sinh số ngẫu nhiên từ 1 đến 99, có thể trùng nhau">
+        <span class="random-label">Random</span>
+        <svg class="random-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h3l12 12h3m-4-4 4 4-4 4M3 18h3l4-4m4-4 4-4h3m-4-4 4 4-4 4"/>
+        </svg>
+        </button>
+        </div>
+        <div class="array-field">
+        <label for="array">2–15 số nguyên, từ 1 đến 99</label>
+        <textarea id="array" rows="1" aria-label="Dãy số">
+        </textarea>
+        </div>
+        <button id="apply" class="outline" title="Áp dụng mảng" aria-label="Áp dụng mảng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 7h10v10M7 17 17 7"/>
+        </svg>
+        </button></div>
     </div>
-    <aside>
-      <div class="panel">
-        <button id="pseudocodeToggle" class="pseudocode-toggle" aria-controls="code" aria-expanded="true">Pseudocode (C)</button>
-        <div id="code" class="pseudocode" lang="en" translate="no"></div>
-      </div>
-    </aside>
   </div>
 </main>
+<script src="../../js/dsa/array-controls.js"></script>
 <script src="../../js/dsa/highlight.js"></script>
 <script src="../../js/dsa/simulation-remote.js"></script>
-<script src="../../js/dsa/tree-data.js"></script>
-<script src="../../js/dsa/tree-simulation.js"></script>
+<script src="../../js/dsa/tree-data.js?v=38"></script>
+<script src="../../js/dsa/tree-simulation.js?v=38"></script>
 </body>
 </html>

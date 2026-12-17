@@ -171,8 +171,8 @@
       'A tree is a widely used data structure whose nodes are linked by parent–child relationships.'), generalTree());
   slide('Gốc và lá', 'Root and leaves', generalTree(true));
   slide('Cây nhị phân', 'Binary trees',
-    p('Trong cây nhị phân, mỗi nút có tối đa hai nút con, gồm một nút con trái và một nút con phải.',
-      'Each node in a binary tree has at most two children, one on the left and one on the right.'), binaryTree);
+    `<p><span data-vi="Trong cây nhị phân, mỗi nút có tối đa hai nút con,">Each node in a binary tree has at most two children,</span><br>
+      <span data-vi="gồm một nút con trái và một nút con phải.">one on the left and one on the right.</span></p>`, binaryTree);
   slide('Lưu trữ bằng con trỏ', 'Pointer representation',
     code('class node {\n    node* left;\n    int value;\n    node* right;\n};'), binaryTree);
 

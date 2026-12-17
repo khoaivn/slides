@@ -367,39 +367,70 @@
     margin: 18px 0 0;
   }
 
-  .complexity-search {
-    grid-template-columns: 33.333% 440px 1fr;
-    gap: 20px 24px;
-  }
+  .complexity-search { grid-template-columns: 33.333% 1fr; gap: 32px; }
   .notation-cases {
-    grid-row: 1 / 3;
     align-self: stretch;
     border-right: 1px solid var(--line);
     padding-right: 24px;
   }
-  #deck .notation-cases p { font-size: 27px; line-height: 1.35; margin: 0 0 28px; }
+  #deck .notation-cases p {
+    font-size: 27px;
+    line-height: 1.35;
+    padding: 12px;
+    margin: 0 0 18px;
+    transition: none;
+  }
   .notation-cases p > span:first-child { color: var(--teal); }
-  .complexity-search h3 { font-size: 25px; margin-bottom: 12px; }
-  .complexity-search pre.complexity-code { padding: 12px 14px; font-size: 18px; line-height: 1.4; }
-  #deck .complexity-search > :not(.notation-cases) p { font-size: 22px; line-height: 1.5; margin: 0; }
-  .search-comparisons { grid-column: 2 / 4; }
-  #deck .complexity-search .search-comparisons .complexity-caption { margin-top: 12px; font-size: 20px; line-height: 1.25; }
+  .notation-cases p:not([aria-hidden]):not(:has(~ p:not([aria-hidden]))) { background: #eff6f4; }
+  .search-demo { font-size: 25px; }
+  .search-demo h3 { font-size: 26px; margin-bottom: 12px; }
+  .search-demo pre.complexity-code { padding: 12px 18px; font-size: 20px; line-height: 1.4; }
+  .search-case { display: none; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .search-case.complexity-caption { line-height: 1.25; }
+  .complexity-search:has(.notation-cases p:first-child[aria-hidden]) .search-demo { visibility: hidden; }
+  .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) .worst,
+  .complexity-search:has(.notation-cases p:nth-child(2):not([aria-hidden]) + p[aria-hidden]) .best,
+  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) .average { display: flex; }
+
   .complexity-array {
-    display: flex;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
     list-style: none;
-    margin: 0 0 16px;
+    margin: 16px 0 0;
     padding: 0;
   }
-
   .complexity-array li {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    height: 56px;
     border: 1px solid #adcfc8;
-    background: #eff6f4;
     font-size: 27px;
+  }
+  .complexity-search:has(.notation-cases p:nth-child(2)[aria-hidden]) li,
+  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li { background: #d6ece8; }
+  .complexity-search:has(.notation-cases p:nth-child(2)[aria-hidden]) li:last-child,
+  .complexity-search:has(.notation-cases p:nth-child(2):not([aria-hidden]) + p[aria-hidden]) li:first-child {
+    background: var(--teal);
+    color: white;
+  }
+  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li {
+    counter-set: comparisons var(--position);
+    height: 82px;
+  }
+  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li::after {
+    content: counter(comparisons);
+    font-size: 21px;
+    width: 100%;
+    background: white;
+    text-align: center;
+    align-self: end;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) li {
+      animation: search-visit .18s calc((var(--position) - 1) * .18s) backwards;
+    }
+    @keyframes search-visit { from { background: white; color: var(--ink); } }
   }
 
   .complexity-growth { grid-template-columns: 1fr 500px; align-items: center; }

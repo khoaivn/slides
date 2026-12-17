@@ -175,33 +175,6 @@
   <p class="takeaway complexity-reveal"><span data-vi="Chạy các chương trình với cùng một bộ kiểm thử trên cùng một máy tính.">Run all implementations on the same test suite and the same computer.</span></p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 4. Vòng lặp thử các ước dạng 6k ± 1. Phép nhân với 1LL giúp tránh tràn số nguyên 32 bit.">Source: 1.1 slide Complexity.pptx, slide 4. The loop tests candidates of the form 6k ± 1. The 1LL factor prevents 32-bit integer overflow.</aside>
 </section>
-<section class="slide" data-title="Measuring performance with tests" data-vi-title="Đo hiệu năng bằng thực nghiệm" data-time="—" data-original-slide="5">
-  <h2 data-vi="Đo hiệu năng bằng thực nghiệm">Measuring performance with tests</h2>
-  <div class="complexity-process">
-    <div><span data-vi="Thuật toán">Algorithm</span><div>↓</div><div class="complexity-reveal"><span data-vi="Mã nguồn">Code</span></div></div>
-    <div class="complexity-reveal"><span data-vi="Bộ kiểm thử">Test suite</span></div>
-    <div class="complexity-machine" role="img" aria-label="Test server" data-vi-label="Máy chủ kiểm thử">
-      <svg viewBox="0 0 200 210" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5">
-        <rect x="25" y="5" width="150" height="200" rx="10" fill="#eff6f4"/>
-        <path d="M25 45H175 M25 85H175 M25 125H175 M25 165H175"/>
-        <g id="server-bay">
-          <path d="M42 20v10 M54 20v10 M66 20v10" stroke-linecap="round"/>
-          <circle cx="151" cy="25" r="5" fill="currentColor" stroke="none"/>
-        </g>
-        <use href="#server-bay" y="40"/>
-        <use href="#server-bay" y="80"/>
-        <use href="#server-bay" y="120"/>
-        <use href="#server-bay" y="160"/>
-      </svg>
-    </div>
-    <ul>
-      <li class="complexity-reveal" data-vi="Tỷ lệ kết quả đúng là bao nhiêu?">What fraction of tests pass?</li>
-      <li class="complexity-reveal" data-vi="Chương trình chạy bao lâu?">How long does the program run?</li>
-      <li class="complexity-reveal" data-vi="Chương trình dùng bao nhiêu bộ nhớ?">How much memory does it use?</li>
-    </ul>
-  </div>
-  <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 5. Giữ cố định bộ đầu vào và môi trường kiểm thử khi so sánh các bản cài đặt.">Source: 1.1 slide Complexity.pptx, slide 5. Keep the input set and test environment fixed when comparing implementations.</aside>
-</section>
 <section class="slide" data-title="Limitations of the experimental method" data-vi-title="Hạn chế của phương pháp thực nghiệm" data-time="—" data-original-slide="6">
   <h2 data-vi="Hạn chế của phương pháp thực nghiệm">Limitations of the experimental method</h2>
   <ul class="complexity-list">

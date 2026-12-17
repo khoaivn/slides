@@ -202,20 +202,36 @@
 </section>
 <section class="slide" data-title="Principles of cost estimation" data-vi-title="Nguyên tắc ước lượng" data-time="—" data-original-slide="7">
   <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>
+  <div class="constant-model" data-vi="Cả ba đoạn mã đều có số lệnh cố định. Ta quy ước chi phí của mỗi đoạn là 1 đơn vị.">Each snippet has a fixed number of statements. We assign each snippet a cost of 1 unit.</div>
   <div class="cost-model" data-vi="Mỗi phép tính số học, so sánh hoặc gán được tính là 1 thao tác. Không tính riêng việc đọc biến.">Count each arithmetic operation, comparison or assignment as one operation. Exclude variable reads.</div>
   <ol class="complexity-rules">
     <li class="complexity-reveal">
       <span data-vi="Với dữ liệu có kích thước cố định, mỗi phép đọc, ghi, gán hay so sánh có chi phí hằng số.">For fixed-size data, each read, write, assignment or comparison takes constant time.</span>
-      <div class="cost-example">
-        <div data-vi="Tính điểm trung bình có trọng số">Weighted average</div>
-        <code lang="en" translate="no">score = (2*a + 3*b + 5*c) / 10.0;</code>
-        <dl>
-          <div><dt data-vi="Nhân với ba trọng số">Multiply by three weights</dt><dd data-tex="3"></dd></div>
-          <div><dt data-vi="Cộng ba tích">Add the three products</dt><dd data-tex="2"></dd></div>
-          <div><dt data-vi="Chia cho tổng trọng số">Divide by the sum of the weights</dt><dd data-tex="1"></dd></div>
-          <div><dt data-vi="Gán kết quả cho score">Assign the result to score</dt><dd data-tex="1"></dd></div>
-        </dl>
-        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="3 + 2 + 1 + 1 = 7"></span></div>
+      <div class="cost-example constant-examples">
+        <div>
+          <span data-vi="Ví dụ 1">Example 1</span>
+          <code lang="en" translate="no">a = b + c;</code>
+        </div>
+        <div>
+          <span data-vi="Ví dụ 2">Example 2</span>
+          <code lang="en" translate="no">a = sqrt(b);
+a += b;
+a += c;</code>
+        </div>
+        <div>
+          <span data-vi="Ví dụ 3">Example 3</span>
+          <code lang="en" translate="no">a = b + c;
+d = a + b;
+e = d + c;
+f = e + a;
+g = f + d;
+h = g + e;
+i = h + f;
+j = i + g;
+k = j + h;
+m = k + i;</code>
+        </div>
+        <div class="cost-total"><span data-vi="Độ phức tạp của cả ba ví dụ">Time complexity of all three examples</span><span data-tex="\Theta(1)"></span></div>
       </div>
     </li>
     <li class="complexity-reveal">

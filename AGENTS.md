@@ -24,6 +24,8 @@ Always display pseudocode in English across LTC, DSA, and Research, whether the 
 
 # Browser testing
 
+Run Safari and Google Chrome tests in the background. Keep test tabs and windows out of view, preserve the user's active tab and keyboard focus, and close only the tabs and windows created for testing. If a check cannot run without interrupting the user, report it as untested unless the user explicitly allows visible testing.
+
 Before committing slide changes, run the affected slides in both Safari and Google Chrome. For bilingual decks, test both English and Vietnamese in each browser.
 
 - Check layout, fonts, clipping, and overflow.

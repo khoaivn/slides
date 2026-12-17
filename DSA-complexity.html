@@ -7,7 +7,7 @@
 <title>DSA · Complexity</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/complexity.css">
+<link rel="stylesheet" href="css/complexity.css?v=hardware">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -25,15 +25,71 @@
 </section>
 <section class="slide" data-title="What makes an algorithm good?" data-vi-title="Thế nào là thuật toán tốt?" data-time="—" data-original-slide="3">
   <h2 data-vi="Thế nào là thuật toán tốt?">What makes an algorithm good?</h2>
-  <ul class="complexity-list">
-    <li data-vi="Trên cùng một bộ kiểm thử, thuật toán cho kết quả đúng với tỷ lệ cao hơn.">On the same test suite, the algorithm returns correct results more often.</li>
-    <li data-vi="Thuật toán sử dụng ít tài nguyên máy tính hơn.">The algorithm uses fewer computing resources.</li>
-  </ul>
-  <ul class="complexity-list resources">
-    <li data-vi="Thời gian chạy càng ngắn càng tốt.">The shorter the running time, the better.</li>
-    <li data-vi="Bộ nhớ sử dụng càng ít càng tốt.">The less memory it uses, the better.</li>
-  </ul>
-  <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 3. Vượt qua nhiều ca kiểm thử là bằng chứng thực nghiệm. Chứng minh tính đúng cần bao quát mọi đầu vào hợp lệ.">Source: 1.1 slide Complexity.pptx, slide 3. Passing more test cases is evidence of correctness. A proof establishes correctness for all valid inputs.</aside>
+  <div class="computer-resources">
+    <p data-vi="Thuật toán sử dụng ít tài nguyên máy tính hơn.">The algorithm uses fewer computing resources.</p>
+    <div class="hardware-tree">
+      <svg class="desktop" viewBox="0 0 210 130" role="img" aria-label="Desktop computer" data-vi-label="Máy tính để bàn">
+        <path fill="#91acae" d="M68 90h19l6 23H62z"/>
+        <rect x="43" y="110" width="68" height="6" rx="3" fill="#324957"/>
+        <rect x="5" y="8" width="145" height="89" rx="7" fill="#203b4d"/>
+        <rect x="11" y="14" width="133" height="70" rx="3" fill="#d5f2ec"/>
+        <path d="M11 72L49 40L79 64L108 34L144 67V84H11Z" fill="#78c7bd"/>
+        <path d="M11 82L55 62L78 73L106 53L144 71V84H11Z" fill="#087f81"/>
+        <circle cx="80" cy="34" r="10" fill="#efb951"/>
+        <circle cx="77" cy="90" r="2" fill="white"/>
+        <rect x="158" y="5" width="47" height="111" rx="5" fill="#203b4d"/>
+        <path stroke="#86acae" stroke-width="3" d="M165 18h33M165 28h33M165 89h33M165 97h33M165 105h33"/>
+        <circle cx="181" cy="52" r="6" stroke="#5ce0ca" stroke-width="2.5" fill="none"/>
+        <path d="M16 119H130L136 128H10Z" fill="#607c88"/>
+      </svg>
+      <div class="hardware-parts complexity-reveal">
+        <svg class="branches" viewBox="0 0 900 62" fill="none" stroke="var(--teal)" stroke-width="3" aria-hidden="true">
+          <path d="M450 0V62M150 62V38Q150 26 162 26H738Q750 26 750 38V62"/>
+        </svg>
+        <figure>
+          <svg viewBox="0 0 160 120" aria-hidden="true">
+            <g fill="none" stroke="#cd9835" stroke-width="10" stroke-dasharray="5 6">
+              <path d="M38 11h84M38 109h84M31 18v84M129 18v84"/>
+            </g>
+            <rect x="34" y="14" width="92" height="92" rx="7" fill="#135e60"/>
+            <rect x="44" y="24" width="72" height="72" rx="6" fill="#a7c0c6"/>
+            <rect x="49" y="29" width="62" height="62" rx="5" fill="#e1ebed"/>
+            <path d="M60 39h18v19H60zM82 39h18v19H82zM60 62h18v19H60zM82 62h18v19H82z" fill="#49667a"/>
+          </svg>
+          <figcaption data-vi="Chip xử lý (CPU)">Processor (CPU)</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 160 120" aria-hidden="true">
+            <g id="memory-module">
+              <rect x="4" y="14" width="152" height="38" rx="3" fill="#087f81"/>
+              <path stroke="#efb951" stroke-width="7" stroke-dasharray="3 1" d="M9 53h60M76 53h75"/>
+              <path stroke="#203b4d" stroke-width="23" stroke-dasharray="14 4" d="M10 33h140"/>
+            </g>
+            <use href="#memory-module" y="51"/>
+          </svg>
+          <figcaption data-vi="Bộ nhớ RAM">RAM</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 160 120" aria-hidden="true">
+            <rect x="16" y="4" width="128" height="112" rx="5" fill="#156e6c"/>
+            <path fill="none" stroke="#65bcb0" stroke-width="2" d="M33 14h64v55l24 24v16M33 18h60v54l24 24v13M35 63l13 13h37l16 16V110M35 69l11 11h36l15 15v15"/>
+            <path stroke="#b8cbcd" stroke-width="15" stroke-dasharray="15 4" d="M19 12v73"/>
+            <rect x="42" y="21" width="45" height="43" rx="3" fill="#203b4d"/>
+            <rect x="48" y="27" width="33" height="31" fill="#dce9e8"/>
+            <path stroke="#efb951" stroke-width="5" d="M108 15v56M126 15v56M33 91h56"/>
+            <path stroke="#203b4d" stroke-width="6" d="M117 15v56M135 15v56M33 102h56"/>
+            <circle cx="126" cy="96" r="10" fill="#dce9e8" stroke="#203b4d" stroke-width="3"/>
+          </svg>
+          <figcaption data-vi="Bo mạch chủ">Motherboard</figcaption>
+        </figure>
+      </div>
+    </div>
+    <ul class="resources">
+      <li data-vi="Thời gian chạy càng ngắn càng tốt.">The shorter the running time, the better.</li>
+      <li data-vi="Bộ nhớ sử dụng càng ít càng tốt.">The less memory it uses, the better.</li>
+    </ul>
+  </div>
+  <aside class="speaker-notes" data-vi="CPU thực hiện các lệnh. RAM lưu dữ liệu khi chương trình chạy. Bo mạch chủ kết nối các linh kiện.">The CPU executes instructions. RAM holds data while the program runs. The motherboard connects the components.</aside>
 </section>
 <section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
   <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>
@@ -211,7 +267,7 @@
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
 <script src="js/dsa/reveals.js" defer></script>
-<script src="js/dsa/complexity.js" defer></script>
+<script src="js/dsa/complexity.js?v=hardware" defer></script>
 <script src="dsa.js" defer></script>
 </body>
 </html>

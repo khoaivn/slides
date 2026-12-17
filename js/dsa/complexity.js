@@ -30,9 +30,8 @@
       {transformOrigin: 'top left', transform: 'translate(0, 0) scale(1)'}
     ], {duration: 750, easing: 'ease-in-out'}));
 
-    for (const list of answer.querySelectorAll('.complexity-list')) {
-      animations.push(list.animate([{opacity: 0}, {opacity: 1}],
-        {delay: 550, duration: 250, fill: 'backwards'}));
-    }
+    animations.push(answer.querySelector('.computer-resources').animate(
+      [{opacity: 0}, {opacity: 1}], {delay: 550, duration: 250, fill: 'backwards'}
+    ));
   });
 })();

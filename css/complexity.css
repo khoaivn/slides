@@ -1,4 +1,10 @@
 @scope (html[data-dsa-view="complexity"]) {
+  .presentation-sections a[aria-current] {
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .complexity-cover {
     display: none;
     text-align: center;

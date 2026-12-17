@@ -7,7 +7,7 @@
 <title>DSA · Complexity</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/complexity.css?v=time-ram">
+<link rel="stylesheet" href="css/complexity.css?v=direct-comparison">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -95,7 +95,7 @@
   <h2 data-vi="Đo hiệu năng bằng thực nghiệm như thế nào?">How do we measure performance experimentally?</h2>
   <p data-vi="Đo thời gian chạy và lượng RAM tối đa mỗi thuật toán sử dụng.">Measure each algorithm’s running time and peak RAM usage.</p>
   <figure class="experiment-flow">
-    <svg viewBox="0 0 1148 320" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round">
+    <svg viewBox="0 0 988 320" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round">
       <defs>
         <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
           <path d="M0 0 10 5 0 10Z" fill="var(--teal)" stroke="none"/>
@@ -103,11 +103,10 @@
       </defs>
       <rect x="255" y="10" width="250" height="280" rx="14" fill="#eff6f4"/>
       <path d="M380 290v18m-54 0h108"/>
-      <path d="M180 160h40m0-65v130"/>
+      <path d="M180 160h40m0-65v130 M480 95H570V225H480"/>
       <g marker-end="url(#flow-arrow)">
         <path d="M220 95h56"/><path d="M220 225h56"/>
-        <path d="M480 95h82"/><path d="M480 225h82"/>
-        <path d="M790 95h36v65h34"/><path d="M790 225h36v-65h34"/>
+        <path d="M570 160H631"/>
       </g>
     </svg>
     <div class="experiment-input">
@@ -120,17 +119,7 @@
     </div>
     <span class="experiment-machine" data-vi="Cùng một máy tính">Same computer</span>
     <div class="experiment-algorithm" data-vi="Thuật toán A">Algorithm A</div>
-    <div class="experiment-result">
-      <span data-vi="Kết quả A">Results A</span>
-      <span data-vi="Thời gian chạy 8 ms">Running time 8 ms</span>
-      <span data-vi="RAM tối đa 32 MB">Peak RAM 32 MB</span>
-    </div>
     <div class="experiment-algorithm" data-vi="Thuật toán B">Algorithm B</div>
-    <div class="experiment-result">
-      <span data-vi="Kết quả B">Results B</span>
-      <span data-vi="Thời gian chạy 4 ms">Running time 4 ms</span>
-      <span data-vi="RAM tối đa 64 MB">Peak RAM 64 MB</span>
-    </div>
     <div class="experiment-comparison">
       <span data-vi="Thời gian chạy">Running time</span>
       <div>A <i></i> 8 ms</div>
@@ -139,7 +128,6 @@
       <div>A <i class="half"></i> 32 MB</div>
       <div>B <i></i> 64 MB</div>
     </div>
-    <figcaption data-vi="Trong ví dụ này, B chạy trong một nửa thời gian của A nhưng dùng gấp đôi lượng RAM.">In this example, B takes half as long as A but uses twice as much RAM.</figcaption>
   </figure>
   <aside class="speaker-notes" data-vi="Các số liệu chỉ để minh họa. Nếu chỉ có 48 MB RAM cho thuật toán, ta nên chọn A hay B?">These figures are illustrative. Which algorithm would you choose if only 48 MB of RAM were available?</aside>
 </section>

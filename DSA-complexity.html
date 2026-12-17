@@ -7,7 +7,7 @@
 <title>DSA · Complexity</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/complexity.css?v=measurement-flow">
+<link rel="stylesheet" href="css/complexity.css?v=compare-ab">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -97,40 +97,44 @@
 </section>
 <section class="slide" data-title="How do we measure performance experimentally?" data-vi-title="Đo hiệu năng bằng thực nghiệm như thế nào?" data-time="—">
   <h2 data-vi="Đo hiệu năng bằng thực nghiệm như thế nào?">How do we measure performance experimentally?</h2>
-  <p data-vi="Lần lượt chạy từng bộ dữ liệu nhiều lần trên cùng một máy. Lấy trung vị thời gian chạy của mỗi bộ để so sánh.">Run each dataset several times on the same machine. Compare the median running times.</p>
+  <p data-vi="Dùng cùng một bộ dữ liệu và một máy tính. Lần lượt chạy mỗi thuật toán ba lần, rồi so sánh thời gian chạy trung vị.">Use the same dataset and computer for both algorithms. Run each algorithm three times, one run at a time, then compare median running times.</p>
   <figure class="experiment-flow">
-    <div class="experiment-head">
-      <span data-vi="Bộ dữ liệu">Dataset</span>
-      <span data-vi="Thực hiện">Execution</span>
-      <span data-vi="Kết quả">Result</span>
-      <span data-vi="So sánh thời gian chạy">Compare running times</span>
-    </div>
-    <div class="experiment-program">
-      <svg viewBox="0 0 144 106" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="10" y="6" width="124" height="79" rx="6" fill="white"/>
-        <path d="M3 85h138l-7 11H10Z" fill="white"/>
-        <path d="m54 32-15 13 15 13m36-26 15 13-15 13M78 26 66 64"/>
+    <svg viewBox="0 0 1148 320" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round">
+      <defs>
+        <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M0 0 10 5 0 10Z" fill="var(--teal)" stroke="none"/>
+        </marker>
+      </defs>
+      <rect x="255" y="10" width="250" height="280" rx="14" fill="#eff6f4"/>
+      <path d="M380 290v18m-54 0h108"/>
+      <path d="M180 160h40m0-65v130"/>
+      <g marker-end="url(#flow-arrow)">
+        <path d="M220 95h56"/><path d="M220 225h56"/>
+        <path d="M480 95h82"/><path d="M480 225h82"/>
+        <path d="M790 95h36v65h34"/><path d="M790 225h36v-65h34"/>
+      </g>
+    </svg>
+    <div class="experiment-input">
+      <svg viewBox="0 0 90 78" aria-hidden="true" fill="#d8efed" stroke="var(--teal)" stroke-width="3">
+        <path d="M7 15v47a38 12 0 0 0 76 0V15"/>
+        <ellipse cx="45" cy="15" rx="38" ry="12"/>
+        <path d="M7 31a38 12 0 0 0 76 0M7 47a38 12 0 0 0 76 0" fill="none"/>
       </svg>
-      <span data-vi="Cùng một chương trình">Same program</span>
+      <span data-vi="Bộ dữ liệu chung">Shared dataset</span>
     </div>
-    <div class="experiment-run">
-      <span class="experiment-input"><span>A</span><span data-vi="1&#8239;000 phần tử">1&#8239;000 items</span></span>
-      <span class="experiment-result">2 ms</span>
-      <span class="experiment-bar" style="--length: 25%"><span>A</span><i></i><span>2 ms</span></span>
+    <span class="experiment-machine" data-vi="Cùng một máy tính">Same computer</span>
+    <div class="experiment-algorithm" data-vi="Thuật toán A">Algorithm A</div>
+    <div class="experiment-result"><span data-vi="Kết quả A">Results A</span><span>8 ms · 9 ms · 7 ms</span></div>
+    <div class="experiment-algorithm" data-vi="Thuật toán B">Algorithm B</div>
+    <div class="experiment-result"><span data-vi="Kết quả B">Results B</span><span>5 ms · 4 ms · 3 ms</span></div>
+    <div class="experiment-comparison">
+      <span data-vi="Thời gian trung vị">Median running time</span>
+      <div>A <i></i> 8 ms</div>
+      <div>B <i></i> 4 ms</div>
     </div>
-    <div class="experiment-run">
-      <span class="experiment-input"><span>B</span><span data-vi="2&#8239;000 phần tử">2&#8239;000 items</span></span>
-      <span class="experiment-result">4 ms</span>
-      <span class="experiment-bar" style="--length: 50%"><span>B</span><i></i><span>4 ms</span></span>
-    </div>
-    <div class="experiment-run">
-      <span class="experiment-input"><span>C</span><span data-vi="4&#8239;000 phần tử">4&#8239;000 items</span></span>
-      <span class="experiment-result">8 ms</span>
-      <span class="experiment-bar" style="--length: 100%"><span>C</span><i></i><span>8 ms</span></span>
-    </div>
-    <figcaption data-vi="Trong ví dụ minh họa này, khi số phần tử tăng gấp đôi, thời gian chạy cũng tăng gấp đôi.">In this illustrative example, doubling the number of items doubles the running time.</figcaption>
+    <figcaption data-vi="Trong ví dụ minh họa này, thời gian chạy trung vị của B bằng một nửa của A.">In this example, B’s median running time is half that of A.</figcaption>
   </figure>
-  <aside class="speaker-notes" data-vi="Với primeCheck, hãy thử một số chẵn và một số nguyên tố có cùng số chữ số. Vì sao thời gian chạy có thể khác nhau?">For primeCheck, try an even number and a prime with the same number of digits. Why might the running times differ?</aside>
+  <aside class="speaker-notes" data-vi="Kiểm tra cả hai thuật toán cho kết quả đúng trước khi so sánh. Các số đo chỉ dùng để minh họa cho bộ dữ liệu này.">Verify that both algorithms produce correct outputs before comparing them. The timings are illustrative and specific to this dataset.</aside>
 </section>
 <section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
   <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>

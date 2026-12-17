@@ -149,7 +149,7 @@
 </section>
 <section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
   <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>
-  <div class="complexity-columns">
+  <div class="complexity-columns prime-demo">
     <pre class="complexity-code"><code lang="en">bool primeCheck(int n) {
     if (n == 2 || n == 3)
         return true;
@@ -161,18 +161,40 @@
     return true;
 }</code></pre>
     <div>
-      <table class="complexity-table">
-        <thead><tr><th scope="col" data-vi="Đầu vào">Input</th><th scope="col" data-vi="Mong đợi">Expected output</th><th scope="col" data-vi="Thực tế">Actual output</th></tr></thead>
-        <tbody>
-        <tr><th scope="row">5</th><td><code>true</code></td><td class="complexity-reveal"><code>true</code></td></tr>
-        <tr><th scope="row">100&#8239;000</th><td><code>false</code></td><td class="complexity-reveal"><code>false</code></td></tr>
-        <tr><th scope="row">1&#8239;984&#8239;737</th><td><code>false</code></td><td class="complexity-reveal"><code>false</code></td></tr>
-        <tr><th scope="row">1&#8239;000&#8239;000&#8239;007</th><td><code>true</code></td><td class="complexity-reveal"><code>true</code></td></tr>
-        </tbody>
-      </table>
+      <p data-vi="Mỗi test gồm một input và một output mong đợi.">Each test contains an input and an expected output.</p>
+      <p data-vi="Với từng input, chạy primeCheck và ghi lại output, thời gian chạy và lượng RAM tối đa.">Run primeCheck on each input and record the output, running time and peak RAM usage.</p>
+      <p data-vi="Nếu hai output khớp nhau, kiểm tra xem thời gian chạy có vượt quá 1 giây không.">If the outputs match, check whether the run took more than 1 second.</p>
     </div>
   </div>
-  <p class="takeaway complexity-reveal"><span data-vi="Chạy các chương trình với cùng một bộ kiểm thử trên cùng một máy tính.">Run all implementations on the same test suite and the same computer.</span></p>
+  <table class="complexity-table prime-tests">
+    <caption data-vi="Thời gian chạy và lượng RAM là số liệu minh họa.">Running times and RAM usage are illustrative.</caption>
+    <thead>
+      <tr><th scope="colgroup" colspan="2" data-vi="Bộ kiểm thử">Test suite</th><th scope="colgroup" colspan="3" data-vi="Kết quả chạy primeCheck">primeCheck results</th><th scope="colgroup" colspan="2" data-vi="Đánh giá">Evaluation</th></tr>
+      <tr><th scope="col">Input</th><th scope="col" data-vi="Output mong đợi">Expected output</th><th scope="col" data-vi="Output thực tế">Actual output</th><th scope="col" data-vi="Thời gian">Time</th><th scope="col">RAM</th><th scope="col" data-vi="Output khớp?">Match?</th><th scope="col" data-vi="Trong 1 giây?">Within 1 s?</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">5</th><td>true</td>
+        <td><span class="complexity-reveal">true</span></td><td>1 ms</td><td>3 MB</td>
+        <td data-vi="Có">Yes</td><td data-vi="Có">Yes</td>
+      </tr>
+      <tr>
+        <th scope="row">100 000</th><td>false</td>
+        <td><span class="complexity-reveal">false</span></td><td>1 ms</td><td>3 MB</td>
+        <td data-vi="Có">Yes</td><td data-vi="Có">Yes</td>
+      </tr>
+      <tr>
+        <th scope="row">1 984 737</th><td>false</td>
+        <td><span class="complexity-reveal">false</span></td><td>1 ms</td><td>3 MB</td>
+        <td data-vi="Có">Yes</td><td data-vi="Có">Yes</td>
+      </tr>
+      <tr>
+        <th scope="row">1 000 000 007</th><td>true</td>
+        <td><span class="complexity-reveal">true</span></td><td>2 ms</td><td>3 MB</td>
+        <td data-vi="Có">Yes</td><td data-vi="Có">Yes</td>
+      </tr>
+    </tbody>
+  </table>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 4. Vòng lặp thử các ước dạng 6k ± 1. Phép nhân với 1LL giúp tránh tràn số nguyên 32 bit.">Source: 1.1 slide Complexity.pptx, slide 4. The loop tests candidates of the form 6k ± 1. The 1LL factor prevents 32-bit integer overflow.</aside>
 </section>
 <section class="slide" data-title="Limitations of the experimental method" data-vi-title="Hạn chế của phương pháp thực nghiệm" data-time="—" data-original-slide="6">

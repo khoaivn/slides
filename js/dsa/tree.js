@@ -97,6 +97,91 @@
     return `<svg class="directory" viewBox="0 0 1140 490"><g fill="none" stroke="#829ba6" stroke-width="2">${links}</g>${icons}</svg>`;
   }
 
+  function organizationChart() {
+    // Coordinates are in the slide's fixed 1200 × 550 drawing area.
+    const boxes = [], links = [];
+    function unit(x, y, width, height, vi, en, type = '') {
+      boxes.push(`<div class="org-unit ${type}" style="left:${x}px;top:${y}px;width:${width}px;height:${height}px">
+        <span data-vi="${vi}">${en}</span></div>`);
+      return {center: x + width / 2, top: y, bottom: y + height};
+    }
+    function branch(parent, children) {
+      const start = parent ? parent.bottom : 0;
+      const center = parent ? parent.center : 600;
+      const fork = children[0].top - (parent ? (children[0].top - start) / 2 : 13);
+      const ends = [center, ...children.map(child => child.center)];
+      if (parent) links.push(`<path d="M${center} ${start}V${fork}"/>`);
+      links.push(`<path d="M${Math.min(...ends)} ${fork}H${Math.max(...ends)}"/>`);
+      for (const child of children) {
+        links.push(`<path d="M${child.center} ${fork}V${child.top}" marker-end="url(#org-arrow)"/>`);
+      }
+    }
+
+    unit(454, 0, 292, 36, 'Bộ Quốc phòng', 'Ministry of National Defence', 'org-root');
+    unit(312, 49, 266, 34, 'Bộ Tổng Tham mưu', 'General Staff', 'org-staff');
+    unit(622, 49, 266, 34, 'Tổng cục Chính trị', 'General Department of Politics', 'org-staff');
+    links.push('<path d="M600 36V487"/><path d="M600 66H578" marker-end="url(#org-arrow)"/><path d="M600 66H622" marker-end="url(#org-arrow)"/>');
+    branch(null, [
+      unit(12, 107, 276, 39, 'Tổng cục Hậu cần', 'General Department of Logistics'),
+      unit(296, 107, 282, 39, 'Tổng cục Kỹ thuật', 'General Department of Technology'),
+      unit(622, 107, 282, 39, 'Tổng cục Công nghiệp quốc phòng', 'General Department of Defence Industry'),
+      unit(912, 107, 276, 39, 'Tổng cục Tình báo quốc phòng', 'General Department of Defence Intelligence')
+    ]);
+
+    const group = (x, width, vi, en) => unit(x, 166, width, 58, vi, en, 'org-group');
+    const regions = group(0, 202, 'Các quân khu (1, 2, 3, 4, 5, 7, 9)', 'Military regions (1, 2, 3, 4, 5, 7, 9)');
+    const corps = group(210, 184, 'Các quân đoàn (1, 2, 3, 4)', 'Army corps (1, 2, 3, 4)');
+    const arms = group(402, 176, 'Các binh chủng PB, ĐC, TTG, CB, TTLL, HH', 'Artillery, special forces, armour, engineers, signals, chemical corps');
+    const air = group(622, 162, 'Quân chủng Phòng không – Không quân', 'Air Defence and Air Force');
+    const navy = group(792, 115, 'Quân chủng Hải quân', 'Navy');
+    const border = group(915, 127, 'BTL Bộ đội Biên phòng', 'Border Guard Command');
+    const cyber = group(1050, 150, 'BTL Tác chiến không gian mạng', 'Cyberspace Operations Command');
+    branch(null, [regions, corps, arms, air, navy, border, cyber]);
+
+    const child = (x, width, vi, en) => unit(x, 244, width, 57, vi, en);
+    const brigade = (x, width) => child(x, width, 'Lữ đoàn', 'Brigade');
+    const division = (x, width) => child(x, width, 'Sư đoàn', 'Division');
+    const province = child(65, 72, 'Bộ CHQS tỉnh, TP', 'Provincial military command');
+    branch(regions, [brigade(0, 61), province, division(141, 61)]);
+    branch(province, [unit(30, 321, 142, 48, 'Ban CHQS huyện, quận', 'District military command')]);
+    branch(corps, [brigade(210, 74), division(288, 106)]);
+    [['Trung đoàn','Regiment'], ['Tiểu đoàn','Battalion'], ['Đại đội','Company'],
+      ['Trung đội','Platoon'], ['Tiểu đội','Squad']].forEach(([vi,en], i) => {
+      unit(288, 300 + 30*i, 106, 31, vi, en);
+    });
+    branch(arms, [brigade(438, 104)]);
+    branch(air, [division(608, 60), brigade(672, 56), child(732, 70, 'Trung đoàn', 'Regiment')]);
+    const zone = child(806, 84, 'Vùng Hải quân', 'Naval region');
+    branch(navy, [zone, brigade(894, 58)]);
+    branch(zone, [unit(774, 321, 74, 65, 'Tiểu đoàn', 'Battalion'), unit(852, 321, 66, 65, 'Lữ đoàn', 'Brigade')]);
+    const guards = child(956, 108, 'Biên phòng tỉnh, TP', 'Provincial border guard');
+    branch(border, [guards]);
+    branch(guards, [
+      unit(924, 321, 78, 72, 'Hải đoàn biên phòng', 'Border guard flotilla'),
+      unit(1006, 321, 78, 72, 'Đồn biên phòng', 'Border guard station'),
+      unit(1088, 321, 78, 72, 'Hải đội biên phòng', 'Border guard squadron')
+    ]);
+    branch(cyber, [child(1068, 68, 'Trung tâm', 'Centre'), brigade(1140, 60)]);
+
+    branch(null, [
+      ['Các học viện, nhà trường', 'Academies and schools'],
+      ['Các viện nghiên cứu', 'Research institutes'],
+      ['Các cơ quan trực thuộc', 'Subordinate agencies'],
+      ['Các cục chức năng', 'Functional departments'],
+      ['Các đơn vị kinh tế', 'Economic units']
+    ].map(([vi,en], i) => unit(104 + 200*i, 500, 192, 46, vi, en)));
+
+    return `<div class="org-chart">
+      <svg viewBox="0 0 1200 550" aria-hidden="true">
+        <defs><marker id="org-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path fill="#526472" stroke="none" d="M0 0L8 4L0 8L2 4Z"/>
+        </marker></defs>
+        ${links.join('')}
+      </svg>
+      ${boxes.join('')}
+    </div>`;
+  }
+
   function branchingTree(leafy) {
     const wood = [], leaves = [];
     function branch(x, y, angle, length, depth) {
@@ -165,7 +250,7 @@
   slide('Cây', 'Tree');
   slide('Cây gia phả', 'Family tree', familyTree());
   slide('Cây thư mục', 'Directory tree', directoryTree());
-  slide('Cây tổ chức', 'Organizational chart', '<img src="assets/tree/image9.jpg" alt="">');
+  slide('Cây tổ chức', 'Organizational chart', organizationChart());
   slide('Từ thân cây đến các nhánh', 'From trunk to branches', branchingTree(true), branchingTree(false));
   slide('Cách biểu diễn cây', 'Representing a tree', branchingTree(false), binaryTree);
   slide('Khái niệm', 'Definition',

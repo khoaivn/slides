@@ -12,6 +12,10 @@ Use these fonts across all slide decks:
 
 Load `presentation-typography.css` for slide decks. Mark pseudocode containers with `.pseudocode` and use `data-tex` for formulas. Enable MathML output with `data-math-output="mathml"` on the deck body so that `math.js` uses Latin Modern Math outside pseudocode and KaTeX HTML inside it.
 
+# Slide illustrations
+
+When a slide or its source material contains an image file, redraw the image using HTML, CSS and JavaScript. Inline SVG generated in the page is suitable for diagrams. Preserve the original content, labels and relationships, and translate labels in bilingual decks. Keep the drawing editable in code and avoid embedding image files or encoded copies of them.
+
 # DSA slide titles
 
 In every DSA deck, use bold teal (`var(--teal)`, weight 700) only for the main title of each slide, including cover and section titles. Keep subheadings, table headers, captions and other slide text at regular weight. Use the standard dark text color for body copy. Preserve colors that convey meaning in diagrams, code and interactive simulations.

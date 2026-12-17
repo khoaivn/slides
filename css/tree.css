@@ -8,13 +8,12 @@
 .tree-body > * { min-width: 0 }
 .tree-body p, .tree-body button { font-size: 27px }
 .tree-body p + p, .tree-body button { margin-top: 22px }
-.tree-body img, .tree-body svg {
+.tree-body svg {
   display: block;
   margin: auto;
   max-width: 100%;
   max-height: 490px;
 }
-.tree-body img { width: 100%; object-fit: contain }
 .tree-body:has(> :only-child) { grid-template-columns: 1fr }
 .tree-body .pseudocode {
   font-size: 20px;
@@ -93,3 +92,31 @@ body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
 .tree-simulation-slide { padding-inline: 33px; padding-bottom: 22px }
 .tree-simulation-slide h2 { margin-bottom: 20px }
 .tree-simulation-slide iframe { display: block; width: 100%; height: 568px; border: 0 }
+
+.slide:has(.org-chart) { padding-inline: 40px }
+.slide:has(.org-chart) h2 { margin-left: 26px; margin-bottom: 14px }
+.tree-body:has(.org-chart), .org-chart { height: 550px }
+.org-chart { position: relative; font: 16px/1.05 var(--dsa-text-font) }
+.org-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-height: none;
+  fill: none;
+  stroke: #526472;
+  stroke-width: 1.5;
+}
+.org-unit {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0 2px;
+  text-align: center;
+  text-wrap: balance;
+  border: 1px solid #4295aa;
+  background: #e1f5fa;
+}
+.org-root { font-size: 20px; background: #ffe4e1; border-color: #c36964 }
+.org-staff { font-size: 17px; background: #ffecd7; border-color: #d38a3c }
+.org-group { background: #c7edf6 }
+html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }

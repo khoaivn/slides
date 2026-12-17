@@ -293,19 +293,18 @@ for (int i = 1; i &lt;= a; ++i) {
     return -1;
 }</code></pre>
       <div class="search-case worst">
-        <span data-vi="Xấu nhất, tìm 5">Worst case, search for 5</span>
+        <span><span data-vi="Xấu nhất,">Worst case,</span> <span data-tex="x = 5"></span></span>
         <span><span data-vi="Cận trên">Upper bound</span> <span data-tex="O(n)"></span></span>
       </div>
       <div class="search-case best">
-        <span data-vi="Tốt nhất, tìm 3">Best case, search for 3</span>
+        <span><span data-vi="Tốt nhất,">Best case,</span> <span data-tex="x = 3"></span></span>
         <span><span data-vi="Cận dưới">Lower bound</span> <span data-tex="\Omega(1)"></span></span>
       </div>
       <div class="search-case average">
-        <span data-vi="Trường hợp trung bình">Average case</span>
+        <span><span data-vi="Trung bình,">Average,</span> <span data-tex="x = 4"></span></span>
         <span><span data-vi="Cận chặt">Tight bound</span> <span data-tex="\Theta(n)"></span></span>
       </div>
       <ol class="complexity-array" aria-label="Sample array" data-vi-label="Mảng ví dụ"><li style="--position: 1">3</li><li style="--position: 2">2</li><li style="--position: 3">7</li><li style="--position: 4">4</li><li style="--position: 5">1</li><li style="--position: 6">6</li><li style="--position: 7">9</li><li style="--position: 8">5</li></ol>
-      <div class="search-case average complexity-caption" data-vi="Hàng dưới ghi số phép so sánh để tìm từng giá trị. Giả sử khóa xuất hiện đúng một lần và mọi vị trí đều có xác suất như nhau.">The bottom row shows the comparisons needed to find each value. Assume the key occurs once and is equally likely to occupy any position.</div>
     </div>
   </div>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 8. Tìm 3 cần một phép so sánh. Tìm 5 hoặc giá trị không có trong mảng cần tám phép so sánh. Mỗi ký hiệu đều có thể áp dụng cho trường hợp tốt nhất, xấu nhất hoặc trung bình sau khi chọn hàm chi phí.">Source: 1.1 slide Complexity.pptx, slide 8. Searching for 3 takes one comparison. Searching for 5 or for an absent value makes eight comparisons here. Each notation can describe best-, worst- or average-case time once the cost function is specified.</aside>

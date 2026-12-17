@@ -401,35 +401,38 @@
   }
   .complexity-array li {
     display: grid;
+    grid-template-rows: 1fr 30px;
     place-items: center;
-    height: 56px;
-    border: 1px solid #adcfc8;
-    font-size: 27px;
-  }
-  .complexity-search:has(.notation-cases p:nth-child(2)[aria-hidden]) li,
-  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li { background: #d6ece8; }
-  .complexity-search:has(.notation-cases p:nth-child(2)[aria-hidden]) li:last-child,
-  .complexity-search:has(.notation-cases p:nth-child(2):not([aria-hidden]) + p[aria-hidden]) li:first-child {
-    background: var(--teal);
-    color: white;
-  }
-  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li {
-    counter-set: comparisons var(--position);
     height: 82px;
+    border: 1px solid #adcfc8;
+    background: #d6ece8;
+    font-size: 27px;
+    counter-set: comparisons var(--position);
   }
-  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li::after {
+  .complexity-array li::after {
     content: counter(comparisons);
     font-size: 21px;
     width: 100%;
+    line-height: 30px;
     background: white;
+    color: var(--ink);
     text-align: center;
-    align-self: end;
+  }
+  .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) li:last-child,
+  .complexity-search:has(.notation-cases p:nth-child(2):not([aria-hidden]) + p[aria-hidden]) li:first-child,
+  .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li:nth-child(4) {
+    background: var(--teal);
+    color: white;
   }
   @media screen and (prefers-reduced-motion: no-preference) {
-    .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) li {
-      animation: search-visit .18s calc((var(--position) - 1) * .18s) backwards;
+    .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) li,
+    .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li:nth-child(-n+4) {
+      animation: search-visit .3s calc((var(--position) - 1) * .3s) backwards;
     }
-    @keyframes search-visit { from { background: white; color: var(--ink); } }
+    @keyframes search-visit {
+      0% { background: #d6ece8; color: var(--ink); }
+      20%, 80% { background: var(--teal); color: white; }
+    }
   }
 
   .complexity-growth { grid-template-columns: 1fr 500px; align-items: center; }

@@ -34,3 +34,6 @@
 .tree-cover .authors { font-size: 34px }
 .tree-body .math { font-size: 27px }
 .tree-body .pseudocode .math { font-size: inherit }
+
+.tree-body .kinship { stroke: #61828c; stroke-width: 3; fill: none }
+.tree-body .directory text { text-anchor: start; font-size: 22px }

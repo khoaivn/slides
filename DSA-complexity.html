@@ -192,7 +192,7 @@
   <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>
   <ol class="complexity-rules">
     <li class="complexity-reveal">
-      <span data-vi="Mỗi phép đọc, ghi, gán hay so sánh có chi phí hằng số.">Each read, write, assignment or comparison takes constant time.</span>
+      <span data-vi="Các lệnh cơ bản như gán, đọc, ghi, so sánh, v.v. có độ phức tạp hằng số.">Basic operations such as assignment, reading, writing and comparison take constant time.</span>
       <div class="cost-example constant-examples">
         <div>
           <span data-vi="Ví dụ 1">Example 1</span>
@@ -221,7 +221,24 @@ m = k + i;</code>
       </div>
     </li>
     <li class="complexity-reveal">
-      <span data-vi="Cộng chi phí kiểm tra điều kiện với chi phí của nhánh được chạy. Trong trường hợp xấu nhất, chọn nhánh có chi phí lớn nhất có thể.">Add the cost of the condition to the cost of the branch taken. For the worst case, use the most expensive reachable branch.</span>
+      <span data-vi="Độ phức tạp của một đoạn lệnh là tổng độ phức tạp của từng lệnh.">The time complexity of a sequence of statements is the sum of their individual time complexities.</span>
+      <div class="cost-example">
+        <div data-vi="Tính chi phí làm sân và hàng rào">Cost of paving and fencing a yard</div>
+        <code lang="en" translate="no">width = x2 - x1;
+height = y2 - y1;
+area = width * height;
+border = 2 * (width + height);
+cost = area*p + border*q;</code>
+        <dl>
+          <div><dt data-vi="Tính chiều rộng và chiều cao">Compute width and height</dt><dd data-tex="2 + 2"></dd></div>
+          <div><dt data-vi="Tính diện tích và chu vi">Compute area and perimeter</dt><dd data-tex="2 + 3"></dd></div>
+          <div><dt data-vi="Tính tổng chi phí">Compute the total cost</dt><dd data-tex="4"></dd></div>
+        </dl>
+        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 2 + 3 + 4 = 13"></span></div>
+      </div>
+    </li>
+    <li class="complexity-reveal">
+      <span data-vi="Trong trường hợp xấu nhất, độ phức tạp của cấu trúc rẽ nhánh là độ phức tạp lớn nhất trong các nhánh có thể thực hiện.">In the worst case, a conditional takes as much time as its most expensive reachable branch.</span>
       <div class="cost-example">
         <div data-vi="Tính tiền khi mua 8 món, mỗi món giá 100">Checkout for 8 items at 100 each</div>
         <code lang="en" translate="no">base = 8 * 100;
@@ -240,7 +257,7 @@ total = base - discount + fee;</code>
       </div>
     </li>
     <li class="complexity-reveal">
-      <span data-vi="Cộng chi phí của các lần lặp, kể cả khởi tạo, kiểm tra điều kiện và cập nhật biến lặp.">Add the costs of all iterations, including initialization, condition checks and updates.</span>
+      <span data-vi="Thời gian thực hiện vòng lặp là tổng thời gian thực hiện thân vòng lặp qua tất cả các lần lặp.">The running time of a loop is the sum of the time spent executing its body across all iterations.</span>
       <div class="cost-example">
         <div data-vi="Cộng bình phương các số chẵn từ 1 đến 6">Sum of even squares from 1 to 6</div>
         <code lang="en" translate="no">sum = 0;
@@ -255,23 +272,6 @@ for (int i = 1; i &lt;= 6; i = i + 1) {
           <div><dt data-vi="Cộng bình phương của 2, 4 và 6">Add the squares of 2, 4 and 6</dt><dd data-tex="3 \times 3"></dd></div>
         </dl>
         <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 7 + 12 + 12 + 9 = 42"></span></div>
-      </div>
-    </li>
-    <li class="complexity-reveal">
-      <span data-vi="Khi các câu lệnh chạy nối tiếp nhau, cộng chi phí của từng câu lệnh.">When statements run in sequence, add their individual costs.</span>
-      <div class="cost-example">
-        <div data-vi="Tính chi phí làm sân và hàng rào">Cost of paving and fencing a yard</div>
-        <code lang="en" translate="no">width = x2 - x1;
-height = y2 - y1;
-area = width * height;
-border = 2 * (width + height);
-cost = area*p + border*q;</code>
-        <dl>
-          <div><dt data-vi="Tính chiều rộng và chiều cao">Compute width and height</dt><dd data-tex="2 + 2"></dd></div>
-          <div><dt data-vi="Tính diện tích và chu vi">Compute area and perimeter</dt><dd data-tex="2 + 3"></dd></div>
-          <div><dt data-vi="Tính tổng chi phí">Compute the total cost</dt><dd data-tex="4"></dd></div>
-        </dl>
-        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 2 + 3 + 4 = 13"></span></div>
       </div>
     </li>
   </ol>

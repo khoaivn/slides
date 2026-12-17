@@ -45,10 +45,12 @@
 })();
 
 (() => {
+  for (const code of document.querySelectorAll('.complexity-rules code, .prime-demo .complexity-code code')) {
+    code.replaceChildren(...highlightPseudocode(code.textContent, true));
+  }
+
   const demo = document.querySelector('.prime-demo');
   if (!demo) return;
-  const code = demo.querySelector('.complexity-code code');
-  code.replaceChildren(...highlightPseudocode(code.textContent, true));
   const input = demo.querySelector('.prime-call span');
   const results = [...demo.querySelectorAll('dd')];
   const [comparison, time, count] = demo.querySelectorAll('.prime-checks > div > div');

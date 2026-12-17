@@ -151,12 +151,12 @@
     line-height: 1.45;
     text-align: left;
   }
-  .prime-demo .syntax-keyword { color: #6d28d9; }
-  .prime-demo .syntax-variable { color: #1e40af; }
-  .prime-demo .syntax-number,
-  .prime-demo .syntax-literal { color: #92400e; }
-  .prime-demo .syntax-operator { color: #be123c; }
-  .prime-demo .syntax-function { color: #047857; }
+  :is(.prime-demo, .complexity-rules) .syntax-keyword { color: #6d28d9; }
+  :is(.prime-demo, .complexity-rules) .syntax-variable { color: #1e40af; }
+  :is(.prime-demo, .complexity-rules) .syntax-number,
+  :is(.prime-demo, .complexity-rules) .syntax-literal { color: #92400e; }
+  :is(.prime-demo, .complexity-rules) .syntax-operator { color: #be123c; }
+  :is(.prime-demo, .complexity-rules) .syntax-function { color: #047857; }
   .prime-call span { display: inline-block; }
   .prime-demo, .prime-call span, .prime-results dd { position: relative; }
   .prime-tests .complexity-reveal { transition: none; }
@@ -291,19 +291,33 @@
   }
 
   .complexity-rules {
-    font-size: 26px;
-  }
-
-  .complexity-rules div {
-    display: grid;
-    grid-template-columns: 235px 1fr;
-    gap: 24px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .complexity-rules dd {
     margin: 0;
+    padding: 0;
+    font-size: 25px;
+    line-height: 1.25;
+  }
+
+  .complexity-rules li {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 36px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    transition: none;
+  }
+
+  .complexity-rules li > div {
+    padding-left: 22px;
+    border-left: 3px solid var(--teal);
+    font-size: 22px;
+  }
+
+  .complexity-rules code {
+    display: block;
+    margin-bottom: 7px;
+    font: 20px/1.3 var(--dsa-code-font);
+    white-space: pre;
   }
 
   .complexity-caption {

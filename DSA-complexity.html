@@ -202,12 +202,28 @@
 </section>
 <section class="slide" data-title="Principles of cost estimation" data-vi-title="Nguyên tắc ước lượng" data-time="—" data-original-slide="7">
   <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>
-  <dl class="complexity-rules">
-    <div><dt data-vi="Thao tác cơ bản">Basic operation</dt><dd data-vi="Xem thao tác đọc, ghi, gán và so sánh trên dữ liệu kích thước cố định là chi phí hằng số.">Treat fixed-size reads, writes, assignments and comparisons as constant cost.</dd></div>
-    <div><dt data-vi="Tuần tự">Sequence</dt><dd data-vi="Cộng chi phí của các câu lệnh được thực hiện.">Add the costs of the statements that execute.</dd></div>
-    <div><dt data-vi="Rẽ nhánh">Branch</dt><dd data-vi="Tính chi phí kiểm tra điều kiện và nhánh được chạy. Khi xét trường hợp xấu nhất, lấy chi phí lớn nhất có thể.">Count the condition and the selected branch. Use the highest feasible cost for worst-case analysis.</dd></div>
-    <div><dt data-vi="Vòng lặp">Loop</dt><dd data-vi="Cộng chi phí của tất cả các lần lặp, kể cả kiểm tra điều kiện và cập nhật biến lặp.">Add the costs of all iterations, including loop checks and updates.</dd></div>
-  </dl>
+  <ol class="complexity-rules">
+    <li class="complexity-reveal">
+      <span data-vi="Với dữ liệu có kích thước cố định, mỗi phép đọc, ghi, gán hay so sánh có chi phí hằng số.">For fixed-size data, each read, write, assignment or comparison takes constant time.</span>
+      <div><code lang="en" translate="no">x = 0;</code>
+        <span data-vi="1 phép gán">1 assignment</span></div>
+    </li>
+    <li class="complexity-reveal">
+      <span data-vi="Khi các câu lệnh chạy nối tiếp nhau, cộng chi phí của từng câu lệnh.">When statements run in sequence, add their individual costs.</span>
+      <div><code lang="en" translate="no">x = 0; y = 1; z = 2;</code>
+        <span data-vi="3 phép gán">3 assignments</span></div>
+    </li>
+    <li class="complexity-reveal">
+      <span data-vi="Cộng chi phí kiểm tra điều kiện với chi phí của nhánh được chạy. Trong trường hợp xấu nhất, chọn nhánh có chi phí lớn nhất có thể.">Add the cost of the condition to the cost of the branch taken. For the worst case, use the most expensive reachable branch.</span>
+      <div><code lang="en" translate="no">if (x &lt; 0) x = 0;</code>
+        <span data-vi="Nếu x âm, có 1 phép so sánh và 1 phép gán.">If x is negative, count 1 comparison and 1 assignment.</span></div>
+    </li>
+    <li class="complexity-reveal">
+      <span data-vi="Cộng chi phí của các lần lặp, kể cả khởi tạo, kiểm tra điều kiện và cập nhật biến lặp.">Add the costs of all iterations, including initialization, condition checks and updates.</span>
+      <div><code lang="en" translate="no">for (int i = 0; i &lt; 5; i++) a[i] = 0;</code>
+        <span data-vi="1 lần khởi tạo, 6 lần kiểm tra, 5 lần gán vào mảng và 5 lần tăng i.">1 initialization, 6 checks, 5 array assignments and 5 increments.</span></div>
+    </li>
+  </ol>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 7. Xác định cách đo kích thước đầu vào và mô hình chi phí trước khi áp dụng các quy tắc.">Source: 1.1 slide Complexity.pptx, slide 7. Choose an input-size measure and a cost model before applying these rules.</aside>
 </section>
 <section class="slide" data-title="Complexity notation" data-vi-title="Ký hiệu độ phức tạp" data-time="—" data-original-slide="8">
@@ -310,7 +326,7 @@
 <script src="js/math.js" defer></script>
 <script src="js/dsa/reveals.js" defer></script>
 <script src="js/dsa/highlight.js?v=cpp" defer></script>
-<script src="js/dsa/complexity.js?v=prime-syntax" defer></script>
+<script src="js/dsa/complexity.js?v=rule-examples" defer></script>
 <script src="dsa.js" defer></script>
 </body>
 </html>

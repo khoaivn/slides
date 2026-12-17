@@ -1,0 +1,36 @@
+.tree-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  height: 510px;
+}
+.tree-body > * { min-width: 0 }
+.tree-body p, .tree-body button { font-size: 27px }
+.tree-body p + p, .tree-body button { margin-top: 22px }
+.tree-body img, .tree-body svg {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 490px;
+}
+.tree-body img { width: 100%; object-fit: contain }
+.tree-body:has(> :only-child) { grid-template-columns: 1fr }
+.tree-body .pseudocode {
+  font-size: 23px;
+  line-height: 1.48;
+  padding-left: 24px;
+  border-left: 3px solid var(--teal);
+  white-space: pre-wrap;
+}
+.tree-body output { display: block; margin-top: 24px; font-size: 28px; min-height: 50px }
+.tree-body circle { fill: #edf6f4; stroke: var(--teal); stroke-width: 2; transition: fill .25s }
+.tree-body .visited circle { fill: #9ddcd4 }
+.tree-body .current circle { fill: #ffcf78; stroke: #976019 }
+.tree-body text { font-size: 24px; fill: var(--ink); text-anchor: middle }
+.tree-body line { stroke: #607786; stroke-width: 2 }
+.tree-cover { text-align: center; padding-top: 260px }
+.tree-cover h1 { font-size: 90px; margin: 0 }
+.tree-cover .authors { font-size: 34px }
+.tree-body .math { font-size: 27px }
+.tree-body .pseudocode .math { font-size: inherit }

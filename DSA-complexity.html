@@ -7,7 +7,7 @@
 <title>DSA · Complexity</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/complexity.css?v=sections">
+<link rel="stylesheet" href="css/complexity.css?v=experiment">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -98,10 +98,49 @@
 <section class="slide" data-title="How do we measure performance experimentally?" data-vi-title="Đo hiệu năng bằng thực nghiệm như thế nào?" data-time="—">
   <h2 data-vi="Đo hiệu năng bằng thực nghiệm như thế nào?">How do we measure performance experimentally?</h2>
   <p data-vi="Ta cài đặt thuật toán rồi chạy chương trình để đo thời gian thực thi và lượng bộ nhớ sử dụng.">We implement the algorithm and run the program to measure its running time and memory use.</p>
-  <dl class="complexity-rules">
-    <div><dt data-vi="1. Chọn dữ liệu">1. Choose inputs</dt><dd data-vi="Chọn nhiều kích thước đầu vào. Với mỗi kích thước, chuẩn bị vài bộ dữ liệu đại diện.">Choose several input sizes. For each size, prepare a few representative test cases.</dd></div>
-    <div><dt data-vi="2. Chạy và đo">2. Run and measure</dt><dd data-vi="Chạy mỗi trường hợp nhiều lần trên cùng một máy, giữ nguyên cấu hình và ghi lại kết quả từng lần.">Run each case several times on the same machine with the same settings. Record each measurement.</dd></div>
-    <div><dt data-vi="3. So sánh">3. Compare</dt><dd data-vi="Tính trung vị của từng chỉ số theo kích thước đầu vào. Khi kích thước tăng gấp đôi, thời gian chạy và lượng bộ nhớ thay đổi ra sao?">Find the median of each metric for each input size. When the input size doubles, how do running time and memory use change?</dd></div>
+  <dl class="experiment-steps">
+    <div>
+      <dt>
+        <svg viewBox="0 0 180 120" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <g fill="#d8efed">
+            <rect x="10" y="15" width="40" height="22" rx="3"/>
+            <rect x="10" y="49" width="80" height="22" rx="3"/>
+            <rect x="10" y="83" width="160" height="22" rx="3"/>
+          </g>
+          <path d="M30 15v22 M30 49v22 M50 49v22 M70 49v22 M30 83v22 M50 83v22 M70 83v22 M90 83v22 M110 83v22 M130 83v22 M150 83v22"/>
+        </svg>
+        <span data-vi="1. Chọn dữ liệu">1. Choose inputs</span>
+      </dt>
+      <dd data-vi="Chọn nhiều kích thước đầu vào. Với mỗi kích thước, chuẩn bị vài bộ dữ liệu đại diện.">Choose several input sizes. For each size, prepare a few representative test cases.</dd>
+    </div>
+    <div>
+      <dt>
+        <svg viewBox="0 0 180 120" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="15" y="19" width="124" height="77" rx="6" fill="#d8efed"/>
+          <path d="M6 96h142l-7 10H13Z" fill="white"/>
+          <path d="m52 45-14 12 14 12m29-24 14 12-14 12M72 39 61 75"/>
+          <circle cx="135" cy="76" r="34" fill="white"/>
+          <path d="M135 42V32m-8 0h16m16 20 7-7M135 49v4m23 23h4m-27 23v4m-27-27h4"/>
+          <path d="M135 57v19l15 8" stroke="#b47925" stroke-width="5"/>
+        </svg>
+        <span data-vi="2. Chạy và đo">2. Run and measure</span>
+      </dt>
+      <dd data-vi="Chạy mỗi trường hợp nhiều lần trên cùng một máy, giữ nguyên cấu hình và ghi lại kết quả từng lần.">Run each case several times on the same machine with the same settings. Record each measurement.</dd>
+    </div>
+    <div>
+      <dt>
+        <svg viewBox="0 0 180 120" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M12 10v96h156"/>
+          <path d="M30 105V84h26v21m19 0V64h26v41m19 0V34h26v71" fill="#b8dcd9"/>
+          <path d="m43 65 45-20 45-30" stroke="#b47925"/>
+          <g fill="#b47925" stroke="none">
+            <circle cx="43" cy="65" r="5"/><circle cx="88" cy="45" r="5"/><circle cx="133" cy="15" r="5"/>
+          </g>
+        </svg>
+        <span data-vi="3. So sánh">3. Compare</span>
+      </dt>
+      <dd data-vi="Tính trung vị của từng chỉ số theo kích thước đầu vào. Khi kích thước tăng gấp đôi, thời gian chạy và lượng bộ nhớ thay đổi ra sao?">Find the median of each metric for each input size. When the input size doubles, how do running time and memory use change?</dd>
+    </div>
   </dl>
   <aside class="speaker-notes" data-vi="Với primeCheck, hãy thử một số chẵn và một số nguyên tố có cùng số chữ số. Vì sao thời gian chạy có thể khác nhau?">For primeCheck, try an even number and a prime with the same number of digits. Why might the running times differ?</aside>
 </section>
@@ -285,7 +324,7 @@
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
 <script src="js/dsa/reveals.js" defer></script>
-<script src="js/dsa/complexity.js?v=hardware" defer></script>
+<script src="js/dsa/complexity.js?v=pages" defer></script>
 <script src="dsa.js" defer></script>
 </body>
 </html>

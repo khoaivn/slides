@@ -461,9 +461,9 @@
     border-left: 3px solid var(--teal);
     font-size: 21px;
   }
-  .supercomputer-speed > div > div { font-size: 27px; margin-bottom: 6px; }
+  .supercomputer-speed > div { font-size: 27px; }
   .supercomputer-speed > div:last-child { text-align: right; }
-  .supercomputer-speed a { color: inherit; text-underline-offset: 3px; }
+  .supercomputer-speed a { display: inline-block; margin-bottom: 6px; font-size: 21px; color: inherit; text-underline-offset: 3px; }
 
   .complexity-values {
     table-layout: fixed;

@@ -171,3 +171,7 @@ body[data-presentation="dsa-linked-lists"] .linked-code-raised .sort-simulation 
   font-size: 26px;
   line-height: 1.75;
 }
+
+#deck:has(> .cover.active) {
+  background: var(--slide-background, #fff);
+}

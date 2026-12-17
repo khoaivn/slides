@@ -16,7 +16,16 @@ function initPresentation() {
    if(!rotatePortrait?.matches)return bounds;
    return {left:bounds.top,top:document.body.getBoundingClientRect().right-bounds.right,width:bounds.height,height:bounds.width};
   }
-  function fit(){const d=$('deck');const scaleX=d.clientWidth/1280,scaleY=d.clientHeight/720;slides.forEach(s=>s.style.transform=`scale(${scaleX},${scaleY})`);}
+  const deck = $('deck');
+  function fit() {
+    const x = deck.clientWidth / 1280, y = deck.clientHeight / 720;
+    if (!x || !y) return;
+    const fill = `scale(${x},${y})`;
+    const contain = `scale(${Math.min(x, y)})`;
+    for (const slide of slides) {
+      slide.style.transform = slide.dataset.fit === 'contain' ? contain : fill;
+    }
+  }
   function go(index,updateHash=true){
    if(updateHash&&window.presentationStep?.(current,index)){
     presentationStepIndex=Math.max(0,presentationStepIndex+Math.sign(index-current));
@@ -247,6 +256,13 @@ function initPresentation() {
   document.addEventListener('slidechange',()=>{
    activeStroke=null;localLaser=null;hideLaser();renderInk();annotationChanged();
   });
+  // Layout can settle after the first measurement without a window resize.
+  function refitDeck() {
+    fit();
+    renderInk();
+  }
+  new ResizeObserver(refitDeck).observe(deck);
+  window.addEventListener('pageshow', refitDeck);
   window.addEventListener('resize',renderInk);document.addEventListener('fullscreenchange',renderInk);document.addEventListener('presentationfullscreenchange',renderInk);
   renderInk();
 

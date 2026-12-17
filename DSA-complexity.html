@@ -279,6 +279,11 @@ for (int i = 1; i &lt;= a; ++i) {
 <section class="slide" data-title="Complexity notation" data-vi-title="Ký hiệu độ phức tạp" data-time="—" data-original-slide="8">
   <h2 data-vi="Ký hiệu độ phức tạp">Complexity notation</h2>
   <div class="complexity-columns complexity-search">
+    <div class="notation-cases">
+      <p><span>Big-O:</span> <span data-vi="Chỉ thời gian chạy trong trường hợp xấu nhất.">Indicates the running time in the worst case.</span></p>
+      <p><span>Omega (<span data-tex="\Omega"></span>):</span> <span data-vi="Chỉ thời gian chạy trong trường hợp tốt nhất.">Indicates the running time in the best case.</span></p>
+      <p><span>Theta (<span data-tex="\Theta"></span>):</span> <span data-vi="Chỉ thời gian chạy trong trường hợp trung bình.">Indicates the running time in the average case.</span></p>
+    </div>
     <div>
       <h3 data-vi="Tìm kiếm tuyến tính">Linear search</h3>
       <pre class="complexity-code"><code lang="en" translate="no">int search(int Arr[], int n, int x) {
@@ -287,13 +292,15 @@ for (int i = 1; i &lt;= a; ++i) {
             return i;
     return -1;
 }</code></pre>
-      <ol class="complexity-array" aria-label="Sample array" data-vi-label="Mảng ví dụ"><li>3</li><li>2</li><li>7</li><li>4</li><li>1</li><li>6</li><li>9</li><li>5</li></ol>
     </div>
     <div>
       <h3 data-vi="Các cận tiệm cận">Asymptotic bounds</h3>
       <p><span data-tex="O(g(n))"></span> — <span data-vi="cận trên">upper bound</span><br>
       <span data-tex="\Omega(g(n))"></span> — <span data-vi="cận dưới">lower bound</span><br>
       <span data-tex="\Theta(g(n))"></span> — <span data-vi="cận chặt">tight bound</span></p>
+    </div>
+    <div class="search-comparisons">
+      <ol class="complexity-array" aria-label="Sample array" data-vi-label="Mảng ví dụ"><li>3</li><li>2</li><li>7</li><li>4</li><li>1</li><li>6</li><li>9</li><li>5</li></ol>
       <h3 data-vi="Số phép so sánh với khóa cần tìm">Comparisons with the search key</h3>
       <p><span data-vi="Tốt nhất, tìm 3">Best case, search for 3</span> — <span data-tex="1\in\Theta(1)"></span><br>
       <span data-vi="Xấu nhất, tìm 5">Worst case, search for 5</span> — <span data-tex="n\in\Theta(n)"></span><br>

@@ -18,6 +18,9 @@
   <p class="authors"><a href="mailto:dung.phamtrung@phenikaa-uni.edu.vn">dung.phamtrung@phenikaa-uni.edu.vn</a></p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 1. Giới thiệu chương đo và ước lượng chi phí của thuật toán.">Source: 1.1 slide Complexity.pptx, slide 1. Introduce the chapter on measuring and estimating algorithm cost.</aside>
 </section>
+<section class="slide complexity-cover" data-title="Introduction" data-vi-title="Giới thiệu" data-time="—">
+  <h1 data-vi="Giới thiệu">Introduction</h1>
+</section>
 <section class="slide" data-title="What makes an algorithm good?" data-vi-title="Thế nào là thuật toán tốt?" data-time="—" data-original-slide="2">
   <h2 data-vi="Thế nào là thuật toán tốt?">What makes an algorithm good?</h2>
 
@@ -87,6 +90,9 @@
   </div>
   <aside class="speaker-notes" data-vi="CPU thực hiện các lệnh. RAM lưu dữ liệu khi chương trình chạy. Bo mạch chủ kết nối các linh kiện.">The CPU executes instructions. RAM holds data while the program runs. The motherboard connects the components.</aside>
 </section>
+<section class="slide complexity-cover" data-title="Experimental method" data-vi-title="Phương pháp thực nghiệm" data-time="—">
+  <h1 data-vi="Phương pháp thực nghiệm">Experimental method</h1>
+</section>
 <section class="slide" data-title="Testing primeCheck" data-vi-title="Kiểm thử hàm primeCheck" data-time="—" data-original-slide="4">
   <h2 data-vi="Kiểm thử hàm primeCheck">Testing primeCheck</h2>
   <div class="complexity-columns">
@@ -115,8 +121,8 @@
   <p class="takeaway complexity-reveal"><span data-vi="Chạy các chương trình với cùng một bộ kiểm thử trên cùng một máy tính.">Run all implementations on the same test suite and the same computer.</span></p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 4. Vòng lặp thử các ước dạng 6k ± 1. Phép nhân với 1LL giúp tránh tràn số nguyên 32 bit.">Source: 1.1 slide Complexity.pptx, slide 4. The loop tests candidates of the form 6k ± 1. The 1LL factor prevents 32-bit integer overflow.</aside>
 </section>
-<section class="slide" data-title="Measuring performance with tests" data-vi-title="Đánh giá chính xác bằng kiểm thử" data-time="—" data-original-slide="5">
-  <h2 data-vi="Đánh giá chính xác bằng kiểm thử">Measuring performance with tests</h2>
+<section class="slide" data-title="Measuring performance with tests" data-vi-title="Đo hiệu năng bằng thực nghiệm" data-time="—" data-original-slide="5">
+  <h2 data-vi="Đo hiệu năng bằng thực nghiệm">Measuring performance with tests</h2>
   <div class="complexity-process">
     <div><span data-vi="Thuật toán">Algorithm</span><div>↓</div><div class="complexity-reveal"><span data-vi="Mã nguồn">Code</span></div></div>
     <div class="complexity-reveal"><span data-vi="Bộ kiểm thử">Test suite</span></div>
@@ -142,8 +148,8 @@
   </div>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 5. Giữ cố định bộ đầu vào và môi trường kiểm thử khi so sánh các bản cài đặt.">Source: 1.1 slide Complexity.pptx, slide 5. Keep the input set and test environment fixed when comparing implementations.</aside>
 </section>
-<section class="slide" data-title="Limitations of testing" data-vi-title="Nhược điểm của đánh giá chính xác" data-time="—" data-original-slide="6">
-  <h2 data-vi="Nhược điểm của đánh giá chính xác">Limitations of testing</h2>
+<section class="slide" data-title="Limitations of the experimental method" data-vi-title="Hạn chế của phương pháp thực nghiệm" data-time="—" data-original-slide="6">
+  <h2 data-vi="Hạn chế của phương pháp thực nghiệm">Limitations of the experimental method</h2>
   <ul class="complexity-list">
     <li data-vi="Các biến thể của cùng một bài toán có thể có đầu vào và đầu ra khác nhau nên cần nhiều bộ kiểm thử.">Variants of a problem can have different inputs and outputs, so each may need its own test suite.</li>
     <li data-vi="Để đánh giá tính đúng và tốc độ, bộ kiểm thử cần đủ nhiều ca, bao gồm cả các trường hợp đặc biệt.">Testing correctness and speed requires enough test cases, including edge cases.</li>
@@ -151,6 +157,9 @@
   </ul>
   <p class="takeaway complexity-reveal" data-vi="Vì vậy, ta cần một phương pháp ước lượng chi phí của thuật toán.">We therefore need a way to estimate the cost of an algorithm.</p>
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 6. Dùng đo thực nghiệm để đánh giá bản cài đặt cụ thể và phân tích tiệm cận để so sánh tốc độ tăng.">Source: 1.1 slide Complexity.pptx, slide 6. Use benchmarks to evaluate concrete implementations and asymptotic analysis to compare growth.</aside>
+</section>
+<section class="slide complexity-cover" data-title="Estimation method" data-vi-title="Phương pháp ước lượng" data-time="—">
+  <h1 data-vi="Phương pháp ước lượng">Estimation method</h1>
 </section>
 <section class="slide" data-title="Principles of cost estimation" data-vi-title="Nguyên tắc ước lượng" data-time="—" data-original-slide="7">
   <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>

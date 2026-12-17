@@ -223,18 +223,19 @@ m = k + i;</code>
     <li class="complexity-reveal">
       <span data-vi="Độ phức tạp của một đoạn lệnh là tổng độ phức tạp của từng lệnh.">The time complexity of a sequence of statements is the sum of their individual time complexities.</span>
       <div class="cost-example">
-        <div data-vi="Tính chi phí làm sân và hàng rào">Cost of paving and fencing a yard</div>
-        <code lang="en" translate="no">width = x2 - x1;
-height = y2 - y1;
-area = width * height;
-border = 2 * (width + height);
-cost = area*p + border*q;</code>
+        <div><span data-vi="Số lần lặp khi">Iteration count for</span> <span data-tex="a = 5,\ b = 8"></span></div>
+        <code lang="en" translate="no">int sum = 0;
+for (int i = 1; i &lt;= a; ++i) {
+    sum += i;
+}
+for (int j = 1; j &lt;= b; ++j) {
+    sum += j;
+}</code>
         <dl>
-          <div><dt data-vi="Tính chiều rộng và chiều cao">Compute width and height</dt><dd data-tex="2 + 2"></dd></div>
-          <div><dt data-vi="Tính diện tích và chu vi">Compute area and perimeter</dt><dd data-tex="2 + 3"></dd></div>
-          <div><dt data-vi="Tính tổng chi phí">Compute the total cost</dt><dd data-tex="4"></dd></div>
+          <div><dt data-vi="Vòng lặp thứ nhất">First loop</dt><dd data-tex="a = 5"></dd></div>
+          <div><dt data-vi="Vòng lặp thứ hai">Second loop</dt><dd data-tex="b = 8"></dd></div>
         </dl>
-        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 2 + 3 + 4 = 13"></span></div>
+        <div class="cost-total"><span data-vi="Tổng số lần lặp">Total iterations</span><span data-tex="a + b = 5 + 8 = 13"></span></div>
       </div>
     </li>
     <li class="complexity-reveal">

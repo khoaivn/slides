@@ -203,7 +203,6 @@
 <section class="slide" data-title="Principles of cost estimation" data-vi-title="Nguyên tắc ước lượng" data-time="—" data-original-slide="7">
   <h2 data-vi="Nguyên tắc ước lượng">Principles of cost estimation</h2>
   <div class="constant-model" data-vi="Cả ba đoạn mã đều có số lệnh cố định. Ta quy ước chi phí của mỗi đoạn là 1 đơn vị.">Each snippet has a fixed number of statements. We assign each snippet a cost of 1 unit.</div>
-  <div class="cost-model" data-vi="Mỗi phép tính số học, so sánh hoặc gán được tính là 1 thao tác. Không tính riêng việc đọc biến.">Count each arithmetic operation, comparison or assignment as one operation. Exclude variable reads.</div>
   <ol class="complexity-rules">
     <li class="complexity-reveal">
       <span data-vi="Với dữ liệu có kích thước cố định, mỗi phép đọc, ghi, gán hay so sánh có chi phí hằng số.">For fixed-size data, each read, write, assignment or comparison takes constant time.</span>
@@ -232,23 +231,6 @@ k = j + h;
 m = k + i;</code>
         </div>
         <div class="cost-total"><span data-vi="Độ phức tạp của cả ba ví dụ">Time complexity of all three examples</span><span data-tex="\Theta(1)"></span></div>
-      </div>
-    </li>
-    <li class="complexity-reveal">
-      <span data-vi="Khi các câu lệnh chạy nối tiếp nhau, cộng chi phí của từng câu lệnh.">When statements run in sequence, add their individual costs.</span>
-      <div class="cost-example">
-        <div data-vi="Tính chi phí làm sân và hàng rào">Cost of paving and fencing a yard</div>
-        <code lang="en" translate="no">width = x2 - x1;
-height = y2 - y1;
-area = width * height;
-border = 2 * (width + height);
-cost = area*p + border*q;</code>
-        <dl>
-          <div><dt data-vi="Tính chiều rộng và chiều cao">Compute width and height</dt><dd data-tex="2 + 2"></dd></div>
-          <div><dt data-vi="Tính diện tích và chu vi">Compute area and perimeter</dt><dd data-tex="2 + 3"></dd></div>
-          <div><dt data-vi="Tính tổng chi phí">Compute the total cost</dt><dd data-tex="4"></dd></div>
-        </dl>
-        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 2 + 3 + 4 = 13"></span></div>
       </div>
     </li>
     <li class="complexity-reveal">
@@ -286,6 +268,23 @@ for (int i = 1; i &lt;= 6; i = i + 1) {
           <div><dt data-vi="Cộng bình phương của 2, 4 và 6">Add the squares of 2, 4 and 6</dt><dd data-tex="3 \times 3"></dd></div>
         </dl>
         <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 7 + 12 + 12 + 9 = 42"></span></div>
+      </div>
+    </li>
+    <li class="complexity-reveal">
+      <span data-vi="Khi các câu lệnh chạy nối tiếp nhau, cộng chi phí của từng câu lệnh.">When statements run in sequence, add their individual costs.</span>
+      <div class="cost-example">
+        <div data-vi="Tính chi phí làm sân và hàng rào">Cost of paving and fencing a yard</div>
+        <code lang="en" translate="no">width = x2 - x1;
+height = y2 - y1;
+area = width * height;
+border = 2 * (width + height);
+cost = area*p + border*q;</code>
+        <dl>
+          <div><dt data-vi="Tính chiều rộng và chiều cao">Compute width and height</dt><dd data-tex="2 + 2"></dd></div>
+          <div><dt data-vi="Tính diện tích và chu vi">Compute area and perimeter</dt><dd data-tex="2 + 3"></dd></div>
+          <div><dt data-vi="Tính tổng chi phí">Compute the total cost</dt><dd data-tex="4"></dd></div>
+        </dl>
+        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 2 + 3 + 4 = 13"></span></div>
       </div>
     </li>
   </ol>

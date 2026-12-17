@@ -290,14 +290,12 @@
     pointer-events: none;
   }
 
-  .constant-model { display: none; }
+  .constant-model { visibility: hidden; font-size: 23px; margin-bottom: 20px; }
   @media screen {
-    .slide:has(.complexity-rules li:first-child:not([aria-hidden]) + li[aria-hidden]) {
-      .constant-model { display: block; }
-      .cost-model { display: none; }
+    .slide:has(.complexity-rules li:first-child:not([aria-hidden]) + li[aria-hidden]) .constant-model {
+      visibility: visible;
     }
   }
-  .constant-model, .cost-model { font-size: 23px; margin-bottom: 20px; }
   .complexity-rules {
     position: relative;
     margin: 0;

@@ -29,9 +29,6 @@
 .tree-body .current circle { fill: #ffcf78; stroke: #976019 }
 .tree-body text { font-size: 25px; fill: var(--ink); text-anchor: middle }
 .tree-body line { stroke: #607786; stroke-width: 2 }
-.tree-cover { text-align: center; padding-top: 260px }
-.tree-cover h1 { font-size: 96px; margin: 0 }
-.tree-cover .authors { font-size: 36px }
 .tree-body .math { font-size: 27px }
 .tree-body .pseudocode .math { font-size: inherit }
 
@@ -55,3 +52,12 @@
 .tree-array { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 27px; text-align: center }
 .tree-array td { padding: 6px }
 .tree-array tr:first-child td { border: 1px solid #73999b; background: #edf6f4 }
+
+.tree-cover {
+  --teal: #147672;
+  --ink: #17242e;
+  font-family: var(--dsa-text-font);
+}
+.tree-cover h1,
+.tree-cover .authors { font-family: inherit }
+body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }

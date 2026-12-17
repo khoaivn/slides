@@ -385,7 +385,14 @@
   .search-demo { font-size: 25px; }
   .search-demo h3 { font-size: 26px; margin-bottom: 12px; }
   .search-demo pre.complexity-code { padding: 12px 18px; font-size: 20px; line-height: 1.4; }
-  .search-case { display: none; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .search-case { display: none; margin-top: 20px; }
+  .search-bound {
+    position: absolute;
+    right: 66px;
+    bottom: 64px;
+    font-size: 54px;
+    color: var(--teal);
+  }
   .complexity-search:has(.notation-cases p:first-child[aria-hidden]) .search-demo { visibility: hidden; }
   .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) .worst,
   .complexity-search:has(.notation-cases p:nth-child(2):not([aria-hidden]) + p[aria-hidden]) .best,

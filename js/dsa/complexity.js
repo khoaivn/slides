@@ -45,7 +45,7 @@
 })();
 
 (() => {
-  for (const code of document.querySelectorAll('.complexity-rules code, .prime-demo .complexity-code code')) {
+  for (const code of document.querySelectorAll('.complexity-rules code, .complexity-code code')) {
     code.replaceChildren(...highlightPseudocode(code.textContent, true));
   }
 

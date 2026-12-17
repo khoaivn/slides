@@ -151,12 +151,12 @@
     line-height: 1.45;
     text-align: left;
   }
-  :is(.prime-demo, .complexity-rules) .syntax-keyword { color: #6d28d9; }
-  :is(.prime-demo, .complexity-rules) .syntax-variable { color: #1e40af; }
-  :is(.prime-demo, .complexity-rules) .syntax-number,
-  :is(.prime-demo, .complexity-rules) .syntax-literal { color: #92400e; }
-  :is(.prime-demo, .complexity-rules) .syntax-operator { color: #be123c; }
-  :is(.prime-demo, .complexity-rules) .syntax-function { color: #047857; }
+  :is(.complexity-code, .complexity-rules) .syntax-keyword { color: #6d28d9; }
+  :is(.complexity-code, .complexity-rules) .syntax-variable { color: #1e40af; }
+  :is(.complexity-code, .complexity-rules) .syntax-number,
+  :is(.complexity-code, .complexity-rules) .syntax-literal { color: #92400e; }
+  :is(.complexity-code, .complexity-rules) .syntax-operator { color: #be123c; }
+  :is(.complexity-code, .complexity-rules) .syntax-function { color: #047857; }
   .prime-call span { display: inline-block; }
   .prime-demo, .prime-call span, .prime-results dd { position: relative; }
   .prime-tests .complexity-reveal { transition: none; }
@@ -414,10 +414,10 @@
     border: 1px solid #adcfc8;
     background: #d6ece8;
     font-size: 27px;
-    counter-set: comparisons var(--position);
+    counter-set: array-index var(--index);
   }
   .complexity-array li::after {
-    content: counter(comparisons);
+    content: counter(array-index);
     font-size: 21px;
     width: 100%;
     line-height: 30px;
@@ -434,7 +434,7 @@
   @media screen and (prefers-reduced-motion: no-preference) {
     .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) li,
     .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li:nth-child(-n+4) {
-      animation: search-visit .3s calc((var(--position) - 1) * .3s) backwards;
+      animation: search-visit .3s calc(var(--index) * .3s) backwards;
     }
     @keyframes search-visit {
       0% { background: #d6ece8; color: var(--ink); }

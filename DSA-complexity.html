@@ -240,20 +240,20 @@ cost = area*p + border*q;</code>
     <li class="complexity-reveal">
       <span data-vi="Trong trường hợp xấu nhất, độ phức tạp của cấu trúc rẽ nhánh là độ phức tạp lớn nhất trong các nhánh có thể thực hiện.">In the worst case, a conditional takes as much time as its most expensive reachable branch.</span>
       <div class="cost-example">
-        <div data-vi="Tính tiền khi mua 8 món, mỗi món giá 100">Checkout for 8 items at 100 each</div>
-        <code lang="en" translate="no">base = 8 * 100;
-if (base &gt;= 1000)
-    discount = base * 10 / 100;
-else if (base &gt;= 500)
-    discount = base * 5 / 100;
-else
-    discount = 0;
-total = base - discount + fee;</code>
+        <div><span data-vi="Số lần lặp khi">Iteration count for</span> <span data-tex="a = 5"></span></div>
+        <code lang="en" translate="no">int sum = 0;
+if (x &gt; 0) {
+    for (int i = 1; i &lt;= a; ++i)
+        sum += i;
+} else {
+    for (int i = 1; i &lt;= 2 * a; ++i)
+        sum += i;
+}</code>
         <dl>
-          <div><dt data-vi="Tính tiền hàng và so sánh hai lần">Compute the subtotal and test both thresholds</dt><dd data-tex="2 + 2"></dd></div>
-          <div><dt data-vi="Giảm 5% rồi tính tiền phải trả">Apply 5% off and compute the total</dt><dd data-tex="3 + 3"></dd></div>
+          <div><dt data-vi="Điều kiện đúng">Condition is true</dt><dd data-tex="a = 5"></dd></div>
+          <div><dt data-vi="Điều kiện sai">Condition is false</dt><dd data-tex="2a = 10"></dd></div>
         </dl>
-        <div class="cost-total"><span data-vi="Số thao tác">Operations</span><span data-tex="2 + 2 + 3 + 3 = 10"></span></div>
+        <div class="cost-total"><span data-vi="Số lần lặp lớn nhất">Maximum iterations</span><span data-tex="\max(a, 2a) = 2a = 10"></span></div>
       </div>
     </li>
     <li class="complexity-reveal">

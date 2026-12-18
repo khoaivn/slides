@@ -17,6 +17,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   $('tree-parameters').hidden = traversal;
   output.hidden = false;
   code.classList.add('pseudocode', 'pushup-code');
+  code.dataset.algorithm = algorithm;
   code.lang = 'en';
   code.translate = false;
   code.hidden = new URLSearchParams(location.search).get('pseudocode') !== 'open';
@@ -29,43 +30,42 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   const programs = {
     Search: [
       'BST(node, key)',
-      '  if node is null then',
+      '  if node is Null then',
       '    return None',
-      '  if key < node.value then',
-      '    return BST(node.left, key)',
-      '  else if key > node.value then',
-      '    return BST(node.right, key)',
+      '  if key < node->value',
+      '    return BST(node->left, key)',
+      '  else if key > node->value',
+      '    return BST(node->right, key)',
       '  else',
       '    return node'
     ],
     Insert: [
-      'InsertNode(ref t, x)',
-      '  if t = null then',
-      '    t ← x',
-      '  else if x.value < t.value then',
-      '    InsertNode(t.left, x)',
-      '  else if x.value > t.value then',
-      '    InsertNode(t.right, x)'
+      'InsertNode(node treeN, node newN)',
+      '  if (treeN == NULL)',
+      '    treeN = newN',
+      '  else if (newN->value < treeN->value)',
+      '    InsertNode(treeN->left, newN)',
+      '  else if (newN->value > treeN->value)',
+      '    InsertNode(treeN->right, newN)'
     ],
     Delete: [
-      'DeleteNode(ref nodeD)',
-      '  if nodeD.left = null then',
-      '    nodeD ← nodeD.right',
-      '  else if nodeD.right = null then',
-      '    nodeD ← nodeD.left',
+      'DeleteNode(node nodeD)',
+      '  if (nodeD->left == NULL)',
+      '    nodeD = nodeD->right',
+      '  else if (nodeD->right == NULL)',
+      '    nodeD = nodeD->left',
       '  else',
-      '    ref temp ← nodeD.right',
-      '    while temp.left ≠ null',
-      '      rebind temp to temp.left',
-      '    nodeD.value ← temp.value',
+      '    node temp = nodeD->right',
+      '    while (temp->left != NULL)',
+      '      temp = temp->left',
+      '    nodeD->value = temp->value',
       '    DeleteNode(temp)'
     ]
   };
   if (traversal) {
-    const lines = [algorithm + '(node.left)', algorithm + '(node.right)'];
-    lines.splice(visitAt, 0, 'Visit(node)');
-    programs[algorithm] = [algorithm + '(node)', '  if node = null then return',
-      ...lines.map(line => '  ' + line)];
+    const lines = [algorithm + ' traversal of left subtree', algorithm + ' traversal of right subtree'];
+    lines.splice(visitAt, 0, 'Visit A');
+    programs[algorithm] = ['If the tree is empty, Return', ...lines];
   }
   programs[algorithm].forEach((line, index) => {
     const row = document.createElement('div');
@@ -88,23 +88,22 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     let comparisons = 0, writes = 0;
     function step(line, index, status = '', child = -1) {
       const text = programs[algorithm][line - 1]?.trim() || '';
-      if (/^(if |else if |while )/.test(text)) comparisons++;
-      if (traversal ? text === 'Visit(node)' : algorithm === 'Delete' ? [3,5,10].includes(line) : status === 'inserted') writes++;
+      if (/^(if |else if |while )/i.test(text)) comparisons++;
+      if (traversal ? line === visitAt + 2 : algorithm === 'Delete' ? [3,5,10].includes(line) : status === 'inserted') writes++;
       frames.push({line, index, child, comparisons, writes, values: values.slice(), path: path.slice(), result: result.slice(), status});
     }
     function walk(i) {
       if (values[i] == null) return;
       step(1, i);
-      step(2, i);
       for (let action = 0; action < 3; action++) {
         if (action === visitAt) {
           path.push(i);
           result.push(values[i]);
-          step(action + 3, i);
+          step(action + 2, i);
         } else {
           const child = 2*i + (action < visitAt ? action + 1 : action);
-          step(action + 3, i, '', child);
-          if (values[child] == null) step(2, i, 'null');
+          step(action + 2, i, '', child);
+          if (values[child] == null) step(1, i, 'null');
           else walk(child);
         }
       }

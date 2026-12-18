@@ -427,6 +427,14 @@
     line-height:1.5;
   }
 
+  /* Keep the original InsertNode comparisons on one line. */
+  .layout > aside > .panel:has(#code[data-algorithm="Insert"]) { padding-inline: 6px }
+  #code.pushup-code[data-algorithm="Insert"] .code-line {
+    grid-template-columns: 1ch minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  #code[data-algorithm="Insert"] .code-number { min-width: 0; margin-right: 0 }
+
   #code .pushup-statement {
     color:var(--ink);
     white-space:pre-wrap;

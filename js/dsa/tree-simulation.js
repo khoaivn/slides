@@ -216,6 +216,9 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       }
       place(0, 0);
     }
+    if (traversal && frame.values.join(',') === treeExamples.binary.join(',')) {
+      spaceBinaryLeaves(points, 22);
+    }
     const width = levels <= 4 ? 600 : 720;
     svg.setAttribute('viewBox', `0 0 ${width} ${levels*80+24}`);
     const signature = frame.values.join(',');

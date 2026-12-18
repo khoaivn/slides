@@ -7,6 +7,13 @@ const treeExamples = {
 };
 treeExamples.deletion[28] = 70;
 
+// Move each child of 6 outward by one gap, tripling the gap between circles.
+function spaceBinaryLeaves(points, radius) {
+  const gap = points[10][0] - points[9][0] - 2 * radius;
+  points[9][0] -= gap;
+  points[10][0] += gap;
+}
+
 // Array positions identify nodes even when values repeat.
 function treeDiagram(values, path = [], wide = false) {
   const canvasWidth = wide ? 840 : 560;
@@ -18,6 +25,7 @@ function treeDiagram(values, path = [], wide = false) {
     const width = canvasWidth / 2 ** level;
     return [(i + 1.5 - 2 ** level) * width, 42 + level * spacing];
   });
+  if (values === treeExamples.binary) spaceBinaryLeaves(points, 29);
   let edges = '', nodes = '';
   values.forEach((value, i) => {
     if (value == null) return;

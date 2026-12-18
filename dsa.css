@@ -27,7 +27,7 @@
 
 }
 
-@scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"], html[data-dsa-view="tree"], html[data-dsa-view="stackqueue"]) {
+@scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"], html[data-dsa-view="tree"], html[data-dsa-view="stackqueue"], html[data-dsa-view="search"]) {
   /* Center the cover title and author as one composition. */
   :is(.sort-slide.cover, .tree-cover){text-align:center}
   :is(.sort-slide.cover, .tree-cover) h1{position:absolute;top:270px;left:66px;right:66px;margin:0;color:var(--ink);font-size:96px;line-height:1.2}
@@ -77,13 +77,13 @@ html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
   background: transparent;
 }
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"]) body[data-presentation] #deck .pseudocode,
-html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"]) body[data-presentation] #deck .pseudocode code {
+html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [data-dsa-view="search"]) body[data-presentation] #deck .pseudocode,
+html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [data-dsa-view="search"]) body[data-presentation] #deck .pseudocode code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [data-dsa-view="search"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 

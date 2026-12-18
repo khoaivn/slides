@@ -1,0 +1,149 @@
+<!doctype html>
+<html data-page="deck" lang="vi" data-dsa-view="search">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DSA — Thuật toán tìm kiếm">
+<title>DSA · Search</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="dsa.css?v=search-mono">
+<link rel="stylesheet" href="css/search.css?v=source">
+</head>
+<body data-presentation="dsa-search" data-math-output="mathml">
+
+<header class="toolbar"><a class="brand" href="#1" aria-label="First slide">DSA <span data-vi="Cấu trúc dữ liệu và giải thuật">Data Structures and Algorithms</span></a><div class="tools"><a id="languageToggle" class="library-link" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a><a class="library-link" href="dsa.html" title="Chọn bài thuyết trình" aria-label="Chọn bài thuyết trình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></path></svg></a><button id="remoteBtn" type="button" title="Điều khiển từ xa" aria-label="Điều khiển từ xa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/></rect><path d="M10 18h4"/></path></svg></button><button id="laserBtn" title="Laser pointer (L)" aria-pressed="false" aria-label="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></path></svg></button><button id="penBtn" aria-keyshortcuts="P" title="Pen (P)" aria-pressed="false" aria-label="Pen (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4M4 16l4 4"/></path></svg></button><button id="clearInkBtn" title="Clear drawing on this slide" aria-label="Clear drawing on this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 9-10a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-7 8H9l-6-6a1 1 0 0 1 0-1Zm4-4 10 9M14 21h8"/></path></svg></button><button id="overviewBtn" title="Slide overview (O)" aria-label="Slide overview (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/></rect><rect x="14" y="3" width="7" height="7" rx="1"/></rect><rect x="3" y="14" width="7" height="7" rx="1"/></rect><rect x="14" y="14" width="7" height="7" rx="1"/></rect></svg></button><button id="notesBtn" title="Speaker notes (N)" aria-pressed="false" aria-label="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v14l-5 4H4V3Zm11 18v-5h5M8 7h8M8 11h8M8 15h3"/></path></svg></button><button id="fullBtn" title="Fullscreen (F)" aria-label="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></path></svg></button></div></header>
+<main id="deck" tabindex="-1" aria-label="Search algorithms" data-vi-label="Thuật toán tìm kiếm">
+  <section class="slide cover" data-title="Search algorithm" data-vi-title="Thuật toán tìm kiếm">
+    <h1 data-vi="Thuật toán tìm kiếm">Search algorithm</h1>
+    <p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>
+  </section>
+  <section class="slide">
+    <h2 data-vi="Bài toán">Problem</h2>
+    <div class="statement">
+      <p><span data-vi="Cho một danh sách gồm n phần tử">Given a list of n elements</span> – <em data-vi="Không gian tìm kiếm">Search space</em></p>
+      <p><span data-vi="Tìm các phần tử thoả mãn">Find the elements that satisfy a</span> <em data-vi="điều kiện logic">logical condition</em></p>
+      <p data-vi="Điều kiện logic có thể là:">The logical condition may be:</p>
+      <ul>
+        <li data-vi="Có giá trị bằng X cho trước">The value equals a given X</li>
+        <li data-vi="Có giá trị lớn hơn X cho trước">The value is greater than a given X</li>
+      </ul>
+    </div>
+  </section>
+  <section class="slide linear">
+    <h2 data-vi="Tìm kiếm tuần tự">Linear search</h2>
+    <div class="linear-array">
+      <span class="target">19</span>
+      <table>
+        <tr><th data-vi="Giá trị">Value</th><td>34</td><td>28</td><td>27</td><td>7</td><td>19</td><td>24</td><td>29</td><td>16</td></tr>
+        <tr><th data-vi="Vị trí">Index</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+      </table>
+    </div>
+  </section>
+  <section class="slide">
+    <h2 data-vi="Tìm kiếm tuần tự">Linear search</h2>
+    <p class="linear-description"><span data-vi="là một phương pháp tìm kiếm bằng cách">Linear search</span> <em data-vi="duyệt lần lượt">examines each element in turn</em> <span data-vi="từng phần tử của danh sách cho đến lúc">until it</span> <em data-vi="tìm thấy giá trị mong muốn">finds the desired value</em> <span data-vi="hay">or</span> <em data-vi="đã duyệt qua toàn bộ danh sách">has examined the entire list</em>.</p>
+    <pre class="linear-code" translate="no"><code><span class="type">int</span> <span class="fn">search</span>(<span class="type">int</span> arr[], <span class="type">int</span> n, <span class="type">int</span> x) {
+  <span class="kw">for</span> (<span class="type">int</span> i = <span class="num">0</span>; i &lt; n; i++)
+    <span class="kw">if</span> (arr[i] == x)
+      <span class="kw">return</span> i;
+  <span class="kw">return</span> -<span class="num">1</span>;
+}</code></pre>
+    <div class="cost" data-tex="O(n)"></div>
+  </section>
+  <section class="slide">
+    <h2 data-vi="Bài toán">Problem</h2>
+    <div class="statement">
+      <p data-vi="Một cuốn sách được đánh số trang từ 1 đến 500">A book has pages numbered from 1 to 500</p>
+      <p data-vi="Hãy tìm trang số 315">Find page 315</p>
+    </div>
+    <svg class="book" viewBox="0 0 600 368" role="img" aria-label="Open book" data-vi-label="Cuốn sách đang mở">
+      <defs>
+        <linearGradient id="paper" x2="0.8" y2="1">
+          <stop stop-color="#fff1da"/><stop offset=".6" stop-color="#edc4a1"/><stop offset="1" stop-color="#ae714b"/>
+        </linearGradient>
+        <linearGradient id="edge" x2="0" y2="1">
+          <stop stop-color="#864b2b"/><stop offset=".65" stop-color="#e3a46e"/><stop offset="1" stop-color="#b87143"/>
+        </linearGradient>
+      </defs>
+      <path fill="#844928" d="M20 310Q220 194 300 292Q380 183 580 310Z"/>
+      <path fill="#df9767" d="M24 308Q205 218 300 290Q420 202 574 308Z"/>
+      <path fill="url(#paper)" d="M300 296Q234 211 27 309L65 273L33 278L94 213L48 209L82 183L53 174L121 132Q257 164 300 296"/>
+      <path fill="url(#edge)" d="M33 278Q255 204 300 296Q244 242 27 309Z"/>
+      <path fill="#c87b43" d="M73 169L110 142Q243 173 300 296Q237 211 73 169"/>
+      <path fill="url(#paper)" d="M86 140L143 106L210 144L153 65L189 64Q268 152 300 296Q249 189 86 140"/>
+      <path fill="#fae6cb" d="M300 296Q286 142 301 22L317 35Q296 178 300 296L313 187Q345 84 389 32Q342 107 300 296"/>
+      <path fill="url(#edge)" d="M300 296Q390 150 547 216L495 215L575 310Q403 237 300 296"/>
+      <path fill="#f0c498" d="M300 296Q379 185 504 221L571 291Q387 211 300 296"/>
+      <path fill="#a4623c" d="M300 296Q374 143 542 208Q387 182 300 296"/>
+      <path fill="url(#paper)" d="M300 296L319 198Q386 166 478 164L538 189Q358 196 300 296"/>
+      <path fill="#cc8653" d="M300 296Q371 203 554 266L579 310H353Q379 282 539 298Q375 237 300 296"/>
+      <path fill="#514944" d="M4 308H270Q300 260 333 308H596V322H4Z"/>
+      <path fill="#71635b" d="M282 308Q301 284 320 308Z"/>
+    </svg>
+  </section>
+  <section class="slide binary">
+    <h2 data-vi="Tìm kiếm nhị phân">Binary search</h2>
+    <span class="target">34</span>
+    <div class="ranges"></div>
+  </section>
+  <section class="slide">
+    <h2 data-vi="Tìm kiếm nhị phân">Binary search</h2>
+    <pre class="pseudocode numbered">BinarySearch(Arr, l, r, x)
+  if (l &lt;= r)
+    mid = (l + r) / 2
+    if (Arr[mid] == x)
+      return mid
+    else
+      if (Arr[mid] &gt; x)
+        BinarySearch(Arr, l, mid - 1, x)
+      else
+        BinarySearch(Arr, mid + 1, r, x)
+  else
+    return -1</pre>
+  </section>
+  <section class="slide">
+    <h2 data-vi="Tìm kiếm nhị phân">Binary search</h2>
+    <pre class="pseudocode">BinarySearch(Arr, l, r, x)
+  while (l &lt;= r)
+    mid = (l + r) / 2
+    if (Arr[mid] == x)
+      return mid
+    else
+      if (Arr[mid] &gt; x)
+        r = mid - 1
+      else
+        l = mid + 1
+  return -1</pre>
+  </section>
+  <section class="slide">
+    <h2 data-vi="So sánh độ phức tạp">Complexity comparison</h2>
+    <table class="comparison">
+      <tr><td></td><th data-vi="1 lần tìm kiếm">1 search</th><th data-vi="m lần tìm kiếm">m searches</th></tr>
+      <tr><th data-vi="Tìm kiếm tuần tự">Linear search</th><td data-tex="O(n)"></td><td data-tex="O(m*n)"></td></tr>
+      <tr><th data-vi="Tìm kiếm nhị phân">Binary search</th><td data-tex="O(n^2 + \\log(n))"></td><td data-tex="O(n^2 + m*\\log(n))"></td></tr>
+    </table>
+  </section>
+</main>
+<aside id="notesPanel" hidden aria-label="Speaker notes"><div class="notes-header"><strong>Speaker notes</strong><span id="slideTime"></span><button id="closeNotes" aria-label="Close notes">×</button></div><p id="noteText"></p></aside>
+<div id="overview" hidden role="dialog" aria-modal="true" aria-label="Slide overview"><div class="overview-head"><h2>Slide overview</h2><button id="closeOverview">Close ×</button></div><div id="overviewGrid"></div></div>
+<footer class="controls"><span id="sectionLabel"></span><div><button id="prevBtn" aria-label="Previous slide">←</button><span id="counter" aria-live="polite"></span><button id="nextBtn" aria-label="Next slide">→</button></div><span class="keyboard-hint">← → navigate <span>·</span> N notes <span>·</span> F fullscreen</span></footer>
+<nav class="presentation-sections" aria-label="Presentation sections" data-vi-label="Các phần của bài trình chiếu">
+  <div id="progressFill" aria-hidden="true"></div>
+  <a href="#1" data-vi="Bài toán">Problem</a>
+  <a href="#3" data-vi="Tìm kiếm tuần tự">Linear search</a>
+  <a href="#5" data-vi="Tìm kiếm nhị phân">Binary search</a>
+  <a href="#9" data-vi="Độ phức tạp">Complexity</a>
+</nav>
+<canvas id="annotationCanvas" aria-label="Slide annotations"></canvas><div id="laserPointer" hidden aria-hidden="true"></div>
+
+<dialog id="remoteDialog" class="remote-login-dialog"><button id="remoteClose" aria-label="Đóng">×</button><div id="remoteInternal" hidden><h2>Điều khiển từ xa</h2>
+<div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
+<div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
+<script src="js/translations.js" defer></script>
+<script src="presentation.js?v=1" defer></script>
+<script src="js/remote.js?v=search" defer></script>
+<script src="assets/katex/katex.min.js" defer></script>
+<script src="js/math.js" defer></script>
+<script src="js/dsa/search.js?v=source" defer></script>
+</body>
+</html>

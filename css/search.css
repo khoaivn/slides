@@ -1,0 +1,51 @@
+#deck .cover { text-align: center }
+#deck .cover h1 { position: absolute; inset: 270px 0 auto; font-size: 96px; line-height: 1.2 }
+#deck .authors { position: absolute; inset: 410px 0 auto; font-size: 36px }
+.page { position: absolute; right: 24px; bottom: 14px; font-size: 16px; color: var(--muted) }
+#deck { --accent: #7e57c2 }
+#deck .statement, #deck .linear-description {
+  position: absolute;
+  top: 173px;
+  left: 57px;
+  font-size: 32px;
+  line-height: 1.28;
+}
+.statement p, .statement li { font-size: inherit }
+.statement p + p, .statement ul { margin-top: 21px }
+.statement ul { padding-left: 54px }
+.slide em { color: var(--accent); font-style: normal }
+#deck .linear-description { left: 57px; top: 230px; width: 481px }
+.linear-code { position: absolute; top: 246px; left: 614px }
+.linear-code code { color: #001080; font: 25px/1.5 var(--dsa-code-font) }
+.type { color: #0000ff }
+.fn { color: #795e26 }
+.kw { color: #af00db }
+.num { color: #098658 }
+.cost { position: absolute; left: 769px; top: 540px; width: 304px; text-align: center; font-size: 66px }
+.cost mi:first-child { color: #5e2b97 }
+.book { position: absolute; left: 349px; top: 299px; width: 582px }
+#deck table { border-collapse: collapse; table-layout: fixed; width: 100% }
+#deck :is(td, th) { border: 1.33px solid var(--accent); text-align: center; height: 53px; padding: 0; font-size: 30px }
+.target { position: absolute; color: var(--accent); font-size: 39px; line-height: 58px; text-align: center }
+.linear-array { position: absolute; left: 101px; top: 411px; width: 1078px }
+.linear .target { width: calc(100% / 9); left: calc(400% / 9); top: -225px }
+.linear .scanning { left: calc(var(--column) * 100% / 9); top: -58px }
+.binary .target { top: 82px; left: 943px; width: 80px }
+.ranges { position: absolute; left: 190px; top: 194px; width: 900px; display: grid; gap: 72px }
+#deck .ranges td { font-size: 32px }
+#deck .ranges td.mid { font-size: 37px; color: #611bb8 }
+@media screen { .ranges .pending { visibility: hidden } }
+#deck .slide pre.pseudocode {
+  position: absolute;
+  top: 178px;
+  left: 92px;
+  font: 31px/1.27 Georgia, serif;
+  white-space: pre;
+  margin: 0;
+  color: var(--ink);
+}
+.numbered { counter-reset: line }
+.numbered > span { display: block; counter-increment: line }
+.numbered > span::before { content: counter(line); display: inline-block; width: 2ch; margin-right: 2ch }
+#deck .comparison { position: absolute; left: 142px; top: 237px; width: 940px }
+#deck .comparison :is(th, td) { height: 81px; font-size: 27px }

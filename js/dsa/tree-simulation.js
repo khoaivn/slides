@@ -1,16 +1,27 @@
 'use strict';
 
-(() => {
+function initTreeSimulation(algorithm, {controls, timeline}) {
   const $ = id => document.getElementById(id);
-  const algorithm = new URLSearchParams(location.search).get('algorithm');
   const visitAt = ['Preorder', 'Inorder', 'Postorder'].indexOf(algorithm);
   const traversal = visitAt >= 0;
   let source = traversal ? treeExamples.binary :
     algorithm === 'Delete' ? treeExamples.deletion : treeExamples.bst;
   const key = $('key');
-  const timeline = $('timeline');
   const code = $('code');
-  const output = document.querySelector('output');
+  const output = $('tree-result');
+  document.title = algorithm;
+  $('heap-view').hidden = false;
+  $('pushup-array').hidden = false;
+  document.querySelector('.heap-output').hidden = true;
+  $('array-count').max = 15;
+  $('tree-parameters').hidden = traversal;
+  output.hidden = false;
+  code.classList.add('pseudocode', 'pushup-code');
+  code.lang = 'en';
+  code.translate = false;
+  code.hidden = new URLSearchParams(location.search).get('pseudocode') !== 'open';
+  $('pseudocodeToggle').setAttribute('aria-expanded', String(!code.hidden));
+  const currentLabel = document.querySelector('.legend .active').parentElement.lastChild;
   const speed = $('speed');
   let frames = [], timer, language = 'vi';
   const t = (vi, en) => language === 'vi' ? vi : en;
@@ -255,7 +266,7 @@
     const sequence = traversal ? frame.result : frame.path.map(i => source[i]);
     if (algorithm === 'Delete' && frame.status === 'deleted') sequence.length = 0;
     if (frame.status === 'inserted') sequence.push(Number(key.value));
-    $('current').textContent = frame.status === 'null' ? t('Con trống', 'Null child') : t('Đang xét', 'Current');
+    currentLabel.textContent = frame.status === 'null' ? t('Con trống', 'Null child') : t('Đang xét', 'Current');
     const message = status[frame.status];
     output.textContent = [sequence.join(' → '), message && message + ' ' + key.value].filter(Boolean).join('   ·   ');
   }
@@ -276,7 +287,7 @@
       timer = setInterval(() => {
         seek(Number(timeline.value) + 1);
         if (timeline.value === timeline.max) setPlaying(false);
-      }, 700 / Number(speed.value));
+      }, 650 / Number(speed.value));
     }
     playbackLabel();
   }
@@ -291,12 +302,12 @@
   function translate(lang) {
     language = lang;
     document.documentElement.lang = lang;
-    $('visited').textContent = t('Đã thăm', 'Visited');
-    $('neutral').textContent = t('Chưa xử lý', 'Unprocessed');
-    $('pivot').textContent = t('Con đã chọn', 'Selected child');
-    $('checks-label').textContent = t('SO SÁNH', 'COMPARISONS');
-    $('writes-label').textContent = traversal ? t('ĐÃ THĂM', 'VISITED') : t('GHI', 'WRITES');
-    $('steps-label').textContent = t('BƯỚC THỰC HIỆN', 'STEPS');
+    $('legend-done').textContent = t('Đã thăm', 'Visited');
+    $('legend-neutral').textContent = t('Chưa xử lý', 'Unprocessed');
+    $('legend-pivot').textContent = t('Con đã chọn', 'Selected child');
+    $('comparisons').nextElementSibling.textContent = t('SO SÁNH', 'COMPARISONS');
+    $('writes').nextElementSibling.textContent = traversal ? t('ĐÃ THĂM', 'VISITED') : t('GHI', 'WRITES');
+    $('step-count').nextElementSibling.textContent = t('BƯỚC THỰC HIỆN', 'STEPS');
     $('operation').textContent = {Search:t('Tìm khóa', 'Search key'), Insert:t('Chèn khóa', 'Insert key'),
       Delete:t('Xóa khóa', 'Delete key')}[algorithm] || '';
     label('heap-tree', t('Cây nhị phân', 'Binary tree'));
@@ -390,7 +401,6 @@
     }
     setTree(numbers);
   };
-  if (traversal) key.parentElement.hidden = true;
   key.onchange = () => { setPlaying(false); buildFrames(); seek(0); };
   $('play').onclick = () => setPlaying(!timer);
   $('reset').onclick = () => { setPlaying(false); seek(0); };
@@ -421,7 +431,8 @@
     event.preventDefault();
     parent.postMessage({type:'presentation-key', key:event.key, repeat:event.repeat}, '*');
   });
+  fitSortPseudocode(code, code.closest('.panel'), controls);
   setTree(source);
   translate(language);
   exposeRemoteSimulation({timeline, code, isPlaying: () => Boolean(timer), seek, setPlaying, toggleCode});
-})();
+}

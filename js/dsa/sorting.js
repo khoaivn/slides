@@ -1,5 +1,20 @@
 'use strict';
 
+function prepareSimulationLayout(tree, indexed) {
+  const layout = document.querySelector('.layout');
+  const lab = layout.querySelector('.lab');
+  const controls = document.querySelector('.data-row');
+  const timeline = document.getElementById('timeline');
+  document.body.classList.toggle('heap-simulation', tree);
+  document.body.classList.toggle('indexed-heap-simulation', indexed);
+  if (tree) lab.insertBefore(document.getElementById('heap-view'), document.getElementById('chart'));
+  document.getElementById('state').hidden = true;
+  lab.querySelector('.lab-head').append(lab.querySelector('.legend'));
+  lab.prepend(timeline);
+  layout.append(controls);
+  return {controls, timeline};
+}
+
 function initSelectionSimulation() {
   const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
   const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
@@ -8,9 +23,7 @@ function initSelectionSimulation() {
   document.body.classList.toggle('hoare-partition',initialAlgorithm==='hoarePartition');
   const usesIndexedTree=algorithm=>['pushup','heapPushup','pushdown','heapPushdown'].includes(algorithm);
   const usesHeapTree=algorithm=>algorithm==='heap'||usesIndexedTree(algorithm);
-  document.body.classList.toggle('heap-simulation',usesHeapTree(initialAlgorithm));
-  document.body.classList.toggle('indexed-heap-simulation',usesIndexedTree(initialAlgorithm));
-  if(usesHeapTree(initialAlgorithm))document.querySelector('.lab').insertBefore(document.getElementById('heap-view'),document.getElementById('chart'));
+  const {controls, timeline} = prepareSimulationLayout(usesHeapTree(initialAlgorithm), usesIndexedTree(initialAlgorithm));
   // Biến thể mã giả dành riêng cho slide sao chép.
   const selectionOptions=new URLSearchParams(location.search).get('selection-code-end')==='2'?{selectionEnd:2}:{};
   if(selectionOptions.selectionEnd===2)algorithms.selection.code[0]='for i = 0 to 2';
@@ -164,14 +177,6 @@ function initSelectionSimulation() {
    const lines=code.map((text,sourceLine)=>({text:(signature?'  ':'')+text,sourceLine}));
    return signature?[{text:signature,sourceLine:-2},...lines]:lines;
   }
-  const controls = document.querySelector('.data-row');
-  const layout = document.querySelector('.layout');
-  const simulation = layout.querySelector('.lab');
-  const timeline = $('timeline');
-  $('state').hidden = true;
-  simulation.querySelector('.lab-head').append(simulation.querySelector('.legend'));
-  simulation.prepend(timeline);
-  layout.append(controls);
   function setup(){$('code').classList.toggle('pushup-code',usesIndexedTree(type));$('code').classList.toggle('pushdown-code',type==='pushdown');pause();position=0;steps=mergeRanges?mergeSteps(input,0,leftCount-1,input.length-1):category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,mergeRanges?mergeCode:algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return ((type==='lomutoPartition'||usesIndexedTree(type))?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);if(usesIndexedTree(type)){const statement=document.createElement('span');statement.className='pushup-statement';statement.append(...tokens);el.append(n,statement)}else el.append(n,...tokens);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
   function tick(){if(position<steps.length-1){position++;render()}if(position===steps.length-1){pause();return}timer=setTimeout(tick,650/Number($('speed').value))}
   function play(){if(timer){pause();return}if(position===steps.length-1)position=0;setPlayIcon('pause');$('state').textContent='Đang chạy';timer=setTimeout(tick,650/Number($('speed').value));render()}
@@ -348,5 +353,10 @@ function initSelectionSimulation() {
   });
 }
 
-initSelectionSimulation();
-initSimulationLanguage();
+const simulationAlgorithm = new URLSearchParams(location.search).get('algorithm');
+if (['Preorder', 'Inorder', 'Postorder', 'Search', 'Insert', 'Delete'].includes(simulationAlgorithm)) {
+  initTreeSimulation(simulationAlgorithm, prepareSimulationLayout(true, true));
+} else {
+  initSelectionSimulation();
+  initSimulationLanguage();
+}

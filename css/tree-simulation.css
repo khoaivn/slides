@@ -1,9 +1,0 @@
-/* Use the indexed heap layout from Sort for the tree, controls and code panel. */
-#heap-view #heap-tree { width: 100%; height: 100%; min-width: 0 }
-#heap-tree circle { transition: fill .18s ease }
-.layout aside { gap: 10px }
-.parameters, output { font: 20px/1.35 var(--dsa-text-font); color: var(--ink) }
-.parameters select { font: inherit; color: inherit; padding: 1px 6px; border: 1px solid var(--line); background: white }
-output { display: block; font-size: 18px; overflow-wrap: anywhere }
-.layout:has(#code[hidden]) aside .panel { display: none }
-body .parameters label { font: inherit }

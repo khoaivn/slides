@@ -508,4 +508,13 @@
     font-size:17px;
     line-height:1.35;
   }
+
+  /* Traversal and BST operations use the same indexed tree and controls. */
+  .indexed-heap-simulation #heap-view #heap-tree { width: 100%; height: 100%; min-width: 0 }
+  #tree-parameters, #tree-result { font: 20px/1.35 var(--dsa-text-font); color: var(--ink) }
+  #tree-parameters label { font: inherit }
+  #tree-parameters select { font: inherit; color: inherit; padding: 1px 6px; border: 1px solid var(--line); background: white }
+  #tree-result { font-size: 18px; overflow-wrap: anywhere }
+  aside:has(#tree-result:not([hidden])) { gap: 10px }
+  aside:has(#tree-result:not([hidden])) .panel:has(#code[hidden]) { display: none }
 }

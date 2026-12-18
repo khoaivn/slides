@@ -224,26 +224,6 @@
     </div>`;
   }
 
-  function branchingTree(leafy) {
-    const wood = [], leaves = [];
-    function branch(x, y, angle, length, depth) {
-      const a = x + length * Math.sin(angle), b = y - length * Math.cos(angle);
-      wood.push(`<path stroke-width="${1.55 ** depth * 1.7}" d="M${x} ${y}Q${x} ${(y+b)/2} ${a} ${b}"/>`);
-      if (depth > 0) {
-        branch(a, b, angle * .72 - .54, length * .78, depth - 1);
-        branch(a, b, angle * .72 + .54, length * .78, depth - 1);
-      } else if (leafy) {
-        for (const turn of [-65, 0, 65]) {
-          const color = turn < 0 ? '#48865e' : turn ? '#85af56' : '#b1cd6a';
-          leaves.push(`<path transform="translate(${a} ${b}) rotate(${angle*180/Math.PI+turn})"
-            fill="${color}" d="M0 0Q-19 -16 0 -36Q19 -16 0 0"/>`);
-        }
-      }
-    }
-    branch(280, 452, 0, 108, 6);
-    return `<svg viewBox="0 0 560 490"><g stroke="#825336" stroke-linecap="round" fill="none">${wood.join('')}</g>${leaves.join('')}</svg>`;
-  }
-
   function generalTree(labels = false) {
     const levels = [
       [[0,260]], [[1,130,0],[2,260,0],[2,390,0]],
@@ -293,8 +273,7 @@
   slide('Cây gia phả', 'Family tree', familyTree());
   slide('Cây thư mục', 'Directory tree', directoryTree());
   slide('Cây tổ chức', 'Organizational chart', organizationChart());
-  slide('Từ thân cây đến các nhánh', 'From trunk to branches', branchingTree(true), branchingTree(false));
-  slide('Cách biểu diễn cây', 'Representing a tree', branchingTree(false), binaryTree);
+  sourcePage = 7;
   slide('Khái niệm', 'Definition',
     p('Cây là cấu trúc dữ liệu phổ biến gồm các nút liên kết với nhau theo quan hệ cha con.',
       'A tree is a widely used data structure whose nodes are linked by parent–child relationships.'), generalTree());

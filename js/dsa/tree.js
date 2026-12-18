@@ -32,7 +32,7 @@
   function simulation(vi, en, algorithm) {
     const frame = document.createElement('iframe');
     frame.className = 'sort-simulation';
-    frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=leaf-gap&pseudocode=open&algorithm=' + algorithm;
+    frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=native-delete&pseudocode=open&algorithm=' + algorithm;
     frame.title = en;
     frame.dataset.viLabel = vi;
     frame.setAttribute('aria-label', en);
@@ -280,7 +280,11 @@
     p('Với nút con ở vị trí', 'For a child at index') + math('n') +
     p('Vị trí nút cha', 'Parent index') + math('\\lfloor (n-1)/2 \\rfloor'),
     arrayLinks());
-  slide('Lưu trữ bằng mảng', 'Array representation', binaryTree + arrayTable(binaryValues));
+  slide('Lưu trữ bằng mảng', 'Array representation', binaryTree + arrayTable(binaryValues) +
+    '<div class="array-notes">' +
+    p('Chú ý khi lưu cây bằng mảng', 'Notes on array representation') +
+    '<ul><li data-vi="Tự quy ước giá trị biểu diễn nút null, thường là −1.">Choose a value to represent a null node, usually −1.</li>' +
+    '<li data-vi="Mọi vị trí ngoài phạm vi mảng mặc định là nút null.">Treat every out-of-bounds index as a null node.</li></ul></div>');
 
   // The original PowerPoint uses a 960 × 600 canvas. Each entry is one click,
   // including the connector that appears with the corresponding recursive call.
@@ -390,7 +394,7 @@
     p('Xóa nút có hai con', 'Delete a node with two children') +
     '<ul><li data-vi="Nút trái nhất của cây con phải">Leftmost node in the right subtree</li>' +
     '<li data-vi="Nút phải nhất của cây con trái">Rightmost node in the left subtree</li></ul>', diagram(deletion));
-  simulation('Xóa nút', 'Node deletion', 'Delete');
+  simulation('Xóa nút', 'Node deletion', 'Delete').classList.add('deletion-slide');
   slide('So sánh độ phức tạp', 'Time complexity comparison',
     p('Tìm kiếm tuần tự', 'Linear search') + math('O(n)') +
     p('Cây nhị phân tìm kiếm', 'Binary search tree') +

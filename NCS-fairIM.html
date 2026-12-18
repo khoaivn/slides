@@ -30,9 +30,9 @@
 #deck .formulation li [data-tex]{display:block;text-align:center;margin-left:-30px}
 #deck .formulation .eq{text-align:center;font-size:30px;margin:14px 0}
 .algorithm-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--teal)}
-#deck .algorithm-flow{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 36px;margin-top:12px}
-#deck .algorithm-flow > div:last-child{grid-column:1/-1;justify-self:center;width:650px}
-#deck .algorithm-flow h3{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--teal);font-size:27px;font-weight:700;color:var(--ink)}
+#deck .algorithm-flow{position:relative;display:grid;grid-template-columns:560px 1fr;grid-template-rows:auto auto;align-content:space-between;column-gap:52px;height:600px;margin-top:8px}
+#deck .algorithm-flow > div:last-child{grid-column:2;grid-row:1/3;align-self:center}
+#deck .algorithm-flow h3{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--teal);font-size:27px;font-weight:400;color:var(--ink)}
 #deck .algorithm-flow h3 span{color:var(--teal)}
 #deck .algorithm-flow .pseudocode{font-size:22px;line-height:1.4;white-space:nowrap}
 .algorithm-flow .pseudocode > div{padding-left:calc(var(--indent,0) * 2ch)}
@@ -334,7 +334,7 @@
     </section>
     <section class="slide" data-title="The ScaleFairRR algorithm" data-time="0:30" data-section="key-idea">
       <div class="algorithm-flow">
-        <svg class="algorithm-links" viewBox="0 0 1148 581" role="img"
+        <svg class="algorithm-links" viewBox="0 0 1148 600" role="img"
           aria-label="Algorithm 3 calls Algorithm 2, which uses the selection rule from Algorithm 1."
           data-vi-label="Thuật toán 3 gọi Thuật toán 2. Thuật toán 2 áp dụng quy tắc chọn của Thuật toán 1.">
           <defs>
@@ -343,16 +343,26 @@
             </marker>
           </defs>
           <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-            <path d="M584 287H574V28Q574 16 562 16H465" marker-end="url(#flow-tip)"/>
-            <path d="M606 164H574"/>
-            <path d="M34 256H-10Q-22 256 -22 268V406Q-22 418 -10 418H237" stroke-dasharray="8 6" marker-end="url(#flow-tip)"/>
+            <path d="M603 436H596Q586 436 586 426V262Q586 252 576 252H470" marker-end="url(#flow-tip)"/>
+            <path d="M625 313H586"/>
+            <path d="M34 493H-10Q-22 493 -22 481V145Q-22 133 -10 133H12" stroke-dasharray="8 6" marker-end="url(#flow-tip)"/>
           </g>
           <g fill="currentColor">
-            <circle cx="606" cy="164" r="4"/>
-            <circle cx="584" cy="287" r="4"/>
-            <circle cx="34" cy="256" r="4"/>
+            <circle cx="625" cy="313" r="4"/>
+            <circle cx="603" cy="436" r="4"/>
+            <circle cx="34" cy="493" r="4"/>
           </g>
         </svg>
+        <div>
+          <h3><span data-vi="Thuật toán 1">Algorithm 1</span> · QuotaGreedy</h3>
+          <p hidden data-vi="Ở mỗi lượt, chọn ứng viên có điểm cao nhất trong nhóm và dùng phần tử giả để bảo đảm hạn ngạch.">Selects the highest-scoring candidate in each round and uses dummy entries to meet group quotas.</p>
+          <div class="pseudocode" lang="en" translate="no">
+            <div><span data-tex="A\gets\varnothing,\quad |D_i|=u_i-\ell_i,\quad P_i\gets C_i\cup D_i"></span></div>
+            <div><b>for</b> <span data-tex="i=1,\ldots,m"></span> <b>repeat</b> <span data-tex="u_i"></span> <b>times</b></div>
+            <div style="--indent:1"><span data-tex="a\gets\arg\max_{v\in P_i\setminus A}\{\Delta_{\bar f}(v\mid A)-2\bar d_v\},\quad A\gets A\cup\{a\}"></span></div>
+            <div><b>return</b> <span data-tex="A\cap V"></span></div>
+          </div>
+        </div>
         <div>
           <h3><span data-vi="Thuật toán 2">Algorithm 2</span> · IndexedFairGreedy</h3>
           <p hidden data-vi="Lập chỉ mục các tập RR theo đỉnh để cập nhật nhanh điểm của từng ứng viên.">Indexes RR sets by vertex to update candidate scores quickly.</p>
@@ -383,19 +393,9 @@
             <div><b>return</b> <span data-tex="(\mathrm{IndexedFairGreedy}(\mathrm{Extend}(\mathcal R,N),d),\,\tfrac12-\varepsilon)"></span></div>
           </div>
         </div>
-        <div>
-          <h3><span data-vi="Thuật toán 1">Algorithm 1</span> · QuotaGreedy</h3>
-          <p hidden data-vi="Ở mỗi lượt, chọn ứng viên có điểm cao nhất trong nhóm và dùng phần tử giả để bảo đảm hạn ngạch.">Selects the highest-scoring candidate in each round and uses dummy entries to meet group quotas.</p>
-          <div class="pseudocode" lang="en" translate="no">
-            <div><span data-tex="A\gets\varnothing,\quad |D_i|=u_i-\ell_i,\quad P_i\gets C_i\cup D_i"></span></div>
-            <div><b>for</b> <span data-tex="i=1,\ldots,m"></span> <b>repeat</b> <span data-tex="u_i"></span> <b>times</b></div>
-            <div style="--indent:1"><span data-tex="a\gets\arg\max_{v\in P_i\setminus A}\{\Delta_{\bar f}(v\mid A)-2\bar d_v\},\quad A\gets A\cup\{a\}"></span></div>
-            <div><b>return</b> <span data-tex="A\cap V"></span></div>
-          </div>
-        </div>
       </div>
       <span class="slide-page-number">5</span>
-      <aside class="speaker-notes"><span data-vi="Ta sẽ đi từ dưới lên, bắt đầu với quy tắc chọn của QuotaGreedy.">Start with the QuotaGreedy selection rule at the bottom.</span></aside>
+      <aside class="speaker-notes"><span data-vi="Bắt đầu với quy tắc chọn của QuotaGreedy ở góc trên bên trái.">Start with the QuotaGreedy selection rule at the top left.</span></aside>
     </section>
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
       <div class="quota-example">

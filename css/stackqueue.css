@@ -1,0 +1,47 @@
+#deck .cover { text-align: center }
+#deck .cover h1 { position: absolute; inset: 270px 0 auto; font-size: 96px; line-height: 1.2 }
+#deck .authors { position: absolute; inset: 410px 0 auto; font-size: 36px }
+.page { position: absolute; right: 24px; bottom: 14px; font-size: 16px; color: var(--muted) }
+.content { height: 518px; display: flex; flex-direction: column; justify-content: center; gap: 28px }
+.content p, .content li { font-size: 29px; line-height: 1.4 }
+.content ul { padding-left: 32px }
+.content li + li { margin-top: 12px }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center }
+.compare { align-items: start }
+.compare > div + div { border-left: 1px solid var(--line); padding-left: 38px }
+#deck .compare h3 { font-size: 30px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--teal) }
+.compare p { font-size: 25px; margin-bottom: 7px }
+html[data-dsa-view="stackqueue"] body[data-presentation] #deck pre.pseudocode {
+  font: 23px/1.38 Georgia, serif;
+  tab-size: 2;
+  white-space: pre;
+  color: var(--ink);
+  margin: 16px 0 0;
+}
+.pseudocode .keyword { color: #6a389d }
+.pseudocode .function { color: #006b62 }
+.pseudocode .alert { color: #a63c22 }
+.content svg { width: 100%; display: block; font-size: 25px; fill: var(--ink) }
+.content svg text { text-anchor: middle }
+.content svg .inverse { fill: white }
+.content .expression { font-size: 52px; text-align: center }
+.trace span { background: #e3f4f1; border: 2px solid var(--teal); width: 152px; text-align: center; font-size: 40px; line-height: 1.2 }
+.trace span:last-child { color: white; background: var(--teal) }
+.brackets { display: flex; justify-content: center; gap: 24px; align-items: center }
+.brackets button { font: inherit; font-size: 25px; background: white; color: var(--ink); border: 1px solid #97b9bb; padding: 6px 20px; cursor: pointer }
+.brackets button:disabled { opacity: .4 }
+.brackets output { text-align: center; min-width: 145px; font-size: 26px }
+.trace {
+  height: 208px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
+  width: 176px;
+  padding-bottom: 10px;
+  border: solid #536e79;
+  border-width: 0 3px 3px;
+}
+.trace:empty::after { content: "Empty"; color: var(--muted); font-size: 24px }
+html[lang="vi"] .trace:empty::after { content: "Rỗng" }

@@ -517,13 +517,20 @@
     line-height:1.35;
   }
 
-  /* Traversal and BST operations use the same indexed tree and controls. */
+  /* Traversal and BST operations use the same tree layout and controls. */
   .indexed-heap-simulation #heap-view #heap-tree { width: 100%; height: 100%; min-width: 0 }
   body:has(#code[data-algorithm="Delete"]) #heap-tree .heap-index { font-size: 15px }
   #tree-parameters, #tree-result { font: 20px/1.35 var(--dsa-text-font); color: var(--ink) }
   #tree-parameters label { font: inherit }
   #tree-parameters select { font: inherit; color: inherit; padding: 1px 6px; border: 1px solid var(--line); background: white }
   #tree-result { font-size: 18px; overflow-wrap: anywhere }
+  #heap-view > #tree-result {
+    flex: none;
+    min-height: 1.35em;
+    margin: 8px 0;
+    font-size: 22px;
+    text-align: center;
+  }
   aside:has(#tree-result:not([hidden])) { gap: 10px }
   aside:has(#tree-result:not([hidden])) .panel:has(#code[hidden]) { display: none }
 }

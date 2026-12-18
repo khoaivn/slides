@@ -23,7 +23,9 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   }
   document.title = algorithm;
   $('heap-view').hidden = false;
-  $('pushup-array').hidden = false;
+  const array = $('pushup-array');
+  if (traversal) array.replaceWith(output);
+  else array.hidden = false;
   document.querySelector('.heap-output').hidden = true;
   $('array-count').max = 15;
   $('tree-parameters').hidden = traversal;
@@ -230,27 +232,29 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const signature = frame.values.join(',');
     if (svg.dataset.values !== signature) {
       let edges = '', nodes = '';
-      const cells = slots.map((i, index) => {
+      const cells = [];
+      slots.forEach((i, index) => {
         const [x,y] = points[i];
         if (i) {
           const [a,b] = points[Math.floor((i-1)/2)];
           edges += `<line class="heap-edge" x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`;
         }
         const value = frame.values[i];
-        nodes += `<g class="heap-node"><title>A[${index}] = ${value}</title>
+        nodes += `<g class="heap-node"><title>${traversal ? value : `A[${index}] = ${value}`}</title>
           <circle cx="${x}" cy="${y}" r="22"/>
           <text class="heap-value" x="${x}" y="${y+5}" text-anchor="middle">${value}</text>
-          <text class="heap-index" x="${x}" y="${y+36}" text-anchor="middle">${index}</text></g>`;
+          ${traversal ? '' : `<text class="heap-index" x="${x}" y="${y+36}" text-anchor="middle">${index}</text>`}</g>`;
+        if (traversal) return;
         const cell = document.createElement('li');
         const number = document.createElement('b');
         setSortCellLabel(number, value);
         const label = document.createElement('small');
         label.textContent = index;
         cell.append(number, label);
-        return cell;
+        cells.push(cell);
       });
       svg.innerHTML = edges + nodes;
-      $('pushup-array').replaceChildren(...cells);
+      if (!traversal) array.replaceChildren(...cells);
       svg.dataset.values = signature;
     }
     const nodes = svg.querySelectorAll('g');
@@ -259,7 +263,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         i === frame.child ? 'pivot' :
         frame.path.includes(i) || (i === frame.index && frame.status && frame.status !== 'null') ? 'done' : '';
       nodes[index].setAttribute('class', 'heap-node ' + (state === 'done' ? 'found' : state));
-      $('pushup-array').children[index].firstChild.className = state;
+      if (!traversal) array.children[index].firstChild.className = state;
     });
   }
 
@@ -317,6 +321,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   }
   function translate(lang) {
     language = lang;
+    if (traversal) output.setAttribute('aria-label', t('Kết quả duyệt cây', 'Traversal result'));
     document.documentElement.lang = lang;
     $('legend-done').textContent = t('Đã thăm', 'Visited');
     $('legend-neutral').textContent = t('Chưa xử lý', 'Unprocessed');

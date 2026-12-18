@@ -63,7 +63,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     ]
   };
   if (traversal) {
-    const lines = [algorithm + '(node.left)', algorithm + '(node.right)'];
+    const lines = [algorithm + '(node->left)', algorithm + '(node.right)'];
     lines.splice(visitAt, 0, 'Visit(node)');
     programs[algorithm] = [algorithm + '(node)', '  if node = null then return',
       ...lines.map(line => '  ' + line)];

@@ -53,7 +53,8 @@
 #deck .quota-example .opfsa-code-lines li::marker{font-size:.78em;color:var(--muted)}
 #deck .quota-example .opfsa-code b{color:var(--teal);font-weight:400}
 #deck .quota-example .opfsa-code .katex{font-size:1em}
-#deck .quota-example .opfsa-code-lines .highlight{color:var(--teal)}
+#deck .quota-example .opfsa-code-lines .katex :is(.mrel,.mbin){color:var(--red)}
+#deck .quota-example .opfsa-code-lines .katex :is(.mop,.mathrm){color:#3656a3}
 #deck .quota-example .opfsa-code-title{font-size:1.08em;white-space:normal;color:var(--teal)}
 #deck .quota-example :is(.opfsa-io,.opfsa-code-lines li){white-space:normal}
 #deck .quota-example h3{color:var(--teal);font-size:28px;margin:0 0 8px;font-weight:400}
@@ -405,12 +406,12 @@
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-tex="A\gets\varnothing"></span></li>
             <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,m"></span></li>
-            <li class="highlight" style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\},\quad P_i\gets C_i\cup D_i"></span></li>
+            <li style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\},\quad P_i\gets C_i\cup D_i"></span></li>
             <li style="--indent:1"><b>for</b> <span data-tex="t=1,\ldots,u_i"></span></li>
-            <li class="highlight" style="--indent:2"><span data-tex="s_v\gets\Delta_{\bar f}(v\mid A)-2\bar d_v\quad(\forall v\in P_i\setminus A)"></span></li>
-            <li class="highlight" style="--indent:2"><span data-tex="a\gets\arg\max_{v\in P_i\setminus A}^{\rm lex}(s_v,\mathbf 1_{v\in D_i},-\mathrm{ID}(v))"></span></li>
+            <li style="--indent:2"><span data-tex="s_v\gets\Delta_{\bar f}(v\mid A)-2\bar d_v\quad(\forall v\in P_i\setminus A)"></span></li>
+            <li style="--indent:2"><span data-tex="a\gets\arg\max_{v\in P_i\setminus A}^{\rm lex}(s_v,\mathbf 1_{v\in D_i},-\mathrm{ID}(v))"></span></li>
             <li style="--indent:2"><span data-tex="A\gets A\cup\{a\}"></span></li>
-            <li class="highlight" style="--indent:0"><b>return</b> <span data-tex="A\cap V"></span></li>
+            <li style="--indent:0"><b>return</b> <span data-tex="A\cap V"></span></li>
           </ol>
         </div>
         <div>
@@ -433,19 +434,19 @@
           <div class="opfsa-io">Output <span data-tex="S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-tex="S\gets\varnothing,\quad U\gets\{1,\ldots,T\}"></span></li>
-            <li class="highlight" style="--indent:0"><span data-tex="I_v\gets\{j\in U:v\in R_j\},\quad g_v\gets"></span> <b>I_v</b> <span data-tex="\quad(\forall v\in V)"></span></li>
+            <li style="--indent:0"><span data-tex="I_v\gets\{j\in U:v\in R_j\},\quad g_v\gets|I_v|\quad(\forall v\in V)"></span></li>
             <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,m"></span></li>
             <li style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\}"></span></li>
             <li style="--indent:1"><span data-tex="E_i\gets\{(v,k):v\in C_i,\ k=0,\ldots,g_v\}"></span></li>
             <li style="--indent:1"><span data-tex="p(v,k)\gets(nk/T-2d_v,0,-\mathrm{ID}(v))"></span></li>
             <li style="--indent:1"><span data-tex="p(\delta)\gets(0,1,-\mathrm{ID}(\delta))\quad(\forall\delta\in D_i)"></span></li>
-            <li class="highlight" style="--indent:1"><span data-tex="Q_i\gets\mathrm{Sort}_{\rm lex\downarrow}(E_i\cup D_i,p)"></span></li>
+            <li style="--indent:1"><span data-tex="Q_i\gets\mathrm{Sort}_{\rm lex\downarrow}(E_i\cup D_i,p)"></span></li>
             <li style="--indent:1"><b>for</b> <span data-tex="t=1,\ldots,u_i"></span></li>
-            <li class="highlight" style="--indent:2"><span data-tex="e\gets\mathrm{Next}(Q_i:\ e\in D_i\lor(e=(v,g_v)\land v\notin S))"></span></li>
+            <li style="--indent:2"><span data-tex="e\gets\mathrm{Next}(Q_i:\ e\in D_i\lor(e=(v,g_v)\land v\notin S))"></span></li>
             <li style="--indent:2"><b>if</b> <span data-tex="e\in D_i"></span> <b>continue</b></li>
             <li style="--indent:2"><span data-tex="S\gets S\cup\{v\}"></span></li>
             <li style="--indent:2"><b>for</b> <span data-tex="j\in I_v\cap U"></span></li>
-            <li class="highlight" style="--indent:3"><span data-tex="U\gets U\setminus\{j\},\quad g_w\gets g_w-1\quad(\forall w\in R_j)"></span></li>
+            <li style="--indent:3"><span data-tex="U\gets U\setminus\{j\},\quad g_w\gets g_w-1\quad(\forall w\in R_j)"></span></li>
             <li style="--indent:0"><b>return</b> <span data-tex="S"></span></li>
           </ol>
         </div>
@@ -468,19 +469,19 @@
           <div class="opfsa-io">Input <span data-tex="G,\ (C_i,\ell_i,u_i)_{i=1}^m,\ (c_v)_{v\in V},\ \varepsilon,\ \delta,\ N,\ A"></span></div>
           <div class="opfsa-io">Output <span data-tex="(S,\widehat\alpha),\quad S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
-            <li class="highlight" style="--indent:0"><span data-tex="\eta\gets\varepsilon/(1-\varepsilon),\quad d\gets(1+\eta)c"></span></li>
+            <li style="--indent:0"><span data-tex="\eta\gets\varepsilon/(1-\varepsilon),\quad d\gets(1+\eta)c"></span></li>
             <li style="--indent:0"><span data-tex="\mathcal R\gets\varnothing"></span></li>
             <li style="--indent:0"><b>for</b> <span data-tex="T\in\{\lceil n/4\rceil,n,4n,16n\}\uparrow,\quad T&lt;N"></span></li>
             <li style="--indent:1"><span data-tex="\mathcal R\gets\mathrm{Extend}(\mathcal R,T)"></span></li>
             <li style="--indent:1"><span data-tex="S\gets\mathrm{IndexedFairGreedy}(\mathcal R,d)"></span></li>
             <li style="--indent:1"><span data-tex="\mathcal R'\gets\mathrm{RR}_{\rm fresh}(T)"></span></li>
-            <li class="highlight" style="--indent:1"><span data-tex="L\gets\mathrm{LB}(S,\mathcal R',c)"></span></li>
+            <li style="--indent:1"><span data-tex="L\gets\mathrm{LB}(S,\mathcal R',c)"></span></li>
             <li style="--indent:1"><b>for</b> <span data-tex="\alpha\in A\downarrow"></span></li>
             <li style="--indent:2"><span data-tex="U_\alpha\gets\mathrm{UB}_\alpha(\mathcal R,c)"></span></li>
-            <li class="highlight" style="--indent:2"><b>if</b> <span data-tex="L\ge U_\alpha"></span> <b>return</b> <span data-tex="(S,\alpha)"></span></li>
+            <li style="--indent:2"><b>if</b> <span data-tex="L\ge U_\alpha"></span> <b>return</b> <span data-tex="(S,\alpha)"></span></li>
             <li style="--indent:0"><span data-tex="\mathcal R\gets\mathrm{Extend}(\mathcal R,N)"></span></li>
             <li style="--indent:0"><span data-tex="S\gets\mathrm{IndexedFairGreedy}(\mathcal R,d)"></span></li>
-            <li class="highlight" style="--indent:0"><b>return</b> <span data-tex="(S,\tfrac12-\varepsilon)"></span></li>
+            <li style="--indent:0"><b>return</b> <span data-tex="(S,\tfrac12-\varepsilon)"></span></li>
           </ol>
         </div>
         <div>

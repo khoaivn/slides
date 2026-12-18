@@ -9,6 +9,12 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   const key = $('key');
   const code = $('code');
   const output = $('tree-result');
+  const notes = document.createElement('section');
+  if (algorithm === 'Delete') {
+    notes.style.cssText = 'font: 18px/1.3 var(--dsa-text-font); color: var(--ink); margin-top: 8px';
+    notes.innerHTML = '<div></div><ul style="margin:0;padding-left:1.25em"><li></li><li></li></ul>';
+    $('heap-view').append(notes);
+  }
   document.title = algorithm;
   $('heap-view').hidden = false;
   $('pushup-array').hidden = false;
@@ -302,6 +308,14 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   }
   function translate(lang) {
     language = lang;
+    if (algorithm === 'Delete') {
+      notes.firstElementChild.textContent = t('Chú ý khi lưu cây bằng mảng', 'Notes on array representation');
+      const [sentinel, bounds] = notes.querySelectorAll('li');
+      sentinel.textContent = t('Tự quy ước giá trị biểu diễn nút null, thường là −1.',
+        'Choose a value to represent a null node, usually −1.');
+      bounds.textContent = t('Mọi vị trí ngoài phạm vi mảng mặc định là nút null.',
+        'Treat every out-of-bounds index as a null node.');
+    }
     document.documentElement.lang = lang;
     $('legend-done').textContent = t('Đã thăm', 'Visited');
     $('legend-neutral').textContent = t('Chưa xử lý', 'Unprocessed');

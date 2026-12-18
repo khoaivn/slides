@@ -358,7 +358,7 @@
           <p hidden data-vi="Ở mỗi lượt, chọn ứng viên có điểm cao nhất trong nhóm và dùng phần tử giả để bảo đảm hạn ngạch.">Selects the highest-scoring candidate in each round and uses dummy entries to meet group quotas.</p>
           <div class="pseudocode" lang="en" translate="no">
             <div><span data-tex="A\gets\varnothing,\quad |D_i|=u_i-\ell_i,\quad P_i\gets C_i\cup D_i"></span></div>
-            <div><b>for</b> <span data-tex="i=1,\ldots,m"></span> <b>repeat</b> <span data-tex="u_i"></span> <b>times</b></div>
+            <div><b>for</b> <span data-tex="i=1,\ldots,K"></span> <b>repeat</b> <span data-tex="u_i"></span> <b>times</b></div>
             <div style="--indent:1"><span data-tex="a\gets\arg\max_{v\in P_i\setminus A}\{\Delta_{\bar f}(v\mid A)-2\bar d_v\},\quad A\gets A\cup\{a\}"></span></div>
             <div><b>return</b> <span data-tex="A\cap V"></span></div>
           </div>
@@ -370,7 +370,7 @@
             <div><span data-tex="S\gets\varnothing,\quad T\gets|\mathcal R|"></span></div>
             <div style="--indent:0"><span data-tex="I_v\gets\{R\in\mathcal R:v\in R\},\quad g_v=|I_v|"></span></div>
             <div><span data-tex="s(v,k)=nk/T-2d_v,\quad s(\delta)=0\ \ (\delta\in D_i)"></span></div>
-            <div><b>for</b> <span data-tex="i=1,\ldots,m"></span></div>
+            <div><b>for</b> <span data-tex="i=1,\ldots,K"></span></div>
             <div style="--indent:1"><span data-tex="Q_i\gets\mathrm{Sort}_{\downarrow}\big(\{(v,k):v\in C_i,\,0\le k\le g_v\}\cup D_i,\;s\big)"></span></div>
             <div style="--indent:1"><b>repeat</b> <span data-tex="u_i"></span> <b>times</b></div>
             <div style="--indent:2"><span data-tex="e\gets\mathrm{Next}(Q_i:\ e\in D_i\lor(e=(v,g_v)\land v\notin S))"></span></div>
@@ -401,11 +401,11 @@
       <div class="quota-example">
         <div class="opfsa-code pseudocode" style="--code-size:24px" lang="en" translate="no">
           <div class="opfsa-code-title">Algorithm 1 · <span style="font-variant:small-caps">QuotaGreedy</span></div>
-          <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^m,\ f,\ (d_v)_{v\in V}"></span></div>
+          <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^K,\ f,\ (d_v)_{v\in V}"></span></div>
           <div class="opfsa-io">Output <span data-tex="S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-tex="A\gets\varnothing"></span></li>
-            <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,m"></span></li>
+            <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,K"></span></li>
             <li style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\},\quad P_i\gets C_i\cup D_i"></span></li>
             <li style="--indent:1"><b>for</b> <span data-tex="t=1,\ldots,u_i"></span></li>
             <li style="--indent:2"><span data-tex="s_v\gets\Delta_{\bar f}(v\mid A)-2\bar d_v\quad(\forall v\in P_i\setminus A)"></span></li>
@@ -430,12 +430,12 @@
       <div class="quota-example">
         <div class="opfsa-code pseudocode" style="--code-size:24px;--code-leading:1.28" lang="en" translate="no">
           <div class="opfsa-code-title">Algorithm 2 · <span style="font-variant:small-caps">IndexedFairGreedy</span></div>
-          <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^m,\ (d_v)_{v\in V},\ \mathcal R=(R_j)_{j=1}^T,\ n=|V|"></span></div>
+          <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^K,\ (d_v)_{v\in V},\ \mathcal R=(R_j)_{j=1}^T,\ n=|V|"></span></div>
           <div class="opfsa-io">Output <span data-tex="S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-tex="S\gets\varnothing,\quad U\gets\{1,\ldots,T\}"></span></li>
             <li style="--indent:0"><span data-tex="I_v\gets\{j\in U:v\in R_j\},\quad g_v\gets|I_v|\quad(\forall v\in V)"></span></li>
-            <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,m"></span></li>
+            <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,K"></span></li>
             <li style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\}"></span></li>
             <li style="--indent:1"><span data-tex="E_i\gets\{(v,k):v\in C_i,\ k=0,\ldots,g_v\}"></span></li>
             <li style="--indent:1"><span data-tex="p(v,k)\gets(nk/T-2d_v,0,-\mathrm{ID}(v))"></span></li>
@@ -466,7 +466,7 @@
       <div class="quota-example">
         <div class="opfsa-code pseudocode" style="--code-size:25px;--code-leading:1.38" lang="en" translate="no">
           <div class="opfsa-code-title">Algorithm 3 · <span style="font-variant:small-caps">ScaleFairRR</span></div>
-          <div class="opfsa-io">Input <span data-tex="G,\ (C_i,\ell_i,u_i)_{i=1}^m,\ (c_v)_{v\in V},\ \varepsilon,\ \delta,\ N,\ A"></span></div>
+          <div class="opfsa-io">Input <span data-tex="G,\ (C_i,\ell_i,u_i)_{i=1}^K,\ (c_v)_{v\in V},\ \varepsilon,\ \delta,\ N,\ A"></span></div>
           <div class="opfsa-io">Output <span data-tex="(S,\widehat\alpha),\quad S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-tex="\eta\gets\varepsilon/(1-\varepsilon),\quad d\gets(1+\eta)c"></span></li>

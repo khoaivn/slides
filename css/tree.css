@@ -143,6 +143,5 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
 }
 
 @media screen {
-  #deck:has(> .active[data-fit="zoom"]) { background: var(--slide-background, #fff) }
-  #deck .slide[data-fit="zoom"] { zoom: var(--slide-zoom, 1) }
+  #deck:has(> .active[data-fit="contain"]) { background: var(--slide-background, #fff) }
 }

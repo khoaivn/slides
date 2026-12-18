@@ -46,27 +46,68 @@
   });
 
   function familyTree() {
-    const people = [
-      [420,66], [620,66], [148,232], [268,232], [772,232], [892,232],
-      [78,398], [208,398], [338,398], [767,398], [897,398]
+    // Each row lists the horizontal position, hairstyle, hair and clothing colors.
+    const generations = [
+      [[520, 'bun', '#eff3fa', '#72528e']],
+      [[265, 'receding', '#858791', '#2b6488'], [775, 'bob', '#766a66', '#ad4e56']],
+      [[135, 'wave', '#3b2931', '#157878'], [395, 'crop', '#312533', '#b66828'],
+       [645, 'bun', '#693924', '#5363a0'], [905, 'part', '#36242a', '#31765a']],
+      [[70, 'tails', '#442831', '#da6060'], [200, 'tuft', '#663726', '#3480ac'],
+       [330, 'bob', '#282638', '#9560aa'], [460, 'crop', '#543327', '#159994'],
+       [580, 'wave', '#372636', '#d38424'], [710, 'tails', '#814628', '#467ac1'],
+       [840, 'part', '#312532', '#c7527d'], [970, 'tuft', '#4a3028', '#658e40']]
     ];
-    const portraits = people.map(([x, y], i) => {
-      const hair = i < 2 ? '#98a5ac' : i % 3 ? '#55392e' : '#30272b';
-      const shirt = ['#187b80', '#bd6045', '#536da0', '#ad791d'][i % 4];
-      return `<g transform="translate(${x} ${y})">
-        <circle r="48"/>
-        <path fill="${shirt}" d="M-32 32Q0 -7 32 32Q0 60 -32 32"/>
-        <ellipse cy="-6" rx="24" ry="27" fill="#ffd4aa"/>
-        <path fill="${hair}" d="${i % 2
-          ? 'M-26 11Q-36 -37 0 -37Q32 -37 26 12L12 -21Q-3 -9 -20 -9Z'
-          : 'M-24 -3Q-30 -39 0 -36Q29 -35 24 -4L15 -20Q-4 -13 -17 -18Z'}"/>
-        <path d="M-9 -6v2M9 -6v2M-6 5Q0 11 6 5" stroke="#51372c" stroke-width="3" stroke-linecap="round" fill="none"/>
+    const styles = {
+      bun: 'M-24 0Q-30 -35 0 -34Q30 -35 24 0Q13 -3 5 -23Q-3 -9 -24 0',
+      receding: 'M-23 2Q-29 -28 -10 -28Q-15 -17 9 -25Q26 -30 23 2L16 -14Q0 -23 -16 -14Z',
+      bob: 'M-25 2Q-29 -35 0 -34Q29 -35 25 2L18 -13H5L1 -22L0 -13H-18Z',
+      wave: 'M-24 0Q-32 -28 -13 -30Q5 -43 20 -26Q30 -21 24 0L13 -19Q8 -9 -13 -11Z',
+      crop: 'M-23 0Q-30 -16 -22 -23Q-20 -34 -10 -32Q-2 -40 6 -33Q19 -36 21 -25Q30 -21 23 0L17 -15Q10 -10 3 -15Q-5 -10 -12 -15Z',
+      part: 'M-23 0Q-31 -32 -3 -34Q23 -37 25 -19L21 0L13 -20Q4 -10 -17 -10Z',
+      tuft: 'M-20 -10Q-10 -25 -14 -34L-5 -29L-3 -38Q12 -34 18 -16Q6 -23 -3 -13L-3 -19Z'
+    };
+
+    function portrait([x, style, hair, shirt], level, index) {
+      const kid = level === 3;
+      const skin = ['#ffd2a6', '#e9a578', '#ffc191'][(index + level) % 3];
+      const glasses = level < 2 || style === 'part' && !kid;
+      const ink = '#402a2c';
+      return `<g transform="translate(${x} ${50 + 130 * level})">
+        <circle r="47" style="fill:${shirt}18"/>
+        <g fill="${hair}">
+          ${style === 'bun' ? '<ellipse cy="-32" rx="13" ry="11"/>' : ''}
+          ${style === 'tails' ? '<ellipse cx="-25" cy="-11" rx="11" ry="13"/><ellipse cx="25" cy="-11" rx="11" ry="13"/>' : ''}
+          ${['bob', 'wave'].includes(style) ? '<rect x="-27" y="-31" width="54" height="55" rx="18"/>' : ''}
+        </g>
+        <path fill="${shirt}" d="M-31 33Q0 -4 31 33A45 45 0 0 1 -31 33"/>
+        <path fill="#fff7df" d="${kid ? 'M-15 30H15V35H-15Z' : 'M-17 21L-7 34L0 26L7 34L17 21L0 15Z'}"/>
+        <g transform="translate(0 ${kid ? 3 : -3})" fill="${skin}">
+          <ellipse cx="-22" rx="5" ry="7"/><ellipse cx="22" rx="5" ry="7"/>
+          <ellipse cy="-2" rx="23" ry="${kid ? 22 : 26}"/>
+          <path fill="${hair}" d="${styles[style] || styles.part}"/>
+          <g fill="${ink}">
+            <ellipse cx="-9" rx="2.4" ry="${kid ? 3.6 : 2.6}"/><ellipse cx="9" rx="2.4" ry="${kid ? 3.6 : 2.6}"/>
+          </g>
+          ${kid ? '<ellipse cx="-14" cy="7" rx="5" ry="3" fill="#f68e78"/><ellipse cx="14" cy="7" rx="5" ry="3" fill="#f68e78"/>' : ''}
+          <g fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round">
+            ${glasses ? '<ellipse cx="-10" rx="8" ry="7"/><ellipse cx="10" rx="8" ry="7"/><path d="M-2 0H2M-18 -2L-23 -4M18 -2L23 -4"/>' : ''}
+            ${level < 2 ? '<path stroke="#a56750" stroke-width="1.3" d="M-18 8l4 -1M18 8l-4 -1M-5 -10H5"/>' : ''}
+            <path d="M-6 10Q0 ${kid ? 18 : 15} 6 10"/>
+          </g>
+          ${style === 'receding' ? '<path fill="#77727a" d="M-13 12Q0 -2 13 12L0 9Z"/>' : ''}
+        </g>
       </g>`;
-    });
+    }
+
+    const links = generations.slice(1).flatMap((row, level) =>
+      generations[level].map(([x], i) => {
+        const y = 50 + level * 130;
+        return `M${x} ${y}v65M${row[2 * i][0]} ${y + 130}v-65H${row[2 * i + 1][0]}v65`;
+      })
+    );
     return `<svg viewBox="0 0 1040 490">
-      <path class="kinship" d="M420 66H620M520 66V158M268 232V158H772V232M148 232H268M772 232H892
-        M208 232V398M78 398V325H338V398M832 232V325M767 398V325H897V398"/>
-      ${portraits.join('')}
+      <path class="kinship" d="${links.join(' ')}"/>
+      ${generations.flatMap((row, level) => row.map((person, i) => portrait(person, level, i))).join('')}
     </svg>`;
   }
 

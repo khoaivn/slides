@@ -48,7 +48,7 @@
 #deck .rr-example .eq{text-align:center;font-size:30px}
 #deck .quota-example{display:grid;grid-template-columns:60% 1fr;gap:44px;align-items:center;min-height:600px}
 #deck .quota-example .opfsa-code{width:100%;font-size:var(--code-size)}
-#deck .quota-example :is(.opfsa-io,.opfsa-code-lines){font-size:inherit;line-height:1.45}
+#deck .quota-example :is(.opfsa-io,.opfsa-code-lines){font-size:inherit;line-height:var(--code-leading,1.45)}
 #deck .quota-example .opfsa-code-lines li{padding-left:calc(var(--indent)*2ch + 3px)}
 #deck .quota-example .opfsa-code-lines li::marker{font-size:.78em;color:var(--muted)}
 #deck .quota-example .opfsa-code b{color:var(--teal);font-weight:400}
@@ -428,7 +428,7 @@
     </section>
     <section class="slide" data-title="Algorithm 2 – IndexedFairGreedy" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
-        <div class="opfsa-code pseudocode" style="--code-size:21px" lang="en" translate="no">
+        <div class="opfsa-code pseudocode" style="--code-size:24px;--code-leading:1.28" lang="en" translate="no">
           <div class="opfsa-code-title">Algorithm 2 · <span style="font-variant:small-caps">IndexedFairGreedy</span></div>
           <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^m,\ (d_v)_{v\in V},\ \mathcal R=(R_j)_{j=1}^T,\ n=|V|"></span></div>
           <div class="opfsa-io">Output <span data-tex="S\in\mathcal F"></span></div>
@@ -464,7 +464,7 @@
     </section>
     <section class="slide" data-title="Algorithm 3 – ScaleFairRR" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
-        <div class="opfsa-code pseudocode" style="--code-size:22px" lang="en" translate="no">
+        <div class="opfsa-code pseudocode" style="--code-size:25px;--code-leading:1.38" lang="en" translate="no">
           <div class="opfsa-code-title">Algorithm 3 · <span style="font-variant:small-caps">ScaleFairRR</span></div>
           <div class="opfsa-io">Input <span data-tex="G,\ (C_i,\ell_i,u_i)_{i=1}^m,\ (c_v)_{v\in V},\ \varepsilon,\ \delta,\ N,\ A"></span></div>
           <div class="opfsa-io">Output <span data-tex="(S,\widehat\alpha),\quad S\in\mathcal F"></span></div>

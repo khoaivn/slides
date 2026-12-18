@@ -491,7 +491,11 @@
           <p><span data-vi="Dừng khi cận dưới đạt hoặc vượt cận trên. Trả về hệ số lớn nhất thỏa điều kiện.">Stop when the lower bound reaches the upper bound. Report the largest coefficient that passes.</span></p>
           <h3 data-vi="Khi đạt giới hạn mẫu">At the sample cap</h3>
           <p><span data-vi="Nếu mọi lần kiểm tra đều thất bại, chọn lại đỉnh nguồn từ toàn bộ ">If every test fails, select seeds again using all </span><span data-tex="N"></span><span data-vi=" tập huấn luyện và trả về "> training sets and report </span><span data-tex="\tfrac12-\varepsilon"></span>.</p>
-          <h3><span data-vi="Hệ số xấp xỉ cho độ lan truyền">Approximation factor for spread</span><br><span data-tex="\widehat{\alpha}\ge\tfrac12-\varepsilon"></span></h3>
+          <h3><span data-vi="Với xác suất ít nhất">With probability at least</span> <span data-tex="1-\delta"></span></h3>
+          <div style="font-size:23px;line-height:1.4">
+            <span data-tex="\forall Y\in\mathcal F,\quad"></span><br>
+            <span data-tex="\sigma(S)-c(S)\ge\bigl(\tfrac12-\varepsilon\bigr)\sigma(Y)-c(Y)"></span>
+          </div>
         </div>
       </div>
       <span class="slide-page-number">8</span>

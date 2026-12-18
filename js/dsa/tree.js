@@ -390,7 +390,7 @@
     p('Xóa nút có hai con', 'Delete a node with two children') +
     '<ul><li data-vi="Nút trái nhất của cây con phải">Leftmost node in the right subtree</li>' +
     '<li data-vi="Nút phải nhất của cây con trái">Rightmost node in the left subtree</li></ul>', diagram(deletion));
-  simulation('Xóa nút', 'Node deletion', 'Delete').dataset.fit = 'contain';
+  simulation('Xóa nút', 'Node deletion', 'Delete');
   slide('So sánh độ phức tạp', 'Time complexity comparison',
     p('Tìm kiếm tuần tự', 'Linear search') + math('O(n)') +
     p('Cây nhị phân tìm kiếm', 'Binary search tree') +

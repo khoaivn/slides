@@ -141,7 +141,3 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
 @media screen {
   .preorder-step:not(.revealed) { visibility: hidden }
 }
-
-@media screen {
-  #deck:has(> .active[data-fit="contain"]) { background: var(--slide-background, #fff) }
-}

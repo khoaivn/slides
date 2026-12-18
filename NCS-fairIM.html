@@ -392,17 +392,19 @@
     </section>
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
-        <div class="opfsa-code pseudocode">
-          <div class="opfsa-code-title"><strong data-vi="Thuật toán 1:">Algorithm 1:</strong> <span style="font-variant:small-caps">QuotaGreedy</span> <span data-vi="cho hàm lợi ích đơn điệu với hạn ngạch theo nhóm">for a monotone benefit under group quotas</span></div>
-          <div class="opfsa-io"><b data-vi="Đầu vào:">Input:</b> <span data-vi="Các nhóm">Groups</span> <span data-tex="C_i"></span>, <span data-vi="hạn ngạch">quotas</span> <span data-tex="(\ell_i,u_i)"></span>, <span data-vi="hàm lợi ích">benefit</span> <span data-tex="f"></span>, <span data-vi="chi phí">costs</span> <span data-tex="d_v"></span>, <span data-vi="và thứ tự cố định của các nhóm.">and a fixed group order.</span></div>
-          <div class="opfsa-io"><b data-vi="Đầu ra:">Output:</b> <span data-vi="Tập đỉnh nguồn thực">A set of real seeds</span> <span data-tex="S\in\mathcal F"></span>.</div>
+        <div class="opfsa-code pseudocode" lang="en" translate="no">
+          <div class="opfsa-code-title">Algorithm 1 · <span style="font-variant:small-caps">QuotaGreedy</span></div>
+          <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^m,\ f,\ (d_v)_{v\in V}"></span></div>
+          <div class="opfsa-io">Output <span data-tex="S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
-            <li style="--indent:0"><span data-vi="Thêm">Introduce</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="phần tử giả vào mỗi nhóm và đặt">dummies in each group and set</span> <span data-tex="A\gets\varnothing"></span></li>
-            <li style="--indent:0"><b data-vi="Với mỗi">foreach</b> <i><span data-vi="nhóm">group</span> <span data-tex="i"></span> <span data-vi="theo thứ tự đã cho">in the prescribed order</span></i> <b data-vi="thực hiện">do</b></li>
-            <li style="--indent:1"><b data-vi="Cho">for</b> <span data-tex="t\gets 1"></span> <b data-vi="đến">to</b> <span data-tex="u_i"></span> <b data-vi="thực hiện">do</b></li>
-            <li style="--indent:2"><span data-vi="Chọn">Choose</span> <span data-tex="a\in P_i\setminus A"></span> <span data-vi="để tối đa hóa">maximizing</span> <span data-tex="\Delta_{\bar f}(a\mid A)-2\bar d(\{a\})"></span><span data-vi=". Khi hòa ở điểm 0, ưu tiên phần tử giả, rồi xét ID tăng dần."> using dummy-first ties at zero, then increasing ID</span></li>
-            <li style="--indent:2"><span data-tex="A\gets A\cup\{a\}"></span>, <span data-vi="kể cả khi điểm cao nhất còn lại là số âm">even if the best remaining score is negative</span></li>
-            <li style="--indent:0"><b data-vi="Trả về">return</b> <span data-tex="A\cap V"></span></li>
+            <li style="--indent:0"><span data-tex="A\gets\varnothing"></span></li>
+            <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,m"></span></li>
+            <li style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\},\quad P_i\gets C_i\cup D_i"></span></li>
+            <li style="--indent:1"><b>for</b> <span data-tex="t=1,\ldots,u_i"></span></li>
+            <li style="--indent:2"><span data-tex="s_v\gets\Delta_{\bar f}(v\mid A)-2\bar d_v\quad(\forall v\in P_i\setminus A)"></span></li>
+            <li style="--indent:2"><span data-tex="a\gets\arg\max_{v\in P_i\setminus A}^{\rm lex}(s_v,\mathbf 1_{v\in D_i},-\mathrm{ID}(v))"></span></li>
+            <li style="--indent:2"><span data-tex="A\gets A\cup\{a\}"></span></li>
+            <li style="--indent:0"><b>return</b> <span data-tex="A\cap V"></span></li>
           </ol>
         </div>
         <div>
@@ -419,23 +421,25 @@
     </section>
     <section class="slide" data-title="Algorithm 2 – IndexedFairGreedy" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
-        <div class="opfsa-code pseudocode" translate="no">
-          <div class="opfsa-code-title"><strong>Algorithm 2:</strong> <span style="font-variant:small-caps">IndexedFairGreedy</span> with an RR index</div>
-          <div class="opfsa-io"><b>Input:</b> Ordered groups <span data-tex="C_i"></span>, quotas <span data-tex="(\ell_i,u_i)"></span>, costs <span data-tex="d_v"></span> and <span data-tex="T"></span> RR sets on <span data-tex="n"></span> vertices.</div>
-          <div class="opfsa-io"><b>Output:</b> A feasible seed set <span data-tex="S"></span>.</div>
+        <div class="opfsa-code pseudocode" lang="en" translate="no">
+          <div class="opfsa-code-title">Algorithm 2 · <span style="font-variant:small-caps">IndexedFairGreedy</span></div>
+          <div class="opfsa-io">Input <span data-tex="(C_i,\ell_i,u_i)_{i=1}^m,\ (d_v)_{v\in V},\ \mathcal R=(R_j)_{j=1}^T,\ n=|V|"></span></div>
+          <div class="opfsa-io">Output <span data-tex="S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
-            <li style="--indent:0">Set <span data-tex="S\gets\varnothing"></span> and mark all RR sets uncovered</li>
-            <li style="--indent:0">Index the RR sets by vertex and set <span data-tex="g_v"></span> to the number containing <span data-tex="v"></span></li>
-            <li style="--indent:0"><b>foreach</b> group <span data-tex="C_i"></span> in order <b>do</b></li>
-            <li style="--indent:1">Create entries <span data-tex="(v,k)"></span> for <span data-tex="v\in C_i"></span> and <span data-tex="0\le k\le g_v"></span></li>
-            <li style="--indent:1">Add <span data-tex="u_i-\ell_i"></span> dummy entries with score zero</li>
-            <li style="--indent:1">Order entries by decreasing score, breaking ties as in Algorithm 1</li>
-            <li style="--indent:1"><b>for</b> <span data-tex="t\gets 1"></span> <b>to</b> <span data-tex="u_i"></span> <b>do</b></li>
-            <li style="--indent:2">Scan forward to the next dummy or entry with <span data-tex="v\notin S"></span> and <span data-tex="k=g_v"></span></li>
-            <li style="--indent:2"><b>if</b> the entry is a dummy <b>then continue</b></li>
-            <li style="--indent:2">Set <span data-tex="S\gets S\cup\{v\}"></span></li>
-            <li style="--indent:2"><b>foreach</b> uncovered RR set <span data-tex="R"></span> containing <span data-tex="v"></span> <b>do</b></li>
-            <li style="--indent:3">Mark <span data-tex="R"></span> covered and decrement <span data-tex="g_w"></span> for every <span data-tex="w\in R"></span></li>
+            <li style="--indent:0"><span data-tex="S\gets\varnothing,\quad U\gets\{1,\ldots,T\}"></span></li>
+            <li style="--indent:0"><span data-tex="I_v\gets\{j\in U:v\in R_j\},\quad g_v\gets"></span> <b>I_v</b> <span data-tex="\quad(\forall v\in V)"></span></li>
+            <li style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,m"></span></li>
+            <li style="--indent:1"><span data-tex="D_i\gets\{\delta_{ij}:1\le j\le u_i-\ell_i\}"></span></li>
+            <li style="--indent:1"><span data-tex="E_i\gets\{(v,k):v\in C_i,\ k=0,\ldots,g_v\}"></span></li>
+            <li style="--indent:1"><span data-tex="p(v,k)\gets(nk/T-2d_v,0,-\mathrm{ID}(v))"></span></li>
+            <li style="--indent:1"><span data-tex="p(\delta)\gets(0,1,-\mathrm{ID}(\delta))\quad(\forall\delta\in D_i)"></span></li>
+            <li style="--indent:1"><span data-tex="Q_i\gets\mathrm{Sort}_{\rm lex\downarrow}(E_i\cup D_i,p)"></span></li>
+            <li style="--indent:1"><b>for</b> <span data-tex="t=1,\ldots,u_i"></span></li>
+            <li style="--indent:2"><span data-tex="e\gets\mathrm{Next}(Q_i:\ e\in D_i\lor(e=(v,g_v)\land v\notin S))"></span></li>
+            <li style="--indent:2"><b>if</b> <span data-tex="e\in D_i"></span> <b>continue</b></li>
+            <li style="--indent:2"><span data-tex="S\gets S\cup\{v\}"></span></li>
+            <li style="--indent:2"><b>for</b> <span data-tex="j\in I_v\cap U"></span></li>
+            <li style="--indent:3"><span data-tex="U\gets U\setminus\{j\},\quad g_w\gets g_w-1\quad(\forall w\in R_j)"></span></li>
             <li style="--indent:0"><b>return</b> <span data-tex="S"></span></li>
           </ol>
         </div>
@@ -453,22 +457,23 @@
     </section>
     <section class="slide" data-title="Algorithm 3 – ScaleFairRR" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
-        <div class="opfsa-code pseudocode" translate="no">
-          <div class="opfsa-code-title"><strong>Algorithm 3:</strong> <span style="font-variant:small-caps">ScaleFairRR</span> with early stopping</div>
-          <div class="opfsa-io"><b>Input:</b> Graph <span data-tex="G"></span>, groups and quotas, costs <span data-tex="c_v"></span>, accuracy <span data-tex="\varepsilon"></span>, failure budget <span data-tex="\delta"></span>, sample cap <span data-tex="N"></span> and coefficient grid <span data-tex="A"></span>.</div>
-          <div class="opfsa-io"><b>Output:</b> Seeds <span data-tex="S"></span> and a certified coefficient <span data-tex="\widehat\alpha"></span>.</div>
+        <div class="opfsa-code pseudocode" lang="en" translate="no">
+          <div class="opfsa-code-title">Algorithm 3 · <span style="font-variant:small-caps">ScaleFairRR</span></div>
+          <div class="opfsa-io">Input <span data-tex="G,\ (C_i,\ell_i,u_i)_{i=1}^m,\ (c_v)_{v\in V},\ \varepsilon,\ \delta,\ N,\ A"></span></div>
+          <div class="opfsa-io">Output <span data-tex="(S,\widehat\alpha),\quad S\in\mathcal F"></span></div>
           <ol class="opfsa-code-lines">
-            <li style="--indent:0">Set <span data-tex="\eta\gets\varepsilon/(1-\varepsilon)"></span> and <span data-tex="d_v\gets(1+\eta)c_v"></span> for every vertex</li>
-            <li style="--indent:0">Start with an empty training sample <span data-tex="\mathcal R"></span></li>
-            <li style="--indent:0"><b>foreach</b> <span data-tex="T\in\{\lceil n/4\rceil,n,4n,16n\}"></span> with <span data-tex="T<N"></span> in increasing order <b>do</b></li>
-            <li style="--indent:1">Extend <span data-tex="\mathcal R"></span> to <span data-tex="T"></span> independent RR sets</li>
-            <li style="--indent:1">Run Algorithm 2 on <span data-tex="\mathcal R"></span> with costs <span data-tex="d_v"></span> to obtain <span data-tex="S"></span></li>
-            <li style="--indent:1">Draw <span data-tex="T"></span> fresh RR sets for validation</li>
-            <li style="--indent:1">Compute a lower bound <span data-tex="L"></span> on <span data-tex="\sigma(S)-c(S)"></span> from validation</li>
-            <li style="--indent:1"><b>foreach</b> <span data-tex="\alpha\in A"></span> in decreasing order <b>do</b></li>
-            <li style="--indent:2">Use <span data-tex="\mathcal R"></span> to bound <span data-tex="\max_{Y\in\mathcal F}\{\alpha\sigma(Y)-c(Y)\}"></span> from above by <span data-tex="U_\alpha"></span></li>
-            <li style="--indent:2"><b>if</b> <span data-tex="L\ge U_\alpha"></span> <b>then return</b> <span data-tex="(S,\alpha)"></span></li>
-            <li style="--indent:0">Extend <span data-tex="\mathcal R"></span> to <span data-tex="N"></span> RR sets and rerun Algorithm 2 with costs <span data-tex="d_v"></span> to obtain <span data-tex="S"></span></li>
+            <li style="--indent:0"><span data-tex="\eta\gets\varepsilon/(1-\varepsilon),\quad d\gets(1+\eta)c"></span></li>
+            <li style="--indent:0"><span data-tex="\mathcal R\gets\varnothing"></span></li>
+            <li style="--indent:0"><b>for</b> <span data-tex="T\in\{\lceil n/4\rceil,n,4n,16n\}\uparrow,\quad T&lt;N"></span></li>
+            <li style="--indent:1"><span data-tex="\mathcal R\gets\mathrm{Extend}(\mathcal R,T)"></span></li>
+            <li style="--indent:1"><span data-tex="S\gets\mathrm{IndexedFairGreedy}(\mathcal R,d)"></span></li>
+            <li style="--indent:1"><span data-tex="\mathcal R'\gets\mathrm{RR}_{\rm fresh}(T)"></span></li>
+            <li style="--indent:1"><span data-tex="L\gets\mathrm{LB}(S,\mathcal R',c)"></span></li>
+            <li style="--indent:1"><b>for</b> <span data-tex="\alpha\in A\downarrow"></span></li>
+            <li style="--indent:2"><span data-tex="U_\alpha\gets\mathrm{UB}_\alpha(\mathcal R,c)"></span></li>
+            <li style="--indent:2"><b>if</b> <span data-tex="L\ge U_\alpha"></span> <b>return</b> <span data-tex="(S,\alpha)"></span></li>
+            <li style="--indent:0"><span data-tex="\mathcal R\gets\mathrm{Extend}(\mathcal R,N)"></span></li>
+            <li style="--indent:0"><span data-tex="S\gets\mathrm{IndexedFairGreedy}(\mathcal R,d)"></span></li>
             <li style="--indent:0"><b>return</b> <span data-tex="(S,\tfrac12-\varepsilon)"></span></li>
           </ol>
         </div>

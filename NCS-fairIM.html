@@ -22,6 +22,9 @@
 .report :is(th,td):first-child{text-align:left}
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
 .report .eq{text-align:center;font-size:31px}
+#deck .seed-runs :is(th,td){color:var(--ink);font-weight:400}
+#deck .seed-runs :is(th,td):not(:first-child){width:13%;text-align:center}
+#deck .seed-runs tbody tr:first-child > *{color:var(--teal)}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
@@ -529,6 +532,26 @@
       <span class="slide-page-number">10</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
+    <section class="slide" data-title="Five random seeds for each configuration" data-time="0:40" data-section="experiment">
+      <h2><span data-vi="Năm giá trị random seed cho mỗi cấu hình">Five random seeds for each configuration</span></h2>
+      <div class="report seed-runs">
+        <p data-vi="Trên cùng một bộ dữ liệu, ta giữ nguyên cấu hình và chỉ thay đổi giá trị khởi tạo bộ sinh số ngẫu nhiên (random seed).">Across five runs on the same dataset, we keep the configuration fixed and change only the random seed.</p>
+        <table>
+          <thead>
+            <tr><th data-vi="Lần chạy">Run</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Random seed</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><th scope="row"><span data-vi="Tập đỉnh nguồn ban đầu">Initial seed set</span> <span data-tex="S"></span></th>
+              <td data-tex="\varnothing"></td><td data-tex="\varnothing"></td><td data-tex="\varnothing"></td><td data-tex="\varnothing"></td><td data-tex="\varnothing"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p><span data-vi="Với mỗi random seed, thuật toán sinh các mẫu RR khác nhau để huấn luyện, kiểm định và đánh giá. Vì vậy, tập đỉnh nguồn">Each random seed generates different RR samples for training, validation and evaluation. The final seed set</span> <span data-tex="S"></span> <span data-vi="cuối cùng và ảnh hưởng ròng ước tính có thể thay đổi giữa các lần chạy.">and estimated net influence can therefore vary across runs.</span></p>
+      </div>
+      <span class="slide-page-number">11</span>
+      <aside class="speaker-notes"><span data-vi="Ví dụ, ở lần thứ năm, số 5 dùng để khởi tạo bộ sinh số ngẫu nhiên. Thuật toán vẫn bắt đầu với tập rỗng. So sánh năm lần chạy giúp đánh giá mức độ ổn định của kết quả.">In run five, the value 5 initializes the random number generator. Selection still starts with an empty set. Comparing the five runs shows how sensitive the results are to sampling.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
+    </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>
       <div class="report">
@@ -544,7 +567,7 @@
         </table>
         <p><span data-vi="Mỗi cấu hình ghi tổng xác suất đi vào mỗi đỉnh. Bảng so sánh ảnh hưởng ròng trung bình trên mẫu độc lập và ghi hệ số được chứng nhận.">The setting gives total incoming probability per vertex. The table compares mean net influence on fresh samples and lists the certified coefficients.</span></p>
       </div>
-      <span class="slide-page-number">11</span>
+      <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Con số là tổng xác suất đi vào. Các cung đi vào chia đều tổng này hoặc chia theo tỷ lệ với bậc ra của đỉnh xuất phát cộng một. Hệ số cơ sở là 0,40.">The number gives total incoming probability. Incoming arcs share it equally or in proportion to one plus the source’s out-degree. The base coefficient is 0.40.</span> (Pham et al., §8.1, Table 1)</aside>
     </section>
     <section class="slide" data-title="All 25 main runs stopped before the cap" data-time="0:50" data-section="experiment">
@@ -562,7 +585,7 @@
         </table>
         <p><span data-vi="YouTube đạt yêu cầu ngay lần kiểm tra đầu ở cả hai cấu hình. DBLP cần hai hoặc ba lần kiểm tra. Thời gian và bộ nhớ cực đại là trung vị của năm lần chạy.">YouTube passed the first check in both settings. DBLP needed two or three checks. Time and peak memory are medians over five runs.</span></p>
       </div>
-      <span class="slide-page-number">12</span>
+      <span class="slide-page-number">13</span>
       <aside class="speaker-notes"><span data-vi="Thời gian tính từ lúc đọc đồ thị đã xử lý đến khi chứng nhận, không tính chuyển đổi dữ liệu thô và đánh giá cuối. Thử nghiệm dùng một tiến trình C++20 trên AMD EPYC 9V74.">Timing includes reading the prepared graph through certification. It excludes raw data conversion and final evaluation. Tests used one C++20 process on an AMD EPYC 9V74.</span> (Pham et al., §8.2, Table 1)</aside>
     </section>
     <section class="slide" data-title="Higher costs reduced recruitment on YouTube" data-time="0:50" data-section="experiment">
@@ -579,7 +602,7 @@
         </table>
         <p><span data-vi="Khi chi phí tăng 16 lần, cả năm lần chạy đều thỏa mọi hạn ngạch và đạt hệ số 0,60. Với cùng số đỉnh nguồn từng nhóm, phương pháp theo bậc đạt trung bình 53.910.">At 16× cost, every run met all quotas and certified 0.60. The degree baseline averaged 53,910 with the same group counts.</span></p>
       </div>
-      <span class="slide-page-number">13</span>
+      <span class="slide-page-number">14</span>
       <aside class="speaker-notes"><span data-vi="Cả mười lần chạy bổ sung đều dừng ngay lần kiểm tra đầu. Tổng số đỉnh nguồn tối thiểu là 128.">All ten additional runs stopped at the first check. The minimum across groups was 128 seeds.</span> (Pham et al., §8.2)</aside>
     </section>
     <section class="slide" data-title="What the experiments establish" data-time="0:50" data-section="conclusion">
@@ -589,7 +612,7 @@
         <p><span data-vi="Ở mức chi phí gốc, cả hai phương pháp đều chọn đủ mức tối đa ở từng nhóm. Chênh lệch ảnh hưởng ròng trung bình vì thế đến từ việc chọn đỉnh nào.">At baseline costs, both methods filled every group. ScaleFairRR’s higher mean net influence therefore came from which vertices it chose.</span></p>
         <p><span data-vi="Thử nghiệm phân nhóm theo bậc và dùng chi phí mô phỏng. Cần đánh giá thêm khi phân nhóm theo nhân khẩu học hoặc dùng chi phí tuyển chọn thực tế.">The tests used degree groups and modeled costs. They leave open how the methods compare with demographic groups or actual recruitment prices.</span></p>
       </div>
-      <span class="slide-page-number">14</span>
+      <span class="slide-page-number">15</span>
       <aside class="speaker-notes"><span data-vi="Các đợt lan truyền lớn có thể làm tăng chi phí duyệt ngược. Thời gian đo được phản ánh việc dừng sớm trên hai mạng này.">Large cascades can make reverse searches more expensive. The measured times reflect early stopping on these two networks.</span> (Pham et al., §§8–9)</aside>
     </section>
   </main>
@@ -616,7 +639,7 @@
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
     <a href="#10" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#14" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#15" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

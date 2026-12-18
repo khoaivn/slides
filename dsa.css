@@ -77,13 +77,13 @@ html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
   background: transparent;
 }
 /* Keep pseudocode in the DSA decks consistent with the simulations. */
-html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [data-dsa-view="stackqueue"]) body[data-presentation] #deck .pseudocode,
-html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [data-dsa-view="stackqueue"]) body[data-presentation] #deck .pseudocode code {
+html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"]) body[data-presentation] #deck .pseudocode,
+html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"]) body[data-presentation] #deck .pseudocode code {
   font-family:var(--dsa-code-font);
   font-variant-ligatures:none;
 }
 
-html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [data-dsa-view="stackqueue"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
+html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"]) #deck .pseudocode .katex :is(.mord,.mathnormal,.mathit,.text) {
   font-family:KaTeX_Typewriter,var(--dsa-code-font);
 }
 

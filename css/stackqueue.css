@@ -12,7 +12,8 @@
 #deck .compare h3 { font-size: 30px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--teal) }
 .compare p { font-size: 25px; margin-bottom: 7px }
 html[data-dsa-view="stackqueue"] body[data-presentation] #deck pre.pseudocode {
-  font: 23px/1.38 Georgia, serif;
+  font-size: 23px;
+  line-height: 1.38;
   tab-size: 2;
   white-space: pre;
   color: var(--ink);

@@ -141,8 +141,15 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
   .preorder-step:not(.revealed) { visibility: hidden }
 }
 
-.slide[data-source-slide="13"] svg { height: 300px }
-.array-notes { margin-top: 10px }
+.tree-body > div:has(> .array-notes) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px 45px;
+}
+.slide[data-source-slide="13"] svg { height: 375px }
+.array-notes { grid-area: 1 / 2 }
+.tree-array { grid-column: 1 / -1 }
 .array-notes ul { margin: 4px 0 0; padding-left: 1.3em }
 
 @media screen {

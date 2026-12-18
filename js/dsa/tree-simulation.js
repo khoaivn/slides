@@ -29,43 +29,43 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   const programs = {
     Search: [
       'BST(node, key)',
-      '    if node is null then',
-      '        return None',
-      '    if key < node.value then',
-      '        return BST(node.left, key)',
-      '    else if key > node.value then',
-      '        return BST(node.right, key)',
-      '    else',
-      '        return node'
+      '  if node is null then',
+      '    return None',
+      '  if key < node.value then',
+      '    return BST(node.left, key)',
+      '  else if key > node.value then',
+      '    return BST(node.right, key)',
+      '  else',
+      '    return node'
     ],
     Insert: [
       'InsertNode(ref t, x)',
-      '    if t = null then',
-      '        t ← x',
-      '    else if x.value < t.value then',
-      '        InsertNode(t.left, x)',
-      '    else if x.value > t.value then',
-      '        InsertNode(t.right, x)'
+      '  if t = null then',
+      '    t ← x',
+      '  else if x.value < t.value then',
+      '    InsertNode(t.left, x)',
+      '  else if x.value > t.value then',
+      '    InsertNode(t.right, x)'
     ],
     Delete: [
       'DeleteNode(ref nodeD)',
-      '    if nodeD.left = null then',
-      '        nodeD ← nodeD.right',
-      '    else if nodeD.right = null then',
-      '        nodeD ← nodeD.left',
-      '    else',
-      '        ref temp ← nodeD.right',
-      '        while temp.left ≠ null',
-      '            rebind temp to temp.left',
-      '        nodeD.value ← temp.value',
-      '        DeleteNode(temp)'
+      '  if nodeD.left = null then',
+      '    nodeD ← nodeD.right',
+      '  else if nodeD.right = null then',
+      '    nodeD ← nodeD.left',
+      '  else',
+      '    ref temp ← nodeD.right',
+      '    while temp.left ≠ null',
+      '      rebind temp to temp.left',
+      '    nodeD.value ← temp.value',
+      '    DeleteNode(temp)'
     ]
   };
   if (traversal) {
     const lines = [algorithm + '(node.left)', algorithm + '(node.right)'];
     lines.splice(visitAt, 0, 'Visit(node)');
-    programs[algorithm] = [algorithm + '(node)', '    if node = null then return',
-      ...lines.map(line => '    ' + line)];
+    programs[algorithm] = [algorithm + '(node)', '  if node = null then return',
+      ...lines.map(line => '  ' + line)];
   }
   programs[algorithm].forEach((line, index) => {
     const row = document.createElement('div');

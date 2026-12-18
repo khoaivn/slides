@@ -32,7 +32,7 @@
   function simulation(vi, en, algorithm) {
     const frame = document.createElement('iframe');
     frame.className = 'sort-simulation';
-    frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=shared-tree&pseudocode=open&algorithm=' + algorithm;
+    frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=indent2&pseudocode=open&algorithm=' + algorithm;
     frame.title = en;
     frame.dataset.viLabel = vi;
     frame.setAttribute('aria-label', en);
@@ -263,9 +263,9 @@
       <span data-vi="gồm một nút con trái và một nút con phải.">one on the left and one on the right.</span></p>`, binaryTree);
   slide('Lưu trữ bằng con trỏ', 'Pointer representation',
     `<pre class="node-code" translate="no"><code lang="en">typedef struct Node {
-    struct Node *left;
-    int value;
-    struct Node *right;
+  struct Node *left;
+  int value;
+  struct Node *right;
 } Node;</code></pre>
     <table class="node-fields" translate="no">
       <thead><tr><th>left</th><th>value</th><th>right</th></tr></thead>

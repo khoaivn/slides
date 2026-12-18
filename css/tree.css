@@ -71,12 +71,18 @@ body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
 }
 
 .node-code {
-  border-left: 3px solid var(--teal);
-  padding-left: 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+  padding: 20px 24px;
   margin: 0 0 48px;
   font: 24px/1.55 var(--dsa-code-font);
 }
-.node-code code { font: inherit }
+.node-code code, .node-code span { font: inherit }
+.node-code .syntax-keyword { color: #6d28d9 }
+.node-code .syntax-type { color: #047857 }
+.node-code .syntax-variable { color: #1e40af }
+.node-code .syntax-operator { color: #be123c }
 .node-fields {
   width: 100%;
   table-layout: fixed;

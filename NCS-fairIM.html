@@ -29,7 +29,8 @@
 #deck .formulation li{margin:10px 0}
 #deck .formulation li [data-tex]{display:block;text-align:center;margin-left:-30px}
 #deck .formulation .eq{text-align:center;font-size:30px;margin:14px 0}
-#deck .algorithm-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 36px;margin-top:12px}
+.algorithm-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--teal)}
+#deck .algorithm-flow{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 36px;margin-top:12px}
 #deck .algorithm-flow > div:last-child{grid-column:1/-1;justify-self:center;width:650px}
 #deck .algorithm-flow h3{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--teal);font-size:27px;font-weight:400;color:var(--ink)}
 #deck .algorithm-flow h3 span{color:var(--teal)}
@@ -326,6 +327,25 @@
     </section>
     <section class="slide" data-title="The ScaleFairRR algorithm" data-time="0:30" data-section="key-idea">
       <div class="algorithm-flow">
+        <svg class="algorithm-links" viewBox="0 0 1148 581" role="img"
+          aria-label="Algorithm 3 calls Algorithm 2, which uses the selection rule from Algorithm 1."
+          data-vi-label="Thuật toán 3 gọi Thuật toán 2. Thuật toán 2 áp dụng quy tắc chọn của Thuật toán 1.">
+          <defs>
+            <marker id="flow-tip" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto">
+              <path fill="currentColor" d="M0 1L11 6L0 11Z"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path d="M584 287H574V28Q574 16 562 16H430" marker-end="url(#flow-tip)"/>
+            <path d="M606 164H574"/>
+            <path d="M34 256H-10Q-22 256 -22 268V406Q-22 418 -10 418H237" stroke-dasharray="8 6" marker-end="url(#flow-tip)"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="606" cy="164" r="4"/>
+            <circle cx="584" cy="287" r="4"/>
+            <circle cx="34" cy="256" r="4"/>
+          </g>
+        </svg>
         <div>
           <h3><span data-vi="Thuật toán 2">Algorithm 2</span> · IndexedFairGreedy</h3>
           <p hidden data-vi="Lập chỉ mục các tập RR theo đỉnh để cập nhật nhanh điểm của từng ứng viên.">Indexes RR sets by vertex to update candidate scores quickly.</p>

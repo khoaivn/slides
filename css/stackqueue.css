@@ -2,47 +2,54 @@
 #deck .cover h1 { position: absolute; inset: 270px 0 auto; font-size: 96px; line-height: 1.2 }
 #deck .authors { position: absolute; inset: 410px 0 auto; font-size: 36px }
 .page { position: absolute; right: 24px; bottom: 14px; font-size: 16px; color: var(--muted) }
-.content { height: 518px; display: flex; flex-direction: column; justify-content: center; gap: 28px }
-.content p, .content li { font-size: 29px; line-height: 1.4 }
-.content ul { padding-left: 32px }
-.content li + li { margin-top: 12px }
-.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center }
-.compare { align-items: start }
-.compare > div + div { border-left: 1px solid var(--line); padding-left: 38px }
-#deck .compare h3 { font-size: 30px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--teal) }
-.compare p { font-size: 25px; margin-bottom: 7px }
-html[data-dsa-view="stackqueue"] body[data-presentation] #deck pre.pseudocode {
-  font-size: 23px;
-  line-height: 1.38;
-  tab-size: 2;
+/* Body coordinates follow the 960 × 540 source, scaled to the 1280 × 720 deck. */
+.content { position: absolute; inset: 161px 44px 34px; font-size: 28px; line-height: 1.28 }
+.content > p { width: 570px; margin: 10px 0 0 13px; font-size: 28px }
+.content > p + p, .expression { margin: 21px 0 0 13px }
+.content svg { position: absolute; display: block; fill: var(--ink); text-anchor: middle }
+.stack { left: 63px; top: 175px; width: 533px; font-size: 24px }
+.books { left: 724px; top: -2px; width: 354px }
+.queue { left: 614px; top: 7px; width: 588px; font-size: 27px }
+.people { left: 0; top: 221px; width: 1020px }
+.priority { left: 608px; top: -58px; width: 586px; font-size: 20px }
+.expression { font-size: 30px }
+
+.compare {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  height: 515px;
+  font-size: 27px;
+}
+.compare :is(td, th) { border: 1.3px solid #212121; padding: 10px 13px; vertical-align: middle }
+.compare th { text-align: center; height: 77px; font-size: 31px }
+.compare th:first-child { width: 44.75% }
+.compare p { margin: 0; font-size: 27px; line-height: 1.22 }
+.compare .name { color: #007d89 }
+.compare tbody tr + tr td { text-align: center; vertical-align: top; padding-top: 18px }
+[data-page="4"] th:first-child { width: 50% }
+[data-page="4"] th { height: 106px }
+[data-page="4"] tbody tr:first-child { height: 194px }
+[data-page="10"] th:first-child { width: 53% }
+[data-page="10"] th { height: 90px }
+[data-page="10"] tbody tr:first-child { height: 205px }
+[data-page="12"] th:first-child { width: 47.6% }
+[data-page="12"] th { height: 61px }
+#deck pre.pseudocode {
+  font-size: var(--listing-size, 26px);
+  line-height: 1.5;
   white-space: pre;
   color: var(--ink);
-  margin: 16px 0 0;
+  margin: 0;
 }
-.pseudocode .keyword { color: #6a389d }
-.pseudocode .function { color: #006b62 }
-.pseudocode .alert { color: #a63c22 }
-.content svg { width: 100%; display: block; font-size: 25px; fill: var(--ink) }
-.content svg text { text-anchor: middle }
-.content svg .inverse { fill: white }
-.content .expression { font-size: 52px; text-align: center }
-.trace span { background: #e3f4f1; border: 2px solid var(--teal); width: 152px; text-align: center; font-size: 40px; line-height: 1.2 }
-.trace span:last-child { color: white; background: var(--teal) }
-.brackets { display: flex; justify-content: center; gap: 24px; align-items: center }
-.brackets button { font: inherit; font-size: 25px; background: white; color: var(--ink); border: 1px solid #97b9bb; padding: 6px 20px; cursor: pointer }
-.brackets button:disabled { opacity: .4 }
-.brackets output { text-align: center; min-width: 145px; font-size: 26px }
-.trace {
-  height: 208px;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 4px;
-  align-self: center;
-  width: 176px;
-  padding-bottom: 10px;
-  border: solid #536e79;
-  border-width: 0 3px 3px;
-}
-.trace:empty::after { content: "Empty"; color: var(--muted); font-size: 24px }
-html[lang="vi"] .trace:empty::after { content: "Rỗng" }
+[data-page="5"] { --listing-size: 29px }
+[data-page="6"] { --listing-size: 27px }
+[data-page="11"] { --listing-size: 23px }
+[data-page="12"] { --listing-size: 22px }
+[data-page="12"] td + td { --listing-size: 27px }
+.pseudocode .keyword { color: #af00db }
+.pseudocode .function { color: #795e26 }
+.pseudocode .variable { color: #001080 }
+.pseudocode .number { color: #098658 }
+.pseudocode .literal { color: #0000ff }
+.pseudocode .alert { color: #a31515 }

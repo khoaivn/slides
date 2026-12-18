@@ -4,70 +4,119 @@
   const deck = document.getElementById('deck');
   const tag = (name, vi, en) => `<${name} data-vi="${vi}">${en}</${name}>`;
   const p = (vi, en) => tag('p', vi, en);
-  const columns = (left, right, style = '') =>
-    `<div class="columns ${style}"><div>${left}</div><div>${right}</div></div>`;
   function slide(vi, en, body) {
     const n = deck.children.length + 1;
     const content = body
-      ? tag('h2', vi, en) + `<div class="content">${body}</div><span class="page">${n}</span>`
+      ? tag('h2', vi, en) + `<div class="content" data-page="${n}">${body}</div><span class="page">${n}</span>`
       : '<h1>Stack - Queue</h1><p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>';
     deck.insertAdjacentHTML('beforeend', `<section class="slide${body ? '' : ' cover'}" data-title="${en}" data-vi-title="${vi}" data-time="—">
       ${content}<aside class="speaker-notes" data-vi="3. slide Stack Queue.pptx, trang ${n}">3. slide Stack Queue.pptx, slide ${n}</aside>
     </section>`);
   }
 
-  const svg = (body, height = 380) => `<svg viewBox="0 0 540 ${height}" aria-hidden="true">${body}</svg>`;
-  const label = (x, y, text, vi = text) => `<text x="${x}" y="${y}" data-vi="${vi}">${text}</text>`;
-  const cell = (x, y, w, text, accent = false) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="48" rx="4" fill="${accent ? '#147672' : '#e3f4f1'}" stroke="#147672" stroke-width="2"/>
-     <text class="${accent ? 'inverse' : ''}" x="${x + w / 2}" y="${y + 32}">${text}</text>`;
-  const arrow = (path, x, y, angle) =>
-    `<path d="${path}" stroke="#536e79" stroke-width="3" fill="none"/>
-     <path transform="translate(${x} ${y}) rotate(${angle})" d="M0 0l-15 -7v14Z" fill="#536e79"/>`;
-  const colors = ['#285467', '#b85539', '#147672', '#d69b41', '#546ca1', '#218684'];
-  const books = svg(colors.map((color, i) => {
-    const x = 100 + [0, 28, 6, 41, 14, 33][i], y = 298 - i * 48;
-    return `<g transform="translate(${x} ${y})">
-      <path d="M300 0H25a24 24 0 0 0 0 48H300" fill="${color}"/>
-      <path d="M296 6H75v36h221q-8 -18 0 -36" fill="#fff6df"/>
-      <path d="M82 19H292M82 31H292" stroke="#d8c8ab" stroke-width="2"/>
-      <path d="M34 4v40M46 4v40" stroke="#ffe9af" stroke-width="4"/></g>`;
+  // Positions use the 960 × 540 slide coordinates from the source.
+  const figure = (name, box, drawing) =>
+    `<svg class="${name}" viewBox="0 0 ${box}" aria-hidden="true">${drawing}</svg>`;
+  const label = (x, y, text, vi = text) =>
+    `<text x="${x}" y="${y}" data-vi="${vi}">${text}</text>`;
+  const stack = figure('stack', '400 270', `
+    <g fill="white" stroke="#555">
+      <rect x="1" y="1" width="85" height="26"/>
+      <rect x="313" y="1" width="86" height="26"/>
+      ${Array.from({length:6}, (_,i) => `<rect x="154" y="${80+i*32.5}" width="85" height="27" stroke-dasharray="${i<4?'none':'4 3'}" opacity="${i === 5 ? .4 : 1}"/>`).join('')}
+    </g>
+    <path d="M98 13 Q159 26 166 61 M228 75 Q236 28 284 17" stroke="black" fill="none"/>
+    <path d="M160 57L170 55L169 75Z M279 13L298 13L282 23Z"/>
+    ${label(102,60,'Push')}${label(293,60,'Pop')}`);
+
+  const covers = ['#714621','#7f1b22','#434e23','#12487b','#9b7022','#321d11',
+    '#aa2831','#ae6823','#126b7c','#183531','#bc2024','#1653a3','#861820','#828453',
+    '#32251a','#38713b','#076677'];
+  const books = figure('books', '338 512', covers.map((color,i) => {
+    const x = [41,22,51,32,26,76,57,65,72,80,65,69,57,110,74,91,81][i];
+    const y = 444-i*25;
+    const width = Math.min(310-x, 226-i*1.6);
+    const fold = width*(.34+.15*Math.cos(i*2));
+    const slope = 30-i*1.4;
+    const thick = [31,18,17,12,20,28,14,28,12,31,15,16,17,12,23,30,22][i];
+    return `<g transform="translate(${x} ${y}) rotate(${Math.sin(i*4)*5})" stroke-linejoin="round">
+      <path d="M0 0l${fold} ${slope} ${width-fold} ${-slope}v${thick}l${fold-width} ${slope}L0 ${thick}Z" fill="#f5dfba" stroke="${color}" stroke-width="3"/>
+      <path d="M0 0L${fold} ${slope}v${thick}L0 ${thick}Z" fill="#000" opacity=".3"/>
+      <path d="M0 0L${width-fold} -22L${width} 0L${fold} ${slope}Z" fill="${color}"/>
+      <path d="M${fold+2} ${slope+thick*.55}l${width-fold-5} ${-slope}" stroke="#b6a082"/>
+    </g>`;
   }).join(''));
-  const stack = svg([4,3,2,1].map((v,i) => cell(202,128+i*55,136,v,i===0)).join('') +
-    label(75,65,'Push') + label(465,65,'Pop') +
-    arrow('M75 82V152H193',193,152,0) + arrow('M347 152H465V82',465,82,-90) +
-    label(270,105,'Top','Đỉnh'));
-  const people = svg(colors.map((color,i) =>
-    `<g transform="translate(${55 + i*85} ${[22,0,34,9,28,15][i]})">
-      <path d="M-12 196l-8 96M12 196l8 96" stroke="#28475b" stroke-width="18" stroke-linecap="round"/>
-      <path d="M-22 293h-15M20 293H6" stroke="#152f41" stroke-width="13" stroke-linecap="round"/>
-      <rect x="-29" y="104" width="58" height="108" rx="20" fill="${color}"/>
-      <circle cy="72" r="27" fill="#e6ae84"/>
-      <path d="M-28 68Q-25 31 9 44Q38 50 24 88L10 63Z" fill="#253a44"/>
-      <circle cx="-15" cy="75" r="2.8"/>
-      <path d="M6 135v45l-25 26" fill="none" stroke="#fff" stroke-opacity=".5" stroke-linecap="round" stroke-width="11"/>
-    </g>`).join('') + '<path d="M0 346H540" stroke="#93aeb1" stroke-width="2"/>');
-  const queue = svg([1,2,3,4,5].map((v,i) => cell(120+i*61,165,55,v,i===0)).join('') +
-    arrow('M111 189H24',24,189,180) + arrow('M516 189H429',429,189,180) +
-    label(65,145,'Dequeue') + label(470,145,'Enqueue') +
-    label(148,253,'Front','Đầu') + label(392,253,'Rear','Cuối'));
-  const priority = svg([9,4,5,3,2,1].map((v,i) => cell(214,30+i*55,112,v,!i)).join('') +
-    arrow('M335 54H475',475,54,0) + label(410,100,'Dequeue') +
-    arrow('M63 329H205',205,329,0) + label(130,307,'Enqueue') +
-    label(105,49,'Highest priority','Ưu tiên cao nhất') + arrow('M68 70H205',205,70,0));
+
+  const queue = figure('queue','620 210', `
+    <g fill="#83ff00" stroke="black" stroke-width="5">
+      ${[18,213,249,285,321,357,548].map(x => `<rect x="${x}" y="52" width="36" height="85"/>`).join('')}
+    </g>
+    <path d="M198 90H81V83L62 93L81 103V96H198Z M537 90H422V83L402 93L422 103V96H537Z"/>
+    ${label(303,34,'QUEUE','HÀNG ĐỢI')}${label(136,76,'DEQUEUE')}${label(477,76,'ENQUEUE')}
+    ${[1,2,3,4,5].map((v,i)=>label(231+36*i,165,v)).join('')}
+    ${label(225,200,'FRONT','ĐẦU')}${label(376,200,'END','CUỐI')}`);
+
+  const people = figure('people','1000 299', `
+    <text x="500" y="75" fill="#24ace5" font-size="74" letter-spacing="12">QUEUE</text>
+    <path d="M30 263H973" stroke="#ccc" stroke-width="6"/>
+    <path d="M46 175H142V263H46Z" fill="#ffbc55"/>
+    <path d="M36 176H153" stroke="#e18838" stroke-width="9"/>
+    <rect x="95" y="131" width="44" height="32" rx="3" fill="#344055"/>
+    <path d="M117 160V175" stroke="#344055" stroke-width="6"/>
+    <circle cx="67" cy="135" r="18" fill="#8b2216"/>
+    <circle cx="73" cy="137" r="12" fill="#ec9b55"/>
+    <path d="M52 171Q56 133 82 155L99 171" fill="#e64447"/>
+    ${['#e4465e','#80aa34','#00ada6','#218287','#da3025','#148c97','#a64a25','#996251',
+      '#ffad1c','#fa8133','#b49941','#114d47','#438897','#4fb3ca'].map((color,i) => {
+      const x=[187,235,276,335,390,494,550,609,660,720,764,822,882,938][i];
+      const scale=[1,.5,1,.86,.67,.83,.81,1,.84,.51,.87,1,.88,.7][i];
+      const skin=['#ed9366','#f3b57e','#be6241','#92422b'][i%4];
+      const hair=[3,7,8,12].includes(i)?'#b9babb':'#511d19';
+      return `<g transform="translate(${x} 258) scale(${scale})" stroke-linecap="round">
+        <path d="M-8 -79L-13 -40L-7 0M9 -79L15 -38L23 0" stroke="#284557" stroke-width="12" fill="none"/>
+        <path d="M-7 0h-10M23 0h-9" stroke="#592720" stroke-width="7"/>
+        <path d="M-18 -124Q0 -145 17 -125L${i%3===0?26:19} -75H-20Z" fill="${color}"/>
+        <circle cy="-153" r="18" fill="${hair}"/><circle cx="-5" cy="-148" r="14" fill="${skin}"/>
+        <circle cx="-13" cy="-151" r="2"/><path d="M-14 -142q4 3 7 0" fill="none" stroke="white"/>
+        <path d="M10 -122L18 -99L-12 -91" stroke="${skin}" stroke-width="8" fill="none"/>
+        ${i===2?'<rect x="-50" y="-119" width="44" height="34" fill="#d99457"/>':''}
+        ${i%3===0?'<path d="M-10 -81q0 -25 16 0" fill="none" stroke="#74391d" stroke-width="3"/><rect x="-20" y="-83" width="35" height="27" fill="#a3542e"/>':''}
+      </g>`;
+    }).join('')}
+    <path d="M411 202H465L450 237H423ZM421 249H452L467 193H480" stroke="#879597" stroke-width="3" fill="none"/>
+    <circle cx="427" cy="255" r="5"/><circle cx="448" cy="255" r="5"/>`);
+
+  const priority = figure('priority','440 390', `
+    ${[9,4,5,3,2,1].map((v,i) => `<rect x="236" y="${55+i*47}" width="58" height="47" rx="3" fill="${i?'#6bb4ff':'#f57b80'}"/>
+      <text x="265" y="${87+i*47}" fill="white" font-size="27">${v}</text>`).join('')}
+    <path d="M195 78H222M264 46Q302 6 356 45M168 342Q210 383 261 348" stroke="#aaa" fill="none" stroke-width="5"/>
+    <path d="M218 69L234 78L218 87Z M345 45L363 51L357 33Z M247 345L267 340L261 358Z" fill="#aaa"/>
+    ${label(111,70,'Element with the','Phần tử có mức')}${label(111,101,'highest priority','ưu tiên cao nhất')}
+    ${label(366,75,'Dequeue')}${label(163,331,'Enqueue')}`);
 
   function code(text) {
-    const html = text.replace(/\b(if|else|while|return)\b/g, '<span class="keyword">$1</span>')
-      .replace(/\b(\w+)(?=\()/g, '<span class="function">$1</span>')
-      .replace(/([A-Z][A-Za-z ]+!)/g, '<span class="alert">$1</span>');
+    const html = text.replace(/[A-Z][A-Za-z ]+!|\b\w+\b/g, (word, offset) => {
+      let type = 'variable';
+      if (word.endsWith('!')) type = 'alert';
+      else if (/^(if|else|while|return)$/.test(word)) type = 'keyword';
+      else if (text[offset + word.length] === '(') type = 'function';
+      else if (/^\d+$/.test(word)) type = 'number';
+      else if (word === 'NULL') type = 'literal';
+      return `<span class="${type}">${word}</span>`;
+    });
     return `<pre translate="no" class="pseudocode">${html}</pre>`;
   }
-  const compare = (array, list) => columns(tag('h3','Mảng','Array') + array,
-    tag('h3','Danh sách liên kết đơn','Singly linked list') + list, 'compare');
-  const operations = '<ul>' + tag('li','Khởi tạo','Initialize') +
-    tag('li','Thêm một phần tử','Insert an element') +
-    tag('li','Lấy ra một phần tử','Remove an element') + '</ul>';
-  const head = p('head trỏ đến nút đầu danh sách.', 'head points to the first node.') + code('head = NULL');
+  function compare(array, list, init = '') {
+    const row = (a,b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+    return `<table class="compare"><thead><tr><th>Array</th><th>Singly Linked list</th></tr></thead>
+      <tbody>${row(array,list)}${init ? row(code(init),code('head = NULL')) : ''}</tbody></table>`;
+  }
+  const definition = (name, vi, en) =>
+    `<p><span class="name">${name}</span> ${tag('span',vi,en)}</p>`;
+  const head = definition('head','là con trỏ chỉ vào đầu danh sách','points to the first node in the list');
+  const array = definition('arr','là mảng có max phần tử','is an array of size max');
+  const operations = p('Khởi tạo','Initialize') + p('Thêm một phần tử','Insert an element') +
+    p('Lấy ra một phần tử','Remove an element');
   const removeHead = code(`getAtHead(head)
   if (head != NULL)
     tmp = head->data
@@ -78,14 +127,14 @@
     return -1`);
 
   slide('Ngăn xếp và hàng đợi', 'Stack - Queue');
-  slide('Ngăn xếp', 'Stack', p('Ngăn xếp là danh sách hoạt động theo nguyên tắc vào sau, ra trước.',
-    'A stack is a list in which the last element added is the first one removed.') + columns(books, stack));
-  slide('Các thao tác trên ngăn xếp', 'Stack operations', columns(operations, stack));
+
+  slide('Ngăn xếp', 'Stack', p('Là cấu trúc dữ liệu danh sách với nguyên tắc “vào sau ra trước”',
+    'A list that follows the “last in, first out” principle') + stack + books);
+  slide('Các thao tác trên ngăn xếp', 'Stack operations', operations);
   slide('Khởi tạo ngăn xếp', 'Initializing a stack', compare(
-    p('max là số phần tử tối đa của ngăn xếp.', 'max is the capacity of the stack.') +
-    p('Mảng Arr có max phần tử.', 'Arr is an array of size max.') +
-    p('top là chỉ số của phần tử trên cùng.', 'top is the index of the top element.') +
-    code('reset Arr\ntop = -1'), head));
+    definition('max','là số phần tử nhiều nhất có trong Stack','is the maximum number of elements in the stack') +
+    array + definition('top','là chỉ số của phần tử ở trên cùng','is the index of the top element'),
+    head, 'reset arr\ntop = -1'));
   slide('Thêm một phần tử vào ngăn xếp', 'Pushing an element onto a stack', compare(
     code(`push(val, Arr, top)
   if (top != max - 1)
@@ -107,22 +156,17 @@
     top--
     return tmp`), removeHead));
   slide('Ứng dụng của ngăn xếp', 'Stack application',
-    p('Kiểm tra các dấu ngoặc trong biểu thức toán học có khớp nhau không.',
-      'Check whether the brackets in the expression are balanced.') +
-    '<div class="expression" data-tex="\\{[(a+b)*c]+d\\}"></div>' +
-    '<div class="trace"></div><div class="brackets">' +
-    tag('button','Bước trước','Previous step') + '<output aria-live="polite"></output>' +
-    tag('button','Bước tiếp','Next step') + '</div>');
-  slide('Hàng đợi', 'Queue', p('Hàng đợi là danh sách hoạt động theo nguyên tắc vào trước, ra trước.',
-    'A queue is a list in which the first element added is the first one removed.') + columns(people, queue));
-  slide('Các thao tác trên hàng đợi', 'Queue operations', columns(operations, queue));
+    p('Kiểm tra biểu thức toán học có hợp lệ không', 'Check whether the mathematical expression is valid') +
+    '<div class="expression" data-tex="\\{[(a+b)*c]+d\\}"></div>');
+  slide('Hàng đợi', 'Queue', p('Là cấu trúc dữ liệu danh sách với nguyên tắc “vào trước ra trước”',
+    'A list that follows the “first in, first out” principle') + queue + people);
+  slide('Các thao tác trên hàng đợi', 'Queue operations', operations);
   slide('Khởi tạo hàng đợi', 'Initializing a queue', compare(
-    p('max là số phần tử tối đa của hàng đợi.', 'max is the capacity of the queue.') +
-    p('Mảng Arr có max phần tử.', 'Arr is an array of size max.') +
-    p('left là chỉ số của phần tử đầu tiên.', 'left is the index of the first element.') +
-    p('right là chỉ số của phần tử cuối cùng.', 'right is the index of the last element.') +
-    p('count là số phần tử trong hàng đợi.', 'count is the number of elements in the queue.') +
-    code('reset Arr\nleft = 0\nright = -1\ncount = 0'), head));
+    definition('max','là số phần tử nhiều nhất có trong Queue','is the maximum number of elements in the queue') +
+    array + definition('left','là chỉ số của phần tử bắt đầu','is the index of the first element') +
+    definition('right','là chỉ số của phần tử kết thúc','is the index of the last element') +
+    definition('count','là số các phần tử','is the number of elements'),
+    head, 'reset arr\nleft = 0\nright = -1\ncount = 0'));
   slide('Thêm một phần tử vào hàng đợi', 'Enqueuing an element', compare(
     code(`enQueue(val, Arr, right, count)
   if (count != max)
@@ -156,33 +200,11 @@
   else
     Queue empty!
     return -1`), removeHead));
-  slide('Hàng đợi ưu tiên', 'Priority queue', columns(
-    p('Mỗi phần tử trong hàng đợi có một mức ưu tiên.', 'Each element in the queue has a priority.') +
-    p('Hàng đợi tự động xếp phần tử có mức ưu tiên cao hơn lên trước để lấy ra trước.',
-      'The queue automatically places higher-priority elements ahead of lower-priority ones for removal.'), priority));
+  slide('Hàng đợi ưu tiên', 'Priority queue',
+    p('Là một cấu trúc dữ liệu hàng đợi và các phần tử có thêm chỉ số “độ ưu tiên”. Phần tử có thứ tự ưu tiên cao hơn sẽ được xếp lên trước và truy vấn trước.',
+      'A queue in which each element has a priority. Elements with higher priority come first and are retrieved first.') +
+    p('Hàng đợi ưu tiên là một cấu trúc cho phép nó tự động sắp xếp các phần tử của nó.',
+      'A priority queue automatically orders its elements.') + priority);
 
-  const [back, next] = deck.querySelectorAll('.brackets button');
-  const trace = deck.querySelector('.trace');
-  const status = deck.querySelector('.brackets output');
-  const brackets = '{[()]}';
-
-  let step = 0;
-  function showStep(index) {
-    step = index;
-    const pending = [];
-    for (const symbol of brackets.slice(0, step)) {
-      if ('{[('.includes(symbol)) pending.push(symbol);
-      else pending.pop();
-    }
-    trace.innerHTML = pending.map(symbol => `<span>${symbol}</span>`).join('');
-    if (!step) status.textContent = '∅';
-    else if (step <= 3) status.textContent = `Push ${brackets[step - 1]}`;
-    else status.textContent = `${brackets[step - 1]} → Pop ${brackets[brackets.length - step]} ${pending.length ? '' : '✓'}`;
-    back.disabled = step === 0;
-    next.disabled = step === brackets.length;
-  }
-  back.onclick = () => showStep(step - 1);
-  next.onclick = () => showStep(step + 1);
-  showStep(0);
   startPresentation({beforeStart: initPresentationSections});
 })();

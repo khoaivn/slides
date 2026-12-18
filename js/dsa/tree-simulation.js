@@ -63,9 +63,10 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     ]
   };
   if (traversal) {
-    const lines = [algorithm + ' traversal of left subtree', algorithm + ' traversal of right subtree'];
-    lines.splice(visitAt, 0, 'Visit A');
-    programs[algorithm] = ['If the tree is empty, Return', ...lines];
+    const lines = [algorithm + '(node.left)', algorithm + '(node.right)'];
+    lines.splice(visitAt, 0, 'Visit(node)');
+    programs[algorithm] = [algorithm + '(node)', '  if node = null then return',
+      ...lines.map(line => '  ' + line)];
   }
   programs[algorithm].forEach((line, index) => {
     const row = document.createElement('div');
@@ -89,21 +90,22 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     function step(line, index, status = '', child = -1) {
       const text = programs[algorithm][line - 1]?.trim() || '';
       if (/^(if |else if |while )/i.test(text)) comparisons++;
-      if (traversal ? line === visitAt + 2 : algorithm === 'Delete' ? [3,5,10].includes(line) : status === 'inserted') writes++;
+      if (traversal ? text === 'Visit(node)' : algorithm === 'Delete' ? [3,5,10].includes(line) : status === 'inserted') writes++;
       frames.push({line, index, child, comparisons, writes, values: values.slice(), path: path.slice(), result: result.slice(), status});
     }
     function walk(i) {
       if (values[i] == null) return;
       step(1, i);
+      step(2, i);
       for (let action = 0; action < 3; action++) {
         if (action === visitAt) {
           path.push(i);
           result.push(values[i]);
-          step(action + 2, i);
+          step(action + 3, i);
         } else {
           const child = 2*i + (action < visitAt ? action + 1 : action);
-          step(action + 2, i, '', child);
-          if (values[child] == null) step(1, i, 'null');
+          step(action + 3, i, '', child);
+          if (values[child] == null) step(2, i, 'null');
           else walk(child);
         }
       }

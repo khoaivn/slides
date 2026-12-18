@@ -23,7 +23,12 @@ function initPresentation() {
     const fill = `scale(${x},${y})`;
     const contain = `scale(${Math.min(x, y)})`;
     for (const slide of slides) {
-      slide.style.transform = slide.dataset.fit === 'contain' ? contain : fill;
+      // Let embedded text and SVG render at layout size without stretching the iframe.
+      if (slide.dataset.fit === 'zoom') {
+        slide.style.setProperty('--slide-zoom', Math.min(x, y));
+      } else {
+        slide.style.transform = slide.dataset.fit === 'contain' ? contain : fill;
+      }
     }
   }
   function go(index,updateHash=true){

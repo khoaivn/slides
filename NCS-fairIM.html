@@ -346,30 +346,26 @@
     <section class="slide" data-title="How the random seed determines the draws" data-time="0:45" data-section="key-idea">
       <div class="quota-example">
         <div class="opfsa-code pseudocode" style="--code-size:24px" lang="en" translate="no">
-          <div class="opfsa-code-title">Procedure · <span style="font-variant:small-caps">SampleRR</span></div>
-          <div class="opfsa-io">Input <span data-tex="G=(V,E),\ (p_e)_{e\in E},\ s,\ \phi,\ j"></span></div>
-          <div class="opfsa-io">Output <span data-tex="(v,R_j)"></span></div>
+          <div class="opfsa-code-title">Procedure · <span style="font-variant:small-caps">DrawFromSeed</span></div>
+          <div class="opfsa-io">Input <span data-tex="s,\ \phi,\ j,\ V,\ i\ge 1"></span></div>
+          <div class="opfsa-io">Output <span data-tex="r_i\in[0,1)"></span></div>
           <ol class="opfsa-code-lines">
             <li style="--indent:0"><span data-tex="x_0\gets\mathrm{Init}(s,\phi,j)"></span></li>
             <li style="--indent:0"><span data-tex="(v,x_1)\gets\mathrm{Target}(x_0)"></span> uniformly over <span data-tex="V"></span></li>
-            <li style="--indent:0"><span data-tex="R_j\gets\{v\},\quad Q\gets[v],\quad i\gets 1"></span></li>
-            <li style="--indent:0"><b>while</b> <span data-tex="Q"></span> is not empty <b>do</b></li>
-            <li style="--indent:1"><span data-tex="w\gets\mathrm{Dequeue}(Q)"></span></li>
-            <li style="--indent:1"><b>for each</b> <span data-tex="e=(u,w)\in E"></span> with <span data-tex="u\notin R_j"></span> in fixed order <b>do</b></li>
-            <li style="--indent:2"><span data-tex="(r_i,x_{i+1})\gets\mathrm{Uniform}(x_i),\quad r_i\in[0,1)"></span></li>
-            <li style="--indent:2"><b>if</b> <span data-tex="r_i&lt;p_e"></span> <b>then</b></li>
-            <li style="--indent:3"><span data-tex="R_j\gets R_j\cup\{u\},\quad \mathrm{Enqueue}(Q,u)"></span></li>
-            <li style="--indent:2"><span data-tex="i\gets i+1"></span></li>
-            <li style="--indent:0"><b>return</b> <span data-tex="(v,R_j)"></span></li>
+            <li style="--indent:0"><b>for</b> <span data-tex="k=1,\ldots,i"></span> <b>do</b></li>
+            <li style="--indent:1"><span data-tex="(X_k,x_{k+1})\gets\mathrm{Next64}(x_k)"></span></li>
+            <li style="--indent:0"><span data-tex="Y_i\gets X_i\gg 11"></span></li>
+            <li style="--indent:0"><span data-tex="r_i\gets Y_i/2^{53}"></span></li>
+            <li style="--indent:0"><b>return</b> <span data-tex="r_i"></span></li>
           </ol>
         </div>
         <div>
-          <h3 data-vi="Mục tiêu">Purpose</h3>
-          <p><span data-vi="Chọn ngẫu nhiên đều một đỉnh đích">Draw a target</span> <span data-tex="v"></span> <span data-vi="và tìm tập">uniformly at random and find the set</span> <span data-tex="R_j"></span> <span data-vi="gồm các đỉnh có thể đi tới nó qua các cung hoạt động.">of vertices that can reach it through live edges.</span></p>
-          <h3 data-vi="Khởi tạo bộ sinh số">Random seed</h3>
-          <p><span data-vi="Cùng random seed">The same seed</span> <span data-tex="s"></span>, <span data-vi="giai đoạn">phase</span> <span data-tex="\phi"></span> <span data-vi="và chỉ số mẫu">and sample index</span> <span data-tex="j"></span> <span data-vi="cho cùng một dãy số.">reproduce the same sequence of draws.</span></p>
-          <h3 data-vi="Duyệt ngược">Reverse traversal</h3>
-          <p><span data-vi="Với mỗi cung đi vào">For each incoming edge</span> <span data-tex="e=(u,w)"></span>, <span data-vi="nếu">if</span> <span data-tex="r_i&lt;p_e"></span>, <span data-vi="thêm">add</span> <span data-tex="u"></span> <span data-vi="vào tập">to</span> <span data-tex="R_j"></span> <span data-vi="và hàng đợi">and queue</span> <span data-tex="Q"></span>.</p>
+          <h3 data-vi="Khởi tạo bộ sinh số">Initialization</h3>
+          <p><span data-vi="Random seed">The random seed</span> <span data-tex="s"></span>, <span data-vi="giai đoạn">phase</span> <span data-tex="\phi"></span> <span data-vi="và chỉ số mẫu">and sample index</span> <span data-tex="j"></span> <span data-vi="xác định trạng thái ban đầu">determine the initial state</span> <span data-tex="x_0"></span>.</p>
+          <h3 data-vi="Lần lấy số thứ i">The i-th draw</h3>
+          <p><span data-vi="Sau khi chọn đỉnh đích">After selecting target</span> <span data-tex="v"></span>, <span data-vi="bộ sinh chuyển sang trạng thái">the generator enters state</span> <span data-tex="x_1"></span>. <span data-tex="X_i"></span> <span data-vi="là số nguyên 64 bit thứ">is the 64-bit integer at draw</span> <span data-tex="i"></span> <span data-vi="kể từ đó.">from that state.</span></p>
+          <h3 data-vi="Từ 64 bit đến 53 bit">From 64 bits to 53 bits</h3>
+          <p><span data-vi="Dịch phải 11 bit để giữ 53 bit cao nhất. Chia kết quả cho">Shift right by 11 bits to keep the top 53 bits. Divide by</span> <span data-tex="2^{53}"></span> <span data-vi="để được">to obtain</span> <span data-tex="r_i\in[0,1)"></span>.</p>
         </div>
       </div>
       <span class="slide-page-number">5</span>

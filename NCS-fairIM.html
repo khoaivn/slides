@@ -33,7 +33,10 @@
 #deck .seed-runs{display:grid;grid-template-columns:285px 1fr;align-items:center;margin-top:24px}
 #deck .seed-runs :is(h3,p){font-size:28px;line-height:1.3;font-weight:400;margin:0;padding:22px 0}
 #deck .seed-runs h3{color:var(--teal);padding-right:28px}
-#deck .seed-runs :nth-child(n+3){border-top:1px solid var(--line);align-self:stretch}
+#deck .seed-runs .seed-flow{display:grid;gap:16px;justify-items:center;align-content:center;padding:20px 0;font-size:31px}
+#deck .seed-runs .seed-stats{display:flex;gap:60px;text-align:center}
+#deck .seed-runs .seed-stats > div > span{display:block;color:var(--teal);font-size:23px;margin-bottom:8px}
+#deck .seed-runs > :nth-child(n+3){border-top:1px solid var(--line);align-self:stretch}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
@@ -602,12 +605,27 @@
         <h3 data-vi="Random seed là gì?">What is a random seed?</h3>
         <p><span data-vi="Random seed">A random seed</span> <span data-tex="s"></span> <span data-vi="là số nguyên dùng để khởi tạo bộ sinh số giả ngẫu nhiên. Với cùng cấu hình và cùng seed, ta có thể tái tạo dãy số đã dùng.">is an integer that initializes a pseudorandom number generator. The same settings and seed reproduce the sequence of draws.</span></p>
         <h3 data-vi="Kết quả thay đổi thế nào?">How can results change?</h3>
-        <p><span data-vi="Đổi seed có thể làm thay đổi đỉnh đích và các cung hoạt động trong mỗi mẫu RR. Khi các mẫu RR khác đi, thuật toán có thể chọn tập đỉnh nguồn">Changing the seed can change the target and live edges in each RR sample. Different samples can lead to a different seed set</span> <span data-tex="S"></span> <span data-vi="khác và cho ước lượng ảnh hưởng ròng khác.">and a different estimate of net influence.</span></p>
+        <div class="seed-flow">
+          <div data-tex="s\;\longrightarrow\;(r_i)_{i\ge1}\;\longrightarrow\;\mathcal R_s\;\longrightarrow\;S_s\;\longrightarrow\;F_s=\widehat F_s(S_s)"></div>
+          <div data-tex="s_2&gt;s_1\quad\Longrightarrow\quad F_{s_2}&gt;F_{s_1}\quad\lor\quad F_{s_2}=F_{s_1}\quad\lor\quad F_{s_2}&lt;F_{s_1}"></div>
+        </div>
         <h3 data-vi="Vì sao chọn 5?">Why five runs?</h3>
-        <p><span data-vi="Với mỗi cấu hình, ta chạy lần lượt với">For each configuration, we use</span> <span data-tex="s\in\{1,2,3,4,5\}"></span> <span data-vi="để tính trung bình và xem kết quả dao động bao nhiêu. Năm lần chạy giúp cân đối thời gian tính toán với việc kiểm tra độ ổn định.">to compute the mean and see how much results vary. Five runs balance the cost of computation with the need to check stability.</span></p>
+        <div class="seed-flow">
+          <div data-tex="s\in\{1,2,3,4,5\}\quad\longrightarrow\quad(F_1,F_2,F_3,F_4,F_5)"></div>
+          <div class="seed-stats">
+            <div>
+              <span data-vi="Trung bình">Mean</span>
+              <div data-tex="\displaystyle\overline F=\frac{1}{5}\sum_{s=1}^{5}F_s"></div>
+            </div>
+            <div>
+              <span data-vi="Khoảng biến thiên">Range</span>
+              <div data-tex="\displaystyle\Delta F=\max_s F_s-\min_s F_s"></div>
+            </div>
+          </div>
+        </div>
       </div>
       <span class="slide-page-number">13</span>
-      <aside class="speaker-notes"><span data-vi="Random seed là một số, còn tập đỉnh nguồn ban đầu luôn rỗng. Xác suất truyền trên từng cung vẫn giữ nguyên khi đổi seed. Năm lần chạy là lựa chọn của thí nghiệm, không phải ngưỡng bảo đảm độ chính xác. Nếu kết quả dao động mạnh, cần chạy thêm với các seed khác.">The random seed is a number. The initial seed set is empty in every run. Edge probabilities stay fixed across runs. Five runs are an experimental choice and do not guarantee precision. Large variation would warrant additional runs with other seeds.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
+      <aside class="speaker-notes"><span data-vi="Random seed là một số, còn tập đỉnh nguồn ban đầu luôn rỗng. Xác suất truyền trên từng cung vẫn giữ nguyên khi đổi seed. Seed lớn hơn có thể cho kết quả cao hơn, thấp hơn hoặc bằng nhau. Khoảng biến thiên cho biết độ chênh giữa hai kết quả cực trị. Năm lần chạy giúp cân đối thời gian tính toán với việc kiểm tra độ ổn định. Đây là lựa chọn của thí nghiệm, không phải ngưỡng bảo đảm độ chính xác. Nếu kết quả dao động mạnh, cần chạy thêm với các seed khác.">The random seed is a number. The initial seed set is empty in every run. Edge probabilities stay fixed across runs. A larger seed can yield a higher, lower or equal result. The range measures the gap between the highest and lowest results. Five runs balance runtime with a check on stability. They are an experimental choice and do not guarantee precision. Large variation would warrant additional runs with other seeds.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>

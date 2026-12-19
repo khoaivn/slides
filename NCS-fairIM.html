@@ -30,13 +30,14 @@
 #deck .rr-draws{gap:14px;height:555px}
 #deck .rr-draws .draw-formula{font-size:28px}
 #deck .rr-draws :is(th,td){font-weight:400;text-align:center}
-#deck .seed-runs{display:grid;grid-template-columns:285px 1fr;align-items:center;margin-top:24px}
-#deck .seed-runs :is(h3,p){font-size:28px;line-height:1.3;font-weight:400;margin:0;padding:22px 0}
-#deck .seed-runs h3{color:var(--teal);padding-right:28px}
-#deck .seed-runs .seed-flow{display:grid;gap:16px;justify-items:center;align-content:center;padding:20px 0;font-size:31px}
-#deck .seed-runs .seed-stats{display:flex;gap:60px;text-align:center}
-#deck .seed-runs .seed-stats > div > span{display:block;color:var(--teal);font-size:23px;margin-bottom:8px}
-#deck .seed-runs > :nth-child(n+3){border-top:1px solid var(--line);align-self:stretch}
+#deck .seed-runs{display:grid;gap:24px;margin-top:26px}
+#deck .seed-runs p{font-size:28px;line-height:1.28;margin:0}
+#deck .seed-runs table{border-collapse:collapse;width:100%;font-size:27px}
+#deck .seed-runs :is(th,td){padding:12px 0;text-align:center;font-weight:400;border-bottom:1px solid var(--line)}
+#deck .seed-runs th{text-align:left;width:30%}
+#deck .seed-runs td{width:14%}
+#deck .seed-runs .summary{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+#deck .seed-runs h3{font-size:29px;font-weight:400;color:var(--teal);margin:0 0 10px}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
@@ -599,33 +600,29 @@
       <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
-    <section class="slide" data-title="Why use five random seeds?" data-time="0:40" data-section="experiment">
-      <h2><span data-vi="Vì sao chạy với 5 giá trị random seed?">Why use five random seeds?</span></h2>
+    <section class="slide" data-title="Why run five trials on the same dataset?" data-time="0:45" data-section="experiment">
+      <h2><span data-vi="Vì sao chạy 5 lần trên cùng một bộ dữ liệu?">Why run five trials on the same dataset?</span></h2>
       <div class="seed-runs">
-        <h3 data-vi="Random seed là gì?">What is a random seed?</h3>
-        <p><span data-vi="Random seed">A random seed</span> <span data-tex="s"></span> <span data-vi="là số nguyên dùng để khởi tạo bộ sinh số giả ngẫu nhiên. Với cùng cấu hình và cùng seed, ta có thể tái tạo dãy số đã dùng.">is an integer that initializes a pseudorandom number generator. The same settings and seed reproduce the sequence of draws.</span></p>
-        <h3 data-vi="Kết quả thay đổi thế nào?">How can results change?</h3>
-        <div class="seed-flow">
-          <div data-tex="s\;\longrightarrow\;(r_i)_{i\ge1}\;\longrightarrow\;\mathcal R_s\;\longrightarrow\;S_s\;\longrightarrow\;F_s=\widehat F_s(S_s)"></div>
-          <div data-tex="s_2&gt;s_1\quad\Longrightarrow\quad F_{s_2}&gt;F_{s_1}\quad\lor\quad F_{s_2}=F_{s_1}\quad\lor\quad F_{s_2}&lt;F_{s_1}"></div>
-        </div>
-        <h3 data-vi="Vì sao chọn 5?">Why five runs?</h3>
-        <div class="seed-flow">
-          <div data-tex="s\in\{1,2,3,4,5\}\quad\longrightarrow\quad(F_1,F_2,F_3,F_4,F_5)"></div>
-          <div class="seed-stats">
-            <div>
-              <span data-vi="Trung bình">Mean</span>
-              <div data-tex="\displaystyle\overline F=\frac{1}{5}\sum_{s=1}^{5}F_s"></div>
-            </div>
-            <div>
-              <span data-vi="Khoảng biến thiên">Range</span>
-              <div data-tex="\displaystyle\Delta F=\max_s F_s-\min_s F_s"></div>
-            </div>
+        <p data-vi="Kết quả của một lần chạy phụ thuộc vào các mẫu RR được sinh ra. Để đo mức dao động do lấy mẫu, ta giữ nguyên dữ liệu và cấu hình, chỉ đổi random seed.">One run can yield an unusually high or low result by chance because of the RR samples drawn. To see how sampling affects the result, we keep the dataset and settings fixed and change only the random seed.</p>
+        <table>
+          <tbody>
+            <tr><th scope="row">Random seed</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><th scope="row" data-vi="Ảnh hưởng ròng ước tính">Estimated net influence</th><td data-tex="F_1"></td><td data-tex="F_2"></td><td data-tex="F_3"></td><td data-tex="F_4"></td><td data-tex="F_5"></td></tr>
+          </tbody>
+        </table>
+        <div class="summary">
+          <div>
+            <h3 data-vi="Giảm ảnh hưởng của một lần chạy">Reduce the effect of a single run</h3>
+            <p><span data-vi="Ta so sánh các thuật toán bằng giá trị trung bình">We compare algorithms using the mean</span> <span data-tex="\overline F=(F_1+\cdots+F_5)/5"></span>. <span data-vi="Mỗi lần chạy có trọng số 20%.">Each run contributes 20% of the total weight.</span></p>
+          </div>
+          <div>
+            <h3 data-vi="Vì sao chọn 5 lần?">Why five?</h3>
+            <p data-vi="Năm lần chạy giúp đánh giá sơ bộ độ ổn định và giới hạn thời gian tính toán. Nếu kết quả chênh lệch lớn, cần thử thêm seed.">Five runs give a first look at variability while limiting computation time. If the results vary widely, test more seeds.</p>
           </div>
         </div>
       </div>
       <span class="slide-page-number">13</span>
-      <aside class="speaker-notes"><span data-vi="Random seed là một số, còn tập đỉnh nguồn ban đầu luôn rỗng. Xác suất truyền trên từng cung vẫn giữ nguyên khi đổi seed. Seed lớn hơn có thể cho kết quả cao hơn, thấp hơn hoặc bằng nhau. Khoảng biến thiên cho biết độ chênh giữa hai kết quả cực trị. Năm lần chạy giúp cân đối thời gian tính toán với việc kiểm tra độ ổn định. Đây là lựa chọn của thí nghiệm, không phải ngưỡng bảo đảm độ chính xác. Nếu kết quả dao động mạnh, cần chạy thêm với các seed khác.">The random seed is a number. The initial seed set is empty in every run. Edge probabilities stay fixed across runs. A larger seed can yield a higher, lower or equal result. The range measures the gap between the highest and lowest results. Five runs balance runtime with a check on stability. They are an experimental choice and do not guarantee precision. Large variation would warrant additional runs with other seeds.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
+      <aside class="speaker-notes"><span data-vi="Với mỗi cấu hình trên cùng bộ dữ liệu, mỗi cột ứng với một lần chạy. F là ảnh hưởng ròng ước tính của tập đỉnh nguồn mà thuật toán chọn trong lần đó. Các giá trị từ 1 đến 5 giúp tái lập thí nghiệm. Số 5 là lựa chọn thực nghiệm, không phải ngưỡng bảo đảm độ chính xác thống kê.">For each configuration on the same dataset, each column represents one run. F is the estimated net influence of the seed set selected in that run. Recording seeds 1 through 5 makes the experiment reproducible. Five runs are a design choice and do not guarantee statistical precision.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>

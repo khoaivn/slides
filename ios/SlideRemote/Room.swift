@@ -1,0 +1,87 @@
+import Foundation
+
+struct HostState: Decodable {
+  let slide: Int
+  let ack: String
+  let heartbeat: Double
+
+  var fields: [Any] {
+    (try? JSONSerialization.jsonObject(with: Data(ack.utf8)) as? [Any]) ?? [ack]
+  }
+
+  var commandID: String { fields.first as? String ?? "" }
+  var step: Int { fields.dropFirst().first as? Int ?? 0 }
+}
+
+struct Point: Codable {
+  let x: Double
+  let y: Double
+}
+
+struct Annotation: Codable {
+  let slide: Int
+  let laser: Bool
+  let x: Double
+  let y: Double
+  let ink: String
+  let at: Double
+}
+
+struct Room: Decodable {
+  let sessionId: String
+  let presentation: String
+  let total: Int
+  let expiresAt: Double
+  let background: String?
+  let state: HostState
+  let presenterAnnotation: Annotation?
+  let annotation: Annotation?
+
+  static let decks: [String: String] = [
+    "dsa-search": "DSA-search", "dsa-linked-lists": "DSA-linked-lists",
+    "dsa-stackqueue": "DSA-stackqueue", "dsa-tree": "DSA-tree",
+    "dsa-introdution": "DSA-Introdution", "dsa-sort": "dsa-sort",
+    "dsa-complexity": "DSA-complexity", "ltc-introduction": "LTC-introduction",
+    "ncs-fairim": "NCS-fairIM", "ncs-soict": "NCS-Soict2026", "csonet": "NCS-Csonet2026"
+  ]
+
+  var preview: URL? {
+    guard let name = Self.decks[presentation] else { return nil }
+    var url = URLComponents(string: "https://khoaivn.github.io/slides/\(name).html")!
+    url.queryItems = [URLQueryItem(name: "preview", value: "1"), URLQueryItem(name: "v", value: sessionId)]
+    return url.url
+  }
+
+  func command(_ prefix: String, target: Int? = nil) -> Command? {
+    let slide = target ?? state.slide
+    guard (0..<total).contains(slide) else { return nil }
+    // The host interprets + and - as steps, including animations on the last slide.
+    return Command(id: prefix + UUID().uuidString, slide: slide)
+  }
+}
+
+struct Command: Encodable {
+  let id: String
+  let slide: Int
+}
+
+struct Pulse {
+  private var session = ""
+  private var last: Double?
+  private var seen: TimeInterval?
+
+  mutating func receive(_ room: Room, now: TimeInterval) {
+    if session != room.sessionId {
+      session = room.sessionId
+      last = nil
+      seen = nil
+    }
+    if let last, room.state.heartbeat != last { seen = now }
+    last = room.state.heartbeat
+  }
+
+  func live(at now: TimeInterval) -> Bool {
+    guard let seen else { return false }
+    return now - seen < 15
+  }
+}

@@ -1,5 +1,7 @@
 # Điều khiển riêng bằng iPhone
 
+Ứng dụng SwiftUI cho iPhone có [hướng dẫn cài đặt riêng](ios/README.md). Hai cách điều khiển dùng chung phiên Firebase.
+
 Link cố định: https://khoaivn.github.io/slides/remote.html
 
 Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc và điều khiển phòng. Việc kiểm tra tài khoản nằm trong Firebase Realtime Database Rules, không chỉ ở giao diện. Người khác vẫn có thể mở trang đăng nhập hoặc trang slide công khai, nhưng không được đọc phòng, gửi lệnh, Laser/Pen hoặc thay trạng thái phiên.

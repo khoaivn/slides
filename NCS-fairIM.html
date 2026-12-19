@@ -30,9 +30,10 @@
 #deck .rr-draws{gap:14px;height:555px}
 #deck .rr-draws .draw-formula{font-size:28px}
 #deck .rr-draws :is(th,td){font-weight:400;text-align:center}
-#deck .seed-runs :is(th,td){color:var(--ink);font-weight:400}
-#deck .seed-runs :is(th,td):not(:first-child){width:13%;text-align:center}
-#deck .seed-runs tbody tr:first-child > *{color:var(--teal)}
+#deck .seed-runs{display:grid;grid-template-columns:285px 1fr;align-items:center;margin-top:24px}
+#deck .seed-runs :is(h3,p){font-size:28px;line-height:1.3;font-weight:400;margin:0;padding:22px 0}
+#deck .seed-runs h3{color:var(--teal);padding-right:28px}
+#deck .seed-runs :nth-child(n+3){border-top:1px solid var(--line);align-self:stretch}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
@@ -595,25 +596,18 @@
       <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
-    <section class="slide" data-title="Five random seeds for each configuration" data-time="0:40" data-section="experiment">
-      <h2><span data-vi="Năm giá trị random seed cho mỗi cấu hình">Five random seeds for each configuration</span></h2>
-      <div class="report seed-runs">
-        <p data-vi="Trên cùng một bộ dữ liệu, ta giữ nguyên cấu hình và chỉ thay đổi giá trị khởi tạo bộ sinh số ngẫu nhiên (random seed).">Across five runs on the same dataset, we keep the configuration fixed and change only the random seed.</p>
-        <table>
-          <thead>
-            <tr><th data-vi="Lần chạy">Run</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Random seed</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
-            <tr><th scope="row"><span data-vi="Tập đỉnh nguồn ban đầu">Initial seed set</span> <span data-tex="S"></span></th>
-              <td data-tex="\varnothing"></td><td data-tex="\varnothing"></td><td data-tex="\varnothing"></td><td data-tex="\varnothing"></td><td data-tex="\varnothing"></td>
-            </tr>
-          </tbody>
-        </table>
-        <p><span data-vi="Với mỗi random seed, thuật toán sinh các mẫu RR khác nhau để huấn luyện, kiểm định và đánh giá. Vì vậy, tập đỉnh nguồn">Each random seed generates different RR samples for training, validation and evaluation. The final seed set</span> <span data-tex="S"></span> <span data-vi="cuối cùng và ảnh hưởng ròng ước tính có thể thay đổi giữa các lần chạy.">and estimated net influence can therefore vary across runs.</span></p>
+    <section class="slide" data-title="Why use five random seeds?" data-time="0:40" data-section="experiment">
+      <h2><span data-vi="Vì sao chạy với 5 giá trị random seed?">Why use five random seeds?</span></h2>
+      <div class="seed-runs">
+        <h3 data-vi="Random seed là gì?">What is a random seed?</h3>
+        <p><span data-vi="Random seed">A random seed</span> <span data-tex="s"></span> <span data-vi="là số nguyên dùng để khởi tạo bộ sinh số giả ngẫu nhiên. Với cùng cấu hình và cùng seed, ta có thể tái tạo dãy số đã dùng.">is an integer that initializes a pseudorandom number generator. The same settings and seed reproduce the sequence of draws.</span></p>
+        <h3 data-vi="Kết quả thay đổi thế nào?">How can results change?</h3>
+        <p><span data-vi="Đổi seed có thể làm thay đổi đỉnh đích và các cung hoạt động trong mỗi mẫu RR. Khi các mẫu RR khác đi, thuật toán có thể chọn tập đỉnh nguồn">Changing the seed can change the target and live edges in each RR sample. Different samples can lead to a different seed set</span> <span data-tex="S"></span> <span data-vi="khác và cho ước lượng ảnh hưởng ròng khác.">and a different estimate of net influence.</span></p>
+        <h3 data-vi="Vì sao chọn 5?">Why five runs?</h3>
+        <p><span data-vi="Với mỗi cấu hình, ta chạy lần lượt với">For each configuration, we use</span> <span data-tex="s\in\{1,2,3,4,5\}"></span> <span data-vi="để tính trung bình và xem kết quả dao động bao nhiêu. Năm lần chạy giúp cân đối thời gian tính toán với việc kiểm tra độ ổn định.">to compute the mean and see how much results vary. Five runs balance the cost of computation with the need to check stability.</span></p>
       </div>
       <span class="slide-page-number">13</span>
-      <aside class="speaker-notes"><span data-vi="Ví dụ, ở lần thứ năm, số 5 dùng để khởi tạo bộ sinh số ngẫu nhiên. Thuật toán vẫn bắt đầu với tập rỗng. So sánh năm lần chạy giúp đánh giá mức độ ổn định của kết quả.">In run five, the value 5 initializes the random number generator. Selection still starts with an empty set. Comparing the five runs shows how sensitive the results are to sampling.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
+      <aside class="speaker-notes"><span data-vi="Random seed là một số, còn tập đỉnh nguồn ban đầu luôn rỗng. Xác suất truyền trên từng cung vẫn giữ nguyên khi đổi seed. Năm lần chạy là lựa chọn của thí nghiệm, không phải ngưỡng bảo đảm độ chính xác. Nếu kết quả dao động mạnh, cần chạy thêm với các seed khác.">The random seed is a number. The initial seed set is empty in every run. Edge probabilities stay fixed across runs. Five runs are an experimental choice and do not guarantee precision. Large variation would warrant additional runs with other seeds.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>

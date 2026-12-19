@@ -28,7 +28,6 @@
 .rr-graph .arc::after{content:"";position:absolute;right:0;top:-8px;border:6px solid transparent;border-left:13px solid var(--teal);border-right:0}
 .rr-graph .reverse::after{left:0;right:auto;transform:rotate(180deg)}
 #deck .rr-draws{gap:14px;height:555px}
-#deck .rr-draws p{font-size:28px}
 #deck .rr-draws .draw-formula{font-size:28px}
 #deck .rr-draws :is(th,td){font-weight:400;text-align:center}
 #deck .seed-runs :is(th,td){color:var(--ink);font-weight:400}
@@ -359,7 +358,7 @@
     <section class="slide" data-title="Two random seeds, one target and two RR sets" data-time="0:45" data-section="key-idea">
       <h2><span data-vi="Cùng đỉnh đích, hai random seed cho hai tập RR">Two random seeds, one target and two RR sets</span></h2>
       <div class="report rr-draws">
-        <p><span data-vi="Ở mẫu RR huấn luyện đầu tiên, cả hai lần chạy đều chọn đỉnh đích">For the first training sample, both runs select target</span> <span data-tex="C"></span>.</p>
+        <div class="eq draw-formula" data-tex="s\in\{2,4\},\quad x_0=\mathrm{Init}(s,\mathrm{TRAIN},0),\quad (v,x_1)=\mathrm{Target}(x_0),\quad v=C"></div>
         <div class="eq rr-graph">
           <span data-tex="A"></span>
           <span class="arc" data-tex="p=0.6"></span>
@@ -367,9 +366,9 @@
           <span class="arc reverse" data-tex="p=0.5"></span>
           <span data-tex="B"></span>
         </div>
-        <p><span data-vi="Với mỗi số nguyên 64 bit không dấu">From each unsigned 64-bit integer</span> <span data-tex="X_i"></span><span data-vi=" do bộ sinh trả về, FairIM lấy 53 bit cao nhất để tính">, FairIM uses the top 53 bits to compute</span> <span data-tex="r_i"></span>.</p>
-        <div class="eq draw-formula" data-tex="\displaystyle r_i=\frac{\lfloor X_i/2^{11}\rfloor}{2^{53}}=\frac{X_i\gg 11}{2^{53}}"></div>
-        <div class="eq draw-formula"><span data-vi="Với seed 2,">For seed 2,</span> <span data-tex="\displaystyle X_1=13605333223953491309\quad\Rightarrow\quad r_1=\frac{6643229113258540}{2^{53}}\approx 0.7375"></span></div>
+        <div class="eq draw-formula" data-tex="(X_i,x_{i+1})=\mathrm{Next64}(x_i),\qquad X_i\in\{0,\ldots,2^{64}-1\},\quad i=1,2"></div>
+        <div class="eq draw-formula" data-tex="\displaystyle r_i=\frac{\lfloor X_i/2^{11}\rfloor}{2^{53}}=\frac{X_i\gg 11}{2^{53}}\in[0,1)"></div>
+        <div class="eq draw-formula" data-tex="\displaystyle s=2\quad\Rightarrow\quad X_1=13605333223953491309\quad\Rightarrow\quad r_1=\frac{6643229113258540}{2^{53}}\approx0.7375"></div>
         <table>
           <thead>
             <tr><th>Random seed</th><th data-tex="A\to C"></th><th data-tex="B\to C"></th><th data-vi="Tập RR">RR set</th></tr>
@@ -381,7 +380,7 @@
         </table>
       </div>
       <span class="slide-page-number">6</span>
-      <aside class="speaker-notes"><span data-vi="Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
+      <aside class="speaker-notes"><span data-vi="Target chọn đỉnh đích và trả về trạng thái mới. Next64 sinh số nguyên 64 bit và cập nhật trạng thái bộ sinh. Dịch phải 11 bit để giữ 53 bit cao nhất. Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Target draws the target and returns the updated state. Next64 produces a 64-bit integer and advances the generator. Shifting right by 11 keeps the top 53 bits. Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
     </section>
     <section class="slide" data-title="The ScaleFairRR algorithm" data-time="0:30" data-section="key-idea">
       <div class="algorithm-flow">

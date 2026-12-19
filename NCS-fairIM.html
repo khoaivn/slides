@@ -346,11 +346,12 @@
     <section class="slide" data-title="How the random seed determines the draws" data-time="0:45" data-section="key-idea">
       <h2><span data-vi="Random seed quyết định dãy số như thế nào?">How does the random seed determine the draws?</span></h2>
       <div class="report">
-        <p data-vi="FairIM dùng random seed của lần chạy, giai đoạn lấy mẫu và số thứ tự của mẫu RR để khởi tạo bộ sinh số giả ngẫu nhiên cho từng mẫu.">FairIM initializes a separate generator for each RR sample using the random seed of the run, the sampling phase and the sample index.</p>
-        <div class="eq" data-tex="x_0=\mathrm{Init}(\mathrm{seed},\mathrm{phase},j),\qquad r_i=\mathrm{Uniform}(x_0,i)\in[0,1)"></div>
-        <p><span data-vi="Bộ sinh chọn đỉnh đích trước. Khi kiểm tra trực tiếp một cung có xác suất lan truyền">The generator first selects a target. To test an edge directly, FairIM compares its transmission probability</span> <span data-tex="p"></span><span data-vi=", FairIM lấy số tiếp theo"> with the next draw</span> <span data-tex="r"></span>.</p>
-        <div class="eq"><span data-tex="r&lt;p"></span> <span data-vi="⇒ cung hoạt động">⇒ live edge</span><span data-tex="\qquad r\ge p"></span> <span data-vi="⇒ cung không hoạt động">⇒ inactive edge</span></div>
-        <p data-vi="Giữ nguyên cấu hình và random seed thì ta tái tạo được cùng dãy số. Đổi random seed làm thay đổi dãy số nhưng giữ nguyên xác suất của từng cung.">Repeating a run with the same settings and seed reproduces the sequence. Changing the seed changes the draws while edge probabilities stay fixed.</p>
+        <div class="eq" data-tex="s=\mathrm{seed},\quad \phi=\mathrm{phase},\quad j=0,1,\ldots,\qquad x_0=\mathrm{Init}(s,\phi,j)"></div>
+        <div class="eq" data-tex="(v,x_1)=\mathrm{Target}(x_0),\qquad v\sim\mathrm{Unif}(V)"></div>
+        <div class="eq" data-tex="(r_i,x_{i+1})=\mathrm{Uniform}(x_i),\qquad r_i\in[0,1),\quad i\ge 1"></div>
+        <div class="eq" data-tex="e_i\in E_{\mathrm{live}}\iff r_i&lt;p_{e_i},\qquad e_i\notin E_{\mathrm{live}}\iff r_i\ge p_{e_i}"></div>
+        <div class="eq" data-tex="(s',\phi',j')=(s,\phi,j)\quad\Rightarrow\quad v'=v,\quad (r_i')_{i\ge1}=(r_i)_{i\ge1}"></div>
+        <div class="eq" data-tex="s'\ne s\quad\Rightarrow\quad p'_e=p_e\quad\forall e\in E"></div>
       </div>
       <span class="slide-page-number">5</span>
       <aside class="speaker-notes"><span data-vi="Mỗi lần gọi uniform() lấy 53 bit cao của số nguyên 64 bit tiếp theo rồi chia cho 2 mũ 53. Ví dụ tiếp theo dùng hai cung mà FairIM kiểm tra trực tiếp.">Each uniform() call divides the top 53 bits of the next 64-bit integer by 2 to the power of 53. The example uses two edges that FairIM tests directly.</span> (fairIM, alg.cpp 14–28, 449–478, 486–491)</aside>

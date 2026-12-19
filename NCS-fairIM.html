@@ -22,6 +22,12 @@
 .report :is(th,td):first-child{text-align:left}
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
 .report .eq{text-align:center;font-size:31px}
+#deck .rr-graph{display:flex;align-items:center;justify-content:center;gap:14px;height:88px;padding-top:30px;font-size:36px}
+.rr-graph .arc{position:relative;width:180px;height:0;border-top:3px solid var(--teal)}
+.rr-graph .arc math{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:26px}
+.rr-graph .arc::after{content:"";position:absolute;right:0;top:-8px;border:6px solid transparent;border-left:13px solid var(--teal);border-right:0}
+.rr-graph .reverse::after{left:0;right:auto;transform:rotate(180deg)}
+#deck .rr-draws :is(th,td){font-weight:400;text-align:center}
 #deck .seed-runs :is(th,td){color:var(--ink);font-weight:400}
 #deck .seed-runs :is(th,td):not(:first-child){width:13%;text-align:center}
 #deck .seed-runs tbody tr:first-child > *{color:var(--teal)}
@@ -335,6 +341,43 @@
       <span class="slide-page-number">4</span>
       <aside class="speaker-notes"><span data-vi="Mỗi lần lấy mẫu, sinh lại các cung hoạt động theo mô hình lan truyền. Xác suất tập nguồn phủ một tập RR bằng độ lan truyền kỳ vọng chia cho số đỉnh. Mẫu thứ ba chứa cả hai đỉnh nguồn nhưng chỉ được tính một lần. Sáu đỉnh là giá trị ước lượng từ năm mẫu.">Resample the live edges under the diffusion model for each draw. The probability of covering an RR set equals expected spread divided by the number of vertices. The third sample contains both seeds but counts only once. Six vertices is an estimate based on five samples.</span> (Pham et al., §3.2)</aside>
     </section>
+    <section class="slide" data-title="How the random seed determines the draws" data-time="0:45" data-section="key-idea">
+      <h2><span data-vi="Random seed quyết định dãy số như thế nào?">How does the random seed determine the draws?</span></h2>
+      <div class="report">
+        <p data-vi="FairIM dùng random seed của lần chạy, giai đoạn lấy mẫu và số thứ tự của mẫu RR để khởi tạo bộ sinh số giả ngẫu nhiên cho từng mẫu.">FairIM initializes a separate generator for each RR sample using the random seed of the run, the sampling phase and the sample index.</p>
+        <div class="eq" data-tex="x_0=\mathrm{Init}(\mathrm{seed},\mathrm{phase},j),\qquad r_i=\mathrm{Uniform}(x_0,i)\in[0,1)"></div>
+        <p><span data-vi="Bộ sinh chọn đỉnh đích trước. Khi kiểm tra trực tiếp một cung có xác suất lan truyền">The generator first selects a target. To test an edge directly, FairIM compares its transmission probability</span> <span data-tex="p"></span><span data-vi=", FairIM lấy số tiếp theo"> with the next draw</span> <span data-tex="r"></span>.</p>
+        <div class="eq"><span data-tex="r&lt;p"></span> <span data-vi="⇒ cung hoạt động">⇒ live edge</span><span data-tex="\qquad r\ge p"></span> <span data-vi="⇒ cung không hoạt động">⇒ inactive edge</span></div>
+        <p data-vi="Giữ nguyên cấu hình và random seed thì ta tái tạo được cùng dãy số. Đổi random seed làm thay đổi dãy số nhưng giữ nguyên xác suất của từng cung.">Repeating a run with the same settings and seed reproduces the sequence. Changing the seed changes the draws while edge probabilities stay fixed.</p>
+      </div>
+      <span class="slide-page-number">5</span>
+      <aside class="speaker-notes"><span data-vi="Mỗi lần gọi uniform() lấy 53 bit cao của số nguyên 64 bit tiếp theo rồi chia cho 2 mũ 53. Ví dụ tiếp theo dùng hai cung mà FairIM kiểm tra trực tiếp.">Each uniform() call divides the top 53 bits of the next 64-bit integer by 2 to the power of 53. The example uses two edges that FairIM tests directly.</span> (fairIM, alg.cpp 14–28, 449–478, 486–491)</aside>
+    </section>
+    <section class="slide" data-title="Two random seeds, one target and two RR sets" data-time="0:45" data-section="key-idea">
+      <h2><span data-vi="Cùng đỉnh đích, hai random seed cho hai tập RR">Two random seeds, one target and two RR sets</span></h2>
+      <div class="report rr-draws">
+        <p><span data-vi="Ở mẫu RR huấn luyện đầu tiên, cả hai lần chạy đều chọn đỉnh đích">For the first training sample, both runs select target</span> <span data-tex="C"></span>.</p>
+        <div class="eq rr-graph">
+          <span data-tex="A"></span>
+          <span class="arc" data-tex="p=0.6"></span>
+          <span data-tex="C"></span>
+          <span class="arc reverse" data-tex="p=0.5"></span>
+          <span data-tex="B"></span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Random seed</th><th data-tex="A\to C"></th><th data-tex="B\to C"></th><th data-vi="Tập RR">RR set</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2</td><td style="color:var(--red)" data-tex="r_1=0.7375\ge 0.6"></td><td style="color:var(--teal)" data-tex="r_2=0.3437&lt;0.5"></td><td data-tex="\{B,C\}"></td></tr>
+            <tr><td>4</td><td style="color:var(--teal)" data-tex="r_1=0.4440&lt;0.6"></td><td style="color:var(--teal)" data-tex="r_2=0.0755&lt;0.5"></td><td data-tex="\{A,B,C\}"></td></tr>
+          </tbody>
+        </table>
+        <p><span data-vi="Cung">Edge</span> <span data-tex="B\to C"></span> <span data-vi="hoạt động ở cả hai lần chạy. Chỉ khi random seed bằng 4 thì">is live in both runs. Only seed 4 gives</span> <span data-tex="r_1&lt;0.6"></span><span data-vi=", nên đỉnh">, so only that run includes</span> <span data-tex="A"></span> <span data-vi="mới thuộc tập RR.">in the RR set.</span></p>
+      </div>
+      <span class="slide-page-number">6</span>
+      <aside class="speaker-notes"><span data-vi="Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
+    </section>
     <section class="slide" data-title="The ScaleFairRR algorithm" data-time="0:30" data-section="key-idea">
       <div class="algorithm-flow">
         <svg class="algorithm-links" viewBox="0 0 1148 600" role="img"
@@ -397,7 +440,7 @@
           </div>
         </div>
       </div>
-      <span class="slide-page-number">5</span>
+      <span class="slide-page-number">7</span>
       <aside class="speaker-notes"><span data-vi="Bắt đầu với quy tắc chọn của QuotaGreedy ở góc trên bên trái.">Start with the QuotaGreedy selection rule at the top left.</span></aside>
     </section>
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
@@ -426,7 +469,7 @@
           <p><span data-vi="Trong">Of the</span> <span data-tex="u_i"></span> <span data-vi="lượt chọn, tối đa">selections, at most</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="lượt dành cho phần tử giả. Khi loại chúng, còn ít nhất">can be dummies. Removing them leaves at least</span> <span data-tex="\ell_i"></span> <span data-vi="và nhiều nhất">and at most</span> <span data-tex="u_i"></span> <span data-vi="đỉnh thực.">real seeds.</span></p>
         </div>
       </div>
-      <span class="slide-page-number">6</span>
+      <span class="slide-page-number">8</span>
       <aside class="speaker-notes"><span data-vi="QuotaGreedy áp dụng cho hàm lợi ích đơn điệu. Ví dụ, nếu một nhóm cần từ 1 đến 3 đỉnh, ta thêm 2 phần tử giả. Sau 3 lượt chọn, ít nhất 1 đỉnh thực phải được chọn dù điểm âm. Với mọi tập khả thi Y, Định lý 1 cho">QuotaGreedy applies to a monotone benefit function. For a group requiring one to three seeds, add two dummies. Three selections must include at least one real seed, even if its score is negative. For any feasible set Y, Theorem 1 gives</span> <span data-tex="f(S)-d(S)\ge\tfrac12 f(Y)-d(Y)"></span>. (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
     <section class="slide" data-title="Algorithm 2 – IndexedFairGreedy" data-time="0:50" data-section="key-idea">
@@ -462,7 +505,7 @@
           <p><span data-vi="Với ">With </span><span data-tex="I"></span><span data-vi=" lượt xuất hiện của các đỉnh trong các tập RR, thời gian là "> total vertex occurrences in RR sets, time is </span><span data-tex="O(n\log(n+1)+T+I)"></span><span data-vi=" và bộ nhớ là "> and space is </span><span data-tex="O(n+T+I)"></span>.</p>
         </div>
       </div>
-      <span class="slide-page-number">7</span>
+      <span class="slide-page-number">9</span>
       <aside class="speaker-notes"><span data-vi="Hai cách chọn cho kết quả trùng nhau trên 160 bộ thử nhỏ.">Direct scans matched the indexed implementation on 160 small instances.</span> (Pham et al., §5, Theorem 2)</aside>
     </section>
     <section class="slide" data-title="Algorithm 3 – ScaleFairRR" data-time="0:50" data-section="key-idea">
@@ -501,7 +544,7 @@
           </div>
         </div>
       </div>
-      <span class="slide-page-number">8</span>
+      <span class="slide-page-number">10</span>
       <aside class="speaker-notes"><span data-vi="Kiểm tra thành công khi cận dưới đạt hoặc vượt cận trên. Số mẫu kiểm định mỗi lần bằng số mẫu huấn luyện.">The test passes when the lower bound reaches the upper bound. Each validation batch has as many draws as the training sample.</span> (Pham et al., §6, Algorithm 3)</aside>
     </section>
     <section class="slide" data-title="What the certificate guarantees" data-time="0:50" data-section="key-idea">
@@ -512,7 +555,7 @@
         <p><span data-vi="Trong thực nghiệm, hệ số cơ sở là 0,40. Hệ số chỉ nhân với độ lan truyền kỳ vọng. Chi phí của phương án đối chiếu vẫn được trừ toàn bộ.">The base coefficient is 0.40 in these experiments. It scales expected spread while the full cost of the alternative is deducted.</span></p>
         <p><span data-vi="Với độ chính xác cố định và xác suất lỗi nhỏ theo nghịch đảo đa thức, thời gian kỳ vọng gần tuyến tính nếu tổng xác suất đi vào mỗi đỉnh không vượt quá một hằng số nhỏ hơn 1.">For fixed accuracy and polynomially small failure probability, expected time is near-linear if every vertex’s incoming probabilities sum to at most a fixed constant below one.</span></p>
       </div>
-      <span class="slide-page-number">9</span>
+      <span class="slide-page-number">11</span>
       <aside class="speaker-notes"><span data-vi="Với mô hình lan truyền tổng quát, thời gian chạy phụ thuộc vào số đỉnh mà các lượt duyệt ngược đi qua.">For arbitrary cascades, runtime depends on how many vertices reverse searches visit.</span> (Pham et al., §§6–7, Theorems 3–5)</aside>
     </section>
     <section class="slide" data-title="A comparison with equal group counts" data-time="0:50" data-section="experiment">
@@ -529,7 +572,7 @@
         <div class="eq" data-tex="c_v=0.65+0.25\lfloor\sqrt{\deg^+(v)}\rfloor,\qquad \eta=1/9,\quad\delta=0.05"></div>
         <p><span data-vi="Mỗi lần chạy dùng chung 500.000 mẫu RR mới để đánh giá hai phương pháp. Mỗi cấu hình có năm lần chạy độc lập.">Each run evaluates both methods on the same 500,000 fresh RR samples. Each setting has five independent runs.</span></p>
       </div>
-      <span class="slide-page-number">10</span>
+      <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
     <section class="slide" data-title="Five random seeds for each configuration" data-time="0:40" data-section="experiment">
@@ -549,7 +592,7 @@
         </table>
         <p><span data-vi="Với mỗi random seed, thuật toán sinh các mẫu RR khác nhau để huấn luyện, kiểm định và đánh giá. Vì vậy, tập đỉnh nguồn">Each random seed generates different RR samples for training, validation and evaluation. The final seed set</span> <span data-tex="S"></span> <span data-vi="cuối cùng và ảnh hưởng ròng ước tính có thể thay đổi giữa các lần chạy.">and estimated net influence can therefore vary across runs.</span></p>
       </div>
-      <span class="slide-page-number">11</span>
+      <span class="slide-page-number">13</span>
       <aside class="speaker-notes"><span data-vi="Ví dụ, ở lần thứ năm, số 5 dùng để khởi tạo bộ sinh số ngẫu nhiên. Thuật toán vẫn bắt đầu với tập rỗng. So sánh năm lần chạy giúp đánh giá mức độ ổn định của kết quả.">In run five, the value 5 initializes the random number generator. Selection still starts with an empty set. Comparing the five runs shows how sensitive the results are to sampling.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
@@ -567,7 +610,7 @@
         </table>
         <p><span data-vi="Mỗi cấu hình ghi tổng xác suất đi vào mỗi đỉnh. Bảng so sánh ảnh hưởng ròng trung bình trên mẫu độc lập và ghi hệ số được chứng nhận.">The setting gives total incoming probability per vertex. The table compares mean net influence on fresh samples and lists the certified coefficients.</span></p>
       </div>
-      <span class="slide-page-number">12</span>
+      <span class="slide-page-number">14</span>
       <aside class="speaker-notes"><span data-vi="Con số là tổng xác suất đi vào. Các cung đi vào chia đều tổng này hoặc chia theo tỷ lệ với bậc ra của đỉnh xuất phát cộng một. Hệ số cơ sở là 0,40.">The number gives total incoming probability. Incoming arcs share it equally or in proportion to one plus the source’s out-degree. The base coefficient is 0.40.</span> (Pham et al., §8.1, Table 1)</aside>
     </section>
     <section class="slide" data-title="All 25 main runs stopped before the cap" data-time="0:50" data-section="experiment">
@@ -585,7 +628,7 @@
         </table>
         <p><span data-vi="YouTube đạt yêu cầu ngay lần kiểm tra đầu ở cả hai cấu hình. DBLP cần hai hoặc ba lần kiểm tra. Thời gian và bộ nhớ cực đại là trung vị của năm lần chạy.">YouTube passed the first check in both settings. DBLP needed two or three checks. Time and peak memory are medians over five runs.</span></p>
       </div>
-      <span class="slide-page-number">13</span>
+      <span class="slide-page-number">15</span>
       <aside class="speaker-notes"><span data-vi="Thời gian tính từ lúc đọc đồ thị đã xử lý đến khi chứng nhận, không tính chuyển đổi dữ liệu thô và đánh giá cuối. Thử nghiệm dùng một tiến trình C++20 trên AMD EPYC 9V74.">Timing includes reading the prepared graph through certification. It excludes raw data conversion and final evaluation. Tests used one C++20 process on an AMD EPYC 9V74.</span> (Pham et al., §8.2, Table 1)</aside>
     </section>
     <section class="slide" data-title="Higher costs reduced recruitment on YouTube" data-time="0:50" data-section="experiment">
@@ -602,7 +645,7 @@
         </table>
         <p><span data-vi="Khi chi phí tăng 16 lần, cả năm lần chạy đều thỏa mọi hạn ngạch và đạt hệ số 0,60. Với cùng số đỉnh nguồn từng nhóm, phương pháp theo bậc đạt trung bình 53.910.">At 16× cost, every run met all quotas and certified 0.60. The degree baseline averaged 53,910 with the same group counts.</span></p>
       </div>
-      <span class="slide-page-number">14</span>
+      <span class="slide-page-number">16</span>
       <aside class="speaker-notes"><span data-vi="Cả mười lần chạy bổ sung đều dừng ngay lần kiểm tra đầu. Tổng số đỉnh nguồn tối thiểu là 128.">All ten additional runs stopped at the first check. The minimum across groups was 128 seeds.</span> (Pham et al., §8.2)</aside>
     </section>
     <section class="slide" data-title="What the experiments establish" data-time="0:50" data-section="conclusion">
@@ -612,7 +655,7 @@
         <p><span data-vi="Ở mức chi phí gốc, cả hai phương pháp đều chọn đủ mức tối đa ở từng nhóm. Chênh lệch ảnh hưởng ròng trung bình vì thế đến từ việc chọn đỉnh nào.">At baseline costs, both methods filled every group. ScaleFairRR’s higher mean net influence therefore came from which vertices it chose.</span></p>
         <p><span data-vi="Thử nghiệm phân nhóm theo bậc và dùng chi phí mô phỏng. Cần đánh giá thêm khi phân nhóm theo nhân khẩu học hoặc dùng chi phí tuyển chọn thực tế.">The tests used degree groups and modeled costs. They leave open how the methods compare with demographic groups or actual recruitment prices.</span></p>
       </div>
-      <span class="slide-page-number">15</span>
+      <span class="slide-page-number">17</span>
       <aside class="speaker-notes"><span data-vi="Các đợt lan truyền lớn có thể làm tăng chi phí duyệt ngược. Thời gian đo được phản ánh việc dừng sớm trên hai mạng này.">Large cascades can make reverse searches more expensive. The measured times reflect early stopping on these two networks.</span> (Pham et al., §§8–9)</aside>
     </section>
   </main>
@@ -638,8 +681,8 @@
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
-    <a href="#10" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#15" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#12" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#17" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

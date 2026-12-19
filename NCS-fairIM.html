@@ -34,8 +34,7 @@
 #deck .seed-runs p{font-size:28px;line-height:1.28;margin:0}
 #deck .seed-runs table{border-collapse:collapse;width:100%;font-size:27px}
 #deck .seed-runs :is(th,td){padding:12px 0;text-align:center;font-weight:400;border-bottom:1px solid var(--line)}
-#deck .seed-runs th{text-align:left;width:30%}
-#deck .seed-runs td{width:14%}
+#deck .seed-runs th{color:var(--teal)}
 #deck .seed-runs .summary{display:grid;grid-template-columns:1fr 1fr;gap:50px}
 #deck .seed-runs h3{font-size:29px;font-weight:400;color:var(--teal);margin:0 0 10px}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
@@ -600,32 +599,47 @@
       <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
-    <section class="slide" data-title="Why run five trials on the same dataset?" data-time="0:45" data-section="experiment">
-      <h2><span data-vi="Vì sao chạy 5 lần trên cùng một bộ dữ liệu?">Why run five trials on the same dataset?</span></h2>
+    <section class="slide" data-title="Why vary the random seed in FairIM?" data-time="0:45" data-section="experiment">
+      <h2><span data-vi="Vì sao thay đổi random seed trong FairIM?">Why vary the random seed in FairIM?</span></h2>
       <div class="seed-runs">
-        <div>
-          <h3 data-vi="Vì sao chỉ thay đổi random seed?">Why change only the random seed?</h3>
-          <p data-vi="Chỉ đổi seed giúp ta đo mức dao động do lấy mẫu RR trên cùng dữ liệu và cấu hình. Nếu đồng thời thay đổi xác suất lan truyền hoặc hạn ngạch nhóm, ta khó biết kết quả chênh lệch do lấy mẫu hay do cấu hình mới.">Changing only the seed lets us measure how much RR sampling affects results on the same dataset with fixed settings. If we also change transmission probabilities or group quotas, we cannot tell how much of the difference comes from sampling alone.</p>
-        </div>
+        <p data-vi="FairIM dùng các mẫu RR để ước lượng ảnh hưởng và chọn đỉnh nguồn. Dùng lại cùng seed với cùng cấu hình sẽ tái tạo các mẫu cũ. Đổi seed giúp kiểm tra xem kết quả có ổn định khi lấy mẫu lại hay không.">FairIM uses RR samples to estimate influence and select seed vertices. Reusing the same seed with the same settings reproduces the samples. Changing the seed tests whether the results hold up across different samples.</p>
         <table>
+          <thead>
+            <tr>
+              <th>Random seed</th>
+              <th data-tex="A\to C,\quad p=0.6"></th>
+              <th data-vi="Tập RR của C">RR set for C</th>
+              <th data-vi="A có phủ mẫu này?">Does A cover this sample?</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><th scope="row">Random seed</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
-            <tr><th scope="row" data-vi="Ảnh hưởng ròng ước tính">Estimated net influence</th><td data-tex="F_1"></td><td data-tex="F_2"></td><td data-tex="F_3"></td><td data-tex="F_4"></td><td data-tex="F_5"></td></tr>
+            <tr>
+              <td data-tex="s=2"></td>
+              <td data-tex="r_1\approx 0.7375\ge 0.6"></td>
+              <td data-tex="\{B,C\}"></td>
+              <td data-vi="Không">No</td>
+            </tr>
+            <tr>
+              <td data-tex="s=4"></td>
+              <td data-tex="r_1\approx 0.4440&lt;0.6"></td>
+              <td data-tex="\{A,B,C\}"></td>
+              <td data-vi="Có">Yes</td>
+            </tr>
           </tbody>
         </table>
         <div class="summary">
           <div>
-            <h3 data-vi="Giảm ảnh hưởng của một lần chạy">Reduce the effect of a single run</h3>
-            <p><span data-vi="Ta so sánh các thuật toán bằng giá trị trung bình">We compare algorithms using the mean</span> <span data-tex="\overline F=(F_1+\cdots+F_5)/5"></span>. <span data-vi="Mỗi lần chạy có trọng số 20%.">Each run contributes 20% of the total weight.</span></p>
+            <h3 data-vi="Vì sao chỉ đổi seed?">Why change only the seed?</h3>
+            <p data-vi="Giữ nguyên đồ thị, xác suất truyền, chi phí và hạn ngạch giúp tách tác động của việc lấy mẫu khỏi tác động của cấu hình.">Keeping the graph, transmission probabilities, costs and quotas fixed isolates the effect of sampling.</p>
           </div>
           <div>
-            <h3 data-vi="Vì sao chọn 5 lần?">Why five?</h3>
-            <p data-vi="Năm lần chạy giúp đánh giá sơ bộ độ ổn định và giới hạn thời gian tính toán. Nếu kết quả chênh lệch lớn, cần thử thêm seed.">Five runs give a first look at variability while limiting computation time. If the results vary widely, test more seeds.</p>
+            <h3 data-vi="So sánh 5 lần chạy">Comparing five runs</h3>
+            <p><span data-vi="Với">With</span> <span data-tex="s\in\{1,2,3,4,5\}"></span>, <span data-vi="ta tính ảnh hưởng ròng trung bình và xem kết quả dao động bao nhiêu giữa các lần chạy.">we compute mean net influence and check how much it varies across runs.</span></p>
           </div>
         </div>
       </div>
       <span class="slide-page-number">13</span>
-      <aside class="speaker-notes"><span data-vi="Với mỗi cấu hình trên cùng bộ dữ liệu, mỗi cột ứng với một lần chạy. F là ảnh hưởng ròng ước tính của tập đỉnh nguồn mà thuật toán chọn trong lần đó. Các giá trị từ 1 đến 5 giúp tái lập thí nghiệm. Số 5 là lựa chọn thực nghiệm, không phải ngưỡng bảo đảm độ chính xác thống kê.">For each configuration on the same dataset, each column represents one run. F is the estimated net influence of the seed set selected in that run. Recording seeds 1 through 5 makes the experiment reproducible. Five runs are a design choice and do not guarantee statistical precision.</span> (fairIM, Makefile 21–26, 79–84, alg.cpp 766, 784, 864)</aside>
+      <aside class="speaker-notes"><span data-vi="Trong ví dụ ở slide 6, cả hai lần đều chọn đích C và cung B đến C đều hoạt động. Khi seed đổi từ 2 sang 4, A phủ thêm mẫu này. Trên nhiều mẫu, số mẫu mỗi đỉnh phủ có thể thay đổi, dẫn đến lựa chọn đỉnh nguồn khác. Seed lớn hơn không bảo đảm ảnh hưởng cao hơn. Năm lần chạy cho phép đánh giá sơ bộ độ ổn định với thời gian tính toán có hạn.">In the example on slide 6, both draws select C and the edge from B to C is live in both cases. A covers this sample only with seed 4. Across many samples, coverage counts can shift and change which vertices FairIM selects. A larger seed does not guarantee higher influence. Five runs give an initial stability check within a limited runtime.</span> (fairIM, Makefile 21–26, alg.cpp 14–28, 449–478, 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>

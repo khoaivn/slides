@@ -603,7 +603,10 @@
     <section class="slide" data-title="Why run five trials on the same dataset?" data-time="0:45" data-section="experiment">
       <h2><span data-vi="Vì sao chạy 5 lần trên cùng một bộ dữ liệu?">Why run five trials on the same dataset?</span></h2>
       <div class="seed-runs">
-        <p data-vi="Kết quả của một lần chạy phụ thuộc vào các mẫu RR được sinh ra. Để đo mức dao động do lấy mẫu, ta giữ nguyên dữ liệu và cấu hình, chỉ đổi random seed.">One run can yield an unusually high or low result by chance because of the RR samples drawn. To see how sampling affects the result, we keep the dataset and settings fixed and change only the random seed.</p>
+        <div>
+          <h3 data-vi="Vì sao chỉ thay đổi random seed?">Why change only the random seed?</h3>
+          <p data-vi="Chỉ đổi seed giúp ta đo mức dao động do lấy mẫu RR trên cùng dữ liệu và cấu hình. Nếu đồng thời thay đổi xác suất lan truyền hoặc hạn ngạch nhóm, ta khó biết kết quả chênh lệch do lấy mẫu hay do cấu hình mới.">Changing only the seed lets us measure how much RR sampling affects results on the same dataset with fixed settings. If we also change transmission probabilities or group quotas, we cannot tell how much of the difference comes from sampling alone.</p>
+        </div>
         <table>
           <tbody>
             <tr><th scope="row">Random seed</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>

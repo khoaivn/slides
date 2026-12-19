@@ -27,6 +27,9 @@
 .rr-graph .arc math{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:26px}
 .rr-graph .arc::after{content:"";position:absolute;right:0;top:-8px;border:6px solid transparent;border-left:13px solid var(--teal);border-right:0}
 .rr-graph .reverse::after{left:0;right:auto;transform:rotate(180deg)}
+#deck .rr-draws{gap:14px;height:555px}
+#deck .rr-draws p{font-size:28px}
+#deck .rr-draws .draw-formula{font-size:28px}
 #deck .rr-draws :is(th,td){font-weight:400;text-align:center}
 #deck .seed-runs :is(th,td){color:var(--ink);font-weight:400}
 #deck .seed-runs :is(th,td):not(:first-child){width:13%;text-align:center}
@@ -364,16 +367,18 @@
           <span class="arc reverse" data-tex="p=0.5"></span>
           <span data-tex="B"></span>
         </div>
+        <p><span data-vi="Với mỗi số nguyên 64 bit không dấu">From each unsigned 64-bit integer</span> <span data-tex="X_i"></span><span data-vi=" do bộ sinh trả về, FairIM lấy 53 bit cao nhất để tính">, FairIM uses the top 53 bits to compute</span> <span data-tex="r_i"></span>.</p>
+        <div class="eq draw-formula" data-tex="\displaystyle r_i=\frac{\lfloor X_i/2^{11}\rfloor}{2^{53}}=\frac{X_i\gg 11}{2^{53}}"></div>
+        <div class="eq draw-formula"><span data-vi="Với seed 2,">For seed 2,</span> <span data-tex="\displaystyle X_1=13605333223953491309\quad\Rightarrow\quad r_1=\frac{6643229113258540}{2^{53}}\approx 0.7375"></span></div>
         <table>
           <thead>
             <tr><th>Random seed</th><th data-tex="A\to C"></th><th data-tex="B\to C"></th><th data-vi="Tập RR">RR set</th></tr>
           </thead>
           <tbody>
-            <tr><td>2</td><td style="color:var(--red)" data-tex="r_1=0.7375\ge 0.6"></td><td style="color:var(--teal)" data-tex="r_2=0.3437&lt;0.5"></td><td data-tex="\{B,C\}"></td></tr>
-            <tr><td>4</td><td style="color:var(--teal)" data-tex="r_1=0.4440&lt;0.6"></td><td style="color:var(--teal)" data-tex="r_2=0.0755&lt;0.5"></td><td data-tex="\{A,B,C\}"></td></tr>
+            <tr><td>2</td><td style="color:var(--red)" data-tex="r_1\approx 0.7375\ge 0.6"></td><td style="color:var(--teal)" data-tex="r_2\approx 0.3437&lt;0.5"></td><td data-tex="\{B,C\}"></td></tr>
+            <tr><td>4</td><td style="color:var(--teal)" data-tex="r_1\approx 0.4440&lt;0.6"></td><td style="color:var(--teal)" data-tex="r_2\approx 0.0755&lt;0.5"></td><td data-tex="\{A,B,C\}"></td></tr>
           </tbody>
         </table>
-        <p><span data-vi="Cung">Edge</span> <span data-tex="B\to C"></span> <span data-vi="hoạt động ở cả hai lần chạy. Chỉ khi random seed bằng 4 thì">is live in both runs. Only seed 4 gives</span> <span data-tex="r_1&lt;0.6"></span><span data-vi=", nên đỉnh">, so only that run includes</span> <span data-tex="A"></span> <span data-vi="mới thuộc tập RR.">in the RR set.</span></p>
       </div>
       <span class="slide-page-number">6</span>
       <aside class="speaker-notes"><span data-vi="Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>

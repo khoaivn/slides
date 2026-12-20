@@ -42,3 +42,9 @@ swiftc ios/SlideRemote/Room.swift ios/Tests/main.swift -o /tmp/slideRemoteTest
 Trong menu **⋯**, bật **Chuyển slide bằng âm lượng**. Khi app đang mở và kết nối với bài trình chiếu, tăng âm lượng để tiến một bước và giảm để lùi một bước. Tùy chọn này mặc định tắt.
 
 App theo dõi thay đổi âm lượng đầu ra. Sau mỗi thay đổi, app cố đưa âm lượng về mức ngay trước khi bấm. Âm lượng có thể thay đổi thoáng qua. Cách này phụ thuộc vào thanh trượt bên trong MPVolumeView và có thể không hoạt động trên một số phiên bản iOS hoặc thiết bị âm thanh. Khi bắt đầu điều khiển, app đưa 0% lên 2% và 100% xuống 98% để cả hai nút đều có thể tạo thay đổi. Các mức khác giữ nguyên. Thay đổi âm lượng từ tai nghe cũng có thể chuyển slide. Nếu đổi thiết bị âm thanh, hãy tắt rồi bật lại tùy chọn.
+
+### Màn hình đen
+
+Khi đang kết nối, chọn **⋯ → Màn hình đen**. App giảm độ sáng xuống mức thấp nhất, chặn thao tác chạm trên slide và tạm bật điều khiển bằng phím âm lượng. Bấm **+** để tiến, **−** để lùi. Giữ app ở phía trước, không bấm nút khóa iPhone.
+
+Chạm hai lần vào màn hình để thoát. App cũng tự thoát chế độ này khi mất kết nối hoặc khi chuyển sang ứng dụng khác. Độ sáng và tùy chọn điều khiển bằng âm lượng trở về như trước. Màn hình vẫn bật và iPhone vẫn mở khóa.

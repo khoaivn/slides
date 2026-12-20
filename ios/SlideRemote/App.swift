@@ -27,6 +27,13 @@ struct Controller: View {
   @State private var drawing = false
   @State private var manualRotation = false
   @State private var notesVisible: Bool?
+  @State private var dimmedScreen: UIScreen?
+  @State private var savedBrightness: CGFloat = 0
+
+  private var blackScreen: Bool { dimmedScreen != nil }
+  private var volumeEnabled: Bool {
+    (volumeNavigation || blackScreen) && remote.live && phase == .active
+  }
 
   var body: some View {
     GeometryReader { geometry in
@@ -38,7 +45,42 @@ struct Controller: View {
         .rotationEffect(.degrees(manualRotation ? (landscape ? -90 : 90) : 0))
         .position(x: size.width / 2, y: size.height / 2)
         .onChange(of: landscape) { manualRotation = false }
+        .allowsHitTesting(!blackScreen)
+        .accessibilityHidden(blackScreen)
     }
+    .overlay {
+      if blackScreen {
+        Color.black
+          .ignoresSafeArea()
+          .contentShape(Rectangle())
+          .onTapGesture(count: 2) { exitBlackScreen() }
+          .accessibilityLabel("Thoát màn hình đen")
+          .accessibilityAddTraits(.isButton)
+          .accessibilityAction { exitBlackScreen() }
+      }
+    }
+    .statusBarHidden(blackScreen)
+    .persistentSystemOverlays(blackScreen ? .hidden : .automatic)
+    .onChange(of: remote.live) { _, live in
+      if !live { exitBlackScreen() }
+    }
+    .onDisappear { exitBlackScreen() }
+  }
+
+  private func enterBlackScreen() {
+    guard !blackScreen, remote.live, phase == .active,
+          let scene = UIApplication.shared.connectedScenes
+            .compactMap({ $0 as? UIWindowScene })
+            .first(where: { $0.activationState == .foregroundActive && $0.keyWindow != nil }) else { return }
+    savedBrightness = scene.screen.brightness
+    dimmedScreen = scene.screen
+    scene.screen.brightness = 0
+  }
+
+  private func exitBlackScreen() {
+    guard let screen = dimmedScreen else { return }
+    screen.brightness = savedBrightness
+    dimmedScreen = nil
   }
 
   private func content(compact: Bool) -> some View {
@@ -69,6 +111,9 @@ struct Controller: View {
         }
         if remote.signedIn {
           Menu {
+            Button("Màn hình đen · Chạm hai lần để thoát", systemImage: "moon.fill") {
+              enterBlackScreen()
+            }.disabled(!remote.live)
             Toggle("Chuyển slide bằng âm lượng", systemImage: "speaker.wave.2", isOn: $volumeNavigation)
             Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
             Menu("Màu nền") {
@@ -141,7 +186,7 @@ struct Controller: View {
       }
     }.padding(.horizontal).padding(.vertical, compact ? 4 : 12)
     .background {
-      if volumeNavigation && remote.live && phase == .active {
+      if volumeEnabled {
         VolumeControl(navigation: volume)
           .frame(width: 120, height: 32)
           .opacity(0.01)
@@ -149,12 +194,13 @@ struct Controller: View {
           .accessibilityHidden(true)
       }
     }
-    .onChange(of: volumeNavigation && remote.live && phase == .active, initial: true) { _, enabled in
+    .onChange(of: volumeEnabled, initial: true) { _, enabled in
       volume.stop()
       guard enabled else { return }
       do {
         try volume.start(remote)
       } catch {
+        exitBlackScreen()
         volumeNavigation = false
         volumeFailed = true
       }
@@ -168,6 +214,7 @@ struct Controller: View {
       await remote.observe()
     }
     .onChange(of: phase) { _, value in
+      if value != .active { exitBlackScreen() }
       if value == .background { remote.reset() }
     }
   }

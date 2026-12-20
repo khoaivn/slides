@@ -387,10 +387,6 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
   margin: 0;
 }
 
-#code.pseudocode.sort-pseudocode > :first-child .syntax-function {
-  font-weight: 400;
-}
-
 @media (min-width: 721px) {
   #code.sort-pseudocode {
     max-height: calc(100dvh - 48px);

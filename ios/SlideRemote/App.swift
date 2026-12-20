@@ -20,15 +20,44 @@ struct Controller: View {
   @Environment(\.scenePhase) private var phase
   @State private var revision = 0
   @State private var drawing = false
-  @Environment(\.verticalSizeClass) private var height
-  private var compact: Bool { height == .compact }
+  @State private var manualRotation = false
+  @State private var notesVisible: Bool?
 
   var body: some View {
-    VStack(spacing: compact ? 6 : 16) {
+    GeometryReader { geometry in
+      let size = geometry.size
+      let landscape = size.width > size.height
+      content(compact: landscape != manualRotation)
+        .frame(width: manualRotation ? size.height : size.width,
+               height: manualRotation ? size.width : size.height)
+        .rotationEffect(.degrees(manualRotation ? (landscape ? -90 : 90) : 0))
+        .position(x: size.width / 2, y: size.height / 2)
+        .onChange(of: landscape) { manualRotation = false }
+    }
+  }
+
+  private func content(compact: Bool) -> some View {
+    let showNotes = notesVisible ?? !compact
+    return VStack(spacing: compact ? 4 : 10) {
       HStack {
         Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 9, height: 9)
         Text(remote.room?.presentation.uppercased() ?? "Slide Remote").font(.headline)
-        Spacer()
+          .lineLimit(1).minimumScaleFactor(0.65)
+        Spacer(minLength: 0)
+        if let room = remote.room {
+          if compact { slidePicker(room) }
+          Button {
+            notesVisible = !showNotes
+          } label: {
+            Image(systemName: showNotes ? "note.text" : "note")
+              .frame(width: 40, height: 44)
+          }.accessibilityLabel(showNotes ? "Ẩn ghi chú" : "Hiện ghi chú")
+          Button {
+            manualRotation.toggle()
+          } label: {
+            Image(systemName: "rotate.right").frame(width: 40, height: 44)
+          }.accessibilityLabel(compact ? "Xoay dọc" : "Xoay ngang")
+        }
         if remote.signedIn {
           Menu {
             Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
@@ -55,8 +84,11 @@ struct Controller: View {
           .buttonStyle(.borderedProminent).controlSize(.large).disabled(!remote.configured)
         Spacer()
       } else if let room = remote.room {
-        let layout = compact ? AnyLayout(HStackLayout(spacing: 14)) : AnyLayout(VStackLayout(spacing: 16))
+        let layout = compact ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
         layout {
+          if compact {
+            sidebar.frame(width: 88)
+          }
           if let url = room.preview {
             Color.white.aspectRatio(16/9, contentMode: .fit)
               .overlay {
@@ -70,41 +102,25 @@ struct Controller: View {
               .clipShape(RoundedRectangle(cornerRadius: 8))
               .shadow(color: .black.opacity(0.12), radius: 5)
           } else { Text("Chưa hỗ trợ xem trước bài này.") }
-          VStack(alignment: .leading, spacing: 10) {
-            HStack {
-              Picker("Công cụ", selection: $remote.tool) {
-                Image(systemName: "hand.draw").tag(0).accessibilityLabel("Vuốt")
-                Image(systemName: "scope").tag(1).accessibilityLabel("Laser")
-                Image(systemName: "pencil").tag(2).accessibilityLabel("Bút")
-              }.pickerStyle(.segmented)
-              Button { remote.draw(nil, clear: true) } label: {
-                Image(systemName: "eraser").frame(width: 38, height: 38)
-              }.accessibilityLabel("Xóa nét vẽ")
-            }.disabled(!remote.live)
-            Text("Ghi chú").font(.headline)
-            ScrollView {
-              Text(remote.notes.isEmpty ? "Không có ghi chú" : remote.notes)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }.id(room.state.slide)
-          }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        HStack {
-          Button { remote.send("-") } label: {
-            Image(systemName: "chevron.left").frame(maxWidth: .infinity, minHeight: 32)
-          }.buttonStyle(.bordered).accessibilityLabel("Lùi")
-          Menu {
-            ForEach(0..<room.total, id: \.self) { i in
-              Button("\(i + 1)  " + (remote.labels.indices.contains(i) ? remote.labels[i] : "")) {
-                remote.send("", target: i)
-              }
+          if !compact { tools(vertical: false) }
+          if showNotes {
+            VStack(alignment: .leading, spacing: 6) {
+              Text("Ghi chú").font(.headline)
+              ScrollView {
+                Text(remote.notes.isEmpty ? "Không có ghi chú" : remote.notes)
+                  .frame(maxWidth: .infinity, alignment: .leading)
+              }.id(room.state.slide)
             }
-          } label: {
-            Text("\(room.state.slide + 1) / \(room.total)").monospacedDigit().frame(minWidth: 90)
+            .frame(maxWidth: compact ? 200 : .infinity, maxHeight: .infinity)
           }
-          Button { remote.send("+") } label: {
-            Image(systemName: "chevron.right").frame(maxWidth: .infinity, minHeight: 32)
-          }.buttonStyle(.borderedProminent).accessibilityLabel("Tiếp")
-        }.disabled(!remote.live || remote.pending != nil)
+        }.frame(maxWidth: .infinity, maxHeight: .infinity)
+        if !compact {
+          HStack(spacing: 10) {
+            navigationButton(next: false)
+            slidePicker(room)
+            navigationButton(next: true)
+          }
+        }
       } else {
         Spacer()
         Image(systemName: "rectangle.on.rectangle").font(.largeTitle).foregroundStyle(.teal)
@@ -126,6 +142,72 @@ struct Controller: View {
   private func reconnect() {
     remote.reconnect()
     revision += 1
+  }
+
+  private func slidePicker(_ room: Room) -> some View {
+    Menu {
+      ForEach(0..<room.total, id: \.self) { i in
+        Button("\(i + 1)  " + (remote.labels.indices.contains(i) ? remote.labels[i] : "")) {
+          remote.send("", target: i)
+        }
+      }
+    } label: {
+      Text("\(room.state.slide + 1) / \(room.total)").monospacedDigit().frame(minWidth: 90)
+    }.disabled(!remote.live || remote.pending != nil)
+  }
+
+  private var sidebar: some View {
+    VStack(spacing: 4) {
+      ViewThatFits(in: .vertical) {
+        tools(vertical: true).fixedSize(horizontal: false, vertical: true)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 2), spacing: 0) {
+          toolButtons
+        }.fixedSize(horizontal: false, vertical: true).disabled(!remote.live)
+        ScrollView { tools(vertical: true) }
+      }
+      navigationButton(next: false)
+      navigationButton(next: true)
+    }
+  }
+
+  private func tools(vertical: Bool) -> some View {
+    let layout = vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 6))
+    return layout { toolButtons }.disabled(!remote.live)
+  }
+
+  @ViewBuilder private var toolButtons: some View {
+    let icons = ["hand.draw", "scope", "pencil"]
+    let labels = ["Vuốt", "Laser", "Bút"]
+    ForEach(icons.indices, id: \.self) { index in
+      Button { remote.tool = index } label: {
+        Image(systemName: icons[index])
+          .frame(maxWidth: .infinity, minHeight: 40)
+          .background(remote.tool == index ? Color.teal.opacity(0.22) : .clear,
+                      in: RoundedRectangle(cornerRadius: 10))
+          .contentShape(Rectangle())
+      }
+      .accessibilityLabel(labels[index])
+      .accessibilityAddTraits(remote.tool == index ? .isSelected : [])
+    }
+    Button { remote.draw(nil, clear: true) } label: {
+      Image(systemName: "eraser").frame(maxWidth: .infinity, minHeight: 40)
+        .contentShape(Rectangle())
+    }.accessibilityLabel("Xóa nét vẽ")
+  }
+
+  private func navigationButton(next: Bool) -> some View {
+    Button { remote.send(next ? "+" : "-") } label: {
+      Image(systemName: next ? "chevron.right" : "chevron.left")
+        .font(.system(size: 34, weight: .semibold))
+        .frame(maxWidth: .infinity, minHeight: 64)
+        .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+    .foregroundStyle(next ? Color.black : Color.primary)
+    .background(Color.teal.opacity(next ? 1 : 0.2), in: RoundedRectangle(cornerRadius: 14))
+    .opacity(remote.live && remote.pending == nil ? 1 : 0.45)
+    .disabled(!remote.live || remote.pending != nil)
+    .accessibilityLabel(next ? "Tiếp" : "Lùi")
   }
 
   private func gesture(_ size: CGSize) -> some Gesture {

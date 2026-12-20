@@ -336,7 +336,7 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
 }
 
 #code.pseudocode.sort-pseudocode > :is(.code-line, .line) + :is(.code-line, .line) {
-  margin-block-start: 9px;
+  margin-block-start: var(--code-gap, 9px);
 }
 
 #code.pseudocode.sort-pseudocode :is(.code-number, .number) {

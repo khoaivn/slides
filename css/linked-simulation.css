@@ -71,7 +71,7 @@
   }
 
   #code .line + .line {
-    margin-block-start: 9px;
+    margin-block-start: var(--code-gap, 9px);
   }
 
   #graph {
@@ -222,7 +222,7 @@
 
   @media (min-width: 721px) {
     :scope.linked-delete-after #code.pseudocode .line + .line {
-      margin-block-start: 8px;
+      margin-block-start: var(--code-gap, 8px);
     }
   }
 

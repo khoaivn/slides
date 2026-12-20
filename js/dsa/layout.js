@@ -1,7 +1,6 @@
 'use strict';
 
-// Both dimensions use the 1280 × 720 slide coordinate system. Only the deck
-// knows how much of the space above the diagram is occupied by the title.
+// Use all space up to the slide top, even when the title spans both columns.
 function initSimulationPanels() {
   const requests = new WeakMap();
   function place(frame) {
@@ -18,17 +17,11 @@ function initSimulationPanels() {
     }
     const box = bounds(frame);
     if (!box.width || !slide.classList.contains('active')) return;
-    const title = slide.querySelector('h2');
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    const text = bounds(range);
     const localScale = frame.offsetWidth / 1214;
     const scaleY = box.height / frame.offsetHeight * localScale;
     const previous = Number(frame.dataset.codeRise || 0);
     const baseTop = box.top + previous * scaleY;
-    const panelLeft = box.left + request.left * box.width;
-    const top = Math.max(bounds(slide).top,
-      text.right + 8 * box.width / 1214 > panelLeft ? text.bottom : -Infinity);
+    const top = bounds(slide).top;
     const room = Math.max(0, Math.floor((baseTop - top) / scaleY + 0.01));
     const rise = Math.min(request.rise, room);
     // The Tree deletion slide renders at display resolution to avoid WebKit blur.
@@ -40,12 +33,12 @@ function initSimulationPanels() {
   window.addEventListener('message', event => {
     const local = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
     if ((!local && event.origin !== location.origin) || event.data?.type !== 'simulation-panel-size') return;
-    const {rise, left} = event.data;
-    if (!Number.isFinite(rise) || rise < 0 || !Number.isFinite(left) || left < 0 || left > 1) return;
+    const {rise} = event.data;
+    if (!Number.isFinite(rise) || rise < 0) return;
     const frame = [...document.querySelectorAll('#deck iframe.sort-simulation')]
       .find(item => item.contentWindow === event.source);
     if (!frame) return;
-    requests.set(frame, {rise, left, origin: local ? '*' : event.origin});
+    requests.set(frame, {rise, origin: local ? '*' : event.origin});
     place(frame);
   });
   function refresh() {

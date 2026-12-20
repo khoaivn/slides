@@ -153,24 +153,29 @@ function fitSimulationPanel(code) {
   function fit() {
     pending = false;
     let needed = 0;
-    let left = 0;
+    code.style.removeProperty('--code-gap');
     if (!code.hidden && code.lastElementChild && innerWidth >= 721) {
       sizeCodeColumn(code);
       const rect = panel.getBoundingClientRect();
       if (!rect.width) return;
       const scale = rect.width / panel.offsetWidth;
-      left = rect.left / innerWidth;
-      // Measure the final rendered row, including wraps. Relative positions
-      // cancel the viewport offset and scrollTop restores the unscrolled height.
-      const bottom = code.lastElementChild.getBoundingClientRect().bottom;
-      const content = (bottom - code.getBoundingClientRect().top) / scale + code.scrollTop;
-      needed = Math.max(0, Math.ceil(content - code.clientHeight + rise));
+      // Always request space at the original spacing. Measuring the compressed
+      // height here would alternate between expanding and shrinking the panel.
+      const gaps = code.childElementCount - 1;
+      const content = (code.lastElementChild.getBoundingClientRect().bottom -
+        code.firstElementChild.getBoundingClientRect().top) / scale;
+      const overflow = content - code.clientHeight;
+      needed = Math.max(0, Math.ceil(overflow + rise));
+      if (overflow > 0 && gaps && (rise > 0 || parent === window)) {
+        const normal = parseFloat(getComputedStyle(code.children[1]).marginBlockStart);
+        const gap = Math.max(0, Math.floor((normal - overflow / gaps) * 64) / 64);
+        code.style.setProperty('--code-gap', gap + 'px');
+      }
       keepActiveLineVisible(code);
     }
-    const request = needed + '/' + left.toFixed(5);
-    if (parent !== window && request !== lastRequest) {
-      lastRequest = request;
-      parent.postMessage({type:'simulation-panel-size', rise:needed, left}, local ? '*' : location.origin);
+    if (parent !== window && needed !== lastRequest) {
+      lastRequest = needed;
+      parent.postMessage({type:'simulation-panel-size', rise:needed}, local ? '*' : location.origin);
     }
   }
   function schedule() {

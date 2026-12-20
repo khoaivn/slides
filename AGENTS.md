@@ -32,17 +32,17 @@ When creating or editing a DSA simulation slide, use Linked Lists for pseudocode
 
 Follow `css/linked-simulation.css`, `css/simulations.css` and `css/dsa-fonts.css`.
 
-- Use English, SF Mono 20px, 26.2px line height, 2px padding above and below each line, and 9px between lines. Consecutive single-line rows start 39.2px apart. Indent by two spaces per level.
+- Use English, SF Mono 20px, 26.2px line height, 2px padding above and below each line, and a default gap of 9px between lines. Consecutive single-line rows normally start 39.2px apart. Indent by two spaces per level.
 - Center 15px line numbers in a 22px column with a 3px gap before the code. Use `#086460` for numbers. Highlight the executing row in `#e6f3ed` and its number in white on `#08706b`.
-- Use the Linked Lists syntax colors for keywords, variables, numbers, literals, operators and functions. As an exception to the regular-weight rule, bold only the algorithm name in the declaration (700). Keep parameters and calls regular. Preserve the existing regular declaration and 8px line gaps on Linked Lists slide 42 (`double-delete-after`).
+- Use the Linked Lists syntax colors for keywords, variables, numbers, literals, operators and functions. As an exception to the regular-weight rule, bold only the algorithm name in the declaration (700). Keep parameters and calls regular. Preserve the existing regular declaration and default 8px line gaps on Linked Lists slide 42 (`double-delete-after`).
 
 ## Layout (Linked Lists)
 
-Use `fitSimulationPanel` in `js/dsa/array-controls.js`, the shared grid in `css/simulations.css` and the slide title measurements in `js/dsa/layout.js` for every simulation.
+Use `fitSimulationPanel` in `js/dsa/array-controls.js`, the shared grid in `css/simulations.css` and the slide bounds in `js/dsa/layout.js` for every simulation.
 
 - Align the title with the left edge of the visualization. Place the visualization above the controls on the left. Place the pseudocode on the right spanning both rows. Use 8px inner margins and 8px gaps. Measure the longest line including indentation, add 57px for the line number, padding, border and scrollbar, and clamp the width between 340px and 60% of the grid. Give the visualization the remaining width. When code is hidden, reclaim its space.
 - Use a 1px `#d9dfdf` border, 4px corner radius and code panel padding of 12px top and bottom, 3px left and 5px right.
-- Keep the panel bottom aligned with the bottom of the controls and its top aligned with the top of the visualization. For long listings, raise only the top by the measured overflow, keeping at least 8px clear of the slide top and title. Recalculate on language, viewport, content or visibility changes. Do not hardcode a slide-specific offset. Keep the diagram and controls in place. If the code still overflows, scroll within the panel and keep the active line visible. Avoid clipping or overlapping the title, controls or slide footer.
+- Keep the panel bottom aligned with the bottom of the controls and its top aligned with the top of the visualization. For long listings, raise only the top by the measured overflow, up to the 8px slide top inset. Allow the panel to overlap the title. If the listing still overflows, reduce the gaps uniformly just enough to show every line. Preserve font size, line height and row padding. Recalculate on language, viewport, content or visibility changes. Do not hardcode a slide-specific offset. Keep the diagram and controls in place. Only allow internal scrolling if zero gaps still cannot fit the content. Keep the active line visible and avoid clipping or overlapping the controls or slide footer.
 
 ## Playback and input controls (Sort)
 

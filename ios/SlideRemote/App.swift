@@ -1,3 +1,4 @@
+import AVFAudio
 import SwiftUI
 import GoogleSignIn
 
@@ -18,7 +19,10 @@ struct SlideRemoteApp: App {
 struct Controller: View {
   @ObservedObject var remote: Remote
   @Environment(\.scenePhase) private var phase
+  @AppStorage("volumeNavigation") private var volumeNavigation = false
+  @StateObject private var volume = VolumeNavigation()
   @State private var revision = 0
+  @State private var volumeFailed = false
   @State private var drawing = false
   @State private var manualRotation = false
   @State private var notesVisible: Bool?
@@ -60,6 +64,7 @@ struct Controller: View {
         }
         if remote.signedIn {
           Menu {
+            Toggle("Chuyển slide bằng âm lượng", systemImage: "speaker.wave.2", isOn: $volumeNavigation)
             Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
             Menu("Màu nền") {
               Button("Trắng") { remote.background("#ffffff") }
@@ -130,6 +135,20 @@ struct Controller: View {
         Spacer()
       }
     }.padding(.horizontal).padding(.vertical, compact ? 4 : 12)
+    .onChange(of: volumeNavigation && remote.live && phase == .active, initial: true) { _, enabled in
+      volume.stop()
+      guard enabled else { return }
+      do {
+        try volume.start(remote)
+      } catch {
+        volumeNavigation = false
+        volumeFailed = true
+      }
+    }
+    .onDisappear { volume.stop() }
+    .alert("Không thể bật điều khiển bằng âm lượng", isPresented: $volumeFailed) {
+      Button("Đóng", role: .cancel) {}
+    }
     .task(id: remote.signedIn && phase == .active ? revision : nil) {
       guard remote.signedIn, phase == .active, !Task.isCancelled else { return }
       await remote.observe()
@@ -228,5 +247,36 @@ struct Controller: View {
           remote.simulationTap?(CGPoint(x: event.location.x / size.width, y: event.location.y / size.height))
         }
       }
+  }
+}
+
+@MainActor
+private final class VolumeNavigation: ObservableObject {
+  private var observation: NSKeyValueObservation?
+  private var generation = UUID()
+
+  func start(_ remote: Remote) throws {
+    let session = AVAudioSession.sharedInstance()
+    try session.setCategory(.ambient)
+    try session.setActive(true)
+    let id = generation
+    let outputs = session.currentRoute.outputs.map(\.uid)
+    observation = session.observe(\.outputVolume, options: [.old, .new]) { [weak self, weak remote] _, change in
+      guard let old = change.oldValue, let new = change.newValue,
+            let command = volumeCommand(from: old, to: new) else { return }
+      Task { @MainActor in
+        guard self?.generation == id, UIApplication.shared.applicationState == .active,
+              AVAudioSession.sharedInstance().currentRoute.outputs.map(\.uid) == outputs else { return }
+        remote?.send(command)
+      }
+    }
+  }
+
+  func stop() {
+    guard let observation else { return }
+    generation = UUID()
+    observation.invalidate()
+    self.observation = nil
+    try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
   }
 }

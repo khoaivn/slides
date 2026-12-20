@@ -93,3 +93,8 @@ struct Pulse {
     return now - seen < 15
   }
 }
+
+func volumeCommand(from old: Float, to new: Float) -> String? {
+  guard new != old else { return nil }
+  return new > old ? "+" : "-"
+}

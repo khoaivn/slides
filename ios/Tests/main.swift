@@ -49,3 +49,9 @@ do {
   fatalError("Invalid snapshot accepted")
 } catch is DecodingError {}
 print("Active, empty, expired and invalid Firebase snapshots OK")
+
+precondition(volumeCommand(from: 0.5, to: 0.5625) == "+")
+precondition(volumeCommand(from: 0.5, to: 0.4375) == "-")
+precondition(volumeCommand(from: 1, to: 1) == nil)
+precondition(volumeCommand(from: 0, to: 0) == nil)
+print("Volume navigation OK")

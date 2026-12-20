@@ -36,3 +36,9 @@ Chạy tại thư mục gốc của kho mã. Kiểm thử dùng dữ liệu gi�
 swiftc ios/SlideRemote/Room.swift ios/Tests/main.swift -o /tmp/slideRemoteTest
 /tmp/slideRemoteTest
 ```
+
+### Chuyển slide bằng âm lượng
+
+Trong menu **⋯**, bật **Chuyển slide bằng âm lượng**. Khi app đang mở và kết nối với bài trình chiếu, tăng âm lượng để tiến một bước và giảm để lùi một bước. Tùy chọn này mặc định tắt.
+
+App theo dõi thay đổi âm lượng đầu ra. Âm lượng thực vẫn thay đổi. Bấm tiếp ở giới hạn trên hoặc dưới sẽ không tạo lệnh cùng chiều. Thay đổi âm lượng từ tai nghe cũng có thể chuyển slide. Nếu đổi thiết bị âm thanh, hãy tắt rồi bật lại tùy chọn.

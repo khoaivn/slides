@@ -1,6 +1,6 @@
 # Điều khiển riêng bằng iPhone
 
-Ứng dụng SwiftUI cho iPhone có [hướng dẫn cài đặt riêng](ios/README.md). Hai cách điều khiển dùng chung phiên Firebase.
+Ứng dụng SwiftUI cho iPhone có [hướng dẫn cài đặt riêng](ios/README.md). App iOS và trang web dùng Firebase Realtime Database SDK để nhận lệnh, trạng thái, màu nền và nét vẽ ngay khi dữ liệu thay đổi. Máy tính vẫn gửi tín hiệu mỗi giây để điện thoại phát hiện mất kết nối. Khi cập nhật, hãy build và cài lại app iOS rồi tải lại trang trình chiếu.
 
 Link cố định: https://khoaivn.github.io/slides/remote.html
 

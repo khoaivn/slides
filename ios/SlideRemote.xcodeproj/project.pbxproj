@@ -56,6 +56,22 @@
 			<key>productRef</key>
 			<string>000000000000000000000033</string>
 		</dict>
+		<key>000000000000000000000035</key>
+		<dict>
+			<key>isa</key>
+			<string>XCSwiftPackageProductDependency</string>
+			<key>package</key>
+			<string>000000000000000000000028</string>
+			<key>productName</key>
+			<string>FirebaseDatabase</string>
+		</dict>
+		<key>00000000000000000000003F</key>
+		<dict>
+			<key>isa</key>
+			<string>PBXBuildFile</string>
+			<key>productRef</key>
+			<string>000000000000000000000035</string>
+		</dict>
 		<key>000000000000000000000029</key>
 		<dict>
 			<key>isa</key>
@@ -178,6 +194,7 @@
 			<array>
 				<string>00000000000000000000003C</string>
 				<string>00000000000000000000003D</string>
+				<string>00000000000000000000003F</string>
 				<string>00000000000000000000003E</string>
 			</array>
 			<key>runOnlyForDeploymentPostprocessing</key>
@@ -318,6 +335,7 @@
 			<array>
 				<string>000000000000000000000032</string>
 				<string>000000000000000000000033</string>
+				<string>000000000000000000000035</string>
 				<string>000000000000000000000034</string>
 			</array>
 			<key>productName</key>

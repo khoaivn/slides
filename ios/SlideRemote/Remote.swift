@@ -1,6 +1,7 @@
 import SwiftUI
 import FirebaseCore
 import FirebaseAuth
+import FirebaseDatabase
 import GoogleSignIn
 
 @MainActor
@@ -20,8 +21,10 @@ final class Remote: ObservableObject {
   private var queued: Annotation?
   private var pulse = Pulse()
   private var sentAt = Date.distantPast
-  private let endpoint = "https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app/slideRooms/464f25357d6c0340eca766a44c6824ce"
-  private let network = URLSession(configuration: .ephemeral)
+  private lazy var database = Database.database(url: "https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app")
+  private lazy var reference = database.reference(withPath: "slideRooms/464f25357d6c0340eca766a44c6824ce")
+  private var online = false
+  private var observation = UUID()
   let configured: Bool
 
   init() {
@@ -78,64 +81,83 @@ final class Remote: ObservableObject {
     tool = 0
   }
 
-  private func request(_ path: String = "", body: Data? = nil, session: String? = nil) async throws -> Data {
-    guard let user = Auth.auth().currentUser else { throw URLError(.userAuthenticationRequired) }
-    let token = try await user.getIDToken()
+  private func write<T: Encodable>(_ path: String, _ value: T, session: String) async throws {
     try Task.checkCancellation()
-    if let session, session != room?.sessionId || !live { throw CancellationError() }
-    var url = URLComponents(string: endpoint + path + ".json")!
-    url.queryItems = [URLQueryItem(name: "auth", value: token)]
-    var req = URLRequest(url: url.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 6)
-    if let body {
-      req.httpMethod = "PUT"
-      req.httpBody = body
-      req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    guard online, live, signedIn, session == room?.sessionId else { throw CancellationError() }
+    let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(value), options: .fragmentsAllowed)
+    try await reference.child(path).setValue(object)
+  }
+
+  private func receive(_ snapshot: DataSnapshot) {
+    guard let object = snapshot.value, JSONSerialization.isValidJSONObject(object),
+          let data = try? JSONSerialization.data(withJSONObject: object),
+          let value = try? JSONDecoder().decode(Room.self, from: data),
+          value.expiresAt > Date().timeIntervalSince1970 * 1000 else {
+      reset()
+      message = "Hãy mở bài trình chiếu trên máy tính."
+      return
     }
-    let (data, response) = try await network.data(for: req)
-    guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-      throw URLError(.userAuthenticationRequired)
+    if room?.sessionId != value.sessionId { reset() }
+    if room?.state.slide != value.state.slide {
+      mark = nil
+      queued = nil
+      if let a = value.annotation, a.slide == value.state.slide {
+        strokes[a.slide] = try? JSONDecoder().decode([[Point]].self, from: Data(a.ink.utf8))
+      }
+      if let ink = strokes[value.state.slide] {
+        mark = makeMark(value.state.slide, ink, nil)
+      }
     }
-    return data
+    room = value
+    let now = ProcessInfo.processInfo.systemUptime
+    pulse.receive(value, now: now)
+    live = online && pulse.live(at: now)
+    if pending == value.state.commandID || Date().timeIntervalSince(sentAt) > 8 { pending = nil }
+    message = live ? "" : "Đang chờ tín hiệu từ máy tính…"
   }
 
   func observe() async {
-    while signedIn && !Task.isCancelled {
-      do {
-        let data = try await request()
-        try Task.checkCancellation()
-        guard signedIn else { return }
-        if let value = try JSONDecoder().decode(Room?.self, from: data),
-           value.expiresAt > Date().timeIntervalSince1970 * 1000 {
-          if room?.sessionId != value.sessionId { reset() }
-          if room?.state.slide != value.state.slide {
-            mark = nil
-            queued = nil
-            if let a = value.annotation, a.slide == value.state.slide {
-              strokes[a.slide] = try? JSONDecoder().decode([[Point]].self, from: Data(a.ink.utf8))
-            }
-            if let ink = strokes[value.state.slide] {
-              mark = makeMark(value.state.slide, ink, nil)
-            }
-          }
-          room = value
-          let now = ProcessInfo.processInfo.systemUptime
-          pulse.receive(value, now: now)
-          live = pulse.live(at: now)
-          if pending == value.state.commandID || Date().timeIntervalSince(sentAt) > 8 { pending = nil }
-          message = live ? "" : "Đang chờ tín hiệu từ máy tính…"
-        } else {
-          reset()
-          message = "Hãy mở bài trình chiếu trên máy tính."
-        }
-      } catch {
-        if Task.isCancelled || !signedIn { return }
+    let id = UUID()
+    observation = id
+    online = false
+    live = false
+    let connection = database.reference(withPath: ".info/connected")
+    let connectionHandle = connection.observe(.value) { [weak self] snapshot in
+      guard let self, observation == id else { return }
+      online = snapshot.value as? Bool == true
+      if !online {
         live = false
-        if (error as? URLError)?.code == .userAuthenticationRequired {
-          reset()
-          message = "Kiểm tra tài khoản Google hoặc mở lại phiên trên máy tính."
-        } else { message = "Mất kết nối. Đang thử lại…" }
+        pulse = Pulse()
+        message = "Mất kết nối. Đang thử lại…"
       }
-      try? await Task.sleep(nanoseconds: 800_000_000)
+    }
+    defer {
+      connection.removeObserver(withHandle: connectionHandle)
+      if observation == id { observation = UUID(); live = false }
+    }
+    while signedIn && !Task.isCancelled && observation == id {
+      var denied = false
+      let handle = reference.observe(.value, with: { [weak self] snapshot in
+        guard let self, observation == id, signedIn else { return }
+        receive(snapshot)
+      }, withCancel: { [weak self] _ in
+        guard let self, observation == id else { return }
+        denied = true
+        reset()
+        message = "Kiểm tra tài khoản Google hoặc mở lại phiên trên máy tính."
+      })
+      // Local timeout only. Firebase delivers room changes through the observer.
+      while !denied && !Task.isCancelled && signedIn && observation == id {
+        try? await Task.sleep(for: .seconds(1))
+        guard observation == id, !Task.isCancelled else { break }
+        if live && !pulse.live(at: ProcessInfo.processInfo.systemUptime) {
+          live = false
+          message = "Đang chờ tín hiệu từ máy tính…"
+        }
+        if Date().timeIntervalSince(sentAt) > 8 { pending = nil }
+      }
+      reference.removeObserver(withHandle: handle)
+      if denied { try? await Task.sleep(for: .seconds(5)) }
     }
   }
 
@@ -145,7 +167,7 @@ final class Remote: ObservableObject {
     sentAt = Date()
     Task {
       do {
-        _ = try await request("/command", body: JSONEncoder().encode(cmd), session: room.sessionId)
+        try await write("command", cmd, session: room.sessionId)
       } catch {
         if pending == cmd.id { pending = nil; message = "Không gửi được lệnh." }
       }
@@ -155,7 +177,7 @@ final class Remote: ObservableObject {
   func background(_ color: String) {
     guard let room, live else { return }
     Task {
-      do { _ = try await request("/background", body: JSONEncoder().encode(color), session: room.sessionId) }
+      do { try await write("background", color, session: room.sessionId) }
       catch { message = "Không đổi được nền." }
     }
   }
@@ -182,7 +204,7 @@ final class Remote: ObservableObject {
       while let next = queued, !Task.isCancelled {
         queued = nil
         if self.room?.state.slide == next.slide {
-          do { _ = try await request("/annotation", body: JSONEncoder().encode(next), session: room.sessionId) }
+          do { try await write("annotation", next, session: room.sessionId) }
           catch { if !Task.isCancelled { message = "Không gửi được nét vẽ." } }
         }
         try? await Task.sleep(nanoseconds: 80_000_000)

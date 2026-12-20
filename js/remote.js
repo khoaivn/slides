@@ -24,11 +24,12 @@ async function authorizeRemote({ controller }) {
  const explain=text=>{message.textContent=text;};
  const reveal=()=>{panel.hidden=true;if(controller)document.querySelector('.remote-page').hidden=false;else if(parent.open)parent.close();};
  if(!firebaseConfig.apiKey){explain('Chưa có Firebase Web apiKey. Cần điền firebaseConfig và bật Google trong Firebase Authentication.');login.disabled=true;throw Error('Thiếu cấu hình Firebase Authentication.');}
- let appSdk,authSdk;
+ let appSdk,authSdk,dbSdk;
  try{
-  [appSdk,authSdk]=await Promise.all([
+  [appSdk,authSdk,dbSdk]=await Promise.all([
    import('https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js'),
-   import('https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js')
+   import('https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js'),
+   import('https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js')
   ]);
  }catch(error){explain('Không tải được đăng nhập. Kiểm tra Internet rồi tải lại trang.');login.disabled=true;throw error;}
  const app=appSdk.initializeApp(firebaseConfig);
@@ -65,10 +66,8 @@ async function authorizeRemote({ controller }) {
  const logout=document.createElement('button');logout.type='button';logout.textContent='Đăng xuất';
  logout.onclick=async()=>{window.dispatchEvent(new Event('remote-access-lost'));await authSdk.signOut(auth);location.reload();};
  if(controller){account.append(logout);document.querySelector('.remote-heading').append(account);}else{account.append(label,logout);parent.append(account);}
- return {
-  async getToken(){if(!isOwner(auth.currentUser))throw Error('Cần đăng nhập tài khoản chủ sở hữu.');return auth.currentUser.getIdToken();},
-  onTokenChanged(callback){return authSdk.onIdTokenChanged(auth,user=>{if(isOwner(user))callback();});}
- };
+ return {app,dbSdk};
+
 }
 
 async function initRemote() {
@@ -98,13 +97,13 @@ async function initRemote() {
    let database='', room='', timer, session=null, busy=false, applied='', disposed=false;
    let writeQueue=Promise.resolve();
    let hostSessionId='',phoneSessionId='',fixedController=false;
-   let annotationStream=null,previewSlide=-1,connected=false;
+   let unsubscribe=null,online=false,previewSlide=-1,connected=false;
    let lastHeartbeat=null,lastHeartbeatAt=0,heartbeatConfirmed=false;
    let tool='interact',gesture=null,stroke=null,laser=null;
    const phoneInk=new Map();
    let annotationPending=null,annotationSending=false,annotationTimer;
    let previewReady=false,previewLanguage='',presenterAnnotation=null,presentedAnnotation=null;
-   let streamGeneration=0;
+   const {app,dbSdk}=access;
    const phoneAnnotations=new Map();
    function loadPresentation(id,sessionId){
     if(!PRESENTATIONS[id])throw Error('Bài thuyết trình chưa được hỗ trợ. Tải lại website để cập nhật.');
@@ -156,33 +155,10 @@ async function initRemote() {
     const {path,value,sessionId}=annotationPending;annotationPending=null;
     if(session?.sessionId!==sessionId||disposed)return;
     annotationSending=true;
-    try{await request(path,'PUT',value);}catch{status('Không gửi được Laser/Pen. Kiểm tra mạng và Publish Rules mới.');}
+    try{await write(path,value);}catch{status('Không gửi được Laser/Pen. Kiểm tra mạng và Publish Rules mới.');}
     finally{annotationSending=false;if(annotationPending)annotationTimer=setTimeout(flushAnnotation,80);}
    }
-   function stopAnnotationStream(){
-    streamGeneration++;annotationStream?.close();annotationStream=null;
-   }
-   async function startAnnotationStream(){
-    stopAnnotationStream();
-    const generation=streamGeneration;
-    const token=await access.getToken();if(disposed||generation!==streamGeneration)return;
-    const path=controller?'presenterAnnotation':'annotation';
-    const stream=new EventSource(`${database}/slideRooms/${room}/${path}.json?auth=${encodeURIComponent(token)}`);
-    annotationStream=stream;
-    stream.addEventListener('put',event=>{
-     if(generation!==streamGeneration)return;
-     try{
-      const value=JSON.parse(event.data);
-      if(value.path!=='/')return;
-      if(controller){
-       if(!value.data||!presenterAnnotation||value.data.at>=presenterAnnotation.at){
-        presenterAnnotation=value.data;renderPresenterAnnotation();
-       }
-      }else if(value.data)window.deckRemote.annotation(value.data);
-     }catch{status('Không đọc được dữ liệu Laser/Pen.');}
-    });
-    for(const name of ['cancel','auth_revoked'])stream.addEventListener(name,()=>{stream.close();if(annotationStream===stream)annotationStream=null;});
-   }
+
    function setTool(value){
     tool=value;gesture=null;stroke=null;laser=null;
     document.querySelectorAll('[data-tool]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.tool===value)));
@@ -250,19 +226,64 @@ async function initRemote() {
     setTool('interact');
    }
    const status = message => { $('remoteStatus').textContent=message;if(!controller){const button=$('remoteBtn');button.title=`Điều khiển điện thoại: ${message}`;button.setAttribute('aria-label',button.title);} };
-   window.addEventListener('remote-access-lost',()=>{disposed=true;connected=false;session=null;annotationPending=null;clearTimeout(timer);clearTimeout(annotationTimer);stopAnnotationStream();if(controller)buttons(true);status('Đã ngắt kết nối: cần đăng nhập lại.');});
-   access.onTokenChanged(()=>{if(session&&!disposed)startAnnotationStream().catch(error=>status(error.message));});
+   window.addEventListener('remote-access-lost',()=>{disposed=true;connected=false;session=null;annotationPending=null;clearTimeout(timer);clearTimeout(annotationTimer);stopListening();if(controller)buttons(true);status('Đã ngắt kết nối: cần đăng nhập lại.');});
+
    function validateDatabase(value) {
     const url=new URL(value.trim());
     if(url.protocol!=='https:' || !/^[a-z0-9-]+\.(?:[a-z0-9-]+\.)?(?:firebasedatabase\.app|firebaseio\.com)$/.test(url.hostname) || url.pathname!=='/' || url.search || url.hash) throw Error('Database URL chưa đúng. Hãy sao chép URL từ Firebase Realtime Database.');
     return url.origin;
    }
-   async function request(path='',method='GET',data) {
-    const token=await access.getToken();
-    const response=await fetch(`${database}/slideRooms/${room}${path}.json?auth=${encodeURIComponent(token)}`,{method,cache:'no-store',headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(10000)});
-    if(!response.ok){const denied=response.status===401||response.status===403;const action=method==='GET'?'đọc phòng':'ghi phòng';const error=Error(denied?`Firebase từ chối ${action} (HTTP ${response.status}). Kiểm tra tài khoản Google và Publish đúng firebase.rules.json mới nhất.`:`Lỗi kết nối (${response.status}).`);error.permissionDenied=denied;throw error;}
-    return response.json();
+   function roomRef(){
+    return dbSdk.ref(dbSdk.getDatabase(app,database),`slideRooms/${room}`);
    }
+   function write(path,value){
+    if(!online||disposed||!session)return Promise.reject(Error('Đang chờ kết nối.'));
+    return dbSdk.set(dbSdk.child(roomRef(),path.slice(1)),value);
+   }
+   function stopListening(){
+    clearTimeout(timer);
+    unsubscribe?.();
+    unsubscribe=null;
+    online=false;
+    connected=false;
+   }
+   function listen(){
+    stopListening();
+    const ref=roomRef();
+    const connection=dbSdk.onValue(dbSdk.ref(dbSdk.getDatabase(app,database),'.info/connected'),snapshot=>{
+      online=snapshot.val()===true;
+      if(!online){
+        connected=false;
+        heartbeatConfirmed=false;
+        lastHeartbeat=null;
+        if(controller)buttons(true);
+        status('Mất kết nối. Đang thử lại…');
+      }
+    });
+    const updates=dbSdk.onValue(ref,snapshot=>receive(snapshot.val()),error=>{
+      stopListening();
+      if(controller)buttons(true);
+      status(error.message);
+      if(!disposed)timer=setTimeout(listen,5000);
+    });
+    const clock=setInterval(()=>{
+      if(disposed||!session||!online)return;
+      if(controller){
+        if(connected&&performance.now()-lastHeartbeatAt>=15000){
+          connected=false;
+          buttons(true);
+          preview()?.hideLaser();
+          status('Máy tính mất kết nối. Đang chờ kết nối lại…');
+        }
+      }else if(session.expiresAt-Date.now()<60000){
+        startHost(true);
+      }else{
+        publishState().catch(error=>status(error.message));
+      }
+    },1000);
+    unsubscribe=()=>{connection();updates();clearInterval(clock);};
+   }
+
    function sendNavigation(delta){if(session)sendSlide(Math.max(0,Math.min(session.total-1,session.state.slide+delta)),delta);}
    function closeSlidePicker(){if(!controller)return;$('remoteSlideOptions').hidden=true;$('remoteSlidePicker').setAttribute('aria-expanded','false');}
    function buttons(disabled) { document.querySelectorAll('[data-remote-nav]').forEach(button=>button.disabled=disabled); }
@@ -341,29 +362,33 @@ async function initRemote() {
    function publishState(ack=applied) {
     const state=hostState(ack);
     const active=session;
-    writeQueue=writeQueue.catch(()=>{}).then(()=>{if(!disposed&&session?.sessionId===active.sessionId)return request('/state','PUT',state);});
+    writeQueue=writeQueue.catch(()=>{}).then(()=>{if(!disposed&&session?.sessionId===active.sessionId)return write('/state',state);});
     return writeQueue;
    }
-   async function poll() {
+   function receive(value){
     if(disposed)return;
-    if(!controller&&session&&session.expiresAt<=Date.now()){await startHost(true);return;}
     try {
-     const value=await request();
+
      if(!value || value.expiresAt<=Date.now()){
-      if(controller&&fixedController){connected=false;session=null;busy=false;stopAnnotationStream();phoneSessionId='';preview()?.resetAnnotations();showPresentationName('');buttons(true);status('Đang chờ máy tính mở trang slide…');timer=setTimeout(poll,1500);return;}
+      if(controller&&fixedController){connected=false;session=null;busy=false;phoneSessionId='';preview()?.resetAnnotations();showPresentationName('');buttons(true);status('Đang chờ máy tính mở trang slide…');return;}
+      if(!controller){disposed=true;stopListening();session=null;$('remoteSetup').hidden=false;$('remoteConnection').hidden=true;}
       throw Error('Phòng đã đóng hoặc hết hạn. Tạo phòng mới trên máy tính.');
      }
-     if(!controller&&value.sessionId!==hostSessionId){disposed=true;stopAnnotationStream();session=null;$('remoteSetup').hidden=false;$('remoteConnection').hidden=true;status('Đã chuyển quyền điều khiển sang phiên máy tính mới.');return;}
-     if(controller&&phoneSessionId!==(value.sessionId||'')){phoneSessionId=value.sessionId||'';lastHeartbeat=null;lastHeartbeatAt=0;heartbeatConfirmed=false;busy=false;applied='';previewSlide=-1;phoneInk.clear();phoneAnnotations.clear();presenterAnnotation=null;presentedAnnotation=null;preview()?.resetAnnotations();gesture=null;stroke=null;laser=null;annotationPending=null;stopAnnotationStream();}
+     if(!controller&&value.sessionId!==hostSessionId){disposed=true;stopListening();session=null;$('remoteSetup').hidden=false;$('remoteConnection').hidden=true;status('Đã chuyển quyền điều khiển sang phiên máy tính mới.');return;}
+     if(controller&&phoneSessionId!==(value.sessionId||'')){phoneSessionId=value.sessionId||'';lastHeartbeat=null;lastHeartbeatAt=0;heartbeatConfirmed=false;busy=false;applied='';previewSlide=-1;phoneInk.clear();phoneAnnotations.clear();presenterAnnotation=null;presentedAnnotation=null;preview()?.resetAnnotations();gesture=null;stroke=null;laser=null;annotationPending=null;}
      if(disposed)return;
-     if(!controller&&value.expiresAt-Date.now()<60000){session=value;await startHost(true);return;}
+     const previous=session;
      session=value;
-     if(!controller)window.deckRemote.background(value.background||'#ffffff');
+     if(!controller){
+      if(previous?.background!==value.background)window.deckRemote.background(value.background||'#ffffff');
+      if(value.annotation&&value.annotation.at!==previous?.annotation?.at)window.deckRemote.annotation(value.annotation);
+     }
+
      if(controller) {
       loadPresentation(value.presentation||'csonet',value.sessionId||'remote-preview-sync');
-      if(!annotationStream)startAnnotationStream().catch(error=>status(error.message));
+
       receivePhoneAnnotation(value.annotation);
-      if(value.presenterAnnotation&&(!presenterAnnotation||value.presenterAnnotation.at>presenterAnnotation.at))presenterAnnotation=value.presenterAnnotation;
+      if(value.presenterAnnotation?.at!==presenterAnnotation?.at){presenterAnnotation=value.presenterAnnotation||null;renderPresenterAnnotation();}
       if(busy && readAck(value.state?.ack).id===applied)busy=false;
       // Observe heartbeat progress without comparing clocks on different devices.
       const heartbeat=value.state?.heartbeat;
@@ -371,7 +396,7 @@ async function initRemote() {
        heartbeatConfirmed=lastHeartbeat!==null;
        lastHeartbeat=heartbeat;lastHeartbeatAt=performance.now();
       }
-      const live=heartbeatConfirmed&&performance.now()-lastHeartbeatAt<15000;connected=live;
+      const live=online&&heartbeatConfirmed&&performance.now()-lastHeartbeatAt<15000;connected=live;
       buttons(!live||busy);showState(value.state);
       status(live?(busy?'Đang chờ máy tính thực hiện…':'Đã kết nối với máy tính'):(heartbeatConfirmed?'Máy tính mất kết nối. Đang chờ kết nối lại…':'Đang chờ tín hiệu từ máy tính…'));
       if(!live){buttons(true);if(heartbeatConfirmed){preview()?.hideLaser();presentedAnnotation=null;}}
@@ -385,15 +410,16 @@ async function initRemote() {
         const direction=value.command.id[0];
         window.deckRemote.go(direction==='+'?window.deckRemote.current()+1:direction==='-'?window.deckRemote.current()-1:target,direction==='+'||direction==='-');
        }
+       publishState().catch(error=>status(error.message));
       }
-      await publishState();
+
       status('Phòng đang mở · iPhone có thể kết nối');
      }
     } catch(error){status(error.message);if(controller){connected=false;preview()?.hideLaser();presentedAnnotation=null;buttons(true);}}
-    if(!disposed)timer=setTimeout(poll,1000);
+
    }
    async function startHost(automatic=false) {
-    clearTimeout(timer);
+    stopListening();
     disposed=false;
     const previous=session;
     $('remoteStart').disabled=true;
@@ -405,18 +431,19 @@ async function initRemote() {
      session={presentation:document.body.dataset.presentation||'csonet',sessionId:hostSessionId,total:slides,expiresAt:Date.now()+4*60*60*1000,state:hostState('')};
      if(previous?.background)session.background=previous.background;
      if(previous?.annotation)session.annotation=previous.annotation;
-     await request('','PUT',session);
+     await dbSdk.set(roomRef(),session);
+     if(disposed)return;
      const link=new URL('remote.html',location.href);if(database!==DEFAULT_DATABASE)link.hash=new URLSearchParams({db:database}).toString();
      $('remoteLink').value=link.href;if($('remoteOpen'))$('remoteOpen').href=link.href;$('remoteConnection').hidden=false;$('remoteSetup').hidden=true;
-     disposed=false;queuePresenterAnnotation();startAnnotationStream().catch(error=>status(error.message));poll();
+     listen();queuePresenterAnnotation();
     } catch(error){status(error.message+' · Đang tự thử kết nối lại…');session=null;if(!disposed)timer=setTimeout(()=>startHost(true),5000);}finally{$('remoteStart').disabled=false;}
    }
    async function sendSlide(slide,direction=0,interaction) {
-    if(busy || !session || slide<0 || slide>=session.total || (interaction&&!connected))return;
+    if(!connected || busy || !session || slide<0 || slide>=session.total)return;
     const prefix=interaction?`!${interaction}:`:direction>0?'+':direction<0?'-':'';
     busy=true;buttons(true);applied=prefix+crypto.randomUUID();status('Đang gửi…');
-    try{await request('/command','PUT',{id:applied,slide});}
-    catch(error){busy=false;status(error.message);showState(session.state);}
+    try{await write('/command',{id:applied,slide});}
+    catch(error){busy=false;status(error.message);if(session)showState(session.state);}
    }
    if(controller) {
     (async()=>{
@@ -434,7 +461,7 @@ async function initRemote() {
        if(!connected||!session)return;
        const color=button.dataset.background;const active=session.sessionId;
        $('remoteBackgroundOptions').hidden=true;$('remoteBackground').setAttribute('aria-expanded','false');
-       try{await request('/background','PUT',color);if(session?.sessionId===active){session.background=color;preview()?.background(color);showState(session.state);}}
+       try{await write('/background',color);if(session?.sessionId===active){session.background=color;preview()?.background(color);showState(session.state);}}
        catch(error){status('Không đổi được màu nền. '+error.message);}
       });
       document.addEventListener('click',event=>{if(!$('remoteBackgroundOptions').contains(event.target)&&!$('remoteBackground').contains(event.target)){$('remoteBackgroundOptions').hidden=true;$('remoteBackground').setAttribute('aria-expanded','false');}});
@@ -451,7 +478,7 @@ async function initRemote() {
        previewReady=!!$('remotePreview').contentWindow.deckRemote;
        if(previewReady&&session)showState(session.state);
       });
-      poll();
+      listen();
      }catch(error){status(error.message);}
     })();
    } else {
@@ -461,13 +488,13 @@ async function initRemote() {
     $('remoteStart').onclick=()=>startHost();
     $('remoteCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('remoteLink').value);status('Đã sao chép liên kết. Mở trên trình duyệt điện thoại hoặc máy tính.');}catch{$('remoteLink').select();status('Hãy sao chép liên kết trong ô phía trên.');}};
     $('remoteStop').onclick=async()=>{
-     disposed=true;stopAnnotationStream();clearTimeout(timer);await writeQueue.catch(()=>{});
-     try{const active=await request();if(active?.sessionId===hostSessionId)await request('','DELETE');status('Đã ngắt kết nối. Mở lại trang slide để tự kết nối.');}catch(error){status(error.message);}
-     session=null;room='';$('remoteSetup').hidden=false;$('remoteConnection').hidden=true;
+     disposed=true;await writeQueue.catch(()=>{});
+     try{await dbSdk.runTransaction(roomRef(),active=>active?.sessionId===hostSessionId?null:undefined,{applyLocally:false});status('Đã ngắt kết nối. Mở lại trang slide để tự kết nối.');}catch(error){status(error.message);}
+     stopListening();session=null;room='';$('remoteSetup').hidden=false;$('remoteConnection').hidden=true;
     };
     document.addEventListener('presentationannotationchange',queuePresenterAnnotation);
     document.addEventListener('presentationinkclear',()=>{
-     if(session&&!disposed)request('/annotation','PUT',{...window.deckRemote.annotationSnapshot(),ink:'[]',laser:false}).catch(error=>status(error.message));
+     if(session&&!disposed)write('/annotation',{...window.deckRemote.annotationSnapshot(),ink:'[]',laser:false}).catch(error=>status(error.message));
     });
     for(const event of ['slidechange','presentationstepchange','presentationlanguagechange'])document.addEventListener(event,()=>{if(session&&!disposed)publishState().catch(error=>status(error.message));});
     // Restore the host when browser history brings back a suspended presentation.

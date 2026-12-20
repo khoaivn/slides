@@ -5,13 +5,9 @@ body[data-presentation="dsa-linked-lists"] .sort-simulation-slide > h2 {
   margin-inline-start: 8px;
 }
 
-body[data-presentation="dsa-linked-lists"] .sort-simulation {
-  height: calc(598px + var(--linked-code-rise, 0px));
-}
-
-body[data-presentation="dsa-linked-lists"] .linked-code-raised .sort-simulation {
-  background: transparent;
-  margin-block-start: calc(-1 * var(--linked-code-rise));
+/* The shared iframe rule increases height by the same amount it moves up. */
+body[data-presentation="dsa-linked-lists"] .linked-code-raised {
+  --sort-code-rise: var(--linked-code-rise);
 }
 
 .linked-diagram {

@@ -18,7 +18,8 @@ function prepareSimulationLayout(tree, indexed) {
 function initSelectionSimulation() {
   const requestedAlgorithm=new URLSearchParams(location.search).get('algorithm');
   const showBubbleIndices=new URLSearchParams(location.search).has('bubble-indices');
-  const initialAlgorithm=['selection','bubble','bubbleBasic','insertion','merge','heap','pushup','heapPushup','pushdown','heapPushdown','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
+  const hash = ['chaining', 'probing'].includes(requestedAlgorithm) ? createHashSimulation(requestedAlgorithm) : null;
+  const initialAlgorithm=hash ? requestedAlgorithm : ['selection','bubble','bubbleBasic','insertion','merge','heap','pushup','heapPushup','pushdown','heapPushdown','quick','quickDivide','lomutoPartition','quickLomuto','hoarePartition','quickHoareSort'].includes(requestedAlgorithm)?requestedAlgorithm:'selection';
   const mergeRanges = initialAlgorithm === 'merge' && new URLSearchParams(location.search).has('merge-ranges');
   document.body.classList.toggle('hoare-partition',initialAlgorithm==='hoarePartition');
   const usesIndexedTree=algorithm=>['pushup','heapPushup','pushdown','heapPushdown'].includes(algorithm);
@@ -69,6 +70,12 @@ function initSelectionSimulation() {
   }
   const $=id=>document.getElementById(id);let category='sorting',target=54,lastTypes={sorting:initialAlgorithm,searching:'linear'};let type=initialAlgorithm,input=initialAlgorithm==='pushdown'?[9,67,82,60,54,31,42,23,18,12]:[42,18,67,9,54,31,82,23,60,12],steps=[],position=0;
   const clock = initSimulationControls(tick, pause, () => $('pseudocodeToggle').click());
+  if (hash) {
+    input = hash.input;
+    algorithms[type] = hash;
+    $('array').value = input.join(', ');
+    document.addEventListener('presentationlanguagechange', render);
+  }
   if(initialAlgorithm==='pushdown')$('array').value=input.join(', ');
   let leftCount = 4;
   if (mergeRanges) {
@@ -159,7 +166,7 @@ function initSelectionSimulation() {
   const s = steps[position];
   const counter = $('simulation-step');
   counter.classList.toggle('swapped', !!s.swapped?.length);
-  if(mergeRanges){renderMergeRanges(s);}else{const max=Math.max(...input);renderHeap(s);renderBST(s);const showPassIndices=type==='selection'||(showBubbleIndices&&(type==='bubbleBasic'||type==='bubble'))||type==='quickDivide'||type==='lomutoPartition'||type==='hoarePartition'||type==='merge';$('chart').classList.toggle('with-pass-indices',showPassIndices);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.swapped?.includes(i)?' swapped':s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,type==='insertion'||showPassIndices?s.arrayIndices:null);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
+  if(hash){hash.render(s);}else if(mergeRanges){renderMergeRanges(s);}else{const max=Math.max(...input);renderHeap(s);renderBST(s);const showPassIndices=type==='selection'||(showBubbleIndices&&(type==='bubbleBasic'||type==='bubble'))||type==='quickDivide'||type==='lomutoPartition'||type==='hoarePartition'||type==='merge';$('chart').classList.toggle('with-pass-indices',showPassIndices);$('chart').classList.toggle('insertion-chart',type==='insertion');const chartStyle=getComputedStyle($('chart'));const plotHeight=$('chart').clientHeight-parseFloat(chartStyle.paddingTop)-parseFloat(chartStyle.paddingBottom);const bars=s.a.map((v,i)=>{const lifted=type==='insertion'&&s.heldKey?.index===i;if(lifted)v=s.heldKey.value;const bar=document.createElement('div');bar.className='bar'+(s.swapped?.includes(i)?' swapped':s.pivot.includes(i)?' pivot':s.active.includes(i)?(type==='quickDivide'&&s.line===2?' smaller':' active'):s.done.includes(i)?' done':s.excluded?.includes(i)?' excluded':'');if(lifted){bar.classList.add('held-key');bar.style.setProperty('--key-offset',`${plotHeight*(1-Math.max(3,v/max*100)/100)+100}px`);}bar.style.height=`${Math.max(3,v/max*100)}%`;const value=document.createElement('b');value.textContent=v;const index=renderArrayIndex(i,type==='insertion'||showPassIndices?s.arrayIndices:null);bar.append(value,index);bar.setAttribute('aria-label',`Vị trí ${i}: ${v}`);return bar});
   if(type==='insertion'||type==='lomutoPartition'||type==='hoarePartition'){
    bars.unshift(renderBoundaryIndex(-1,s.arrayIndices));
   }
@@ -182,7 +189,7 @@ function initSelectionSimulation() {
    const lines=code.map((text,sourceLine)=>({text:(signature?'  ':'')+text,sourceLine}));
    return signature?[{text:signature,sourceLine:-2},...lines]:lines;
   }
-  function setup(){$('code').classList.toggle('pushup-code',usesIndexedTree(type));$('code').classList.toggle('pushdown-code',type==='pushdown');pause();position=0;steps=mergeRanges?mergeSteps(input,0,leftCount-1,input.length-1):category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,mergeRanges?mergeCode:algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return ((type==='lomutoPartition'||usesIndexedTree(type))?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);const statement=document.createElement('span');statement.className='code-text';statement.append(...tokens);el.append(n,statement);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
+  function setup(){$('code').classList.toggle('pushup-code',usesIndexedTree(type));$('code').classList.toggle('pushdown-code',type==='pushdown');pause();position=0;steps=hash?hash.steps(input):mergeRanges?mergeSteps(input,0,leftCount-1,input.length-1):category==='searching'?generateSearchSteps(input,type,target):generateSteps(input,type,selectionOptions);const algo=algorithms[type];$('about-title').textContent=algo.name;$('about').textContent=algo.about;for(const k of ['time','space','stable'])$(k).textContent=algo[k];$('code').replaceChildren(...pseudocodeSource(type,mergeRanges?mergeCode:algo.code).flatMap(({text,sourceLine})=>{const indent=text.match(/^\s*/)[0];return ((type==='lomutoPartition'||usesIndexedTree(type))?[text]:text.split(';')).flatMap(part=>{const statement=part.trim();const conditional=statement.match(/^((?:if\b.*|else)):\s*(.+)$/);return conditional?[{text:indent+conditional[1],sourceLine},{text:indent+'  '+conditional[2],sourceLine}]:[{text:indent+statement,sourceLine}]})}).map(({text,sourceLine},i)=>{const el=document.createElement('div');el.className='code-line';el.dataset.sourceLine=sourceLine;const n=document.createElement('span');n.className='code-number';n.textContent=String(i+1);const tokens=highlightPseudocode(text);const statement=document.createElement('span');statement.className='code-text';statement.append(...tokens);el.append(n,statement);return el}));$('timeline').max=steps.length-1;document.querySelectorAll('#algos button').forEach(b=>b.classList.toggle('selected',b.dataset.algo===type));updateCategoryUI();render();pause()}
   function tick() {
     if (position < steps.length - 1) {
       position++;
@@ -268,6 +275,10 @@ function initSelectionSimulation() {
   document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{let a=Array.from({length:12},()=>Math.floor(Math.random()*90)+10);if(b.dataset.preset==='ascending')a.sort((x,y)=>x-y);if(b.dataset.preset==='descending')a.sort((x,y)=>y-x);if(b.dataset.preset==='duplicates')a=a.map(x=>[20,40,60,80][x%4]);if(category==='searching'&&!readTarget())return;input=a;$('array').value=a.join(', ');$('error').textContent='';setup()});
   function readTarget(){const raw=$('target').value;if(!/^\d+$/.test(raw)||Number(raw)<1||Number(raw)>999){$('error').textContent='Giá trị cần tìm phải là số nguyên từ 1 đến 999.';return false}target=Number(raw);return true}
   $('target').onchange=()=>{if(readTarget()){$('error').textContent='';setup()}};
+  if (hash) hash.bind(values => {
+    input = values;
+    setup();
+  });
   buildMenu();setup();
 
   function renderBST(s){

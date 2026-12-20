@@ -1,0 +1,37 @@
+.hash-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  height: 510px;
+  font-size: 30px;
+  line-height: 1.35;
+}
+.hash-body > div { display: contents }
+.hash-body p { margin: 0 }
+.hash-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 28px;
+  text-align: left;
+}
+.hash-body :is(td, th) { padding: 13px 22px; border-bottom: 1px solid #bed4d2 }
+.hash-body th { background: #e6f3ed }
+.hash-body tr.focus { background: #eef5ff }
+.hash-body svg { width: 100%; max-height: 395px; fill: var(--ink); font-size: 24px }
+.hash-body .digits { display: grid; grid-template-columns: 3fr 2fr 2fr 4fr; text-align: center; gap: 4px; font-size: 24px }
+.digits span { display: block; font-size: 44px; background: #e6f3ed; margin-bottom: 15px }
+.digits div:nth-child(even) span { background: #dceaff }
+body[data-presentation] #deck .tree-simulation-slide { padding-inline: 33px; padding-bottom: 22px }
+body[data-presentation] #deck .tree-simulation-slide h2 { margin: 0 0 20px 8px }
+.tree-simulation-slide iframe { display: block; width: 100%; border: 0 }
+.slide-page-number {
+  position: absolute;
+  right: 24px;
+  bottom: 14px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  pointer-events: none;
+}
+.probe-example .hash-body :is(td, th) { padding-block: 4px }

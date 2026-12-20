@@ -27,7 +27,7 @@
 
 }
 
-@scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"], html[data-dsa-view="tree"], html[data-dsa-view="stackqueue"], html[data-dsa-view="search"]) {
+@scope (html[data-dsa-view="sort"], html[data-dsa-view="introduction"], html[data-dsa-view="hash"], html[data-dsa-view="tree"], html[data-dsa-view="stackqueue"], html[data-dsa-view="search"]) {
   /* Center the cover title and author as one composition. */
   :is(.sort-slide.cover, .tree-cover){text-align:center}
   :is(.sort-slide.cover, .tree-cover) h1{position:absolute;top:270px;left:66px;right:66px;margin:0;color:var(--ink);font-size:96px;line-height:1.2}

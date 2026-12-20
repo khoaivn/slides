@@ -1,0 +1,29 @@
+html[data-dsa-view="selection"] .layout .lab > :is(.lab-head, .stats, #chart) { display: none !important }
+#hash-view {
+  position: absolute;
+  inset: 8px 16px 44px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  font: 24px/1.1 "Latin Modern Sans", sans-serif;
+  color: #17242e;
+}
+#hash-view > div:first-child { display: flex; gap: 8px }
+#hash-view output { white-space: pre; margin: 6px auto 10px }
+#hash-view .bucket { display: flex; width: 100%; max-width: 540px; align-items: center }
+#hash-view span { min-width: 46px; text-align: center }
+#hash-view .bucket div, #hash-view > div:first-child span {
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  text-align: center;
+  min-height: 32px;
+}
+#hash-view .bucket div { flex: 1 }
+#hash-view .current { color: #2563eb }
+#hash-view .writing { color: #d97706 }
+#hash-view .processed { color: #166534 }
+@media (prefers-reduced-motion: no-preference) {
+  #hash-view :is(.bucket, span) { transition: color 150ms ease }
+}
+#hash-view .bucket div.dense { font-size: 18px; line-height: 28px }

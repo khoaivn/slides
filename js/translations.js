@@ -349,6 +349,7 @@ const presentationTranslations = {
     "Số lượng": "Size",
     "2–40 số nguyên, từ 1 đến 99": "2–40 integers from 1 to 99",
     "Giá trị cần tìm": "Search target",
+    "Sinh ngẫu nhiên": "Generate random array",
     "↝ Ngẫu nhiên": "↝ Random",
     "Tăng dần": "Ascending",
     "Giảm dần": "Descending",

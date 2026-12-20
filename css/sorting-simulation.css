@@ -419,33 +419,6 @@
   .heap-simulation #heap-tree{max-height:280px}
   .heap-simulation .heap-output{margin-top:10px}
 
-  #code.pushup-code .code-line {
-    display:grid;
-    grid-template-columns: 2ch minmax(0,1fr);
-    column-gap:12px;
-    font-size:18px;
-    line-height:1.5;
-  }
-
-  /* Keep the original InsertNode comparisons on one line. */
-  .layout > aside > .panel:has(#code[data-algorithm="Insert"]) { padding-inline: 6px }
-  #code.pushup-code[data-algorithm="Insert"] .code-line {
-    grid-template-columns: 1ch minmax(0, 1fr);
-    column-gap: 8px;
-  }
-  #code[data-algorithm="Insert"] .code-number { min-width: 0; margin-right: 0 }
-
-  #code .pushup-statement {
-    color:var(--ink);
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-  }
-
-  #code.pushup-code [data-source-line="4"] .pushup-statement {
-    padding-inline-start:4ch;
-    text-indent:-4ch;
-  }
-
   .indexed-heap-simulation .lab,
   .indexed-heap-simulation #heap-view {
     display: flex;
@@ -510,12 +483,6 @@
   #pushup-array small{color:var(--muted)}
 
   @media(max-width:720px){.data-row{grid-template-columns:minmax(0,1fr)}}
-
-  #code.pushdown-code .code-line {
-    padding-block:3px;
-    font-size:17px;
-    line-height:1.35;
-  }
 
   /* Traversal and BST operations use the same tree layout and controls. */
   .indexed-heap-simulation #heap-view #heap-tree { width: 100%; height: 100%; min-width: 0 }

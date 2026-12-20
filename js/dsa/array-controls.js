@@ -1,8 +1,31 @@
 'use strict';
 
+function initPlaybackSpeed() {
+  const speed = document.getElementById('speed');
+  const label = document.getElementById('speed-value');
+  speed.addEventListener('input', () => { label.textContent = speed.value + '×'; });
+}
+
+function changePlaybackSpeed(delta) {
+  const speed = document.getElementById('speed');
+  speed.value = String(Number(speed.value) + delta * Number(speed.step));
+  speed.dispatchEvent(new Event('input', {bubbles: true}));
+}
+
 function updateArrayPlayback(button, playing) {
-  button.textContent = playing ? 'Ⅱ' : '▶';
-  button.setAttribute('aria-label', playing ? 'Tạm dừng mô phỏng' : 'Chạy mô phỏng');
+  const timeline = document.getElementById('timeline');
+  const replay = !playing && timeline.value === timeline.max;
+  const en = document.documentElement.lang === 'en';
+  const label = playing ? (en ? 'Pause' : 'Tạm dừng') :
+    replay ? (en ? 'Replay' : 'Chạy lại') : (en ? 'Play' : 'Chạy mô phỏng');
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  const path = button.querySelector('path');
+  path.setAttribute('d', playing ? 'M6 5h4v14H6z M14 5h4v14h-4z' :
+    replay ? 'M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6' : 'M5 4v16l14-8z');
+  path.style.fill = replay ? 'none' : 'currentColor';
+  path.style.stroke = replay ? 'currentColor' : 'none';
+  path.style.strokeWidth = '2';
 }
 
 function updateSimulationProgress(timeline, position) {
@@ -43,7 +66,9 @@ function fitSortPseudocode(code, panel, controls) {
     pending = false;
     let requested = 0;
     if (!code.hidden) {
-      code.classList.remove('sort-code-compact');
+      // Reserve the longest line plus the number gutter, panel padding and scrollbar.
+      const longest = Math.max(0, ...Array.from(code.children, row => row.lastElementChild.textContent.length));
+      root.style.setProperty('--listing-width', Math.ceil(longest * 12.1 + 57) + 'px');
       const panelTop = panel.getBoundingClientRect().top;
       const controlsBottom = controls.getBoundingClientRect().bottom;
       const panelChrome = Math.max(0, panel.offsetHeight - code.offsetHeight);
@@ -55,21 +80,6 @@ function fitSortPseudocode(code, panel, controls) {
         requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(requiredHeight - available + rise)));
         const limit = codeBottom === undefined ? available : codeBottom - panelTop - panelChrome;
         code.style.maxHeight = Math.floor(limit) + 'px';
-        if (!code.classList.contains('sort-pseudocode') && code.scrollHeight > code.clientHeight && code.firstElementChild) {
-          const row = getComputedStyle(code.firstElementChild);
-          for (const property of ['line-height', 'padding-top', 'padding-bottom']) {
-            code.style.setProperty('--sort-code-' + property, row.getPropertyValue(property));
-          }
-          code.classList.add('sort-code-compact');
-          let fits = 0, overflows = 100;
-          while (overflows - fits > 1) {
-            const spacing = Math.floor((fits + overflows) / 2);
-            code.style.setProperty('--sort-code-spacing', spacing / 100);
-            if (code.scrollHeight <= code.clientHeight) fits = spacing;
-            else overflows = spacing;
-          }
-          code.style.setProperty('--sort-code-spacing', fits / 100);
-        }
       } else {
         code.style.maxHeight = '';
       }
@@ -102,7 +112,7 @@ function fitSortPseudocode(code, panel, controls) {
     root.style.setProperty('--sort-code-rise', rise + 'px');
     schedule();
   });
-  schedule();
+  fit();
 }
 
 // Shared simulation language.

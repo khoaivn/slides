@@ -3,64 +3,70 @@
 // Counting Sort simulation.
 function initCountingSimulation() {
   const cumulative = new URLSearchParams(location.search).get('variant') === 'cumulative';
-  const input = [3, 0, 2, 3, 0, 2, 3, 2, 0, 3, 3, 0, 2, 2, 3];
-  const k = Math.max(...input);
-  const count = Array(k + 1).fill(0);
-  const output = Array(input.length).fill(null);
-  const steps = [];
-  let index = null;
-  let afterCumulative;
+  let input = [3, 0, 2, 3, 0, 2, 3, 2, 0, 3, 3, 0, 2, 2, 3];
+  let k, steps, frequencies, afterCumulative, last;
 
-  function record(line, i = null, j = null, value = null, outputCell = null) {
-    steps.push({line, i, j, index, value, outputCell, count: [...count], output: [...output]});
-  }
+  function buildSteps() {
+    k = Math.max(...input);
+    const count = Array(k + 1).fill(0);
+    const output = Array(input.length).fill(null);
+    steps = [];
+    let index = null;
+    afterCumulative = undefined;
 
-  record(1);
-  for (let i = 0; i <= input.length; i++) {
-    record(2, i, null, input[i] ?? null);
-    if (i === input.length) break;
-    const value = input[i];
-    count[value]++;
-    record(3, i, null, value);
-  }
-  const frequencies = [...count];
-  if (cumulative) {
-    for (let i = 1; i <= k + 1; i++) {
-      record(4, i, null, i <= k ? i : null);
-      if (i > k) break;
-      count[i] += count[i - 1];
-      record(5, i, null, i);
+    function record(line, i = null, j = null, value = null, outputCell = null) {
+      steps.push({line, i, j, index, value, outputCell, count: [...count], output: [...output]});
     }
-    afterCumulative = steps.length - 1;
-    for (let i = input.length - 1; i >= -1; i--) {
-      record(6, i, null, input[i] ?? null);
-      if (i < 0) break;
-      const j = input[i];
-      record(7, i, j, j);
-      count[j]--;
-      record(8, i, j, j, count[j]);
-      output[count[j]] = j;
-      record(9, i, j, j, count[j]);
+
+    record(1);
+    for (let i = 0; i <= input.length; i++) {
+      record(2, i, null, input[i] ?? null);
+      if (i === input.length) break;
+      const value = input[i];
+      count[value]++;
+      record(3, i, null, value);
     }
-    record(10);
-  } else {
-    index = 0;
-    record(4);
-    for (let i = 0; i <= k + 1; i++) {
-      record(5, i, null, i <= k ? i : null);
-      if (i > k) break;
-      for (let j = 0; j <= count[i]; j++) {
-        record(6, i, j, i);
-        if (j === count[i]) break;
-        const written = index;
-        output[index] = i;
-        record(7, i, j, i, written);
-        index++;
-        record(8, i, j, i, written);
+    frequencies = [...count];
+    if (cumulative) {
+      for (let i = 1; i <= k + 1; i++) {
+        record(4, i, null, i <= k ? i : null);
+        if (i > k) break;
+        count[i] += count[i - 1];
+        record(5, i, null, i);
       }
+      afterCumulative = steps.length - 1;
+      for (let i = input.length - 1; i >= -1; i--) {
+        record(6, i, null, input[i] ?? null);
+        if (i < 0) break;
+        const j = input[i];
+        record(7, i, j, j);
+        count[j]--;
+        record(8, i, j, j, count[j]);
+        output[count[j]] = j;
+        record(9, i, j, j, count[j]);
+      }
+      record(10);
+    } else {
+      index = 0;
+      record(4);
+      for (let i = 0; i <= k + 1; i++) {
+        record(5, i, null, i <= k ? i : null);
+        if (i > k) break;
+        for (let j = 0; j <= count[i]; j++) {
+          record(6, i, j, i);
+          if (j === count[i]) break;
+          const written = index;
+          output[index] = i;
+          record(7, i, j, i, written);
+          index++;
+          record(8, i, j, i, written);
+        }
+      }
+      record(9);
     }
-    record(9);
+    last = steps.length - 1;
   }
+  buildSteps();
 
   const byId = id => document.getElementById(id);
   const code = byId('code');
@@ -78,7 +84,35 @@ function initCountingSimulation() {
   const next = byId('next');
   const speed = byId('speed');
   const timeline = byId('timeline');
-  const last = steps.length - 1;
+  initPlaybackSpeed();
+  const values = byId('values');
+  const countField = byId('array-count');
+  values.value = input.join(', ');
+  function load(numbers) {
+    input = numbers;
+    values.value = input.join(', ');
+    countField.value = input.length;
+    buildSteps();
+    timeline.max = last;
+    jump(0);
+  }
+  values.oninput = () => values.setCustomValidity('');
+  byId('inputs').onsubmit = event => {
+    event.preventDefault();
+    const items = values.value.trim().split(/[,\s]+/);
+    if (items.length < 2 || items.length > 15 || items.some(item => !/^[0-9]$/.test(item))) {
+      values.setCustomValidity(document.documentElement.lang === 'en'
+        ? 'Enter 2–15 digits separated by commas.' : 'Nhập 2–15 chữ số cách nhau bằng dấu phẩy.');
+      values.reportValidity();
+      return;
+    }
+    load(items.map(Number));
+  };
+  byId('random-array').onclick = () => {
+    if (!countField.reportValidity()) return;
+    values.setCustomValidity('');
+    load(Array.from({length: Number(countField.value)}, () => Math.floor(Math.random() * 10)));
+  };
   let position = 0;
   let timer = null;
 
@@ -118,6 +152,7 @@ function initCountingSimulation() {
       `k = ${k}   i = ${step.i ?? '—'}   j = ${step.j ?? '—'}   ${positionLabel} = ${positionValue ?? '—'}`;
     byId('count').textContent = `${position + 1} / ${steps.length}`;
     updateSimulationProgress(timeline, position);
+    updateArrayPlayback(playButton, timer !== null);
     previous.disabled = position === 0;
     next.disabled = position === last;
     lines.forEach((line, i) => {
@@ -197,7 +232,7 @@ function initCountingSimulation() {
     if (type === 'selection-pseudocode') togglePseudocode();
     if (type === 'selection-step' && (delta === -1 || delta === 1)) jump(position + delta);
     if (type === 'selection-speed' && (delta === -1 || delta === 1)) {
-      speed.selectedIndex = Math.max(0, Math.min(speed.options.length - 1, speed.selectedIndex + delta));
+      changePlaybackSpeed(delta);
     }
   });
   document.addEventListener('visibilitychange', () => {
@@ -207,7 +242,7 @@ function initCountingSimulation() {
     timeline, code, isPlaying: () => timer !== null, seek: jump,
     setPlaying: playing => updateArrayPlayback(playButton, playing), toggleCode: togglePseudocode
   });
-  fitSortPseudocode(code, code, document.querySelector('.array-controls'));
+  fitSortPseudocode(code, code.parentElement, document.querySelector('.array-controls'));
   render();
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Counting Sort</title>
-  <link rel="stylesheet" href="../../../css/simulations.css?v=sort-mono-20">
+  <link rel="stylesheet" href="../../../css/simulations.css?v=demo-layout">
 
 </head>
 <body data-presentation="counting-simulation" data-math-output="mathml">
@@ -11,6 +11,7 @@
   <section class="array-simulation">
     <input id="timeline" type="range" min="0" value="0" aria-label="Bước mô phỏng">
     <h3 id="input-label">A</h3>
+    <span id="count"></span>
     <div id="input" class="cells"></div>
     <div class="count-arrays">
       <div>
@@ -38,14 +39,22 @@
     <div class="line"><span class="number">9</span><span class="code-text">  return B</span></div>
   </div></aside>
   <div class="array-controls">
-    <header aria-label="Điều khiển mô phỏng">
-      <button id="reset" type="button" aria-label="Về đầu">↺</button>
-      <button id="prev" type="button" aria-label="Bước trước">↑</button>
-      <button id="play" type="button" aria-label="Chạy mô phỏng">▶</button>
-      <button id="next" type="button" aria-label="Bước tiếp theo">↓</button>
-      <label>Tốc độ <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-      <span id="count"></span>
+    <header class="transport">
+      <button id="reset" type="button" aria-label="Về đầu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7z"/></svg></button>
+      <button id="prev" type="button" aria-label="Bước trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg></button>
+      <button id="play" aria-label="Chạy mô phỏng" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l14-8z"/></svg></button>
+      <button id="next" type="button" aria-label="Bước tiếp theo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button>
+      <label class="speed" for="speed">
+        <span><span>Tốc độ</span> <b id="speed-value">1×</b></span>
+        <input id="speed" type="range" min="0.25" max="3" value="1" step="0.25" aria-label="Tốc độ">
+      </label>
     </header>
+    <form id="inputs">
+      <input id="values" aria-label="Dãy số" required>
+      <button type="submit" id="apply" aria-label="Áp dụng mảng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></button>
+      <input id="array-count" type="number" min="2" max="15" value="15" aria-label="Số lượng" required>
+      <button type="button" id="random-array" aria-label="Sinh ngẫu nhiên"><svg class="random-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3l12 12h3m-4-4 4 4-4 4M3 18h3l4-4m4-4 4-4h3m-4-4 4 4-4 4"/></svg></button>
+    </form>
   </div>
 </main>
 <template id="cumulative-code">
@@ -61,11 +70,11 @@
   <div class="line"><span class="number">10</span><span class="code-text">  return B</span></div>
 </template>
 
-<script src="../../../js/translations.js" defer></script>
+<script src="../../../js/translations.js?v=demo-layout" defer></script>
 <script src="../../../js/dsa/simulation-remote.js?v=swipe" defer></script>
 <script src="../../../js/dsa/layout.js" defer></script>
 <script src="../../../js/dsa/highlight.js" defer></script>
-<script src="../../../js/dsa/array-controls.js?v=sort-mono-20" defer></script>
-<script src="../../../js/dsa/counting.js" defer></script>
+<script src="../../../js/dsa/array-controls.js?v=demo-layout" defer></script>
+<script src="../../../js/dsa/counting.js?v=demo-layout" defer></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <title>Linked Lists</title>
-  <link rel="stylesheet" href="../../css/simulations.css">
-  <link rel="stylesheet" href="../../css/linked-simulation.css?v=code-bottom">
+  <link rel="stylesheet" href="../../css/simulations.css?v=demo-layout">
+  <link rel="stylesheet" href="../../css/linked-simulation.css?v=demo-layout">
 
 </head>
 <body data-presentation="linked-lists-simulation" data-math-output="mathml">
@@ -19,12 +19,15 @@
     <div id="code" class="pseudocode" lang="en"></div>
   </aside>
   <div class="array-controls">
-    <header>
+    <header class="transport">
       <button id="reset" type="button" data-accessible="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7z"/></svg></button>
       <button id="previous" type="button" data-accessible="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg></button>
       <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l14-8z"/></svg></button>
       <button id="next" type="button" data-accessible="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button>
-      <select id="speed" data-accessible="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <label class="speed" for="speed">
+        <span><span data-label="speed"></span> <b id="speed-value">1×</b></span>
+        <input id="speed" type="range" min="0.25" max="3" value="1" step="0.25" data-accessible="speed">
+      </label>
     </header>
     <form id="inputs">
       <select id="mode" data-accessible="mode">
@@ -42,8 +45,9 @@
 
 <script src="../../js/dsa/simulation-remote.js?v=swipe" defer></script>
 <script src="../../js/dsa/layout.js" defer></script>
+<script src="../../js/dsa/array-controls.js?v=demo-layout" defer></script>
 <script src="../../js/dsa/linked-programs.js" defer></script>
 <script src="../../js/dsa/linked-code.js" defer></script>
-<script src="../../js/dsa/linked-simulation.js?v=delete-fit" defer></script>
+<script src="../../js/dsa/linked-simulation.js?v=demo-layout" defer></script>
 </body>
 </html>

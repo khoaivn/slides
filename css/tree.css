@@ -168,6 +168,7 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
     width: calc(100% * 1214 / 1280);
   }
   body[data-presentation] #deck .deletion-slide h2 {
+    left: calc(100% * 41 / 1280);
     top: calc(100% * 52 / 720);
     font-size: calc(100cqh * 39 / 720);
   }

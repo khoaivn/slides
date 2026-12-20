@@ -195,49 +195,6 @@
     overflow-wrap: anywhere;
   }
 
-  .array-controls header :is(#previous, #play, #next) {
-    width: 63px;
-    min-width: 0;
-  }
-
-  .array-controls {
-    flex-wrap: wrap;
-  }
-
-  .array-controls > header {
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    padding: 0;
-    border: 0;
-  }
-
-  .array-controls button {
-    display: grid;
-    place-items: center;
-    line-height: 1;
-  }
-
-  .array-controls button svg {
-    display: block;
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .array-controls #play svg {
-    fill: currentColor;
-    stroke: none;
-  }
-
-  .array-controls header select {
-    min-height: 36px;
-    padding-block: 0;
-  }
-
   #inputs:not([hidden]) {
     display: flex;
     align-items: center;
@@ -313,11 +270,5 @@
     main {grid-template-columns: minmax(0, 1fr)}
     .linked-code-panel {grid-column: 1; grid-row: 3}
     .safari-code-scroll #code {overflow-x: auto}
-  }
-
-  @media (max-width: 360px) {
-    .array-controls > header {gap: 4px}
-    .array-controls > header > button {padding-inline: 5px}
-    .array-controls header :is(#previous, #play, #next) {width: 44px}
   }
 }

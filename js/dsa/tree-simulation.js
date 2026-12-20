@@ -25,12 +25,15 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   $('heap-view').hidden = false;
   const array = $('pushup-array');
   if (traversal) array.replaceWith(output);
-  else array.hidden = false;
+  else {
+    array.hidden = false;
+    document.querySelector('.lab').append($('tree-parameters'), output);
+  }
   document.querySelector('.heap-output').hidden = true;
   $('array-count').max = 15;
   $('tree-parameters').hidden = traversal;
   output.hidden = false;
-  code.classList.add('pseudocode', 'pushup-code');
+  code.classList.add('pseudocode', 'sort-pseudocode', 'pushup-code');
   code.dataset.algorithm = algorithm;
   code.lang = 'en';
   code.translate = false;
@@ -89,7 +92,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     number.className = 'code-number';
     number.textContent = index + 1;
     const statement = document.createElement('span');
-    statement.className = 'pushup-statement';
+    statement.className = 'code-text';
     statement.append(...highlightPseudocode(line));
     row.append(number, statement);
     code.append(row);
@@ -278,6 +281,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $('writes').textContent = frame.writes;
     draw(frame);
     Array.from(code.children).forEach((line, i) => line.classList.toggle('highlight', frame.line === i+1));
+    keepSortCodeLineVisible(code);
     const status = {
       found: t('Đã tìm thấy', 'Found'), missing: t('Không tìm thấy', 'Not found'),
       inserted: t('Đã chèn', 'Inserted'), duplicate: t('Đã tồn tại', 'Already present'),
@@ -296,8 +300,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $(id).setAttribute('aria-label', text);
   }
   function playbackLabel() {
-    label('play', timer ? t('Tạm dừng', 'Pause') : t('Chạy mô phỏng', 'Play'));
-    $('play').querySelector('path').setAttribute('d', timer ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7Z');
+    updateArrayPlayback($('play'), Boolean(timer));
   }
   function setPlaying(play) {
     clearInterval(timer);
@@ -314,6 +317,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   function seek(n) {
     timeline.value = n;
     render();
+    playbackLabel();
   }
   function toggleCode() {
     code.hidden = !code.hidden;

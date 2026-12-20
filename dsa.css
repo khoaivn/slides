@@ -139,3 +139,8 @@ html[data-dsa-view]:not([data-dsa-view="complexity"], [data-dsa-view="tree"], [d
 .counting-example h3 {
   margin: 0;
 }
+
+body[data-presentation="dsa-sort"] .sort-simulation-slide > h2,
+body[data-presentation="dsa-tree"] .tree-simulation-slide:not(.deletion-slide) > h2 {
+  margin-inline-start: 8px;
+}

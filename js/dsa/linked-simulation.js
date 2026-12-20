@@ -12,7 +12,7 @@ function initLinkedListSimulation() {
   const standaloneOutput = first.output === true;
   const timeline = $('timeline');
   const play = $('play');
-  const playIcon = play.querySelector('path');
+  initPlaybackSpeed();
   const speed = $('speed');
   const code = $('code');
   const svg = $('graph');
@@ -120,10 +120,7 @@ function initLinkedListSimulation() {
   }
 
   function updatePlay(playing = timer !== null) {
-    const label = translation(playing ? 'pause' : 'play');
-    playIcon.setAttribute('d', playing ? 'M6 5h4v14H6z M14 5h4v14h-4z' : 'M5 4v16l14-8z');
-    play.setAttribute('aria-label', label);
-    play.title = label;
+    updateArrayPlayback(play, playing);
   }
 
   const svgElement = (tag, attrs, content) => {
@@ -327,11 +324,13 @@ function initLinkedListSimulation() {
       if (i === step.line) line.setAttribute('aria-current', 'step');
       else line.removeAttribute('aria-current');
     });
+    keepSortCodeLineVisible(desktopSafari ? code : codePanel);
     if (standaloneOutput) resultPanel.textContent = step.output.join(' → ');
     timeline.value = position;
     timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
     $('previous').disabled = position === 0;
     $('next').disabled = position === steps.length - 1;
+    updatePlay();
   }
 
   function stop() {
@@ -466,7 +465,7 @@ function initLinkedListSimulation() {
     if (type === 'selection-pseudocode') toggleCode();
     if (type === 'selection-step' && [-1,1].includes(delta)) seek(position + delta);
     if (type === 'selection-speed' && [-1,1].includes(delta)) {
-      speed.selectedIndex = Math.max(0, Math.min(speed.options.length - 1, speed.selectedIndex + delta));
+      changePlaybackSpeed(delta);
     }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });

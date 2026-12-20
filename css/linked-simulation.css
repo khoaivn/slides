@@ -281,6 +281,18 @@
   }
 
   @media (min-width: 721px) {
+    :scope.linked-delete-after {
+      --linked-code-rise: calc(100dvh - 574px);
+    }
+
+    :scope.linked-delete-after #code.pseudocode {
+      --dsa-code-font: Georgia, serif;
+    }
+
+    :scope.linked-delete-after #code.pseudocode .line + .line {
+      margin-block-start: 8px;
+    }
+
     :scope.linked-code-raised body {
       background: transparent;
     }

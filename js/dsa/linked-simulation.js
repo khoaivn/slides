@@ -54,7 +54,10 @@ function initLinkedListSimulation() {
       code.scrollTop += event.deltaY * unit;
     }, {passive: false});
   }
-  if (parent !== window) {
+  if (parent !== window && programId === 'double-delete-after') {
+    // Keep the diagram aligned while the 17-line code panel uses the title space.
+    root.classList.add('linked-code-raised', 'linked-delete-after');
+  } else if (parent !== window) {
     let baseHeight;
     let requestedRise = 0;
     const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;

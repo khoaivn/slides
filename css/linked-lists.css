@@ -10,6 +10,10 @@ body[data-presentation="dsa-linked-lists"] .linked-code-raised {
   --sort-code-rise: var(--linked-code-rise);
 }
 
+.sort-simulation-slide > iframe[src*="program=double-delete-after"] {
+  --sort-code-rise: 116px;
+}
+
 .linked-diagram {
   display: block;
   width: min(900px, 100%);

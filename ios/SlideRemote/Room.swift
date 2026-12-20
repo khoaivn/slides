@@ -136,3 +136,19 @@ func landscapePreviewSize(in available: CGSize) -> CGSize {
   let height = min(available.height, max(0, available.width - 136) / ratio)
   return CGSize(width: height * ratio, height: height)
 }
+
+// Six rows: display controls, picker, two tool rows and two navigation rows.
+struct LandscapeControls {
+  let gap: CGFloat
+  let iconRow: CGFloat
+  let navigationRow: CGFloat
+  let padding: CGFloat
+
+  init(height: CGFloat) {
+    gap = height >= 375 ? 6 : 3
+    padding = height >= 375 ? 24 : 12
+    let available = height - padding - 5 * gap
+    iconRow = min(64, max(40, (available - 128) / 4), available * 0.15)
+    navigationRow = (available - iconRow * 4) / 2
+  }
+}

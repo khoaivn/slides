@@ -107,7 +107,7 @@ struct Controller: View {
               displayButtons(compact: false, showNotes: showNotes)
             }
             if remote.signedIn {
-              optionsMenu
+              optionsMenu()
             }
           }
           if !remote.message.isEmpty && (!remote.signedIn || remote.room != nil) {
@@ -125,7 +125,7 @@ struct Controller: View {
               .aspectRatio(16/9, contentMode: .fit)
               .clipShape(RoundedRectangle(cornerRadius: 8))
               .shadow(color: .black.opacity(0.12), radius: 5)
-            HStack(spacing: 6) { toolButtons }.disabled(!remote.live)
+            HStack(spacing: 6) { toolButtons() }.disabled(!remote.live)
             if showNotes { notes(room).frame(maxHeight: .infinity) }
             HStack(spacing: 10) {
               navigationButton(next: false)
@@ -194,7 +194,7 @@ struct Controller: View {
     }.disabled(!remote.live || remote.pending != nil)
   }
 
-  private var optionsMenu: some View {
+  private func optionsMenu(side: CGFloat? = nil) -> some View {
     Menu {
       Button("Màn hình đen · Chạm hai lần để thoát", systemImage: "moon.fill") {
         enterBlackScreen()
@@ -210,20 +210,25 @@ struct Controller: View {
       Button("Đăng xuất", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
         remote.logout()
       }
-    } label: { Image(systemName: "ellipsis.circle").font(.title2) }
+    } label: {
+      Image(systemName: "ellipsis.circle")
+        .font(side.map { .system(size: min(30, $0 * 0.56)) } ?? .title2)
+        .frame(width: side, height: side)
+        .contentShape(Rectangle())
+    }
   }
 
-  @ViewBuilder private func displayButtons(compact: Bool, showNotes: Bool) -> some View {
+  @ViewBuilder private func displayButtons(compact: Bool, showNotes: Bool, side: CGFloat = 40) -> some View {
     Button {
       notesVisible = !showNotes
     } label: {
       Image(systemName: showNotes ? "note.text" : "note")
-        .frame(width: 40, height: 44)
+        .frame(width: side, height: max(44, side)).contentShape(Rectangle())
     }.accessibilityLabel(showNotes ? "Ẩn ghi chú" : "Hiện ghi chú")
     Button {
       manualRotation.toggle()
     } label: {
-      Image(systemName: "rotate.right").frame(width: 40, height: 44)
+      Image(systemName: "rotate.right").frame(width: side, height: max(44, side)).contentShape(Rectangle())
     }.accessibilityLabel(compact ? "Xoay dọc" : "Xoay ngang")
   }
 
@@ -255,56 +260,66 @@ struct Controller: View {
   private func landscapePanel(_ room: Room, showNotes: Bool) -> some View {
     GeometryReader { bounds in
       let size = landscapePreviewSize(in: bounds.size)
+      let controls = LandscapeControls(height: bounds.size.height)
+      let width = bounds.size.width - size.width
+      let side = min(controls.iconRow, (width - 12) / 3)
+      let iconSize = min(30, controls.iconRow * 0.52)
       HStack(spacing: 0) {
-        slidePreview(room)
-          .frame(width: size.width, height: size.height)
-        VStack(spacing: 6) {
+        VStack(spacing: controls.gap) {
           HStack(spacing: 0) {
-            displayButtons(compact: true, showNotes: showNotes)
-            Spacer(minLength: 0)
-            optionsMenu.frame(width: 40, height: 44)
+            displayButtons(compact: true, showNotes: showNotes, side: side)
+            optionsMenu(side: side)
           }
+          .font(.system(size: iconSize))
+          .frame(maxWidth: .infinity, minHeight: controls.iconRow, maxHeight: controls.iconRow)
           HStack(spacing: 4) {
-            Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 8, height: 8)
+            Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 9, height: 9)
             slidePicker(room)
             if let direction = volume.direction {
               Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")
                 .foregroundStyle(.teal)
             }
-          }.frame(height: 36)
-          Divider()
-          if !remote.message.isEmpty {
-            Text(remote.message).font(.caption).lineLimit(2)
           }
-          if showNotes {
-            notes(room).font(.callout)
-          } else {
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 4) {
-              toolButtons
-            }.disabled(!remote.live)
+          .font(.headline)
+          .lineLimit(1)
+          .minimumScaleFactor(0.65)
+          .frame(maxWidth: .infinity, minHeight: controls.iconRow, maxHeight: controls.iconRow)
+          .background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+          Group {
+            if !remote.message.isEmpty {
+              Text(remote.message).font(.caption).lineLimit(4)
+            } else if showNotes {
+              notes(room).font(.callout)
+            } else {
+              LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: controls.gap) {
+                toolButtons(height: controls.iconRow)
+              }
+              .font(.system(size: iconSize))
+              .disabled(!remote.live)
+            }
           }
-          Spacer(minLength: 0)
-          HStack(spacing: 6) {
-            navigationButton(next: false)
-            navigationButton(next: true)
-          }
+          .frame(height: controls.iconRow * 2 + controls.gap)
+          navigationButton(next: false, height: controls.navigationRow)
+          navigationButton(next: true, height: controls.navigationRow)
         }
         .padding(.horizontal, 6)
         .padding(.top, 6)
-        .padding(.bottom, 20)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.bottom, controls.padding - 6)
+        .frame(width: width)
+        slidePreview(room)
+          .frame(width: size.width, height: size.height)
       }
       .frame(width: bounds.size.width, height: bounds.size.height)
     }
   }
 
-  @ViewBuilder private var toolButtons: some View {
+  @ViewBuilder private func toolButtons(height: CGFloat = 40) -> some View {
     let icons = ["hand.draw", "scope", "pencil"]
     let labels = ["Vuốt", "Laser", "Bút"]
     ForEach(icons.indices, id: \.self) { index in
       Button { remote.tool = index } label: {
         Image(systemName: icons[index])
-          .frame(maxWidth: .infinity, minHeight: 40)
+          .frame(maxWidth: .infinity, minHeight: height)
           .background(remote.tool == index ? Color.teal.opacity(0.22) : .clear,
                       in: RoundedRectangle(cornerRadius: 10))
           .contentShape(Rectangle())
@@ -313,16 +328,16 @@ struct Controller: View {
       .accessibilityAddTraits(remote.tool == index ? .isSelected : [])
     }
     Button { remote.draw(nil, clear: true) } label: {
-      Image(systemName: "eraser").frame(maxWidth: .infinity, minHeight: 40)
+      Image(systemName: "eraser").frame(maxWidth: .infinity, minHeight: height)
         .contentShape(Rectangle())
     }.accessibilityLabel("Xóa nét vẽ")
   }
 
-  private func navigationButton(next: Bool) -> some View {
+  private func navigationButton(next: Bool, height: CGFloat = 64) -> some View {
     Button { remote.send(next ? "+" : "-") } label: {
       Image(systemName: next ? "chevron.right" : "chevron.left")
         .font(.system(size: 34, weight: .semibold))
-        .frame(maxWidth: .infinity, minHeight: 64)
+        .frame(maxWidth: .infinity, minHeight: height)
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)

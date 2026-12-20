@@ -96,3 +96,11 @@ for width in [808, 818, 750, 724, 667] {
   if width >= 808 { precondition(size.height == CGFloat(height)) }
 }
 print("Landscape preview aspect, height and control space OK")
+
+for height: CGFloat in [320, 375, 390, 414, 430, 440] {
+  let controls = LandscapeControls(height: height)
+  let rows = controls.iconRow * 4 + controls.navigationRow * 2
+  precondition(abs(rows + 5 * controls.gap + controls.padding - height) < 0.001)
+  precondition(controls.navigationRow >= 64 && controls.iconRow >= 40)
+}
+print("Landscape control rows fit without empty space OK")

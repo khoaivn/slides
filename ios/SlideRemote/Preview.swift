@@ -11,6 +11,7 @@ struct Preview: UIViewRepresentable {
     let web = WKWebView()
     web.navigationDelegate = context.coordinator
     web.scrollView.isScrollEnabled = false
+    web.scrollView.contentInsetAdjustmentBehavior = .never
     web.isUserInteractionEnabled = false
     remote.simulationTap = { [weak web, weak remote] point in
       guard let remote, let room = remote.room else { return }

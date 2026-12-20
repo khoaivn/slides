@@ -129,3 +129,10 @@ struct VolumeReset {
     return (command, Self.baseline(previous))
   }
 }
+
+// MacBook Air 2560 × 1664. Reserve room for the controls on narrower phones.
+func landscapePreviewSize(in available: CGSize) -> CGSize {
+  let ratio: CGFloat = 20.0 / 13.0
+  let height = min(available.height, max(0, available.width - 136) / ratio)
+  return CGSize(width: height * ratio, height: height)
+}

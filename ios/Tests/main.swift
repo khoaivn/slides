@@ -87,3 +87,12 @@ precondition(reversal.change(to: 0.5, now: 0.04)?.command == "-")
 reversal.willRestore(0.5625, now: 0.05)
 precondition(reversal.change(to: 0.5625, now: 0.3)?.command == "+")
 print("Volume decrease, reversal, duplicates, restoration and limits OK")
+
+for width in [808, 818, 750, 724, 667] {
+  let height = width == 667 ? 375 : (width < 800 ? 390 : 414)
+  let size = landscapePreviewSize(in: CGSize(width: CGFloat(width), height: CGFloat(height)))
+  precondition(abs(size.width / size.height - 20.0 / 13.0) < 0.0001)
+  precondition(size.width + 136 <= CGFloat(width) + 0.001)
+  if width >= 808 { precondition(size.height == CGFloat(height)) }
+}
+print("Landscape preview aspect, height and control space OK")

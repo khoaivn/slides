@@ -39,11 +39,15 @@ struct Controller: View {
     GeometryReader { geometry in
       let size = geometry.size
       let landscape = size.width > size.height
-      content(compact: landscape != manualRotation)
+      let compact = landscape != manualRotation
+      let fullHeight = compact && remote.room != nil
+      let insets = geometry.safeAreaInsets
+      let extra = fullHeight && landscape ? insets.top + insets.bottom : 0
+      content(compact: compact)
         .frame(width: manualRotation ? size.height : size.width,
-               height: manualRotation ? size.width : size.height)
+               height: manualRotation ? size.width : size.height + extra)
         .rotationEffect(.degrees(manualRotation ? (landscape ? -90 : 90) : 0))
-        .position(x: size.width / 2, y: size.height / 2)
+        .position(x: size.width / 2, y: (size.height + extra) / 2 - (extra > 0 ? insets.top : 0))
         .onChange(of: landscape) { manualRotation = false }
         .allowsHitTesting(!blackScreen)
         .accessibilityHidden(blackScreen)
@@ -59,7 +63,7 @@ struct Controller: View {
           .accessibilityAction { exitBlackScreen() }
       }
     }
-    .statusBarHidden(blackScreen)
+    .statusBarHidden(blackScreen || (manualRotation && remote.room != nil))
     .persistentSystemOverlays(blackScreen ? .hidden : .automatic)
     .onChange(of: remote.live) { _, live in
       if !live { exitBlackScreen() }
@@ -85,106 +89,60 @@ struct Controller: View {
 
   private func content(compact: Bool) -> some View {
     let showNotes = notesVisible ?? !compact
-    return VStack(spacing: compact ? 4 : 10) {
-      HStack {
-        Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 9, height: 9)
-        Text(remote.room?.presentation.uppercased() ?? "Slide Remote").font(.headline)
-          .lineLimit(1).minimumScaleFactor(0.65)
-        Spacer(minLength: 0)
-        if let direction = volume.direction {
-          Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")
-            .foregroundStyle(.teal)
-        }
-        if let room = remote.room {
-          if compact { slidePicker(room) }
-          Button {
-            notesVisible = !showNotes
-          } label: {
-            Image(systemName: showNotes ? "note.text" : "note")
-              .frame(width: 40, height: 44)
-          }.accessibilityLabel(showNotes ? "Ẩn ghi chú" : "Hiện ghi chú")
-          Button {
-            manualRotation.toggle()
-          } label: {
-            Image(systemName: "rotate.right").frame(width: 40, height: 44)
-          }.accessibilityLabel(compact ? "Xoay dọc" : "Xoay ngang")
-        }
-        if remote.signedIn {
-          Menu {
-            Button("Màn hình đen · Chạm hai lần để thoát", systemImage: "moon.fill") {
-              enterBlackScreen()
-            }.disabled(!remote.live)
-            Toggle("Chuyển slide bằng âm lượng", systemImage: "speaker.wave.2", isOn: $volumeNavigation)
-            Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
-            Menu("Màu nền") {
-              Button("Trắng") { remote.background("#ffffff") }
-              Button("Xám xanh") { remote.background("#f5f7fa") }
-              Button("Kem") { remote.background("#fbfaf6") }
-              Button("Xanh nhạt") { remote.background("#eef5f1") }
-            }.disabled(!remote.live)
-            Button("Đăng xuất", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
-              remote.logout()
+    return ZStack {
+      if compact, let room = remote.room {
+        landscapePanel(room, showNotes: showNotes)
+      } else {
+        VStack(spacing: 10) {
+          HStack {
+            Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 9, height: 9)
+            Text(remote.room?.presentation.uppercased() ?? "Slide Remote").font(.headline)
+              .lineLimit(1).minimumScaleFactor(0.65)
+            Spacer(minLength: 0)
+            if let direction = volume.direction {
+              Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")
+                .foregroundStyle(.teal)
             }
-          } label: { Image(systemName: "ellipsis.circle").font(.title2) }
-        }
-      }
-      if !remote.message.isEmpty && (!remote.signedIn || remote.room != nil) {
-        Text(remote.message).font(.callout).foregroundStyle(.secondary)
-      }
-      if !remote.signedIn {
-        Spacer()
-        Image(systemName: "rectangle.on.rectangle").font(.system(size: 54)).foregroundStyle(.teal)
-        Text("Điều khiển bài trình chiếu").font(.title2.weight(.medium))
-        Button("Đăng nhập bằng Google") { Task { await remote.login() } }
-          .buttonStyle(.borderedProminent).controlSize(.large).disabled(!remote.configured)
-        Spacer()
-      } else if let room = remote.room {
-        let layout = compact ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
-        layout {
-          if compact {
-            sidebar.frame(width: 88)
+            if remote.room != nil {
+              displayButtons(compact: false, showNotes: showNotes)
+            }
+            if remote.signedIn {
+              optionsMenu
+            }
           }
-          if let url = room.preview {
-            Color.white.aspectRatio(16/9, contentMode: .fit)
-              .overlay {
-                Preview(remote: remote, url: url).id("\(room.sessionId)-\(revision)")
-              }
-              .overlay {
-                GeometryReader { geometry in
-                  Color.clear.contentShape(Rectangle()).gesture(gesture(geometry.size))
-                }
-              }
+          if !remote.message.isEmpty && (!remote.signedIn || remote.room != nil) {
+            Text(remote.message).font(.callout).foregroundStyle(.secondary)
+          }
+          if !remote.signedIn {
+            Spacer()
+            Image(systemName: "rectangle.on.rectangle").font(.system(size: 54)).foregroundStyle(.teal)
+            Text("Điều khiển bài trình chiếu").font(.title2.weight(.medium))
+            Button("Đăng nhập bằng Google") { Task { await remote.login() } }
+              .buttonStyle(.borderedProminent).controlSize(.large).disabled(!remote.configured)
+            Spacer()
+          } else if let room = remote.room {
+            slidePreview(room)
+              .aspectRatio(16/9, contentMode: .fit)
               .clipShape(RoundedRectangle(cornerRadius: 8))
               .shadow(color: .black.opacity(0.12), radius: 5)
-          } else { Text("Chưa hỗ trợ xem trước bài này.") }
-          if !compact { tools(vertical: false) }
-          if showNotes {
-            VStack(alignment: .leading, spacing: 6) {
-              Text("Ghi chú").font(.headline)
-              ScrollView {
-                Text(remote.notes.isEmpty ? "Không có ghi chú" : remote.notes)
-                  .frame(maxWidth: .infinity, alignment: .leading)
-              }.id(room.state.slide)
+            HStack(spacing: 6) { toolButtons }.disabled(!remote.live)
+            if showNotes { notes(room).frame(maxHeight: .infinity) }
+            HStack(spacing: 10) {
+              navigationButton(next: false)
+              slidePicker(room)
+              navigationButton(next: true)
             }
-            .frame(maxWidth: compact ? 200 : .infinity, maxHeight: .infinity)
+          } else {
+            Spacer()
+            Image(systemName: "rectangle.on.rectangle").font(.largeTitle).foregroundStyle(.teal)
+            Text(remote.message.isEmpty ? "Đang kết nối với Firebase…" : remote.message)
+              .multilineTextAlignment(.center)
+            Button("Kết nối lại") { reconnect() }.buttonStyle(.borderedProminent)
+            Spacer()
           }
-        }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        if !compact {
-          HStack(spacing: 10) {
-            navigationButton(next: false)
-            slidePicker(room)
-            navigationButton(next: true)
-          }
-        }
-      } else {
-        Spacer()
-        Image(systemName: "rectangle.on.rectangle").font(.largeTitle).foregroundStyle(.teal)
-        Text(remote.message.isEmpty ? "Đang kết nối với Firebase…" : remote.message)
-          .multilineTextAlignment(.center)
-        Button("Kết nối lại") { reconnect() }.buttonStyle(.borderedProminent)
-        Spacer()
+        }.padding(.horizontal).padding(.vertical, compact ? 4 : 12)
       }
-    }.padding(.horizontal).padding(.vertical, compact ? 4 : 12)
+    }
     .background {
       if volumeEnabled {
         VolumeControl(navigation: volume)
@@ -236,23 +194,108 @@ struct Controller: View {
     }.disabled(!remote.live || remote.pending != nil)
   }
 
-  private var sidebar: some View {
-    VStack(spacing: 4) {
-      ViewThatFits(in: .vertical) {
-        tools(vertical: true).fixedSize(horizontal: false, vertical: true)
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 2), spacing: 0) {
-          toolButtons
-        }.fixedSize(horizontal: false, vertical: true).disabled(!remote.live)
-        ScrollView { tools(vertical: true) }
+  private var optionsMenu: some View {
+    Menu {
+      Button("Màn hình đen · Chạm hai lần để thoát", systemImage: "moon.fill") {
+        enterBlackScreen()
+      }.disabled(!remote.live)
+      Toggle("Chuyển slide bằng âm lượng", systemImage: "speaker.wave.2", isOn: $volumeNavigation)
+      Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
+      Menu("Màu nền") {
+        Button("Trắng") { remote.background("#ffffff") }
+        Button("Xám xanh") { remote.background("#f5f7fa") }
+        Button("Kem") { remote.background("#fbfaf6") }
+        Button("Xanh nhạt") { remote.background("#eef5f1") }
+      }.disabled(!remote.live)
+      Button("Đăng xuất", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
+        remote.logout()
       }
-      navigationButton(next: false)
-      navigationButton(next: true)
+    } label: { Image(systemName: "ellipsis.circle").font(.title2) }
+  }
+
+  @ViewBuilder private func displayButtons(compact: Bool, showNotes: Bool) -> some View {
+    Button {
+      notesVisible = !showNotes
+    } label: {
+      Image(systemName: showNotes ? "note.text" : "note")
+        .frame(width: 40, height: 44)
+    }.accessibilityLabel(showNotes ? "Ẩn ghi chú" : "Hiện ghi chú")
+    Button {
+      manualRotation.toggle()
+    } label: {
+      Image(systemName: "rotate.right").frame(width: 40, height: 44)
+    }.accessibilityLabel(compact ? "Xoay dọc" : "Xoay ngang")
+  }
+
+  @ViewBuilder private func slidePreview(_ room: Room) -> some View {
+    if let url = room.preview {
+      Color.white
+        .overlay {
+          Preview(remote: remote, url: url).id("\(room.sessionId)-\(revision)")
+        }
+        .overlay {
+          GeometryReader { geometry in
+            Color.clear.contentShape(Rectangle()).gesture(gesture(geometry.size))
+          }
+        }
+        .clipped()
+    } else { Text("Chưa hỗ trợ xem trước bài này.") }
+  }
+
+  private func notes(_ room: Room) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("Ghi chú").font(.headline)
+      ScrollView {
+        Text(remote.notes.isEmpty ? "Không có ghi chú" : remote.notes)
+          .frame(maxWidth: .infinity, alignment: .leading)
+      }.id(room.state.slide)
     }
   }
 
-  private func tools(vertical: Bool) -> some View {
-    let layout = vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 6))
-    return layout { toolButtons }.disabled(!remote.live)
+  private func landscapePanel(_ room: Room, showNotes: Bool) -> some View {
+    GeometryReader { bounds in
+      let size = landscapePreviewSize(in: bounds.size)
+      HStack(spacing: 0) {
+        slidePreview(room)
+          .frame(width: size.width, height: size.height)
+        VStack(spacing: 6) {
+          HStack(spacing: 0) {
+            displayButtons(compact: true, showNotes: showNotes)
+            Spacer(minLength: 0)
+            optionsMenu.frame(width: 40, height: 44)
+          }
+          HStack(spacing: 4) {
+            Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 8, height: 8)
+            slidePicker(room)
+            if let direction = volume.direction {
+              Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")
+                .foregroundStyle(.teal)
+            }
+          }.frame(height: 36)
+          Divider()
+          if !remote.message.isEmpty {
+            Text(remote.message).font(.caption).lineLimit(2)
+          }
+          if showNotes {
+            notes(room).font(.callout)
+          } else {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 4) {
+              toolButtons
+            }.disabled(!remote.live)
+          }
+          Spacer(minLength: 0)
+          HStack(spacing: 6) {
+            navigationButton(next: false)
+            navigationButton(next: true)
+          }
+        }
+        .padding(.horizontal, 6)
+        .padding(.top, 6)
+        .padding(.bottom, 20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+      }
+      .frame(width: bounds.size.width, height: bounds.size.height)
+    }
   }
 
   @ViewBuilder private var toolButtons: some View {

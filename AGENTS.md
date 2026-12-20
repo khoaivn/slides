@@ -8,7 +8,7 @@ Use these fonts across all slide decks:
 
 - Slide titles, subheadings, and body text use Latin Modern Sans. Use bold only for slide titles. Keep subheadings and all other slide text at regular weight.
 - Mathematical formulas outside pseudocode use Latin Modern Math.
-- Pseudocode uses Georgia for text and KaTeX Main and KaTeX Math for formulas.
+- Pseudocode uses SF Mono for text and KaTeX Main and KaTeX Math for formulas.
 
 Load `presentation-typography.css` for slide decks. Mark pseudocode containers with `.pseudocode` and use `data-tex` for formulas. Enable MathML output with `data-math-output="mathml"` on the deck body so that `math.js` uses Latin Modern Math outside pseudocode and KaTeX HTML inside it.
 

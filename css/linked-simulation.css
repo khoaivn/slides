@@ -277,13 +277,13 @@
     margin: 0;
   }
 
+  :scope.linked-delete-after #code.pseudocode > .line:first-child .syntax-function {
+    font-weight: 400;
+  }
+
   @media (min-width: 721px) {
     :scope.linked-delete-after {
       --linked-code-rise: calc(100dvh - 574px);
-    }
-
-    :scope.linked-delete-after #code.pseudocode {
-      --dsa-code-font: Georgia, serif;
     }
 
     :scope.linked-delete-after #code.pseudocode .line + .line {

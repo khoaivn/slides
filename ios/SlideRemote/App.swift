@@ -87,6 +87,19 @@ struct Controller: View {
     dimmedScreen = nil
   }
 
+  private var connectionDot: some View {
+    TimelineView(.animation(minimumInterval: 0.6, paused: !remote.waitingForHost)) { context in
+      let dim = Int(context.date.timeIntervalSinceReferenceDate / 0.6).isMultiple(of: 2)
+      Circle()
+        .fill(remote.live ? Color.teal : Color.orange)
+        .frame(width: 9, height: 9)
+        .opacity(remote.waitingForHost && dim ? 0.25 : 1)
+        .animation(.easeInOut(duration: 0.3), value: dim)
+    }
+    .accessibilityLabel(remote.waitingForHost ? "Đang chờ tín hiệu từ máy tính" :
+      (remote.live ? "Đã kết nối" : "Chưa kết nối"))
+  }
+
   private func content(compact: Bool) -> some View {
     let showNotes = notesVisible ?? !compact
     return ZStack {
@@ -95,7 +108,7 @@ struct Controller: View {
       } else {
         VStack(spacing: 10) {
           HStack {
-            Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 9, height: 9)
+            connectionDot
             Text(remote.room?.presentation.uppercased() ?? "Slide Remote").font(.headline)
               .lineLimit(1).minimumScaleFactor(0.65)
             Spacer(minLength: 0)
@@ -273,7 +286,7 @@ struct Controller: View {
           .font(.system(size: iconSize))
           .frame(maxWidth: .infinity, minHeight: controls.iconRow, maxHeight: controls.iconRow)
           HStack(spacing: 4) {
-            Circle().fill(remote.live ? Color.teal : Color.orange).frame(width: 9, height: 9)
+            connectionDot
             slidePicker(room)
             if let direction = volume.direction {
               Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")

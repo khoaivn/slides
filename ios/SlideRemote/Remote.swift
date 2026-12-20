@@ -10,6 +10,7 @@ final class Remote: ObservableObject {
   @Published var room: Room?
   @Published var live = false
   @Published var message = ""
+  var waitingForHost: Bool { room != nil && !live && message.isEmpty }
   @Published var pending: String?
   @Published var notes = ""
   @Published var labels: [String] = []
@@ -127,7 +128,7 @@ final class Remote: ObservableObject {
     pulse.receive(value, now: now)
     live = online && pulse.live(at: now)
     if pending == value.state.commandID || Date().timeIntervalSince(sentAt) > 8 { pending = nil }
-    message = live ? "" : "Đang chờ tín hiệu từ máy tính…"
+    message = ""
   }
 
   func observe() async {
@@ -178,7 +179,7 @@ final class Remote: ObservableObject {
         }
         if live && !pulse.live(at: ProcessInfo.processInfo.systemUptime) {
           live = false
-          message = "Đang chờ tín hiệu từ máy tính…"
+          message = ""
         }
         if Date().timeIntervalSince(sentAt) > 8 { pending = nil }
       }

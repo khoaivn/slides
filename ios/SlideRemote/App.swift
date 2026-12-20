@@ -292,14 +292,40 @@ private final class VolumeNavigation: ObservableObject {
               AVAudioSession.sharedInstance().currentRoute.outputs.map(\.uid) == outputs else { return }
         guard let action = self.reset.change(from: old, to: new, now: ProcessInfo.processInfo.systemUptime) else { return }
         remote?.send(action.command)
-        // MPVolumeView's slider is an implementation detail and may be absent on some routes.
-        guard let control = self.control, control.window != nil,
-              let slider = control.subviews.compactMap({ $0 as? UISlider }).first,
-              slider.isEnabled, abs(AVAudioSession.sharedInstance().outputVolume - new) < 0.001 else { return }
-        slider.setValue(action.restore, animated: false)
-        slider.sendActions(for: [.valueChanged, .touchUpInside])
+        guard abs(AVAudioSession.sharedInstance().outputVolume - new) < 0.001,
+              let slider = self.slider else { return }
+        self.apply(action.restore, to: slider)
       }
     }
+
+    let initial = session.outputVolume
+    guard VolumeReset.baseline(initial) != initial else { return }
+    // SwiftUI can attach the volume control after the audio session starts.
+    Task { @MainActor [weak self] in
+      for _ in 0..<20 {
+        try? await Task.sleep(for: .milliseconds(50))
+        guard let self, self.generation == id, UIApplication.shared.applicationState == .active,
+              session.currentRoute.outputs.map(\.uid) == outputs else { return }
+        guard let slider = self.slider else { continue }
+        let level = session.outputVolume
+        guard level == initial else { return }
+        if let adjusted = self.reset.prepare(level, now: ProcessInfo.processInfo.systemUptime) {
+          self.apply(adjusted, to: slider)
+        }
+        return
+      }
+    }
+  }
+
+  // MPVolumeView's slider may be absent on some audio routes.
+  private var slider: UISlider? {
+    guard let control, control.window != nil else { return nil }
+    return control.subviews.compactMap { $0 as? UISlider }.first { $0.isEnabled }
+  }
+
+  private func apply(_ level: Float, to slider: UISlider) {
+    slider.setValue(level, animated: false)
+    slider.sendActions(for: [.valueChanged, .touchUpInside])
   }
 
   func stop() {

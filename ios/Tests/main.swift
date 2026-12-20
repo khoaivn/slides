@@ -57,10 +57,23 @@ precondition(volumeCommand(from: 0, to: 0) == nil)
 print("Volume navigation OK")
 
 var reset = VolumeReset()
-for level: Float in [0, 0.65, 1] {
-  let changed = level == 1 ? level - 0.0625 : level + 0.0625
+for level: Float in [0.01, 0.65, 0.99] {
+  precondition(reset.prepare(level, now: 0) == nil)
+}
+for edge: Float in [0, 1] {
+  let level: Float = edge == 0 ? 0.02 : 0.98
+  precondition(reset.prepare(edge, now: 0) == level)
+  precondition(reset.change(from: edge, to: level, now: 0.1) == nil)
+  for _ in 0..<3 {
+    let action = reset.change(from: level, to: edge, now: 0.2)
+    precondition(action?.command == (edge == 0 ? "-" : "+") && action?.restore == level)
+    precondition(reset.change(from: edge, to: level, now: 0.3) == nil)
+  }
+}
+for level: Float in [0.02, 0.65, 0.98] {
+  let changed = level == 0.98 ? level - 0.0625 : level + 0.0625
   let action = reset.change(from: level, to: changed, now: 1)
-  precondition(action?.restore == level && action?.command == (level == 1 ? "-" : "+"))
+  precondition(action?.restore == level && action?.command == (level == 0.98 ? "-" : "+"))
   precondition(reset.change(from: changed, to: level, now: 1.1) == nil)
 }
 precondition(reset.change(from: 0.65, to: 0.6, now: 2)?.restore == 0.65)

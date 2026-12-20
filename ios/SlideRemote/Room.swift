@@ -104,6 +104,20 @@ struct VolumeReset {
   private var target: Float?
   private var deadline: TimeInterval = 0
 
+  static func baseline(_ level: Float) -> Float {
+    if level == 0 { return 0.02 }
+    if level == 1 { return 0.98 }
+    return level
+  }
+
+  mutating func prepare(_ level: Float, now: TimeInterval) -> Float? {
+    let adjusted = Self.baseline(level)
+    guard adjusted != level else { return nil }
+    target = adjusted
+    deadline = now + 0.6
+    return adjusted
+  }
+
   mutating func change(from old: Float, to new: Float, now: TimeInterval) -> (command: String, restore: Float)? {
     guard let command = volumeCommand(from: old, to: new) else { return nil }
     if now > deadline { target = nil }
@@ -111,7 +125,7 @@ struct VolumeReset {
       self.target = nil
       return nil
     }
-    let baseline = target ?? old
+    let baseline = target ?? Self.baseline(old)
     target = baseline
     deadline = now + 0.6
     return (command, baseline)

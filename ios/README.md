@@ -41,4 +41,4 @@ swiftc ios/SlideRemote/Room.swift ios/Tests/main.swift -o /tmp/slideRemoteTest
 
 Trong menu **⋯**, bật **Chuyển slide bằng âm lượng**. Khi app đang mở và kết nối với bài trình chiếu, tăng âm lượng để tiến một bước và giảm để lùi một bước. Tùy chọn này mặc định tắt.
 
-App theo dõi thay đổi âm lượng đầu ra. Âm lượng thực vẫn thay đổi. Bấm tiếp ở giới hạn trên hoặc dưới sẽ không tạo lệnh cùng chiều. Thay đổi âm lượng từ tai nghe cũng có thể chuyển slide. Nếu đổi thiết bị âm thanh, hãy tắt rồi bật lại tùy chọn.
+App theo dõi thay đổi âm lượng đầu ra. Sau mỗi thay đổi, app cố đưa âm lượng về mức ngay trước khi bấm. Âm lượng có thể thay đổi thoáng qua. Cách này phụ thuộc vào thanh trượt bên trong MPVolumeView và có thể không hoạt động trên một số phiên bản iOS hoặc thiết bị âm thanh. Bấm tiếp ở giới hạn trên hoặc dưới sẽ không tạo lệnh cùng chiều. Thay đổi âm lượng từ tai nghe cũng có thể chuyển slide. Nếu đổi thiết bị âm thanh, hãy tắt rồi bật lại tùy chọn.

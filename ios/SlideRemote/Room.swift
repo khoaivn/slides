@@ -98,3 +98,22 @@ func volumeCommand(from old: Float, to new: Float) -> String? {
   guard new != old else { return nil }
   return new > old ? "+" : "-"
 }
+
+// A reset produces another outputVolume notification, not a second slide command.
+struct VolumeReset {
+  private var target: Float?
+  private var deadline: TimeInterval = 0
+
+  mutating func change(from old: Float, to new: Float, now: TimeInterval) -> (command: String, restore: Float)? {
+    guard let command = volumeCommand(from: old, to: new) else { return nil }
+    if now > deadline { target = nil }
+    if let target, abs(new - target) < 0.001 {
+      self.target = nil
+      return nil
+    }
+    let baseline = target ?? old
+    target = baseline
+    deadline = now + 0.6
+    return (command, baseline)
+  }
+}

@@ -1,3 +1,4 @@
+import MediaPlayer
 import AVFAudio
 import SwiftUI
 import GoogleSignIn
@@ -135,6 +136,15 @@ struct Controller: View {
         Spacer()
       }
     }.padding(.horizontal).padding(.vertical, compact ? 4 : 12)
+    .background {
+      if volumeNavigation && remote.live && phase == .active {
+        VolumeControl(navigation: volume)
+          .frame(width: 120, height: 32)
+          .opacity(0.01)
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+      }
+    }
     .onChange(of: volumeNavigation && remote.live && phase == .active, initial: true) { _, enabled in
       volume.stop()
       guard enabled else { return }
@@ -250,8 +260,22 @@ struct Controller: View {
   }
 }
 
+private struct VolumeControl: UIViewRepresentable {
+  let navigation: VolumeNavigation
+
+  func makeUIView(context: Context) -> MPVolumeView {
+    let view = MPVolumeView(frame: CGRect(x: 0, y: 0, width: 120, height: 32))
+    navigation.control = view
+    return view
+  }
+
+  func updateUIView(_ view: MPVolumeView, context: Context) {}
+}
+
 @MainActor
 private final class VolumeNavigation: ObservableObject {
+  weak var control: MPVolumeView?
+  private var reset = VolumeReset()
   private var observation: NSKeyValueObservation?
   private var generation = UUID()
 
@@ -262,12 +286,18 @@ private final class VolumeNavigation: ObservableObject {
     let id = generation
     let outputs = session.currentRoute.outputs.map(\.uid)
     observation = session.observe(\.outputVolume, options: [.old, .new]) { [weak self, weak remote] _, change in
-      guard let old = change.oldValue, let new = change.newValue,
-            let command = volumeCommand(from: old, to: new) else { return }
+      guard let old = change.oldValue, let new = change.newValue else { return }
       Task { @MainActor in
-        guard self?.generation == id, UIApplication.shared.applicationState == .active,
+        guard let self, self.generation == id, UIApplication.shared.applicationState == .active,
               AVAudioSession.sharedInstance().currentRoute.outputs.map(\.uid) == outputs else { return }
-        remote?.send(command)
+        guard let action = self.reset.change(from: old, to: new, now: ProcessInfo.processInfo.systemUptime) else { return }
+        remote?.send(action.command)
+        // MPVolumeView's slider is an implementation detail and may be absent on some routes.
+        guard let control = self.control, control.window != nil,
+              let slider = control.subviews.compactMap({ $0 as? UISlider }).first,
+              slider.isEnabled, abs(AVAudioSession.sharedInstance().outputVolume - new) < 0.001 else { return }
+        slider.setValue(action.restore, animated: false)
+        slider.sendActions(for: [.valueChanged, .touchUpInside])
       }
     }
   }
@@ -275,6 +305,7 @@ private final class VolumeNavigation: ObservableObject {
   func stop() {
     guard let observation else { return }
     generation = UUID()
+    reset = VolumeReset()
     observation.invalidate()
     self.observation = nil
     try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)

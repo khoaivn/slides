@@ -286,6 +286,11 @@
       --linked-code-rise: calc(100dvh - 574px);
     }
 
+    /* Grow upward from the controls only as far as the code requires. */
+    :scope.linked-delete-after .linked-code-panel {
+      align-self: end;
+    }
+
     :scope.linked-delete-after #code.pseudocode .line + .line {
       margin-block-start: 8px;
     }

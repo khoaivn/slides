@@ -56,29 +56,34 @@ precondition(volumeCommand(from: 1, to: 1) == nil)
 precondition(volumeCommand(from: 0, to: 0) == nil)
 print("Volume navigation OK")
 
-var reset = VolumeReset()
-for level: Float in [0.01, 0.65, 0.99] {
-  precondition(reset.prepare(level, now: 0) == nil)
-}
 for edge: Float in [0, 1] {
   let level: Float = edge == 0 ? 0.02 : 0.98
-  precondition(reset.prepare(edge, now: 0) == level)
-  precondition(reset.change(from: edge, to: level, now: 0.1) == nil)
-  for _ in 0..<3 {
-    let action = reset.change(from: level, to: edge, now: 0.2)
+  var reset = VolumeReset(level: edge)
+  precondition(VolumeReset.baseline(edge) == level)
+  reset.willRestore(level, now: 0)
+  precondition(reset.change(to: level, now: 0.05) == nil)
+  for i in 1...3 {
+    let action = reset.change(to: edge, now: Double(i))
     precondition(action?.command == (edge == 0 ? "-" : "+") && action?.restore == level)
-    precondition(reset.change(from: edge, to: level, now: 0.3) == nil)
+    reset.willRestore(level, now: Double(i) + 0.05)
+    precondition(reset.change(to: level, now: Double(i) + 0.08) == nil)
   }
 }
-for level: Float in [0.02, 0.65, 0.98] {
-  let changed = level == 0.98 ? level - 0.0625 : level + 0.0625
-  let action = reset.change(from: level, to: changed, now: 1)
-  precondition(action?.restore == level && action?.command == (level == 0.98 ? "-" : "+"))
-  precondition(reset.change(from: changed, to: level, now: 1.1) == nil)
+for level: Float in [0.01, 0.02, 0.25, 0.5, 0.65, 0.98, 0.99] {
+  var reset = VolumeReset(level: level)
+  for (i, sign) in ["-", "-", "+", "-", "+"].enumerated() {
+    let time = Double(i)
+    let next = min(1, max(0, level + (sign == "-" ? -0.0625 : 0.0625)))
+    let action = reset.change(to: next, now: time)
+    precondition(action?.command == sign && action?.restore == level)
+    reset.willRestore(level, now: time + 0.05)
+    precondition(reset.change(to: level, now: time + 0.07) == nil)
+    precondition(reset.change(to: level, now: time + 0.08) == nil)
+  }
 }
-precondition(reset.change(from: 0.65, to: 0.6, now: 2)?.restore == 0.65)
-precondition(reset.change(from: 0.6, to: 0.55, now: 2.1)?.restore == 0.65)
-precondition(reset.change(from: 0.55, to: 0.65, now: 2.2) == nil)
-precondition(reset.change(from: 0.65, to: 0.7, now: 3)?.restore == 0.65)
-precondition(reset.change(from: 0.7, to: 0.65, now: 4)?.restore == 0.7)
-print("Volume reset, repeated presses and timeout OK")
+var reversal = VolumeReset(level: 0.5)
+precondition(reversal.change(to: 0.5625, now: 0)?.command == "+")
+precondition(reversal.change(to: 0.5, now: 0.04)?.command == "-")
+reversal.willRestore(0.5625, now: 0.05)
+precondition(reversal.change(to: 0.5625, now: 0.3)?.command == "+")
+print("Volume decrease, reversal, duplicates, restoration and limits OK")

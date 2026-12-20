@@ -49,6 +49,10 @@ struct Controller: View {
         Text(remote.room?.presentation.uppercased() ?? "Slide Remote").font(.headline)
           .lineLimit(1).minimumScaleFactor(0.65)
         Spacer(minLength: 0)
+        if let direction = volume.direction {
+          Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")
+            .foregroundStyle(.teal)
+        }
         if let room = remote.room {
           if compact { slidePicker(room) }
           Button {
@@ -275,7 +279,10 @@ private struct VolumeControl: UIViewRepresentable {
 @MainActor
 private final class VolumeNavigation: ObservableObject {
   weak var control: MPVolumeView?
-  private var reset = VolumeReset()
+  @Published private(set) var direction: String?
+  private var reset = VolumeReset(level: 0)
+  private var restoreTask: Task<Void, Never>?
+  private var feedbackTask: Task<Void, Never>?
   private var observation: NSKeyValueObservation?
   private var generation = UUID()
 
@@ -285,34 +292,56 @@ private final class VolumeNavigation: ObservableObject {
     try session.setActive(true)
     let id = generation
     let outputs = session.currentRoute.outputs.map(\.uid)
-    observation = session.observe(\.outputVolume, options: [.old, .new]) { [weak self, weak remote] _, change in
-      guard let old = change.oldValue, let new = change.newValue else { return }
+    let initial = session.outputVolume
+    reset = VolumeReset(level: initial)
+    observation = session.observe(\.outputVolume, options: [.new]) { [weak self, weak remote] _, change in
+      guard let new = change.newValue else { return }
       Task { @MainActor in
         guard let self, self.generation == id, UIApplication.shared.applicationState == .active,
               AVAudioSession.sharedInstance().currentRoute.outputs.map(\.uid) == outputs else { return }
-        guard let action = self.reset.change(from: old, to: new, now: ProcessInfo.processInfo.systemUptime) else { return }
-        remote?.send(action.command)
-        guard abs(AVAudioSession.sharedInstance().outputVolume - new) < 0.001,
-              let slider = self.slider else { return }
-        self.apply(action.restore, to: slider)
+        guard let action = self.reset.change(to: new, now: ProcessInfo.processInfo.systemUptime) else { return }
+        self.direction = action.command
+        self.feedbackTask?.cancel()
+        self.feedbackTask = Task { @MainActor [weak self, weak remote] in
+          // A quick reversal can arrive before Firebase acknowledges the first step.
+          for _ in 0..<20 {
+            if remote?.pending == nil { break }
+            try? await Task.sleep(for: .milliseconds(20))
+            guard !Task.isCancelled else { return }
+          }
+          guard !Task.isCancelled, self?.generation == id else { return }
+          remote?.send(action.command)
+          try? await Task.sleep(for: .milliseconds(450))
+          if !Task.isCancelled { self?.direction = nil }
+        }
+        self.restore(action.restore, from: new, outputs: outputs)
       }
     }
+    let adjusted = VolumeReset.baseline(initial)
+    if adjusted != initial { restore(adjusted, from: initial, outputs: outputs) }
+  }
 
-    let initial = session.outputVolume
-    guard VolumeReset.baseline(initial) != initial else { return }
-    // SwiftUI can attach the volume control after the audio session starts.
-    Task { @MainActor [weak self] in
-      for _ in 0..<20 {
-        try? await Task.sleep(for: .milliseconds(50))
-        guard let self, self.generation == id, UIApplication.shared.applicationState == .active,
+  private func restore(_ target: Float, from source: Float, outputs: [String]) {
+    restoreTask?.cancel()
+    restoreTask = Task { @MainActor [weak self] in
+      let session = AVAudioSession.sharedInstance()
+      for delay in [50, 100, 200] {
+        try? await Task.sleep(for: .milliseconds(delay))
+        guard !Task.isCancelled, let self, UIApplication.shared.applicationState == .active,
               session.currentRoute.outputs.map(\.uid) == outputs else { return }
-        guard let slider = self.slider else { continue }
-        let level = session.outputVolume
-        guard level == initial else { return }
-        if let adjusted = self.reset.prepare(level, now: ProcessInfo.processInfo.systemUptime) {
-          self.apply(adjusted, to: slider)
+        let current = session.outputVolume
+        if abs(current - target) < 0.001 {
+          self.reset = VolumeReset(level: current)
+          return
         }
-        return
+        guard abs(current - source) < 0.001 else { return }
+        guard let slider = self.slider else { continue }
+        self.reset.willRestore(target, now: ProcessInfo.processInfo.systemUptime)
+        self.apply(target, to: slider)
+        if abs(session.outputVolume - target) < 0.001 {
+          self.reset = VolumeReset(level: session.outputVolume)
+          return
+        }
       }
     }
   }
@@ -331,7 +360,9 @@ private final class VolumeNavigation: ObservableObject {
   func stop() {
     guard let observation else { return }
     generation = UUID()
-    reset = VolumeReset()
+    restoreTask?.cancel()
+    feedbackTask?.cancel()
+    direction = nil
     observation.invalidate()
     self.observation = nil
     try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)

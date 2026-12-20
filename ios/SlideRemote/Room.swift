@@ -99,10 +99,14 @@ func volumeCommand(from old: Float, to new: Float) -> String? {
   return new > old ? "+" : "-"
 }
 
-// A reset produces another outputVolume notification, not a second slide command.
+// Track actual output levels independently of KVO's oldValue. Some audio
+// routes coalesce notifications when the slider restores the previous level.
 struct VolumeReset {
-  private var target: Float?
+  private(set) var level: Float
+  private var expected: Float?
   private var deadline: TimeInterval = 0
+
+  init(level: Float) { self.level = level }
 
   static func baseline(_ level: Float) -> Float {
     if level == 0 { return 0.02 }
@@ -110,24 +114,18 @@ struct VolumeReset {
     return level
   }
 
-  mutating func prepare(_ level: Float, now: TimeInterval) -> Float? {
-    let adjusted = Self.baseline(level)
-    guard adjusted != level else { return nil }
-    target = adjusted
-    deadline = now + 0.6
-    return adjusted
+  mutating func willRestore(_ target: Float, now: TimeInterval) {
+    expected = target
+    deadline = now + 0.15
   }
 
-  mutating func change(from old: Float, to new: Float, now: TimeInterval) -> (command: String, restore: Float)? {
-    guard let command = volumeCommand(from: old, to: new) else { return nil }
-    if now > deadline { target = nil }
-    if let target, abs(new - target) < 0.001 {
-      self.target = nil
-      return nil
-    }
-    let baseline = target ?? Self.baseline(old)
-    target = baseline
-    deadline = now + 0.6
-    return (command, baseline)
+  mutating func change(to new: Float, now: TimeInterval) -> (command: String, restore: Float)? {
+    let previous = level
+    guard abs(new - previous) > 0.0001 else { return nil }
+    level = new
+    defer { expected = nil }
+    if let expected, now <= deadline, abs(new - expected) < 0.001 { return nil }
+    guard let command = volumeCommand(from: previous, to: new) else { return nil }
+    return (command, Self.baseline(previous))
   }
 }

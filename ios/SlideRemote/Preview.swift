@@ -8,7 +8,29 @@ struct Preview: UIViewRepresentable {
   func makeCoordinator() -> Bridge { Bridge(remote) }
 
   func makeUIView(context: Context) -> WKWebView {
-    let web = WKWebView()
+    // Match the 832-point MacBook Air viewport at any preview height.
+    let configuration = WKWebViewConfiguration()
+    let scaleProgress = WKUserScript(source: """
+      const style = document.createElement('style');
+      style.textContent = `
+        body.preview:has(> .presentation-sections) {
+          --section-bar-height: calc(100dvh * 24 / 832);
+        }
+        body.preview .presentation-sections {
+          font-size: calc(100dvh * 16 / 832);
+          -webkit-text-size-adjust: none;
+        }
+        body.preview > .progress {
+          height: calc(100dvh * 4 / 832);
+        }
+        body.preview:has(> .progress) #deck {
+          height: calc(100dvh * 828 / 832);
+        }
+      `;
+      document.head.append(style);
+      """, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient)
+    configuration.userContentController.addUserScript(scaleProgress)
+    let web = WKWebView(frame: .zero, configuration: configuration)
     web.navigationDelegate = context.coordinator
     web.scrollView.isScrollEnabled = false
     web.scrollView.contentInsetAdjustmentBehavior = .never

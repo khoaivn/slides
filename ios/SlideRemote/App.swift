@@ -25,6 +25,7 @@ struct Controller: View {
   @State private var revision = 0
   @State private var volumeFailed = false
   @State private var drawing = false
+  @State private var optionsVisible = false
   @State private var manualRotation = false
   @State private var notesVisible: Bool?
   @State private var dimmedScreen: UIScreen?
@@ -46,6 +47,10 @@ struct Controller: View {
       content(compact: compact)
         .frame(width: manualRotation ? size.height : size.width,
                height: manualRotation ? size.width : size.height + extra)
+        .accessibilityHidden(optionsVisible)
+        .overlay {
+          if optionsVisible && remote.signedIn { optionsPanel(horizontal: compact) }
+        }
         .rotationEffect(.degrees(manualRotation ? (landscape ? -90 : 90) : 0))
         .position(x: size.width / 2, y: (size.height + extra) / 2 - (extra > 0 ? insets.top : 0))
         .onChange(of: landscape) { manualRotation = false }
@@ -185,7 +190,7 @@ struct Controller: View {
       await remote.observe()
     }
     .onChange(of: phase) { _, value in
-      if value != .active { exitBlackScreen() }
+      if value != .active { optionsVisible = false; exitBlackScreen() }
       if value == .background { remote.reset() }
     }
   }
@@ -207,27 +212,65 @@ struct Controller: View {
     }.disabled(!remote.live || remote.pending != nil)
   }
 
-  private func optionsMenu(side: CGFloat? = nil) -> some View {
-    Menu {
-      Button("Màn hình đen · Chạm hai lần để thoát", systemImage: "moon.fill") {
-        enterBlackScreen()
-      }.disabled(!remote.live)
-      Toggle("Chuyển slide bằng âm lượng", systemImage: "speaker.wave.2", isOn: $volumeNavigation)
-      Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
-      Menu("Màu nền") {
-        Button("Trắng") { remote.background("#ffffff") }
-        Button("Xám xanh") { remote.background("#f5f7fa") }
-        Button("Kem") { remote.background("#fbfaf6") }
-        Button("Xanh nhạt") { remote.background("#eef5f1") }
-      }.disabled(!remote.live)
-      Button("Đăng xuất", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
-        remote.logout()
-      }
-    } label: {
+  private func optionsMenu(side: CGFloat = 40) -> some View {
+    Button { optionsVisible = true } label: {
       Image(systemName: "ellipsis.circle")
-        .font(side.map { .system(size: min(30, $0 * 0.56)) } ?? .title2)
-        .frame(width: side, height: side)
+        .font(.system(size: min(28, side * 0.62)))
+        .frame(width: side, height: max(44, side))
         .contentShape(Rectangle())
+    }.accessibilityLabel("Tùy chọn")
+  }
+
+  private func optionsPanel(horizontal: Bool) -> some View {
+    let layout = horizontal ? AnyLayout(HStackLayout(spacing: 20)) : AnyLayout(VStackLayout(spacing: 8))
+    let colors = [("Trắng", "#ffffff"), ("Xám xanh", "#f5f7fa"), ("Kem", "#fbfaf6"), ("Xanh nhạt", "#eef5f1")]
+    return ZStack {
+      Color.black.opacity(0.35).ignoresSafeArea()
+        .onTapGesture { optionsVisible = false }
+        .accessibilityHidden(true)
+      VStack(spacing: 8) {
+        HStack {
+          Text("Tùy chọn").font(.headline)
+          Spacer()
+          Button { optionsVisible = false } label: {
+            Image(systemName: "xmark.circle.fill").font(.title2).frame(width: 44, height: 44)
+          }.accessibilityLabel("Đóng")
+        }
+        Divider()
+        layout {
+          Toggle("Chuyển slide bằng âm lượng", isOn: $volumeNavigation)
+            .fixedSize(horizontal: false, vertical: true)
+          Button("Tải lại", systemImage: "arrow.clockwise") {
+            optionsVisible = false
+            reconnect()
+          }.frame(minHeight: 44)
+          Button("Đăng xuất", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
+            optionsVisible = false
+            remote.logout()
+          }.frame(minHeight: 44)
+        }
+        Divider()
+        Text("Màu nền").font(.subheadline).foregroundStyle(.secondary)
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: horizontal ? 4 : 2)) {
+          ForEach(colors, id: \.1) { name, hex in
+            Button {
+              optionsVisible = false
+              remote.background(hex)
+            } label: {
+              Text(name).font(.subheadline).frame(maxWidth: .infinity, minHeight: 44)
+                .background((remote.room?.background ?? "#ffffff") == hex
+                  ? Color.teal.opacity(0.2) : Color.secondary.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+            }
+          }
+        }.disabled(!remote.live)
+      }
+      .padding(.horizontal, 16)
+      .padding(.vertical, 10)
+      .frame(maxWidth: horizontal ? 620 : 350)
+      .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
+      .padding(12)
+      .accessibilityAddTraits(.isModal)
+      .accessibilityAction(.escape) { optionsVisible = false }
     }
   }
 
@@ -243,6 +286,14 @@ struct Controller: View {
     } label: {
       Image(systemName: "rotate.right").frame(width: side, height: max(44, side)).contentShape(Rectangle())
     }.accessibilityLabel(compact ? "Xoay dọc" : "Xoay ngang")
+    Button { enterBlackScreen() } label: {
+      Image(systemName: "moon.fill")
+        .frame(width: side, height: max(44, side)).contentShape(Rectangle())
+    }
+    .disabled(!remote.live)
+    .accessibilityLabel("Màn hình đen")
+    .accessibilityHint("Chạm hai lần để thoát")
+    .help("Màn hình đen · Chạm hai lần để thoát")
   }
 
   @ViewBuilder private func slidePreview(_ room: Room) -> some View {
@@ -275,7 +326,7 @@ struct Controller: View {
       let size = landscapePreviewSize(in: bounds.size)
       let controls = LandscapeControls(height: bounds.size.height)
       let width = bounds.size.width - size.width
-      let side = min(controls.iconRow, (width - 12) / 3)
+      let side = min(controls.iconRow, (width - 12) / 4)
       let iconSize = min(30, controls.iconRow * 0.52)
       HStack(spacing: 0) {
         VStack(spacing: controls.gap) {

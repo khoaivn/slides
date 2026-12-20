@@ -45,6 +45,6 @@ App theo dõi thay đổi âm lượng đầu ra. Sau mỗi thay đổi, app c�
 
 ### Màn hình đen
 
-Khi đang kết nối, chọn **⋯ → Màn hình đen**. App giảm độ sáng xuống mức thấp nhất, chặn thao tác chạm trên slide và tạm bật điều khiển bằng phím âm lượng. Bấm **+** để tiến, **−** để lùi. Giữ app ở phía trước, không bấm nút khóa iPhone.
+Khi đang kết nối, chạm **biểu tượng mặt trăng** cạnh nút ⋯. App giảm độ sáng xuống mức thấp nhất, chặn thao tác chạm trên slide và tạm bật điều khiển bằng phím âm lượng. Bấm **+** để tiến, **−** để lùi. Giữ app ở phía trước, không bấm nút khóa iPhone.
 
 Chạm hai lần vào màn hình để thoát. App cũng tự thoát chế độ này khi mất kết nối hoặc khi chuyển sang ứng dụng khác. Độ sáng và tùy chọn điều khiển bằng âm lượng trở về như trước. Màn hình vẫn bật và iPhone vẫn mở khóa.

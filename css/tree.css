@@ -31,7 +31,7 @@
 .tree-body .math { font-size: 27px }
 .tree-body .pseudocode .math { font-size: inherit }
 
-.tree-body .kinship { stroke: #61828c; stroke-width: 3; fill: none }
+.tree-body .kinship { stroke: #61828c; stroke-width: 2; fill: none }
 .tree-body .directory text { text-anchor: start; font-size: 22px }
 
 .tree-body li { font-size: 27px; line-height: 1.45 }
@@ -45,7 +45,7 @@
   gap: 22px 35px;
   align-items: baseline;
 }
-.slide[data-source-slide="27"] .tree-body :is(.bst-cost, p:nth-child(3)) { grid-column: 1 / -1 }
+.slide[data-source-slide="27"] .tree-body > div > :is(.bst-cost, p:nth-child(3)) { grid-column: 1 / -1 }
 .tree-array { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 27px; text-align: center }
 .tree-array td { padding: 6px }
 .tree-array tr:first-child td { border: 1px solid #73999b; background: #edf6f4 }
@@ -97,8 +97,12 @@ body[data-presentation] #deck .slide.tree-simulation-slide { --teal: #147672; --
 body[data-presentation] #deck .slide.tree-simulation-slide h2 { margin-bottom: 20px; letter-spacing: -.015em }
 .tree-simulation-slide iframe { display: block; width: 100%; height: 574px; border: 0 }
 
-.slide:has(.org-chart) { padding-inline: 40px }
-.slide:has(.org-chart) h2 { margin-left: 26px; margin-bottom: 14px }
+/* Keep HTML nodes and their SVG connectors in the same coordinate system. */
+.org-chart {
+  width: 1200px;
+  transform-origin: top left;
+  transform: scale(calc(1148 / 1200));
+}
 .tree-body:has(.org-chart), .org-chart { height: 550px }
 .org-chart { position: relative; font: 16px/1.05 var(--dsa-text-font) }
 .org-chart svg {
@@ -108,7 +112,7 @@ body[data-presentation] #deck .slide.tree-simulation-slide h2 { margin-bottom: 2
   max-height: none;
   fill: none;
   stroke: #526472;
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 .org-unit {
   position: absolute;
@@ -117,7 +121,7 @@ body[data-presentation] #deck .slide.tree-simulation-slide h2 { margin-bottom: 2
   padding: 0 2px;
   text-align: center;
   text-wrap: balance;
-  border: 1px solid #4295aa;
+  border: 2px solid #4295aa;
   background: #e1f5fa;
 }
 .org-root { font-size: 20px; background: #ffe4e1; border-color: #c36964 }
@@ -127,13 +131,13 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
 
 .preorder-example {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  font-family: "Source Sans Pro", Arial, sans-serif;
+  inset: 122px 66px 44px;
+  width: 1148px;
+  height: 554px;
+  font-family: var(--dsa-text-font);
 }
 .preorder-example .pseudocode text {
-  font: 12px "Courier New", monospace;
+  font: 12px var(--dsa-code-font);
   white-space: pre;
 }
 .preorder-result { font-size: 24px; fill: #009688; text-anchor: middle }

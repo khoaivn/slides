@@ -1,0 +1,20 @@
+/* Data grids inside diagrams retain their cell sizes and semantic fills. */
+#deck .slide.dsa-content table:not(.tree-array, .intro-array, .intro-property-example, .ranges table, .linear-array table) {
+  border-collapse: collapse;
+  font-size: 26px;
+  line-height: 1.2;
+  & :is(th, td) {
+    border: 1px solid var(--line);
+    height: 52px;
+    padding: 6px 12px;
+    font-size: inherit;
+    text-align: left;
+    vertical-align: middle;
+  }
+  & :is(thead, th) { color: var(--ink); background: #e6f3ed }
+  & :is(.numeric, [data-tex]) { text-align: center }
+  &.prime-tests :is(td, th) { padding-inline: 4px; text-align: center }
+  &.node-fields :is(th, td) { text-align: center }
+  & .focus { background: #eef5ff }
+  & td p { font-size: inherit }
+}

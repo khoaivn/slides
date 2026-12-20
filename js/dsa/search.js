@@ -7,17 +7,8 @@
     slide.dataset.title = title.textContent;
     slide.dataset.viTitle = title.dataset.vi;
     slide.dataset.time = '—';
-    if (index) slide.insertAdjacentHTML('beforeend', `<span class="page">${index + 1}</span>`);
     slide.insertAdjacentHTML('beforeend', `<aside class="speaker-notes" data-vi="5. slide Search.pptx, trang ${index + 1}">5. slide Search.pptx, slide ${index + 1}</aside>`);
   });
-
-  const numbered = document.querySelector('.numbered');
-  const lines = numbered.textContent.split('\n');
-  numbered.replaceChildren(...lines.map(line => {
-    const row = document.createElement('span');
-    row.textContent = line;
-    return row;
-  }));
 
   const values = [7,10,15,19,23,28,32,34,42,49,52];
   const ranges = document.querySelector('.ranges');

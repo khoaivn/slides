@@ -7,8 +7,8 @@
   function slide(vi, en, body) {
     const n = deck.children.length + 1;
     const content = body
-      ? tag('h2', vi, en) + `<div class="content" data-page="${n}">${body}</div><span class="page">${n}</span>`
-      : '<h1>Stack - Queue</h1><p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>';
+      ? tag('h2', vi, en) + `<div class="content" data-page="${n}">${body}</div>`
+      : tag('h1', vi, en) + '<p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>';
     deck.insertAdjacentHTML('beforeend', `<section class="slide${body ? '' : ' cover'}" data-title="${en}" data-vi-title="${vi}" data-time="—">
       ${content}<aside class="speaker-notes" data-vi="3. slide Stack Queue.pptx, trang ${n}">3. slide Stack Queue.pptx, slide ${n}</aside>
     </section>`);
@@ -27,7 +27,7 @@
     </g>
     <path d="M98 13 Q159 26 166 61 M228 75 Q236 28 284 17" stroke="black" fill="none"/>
     <path d="M160 57L170 55L169 75Z M279 13L298 13L282 23Z"/>
-    ${label(102,60,'Push')}${label(293,60,'Pop')}`);
+    ${label(102,60,'Push','Đẩy vào')}${label(293,60,'Pop','Lấy ra')}`);
 
   const covers = ['#714621','#7f1b22','#434e23','#12487b','#9b7022','#321d11',
     '#aa2831','#ae6823','#126b7c','#183531','#bc2024','#1653a3','#861820','#828453',
@@ -52,12 +52,12 @@
       ${[18,213,249,285,321,357,548].map(x => `<rect x="${x}" y="52" width="36" height="85"/>`).join('')}
     </g>
     <path d="M198 90H81V83L62 93L81 103V96H198Z M537 90H422V83L402 93L422 103V96H537Z"/>
-    ${label(303,34,'QUEUE','HÀNG ĐỢI')}${label(136,76,'DEQUEUE')}${label(477,76,'ENQUEUE')}
+    ${label(303,34,'QUEUE','HÀNG ĐỢI')}${label(136,76,'DEQUEUE','LẤY RA')}${label(477,76,'ENQUEUE','THÊM VÀO')}
     ${[1,2,3,4,5].map((v,i)=>label(231+36*i,165,v)).join('')}
     ${label(225,200,'FRONT','ĐẦU')}${label(376,200,'END','CUỐI')}`);
 
   const people = figure('people','1000 299', `
-    <text x="500" y="75" fill="#24ace5" font-size="74" letter-spacing="12">QUEUE</text>
+    <text x="500" y="75" fill="#24ace5" font-size="74" letter-spacing="12" data-vi="HÀNG ĐỢI">QUEUE</text>
     <path d="M30 263H973" stroke="#ccc" stroke-width="6"/>
     <path d="M46 175H142V263H46Z" fill="#ffbc55"/>
     <path d="M36 176H153" stroke="#e18838" stroke-width="9"/>
@@ -92,23 +92,17 @@
     <path d="M195 78H222M264 46Q302 6 356 45M168 342Q210 383 261 348" stroke="#aaa" fill="none" stroke-width="5"/>
     <path d="M218 69L234 78L218 87Z M345 45L363 51L357 33Z M247 345L267 340L261 358Z" fill="#aaa"/>
     ${label(111,70,'Element with the','Phần tử có mức')}${label(111,101,'highest priority','ưu tiên cao nhất')}
-    ${label(366,75,'Dequeue')}${label(163,331,'Enqueue')}`);
+    ${label(366,75,'Dequeue','Lấy ra')}${label(163,331,'Enqueue','Thêm vào')}`);
 
   function code(text) {
-    const html = text.replace(/[A-Z][A-Za-z ]+!|\b\w+\b/g, (word, offset) => {
-      let type = 'variable';
-      if (word.endsWith('!')) type = 'alert';
-      else if (/^(if|else|while|return)$/.test(word)) type = 'keyword';
-      else if (text[offset + word.length] === '(') type = 'function';
-      else if (/^\d+$/.test(word)) type = 'number';
-      else if (word === 'NULL') type = 'literal';
-      return `<span class="${type}">${word}</span>`;
-    });
-    return `<pre translate="no" class="pseudocode">${html}</pre>`;
+    const pre = document.createElement('pre');
+    pre.className = 'pseudocode';
+    pre.textContent = text;
+    return pre.outerHTML;
   }
   function compare(array, list, init = '') {
     const row = (a,b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
-    return `<table class="compare"><thead><tr><th>Array</th><th>Singly Linked list</th></tr></thead>
+    return `<table class="compare"><thead><tr><th data-vi="Mảng">Array</th><th data-vi="Danh sách liên kết đơn">Singly linked list</th></tr></thead>
       <tbody>${row(array,list)}${init ? row(code(init),code('head = NULL')) : ''}</tbody></table>`;
   }
   const definition = (name, vi, en) =>

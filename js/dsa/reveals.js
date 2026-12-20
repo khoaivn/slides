@@ -2,11 +2,9 @@
 
 // Introduction deck.
 function initIntroductionDeck() {
-  for (const code of document.querySelectorAll('#deck .intro-procedure .sort-code > code')) {
-    const isC = !code.closest('.pseudocode');
-    // Keep the existing TeX spans and their rendered formulas.
+  for (const code of document.querySelectorAll('#deck .intro-procedure .sort-code:not(.pseudocode) > code')) {
     for (const node of [...code.childNodes]) {
-      if (node.nodeType === Node.TEXT_NODE) node.replaceWith(...highlightPseudocode(node.data, isC));
+      if (node.nodeType === Node.TEXT_NODE) node.replaceWith(...highlightPseudocode(node.data, true));
     }
   }
   initSlideReveals();

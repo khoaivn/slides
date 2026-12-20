@@ -1,12 +1,8 @@
-#deck .cover { text-align: center }
-#deck .cover h1 { position: absolute; inset: 270px 0 auto; font-size: 96px; line-height: 1.2 }
-#deck .authors { position: absolute; inset: 410px 0 auto; font-size: 36px }
-.page { position: absolute; right: 24px; bottom: 14px; font-size: 16px; color: var(--muted) }
 #deck { --accent: #7e57c2 }
 #deck .statement, #deck .linear-description {
   position: absolute;
   top: 173px;
-  left: 57px;
+  left: 66px;
   font-size: 32px;
   line-height: 1.28;
 }
@@ -14,7 +10,7 @@
 .statement p + p, .statement ul { margin-top: 21px }
 .statement ul { padding-left: 54px }
 .slide em { color: var(--accent); font-style: normal }
-#deck .linear-description { left: 57px; top: 230px; width: 481px }
+#deck .linear-description { left: 66px; top: 230px; width: 481px }
 .linear-code { position: absolute; top: 246px; left: 614px }
 .linear-code code { color: #001080; font: 25px/1.5 var(--dsa-code-font) }
 .type { color: #0000ff }
@@ -38,14 +34,11 @@
 #deck .slide pre.pseudocode {
   position: absolute;
   top: 178px;
-  left: 92px;
-  font: 31px/1.27 Georgia, serif;
+  left: 66px;
+  font: 20px/1.5 var(--dsa-code-font);
   white-space: pre;
   margin: 0;
   color: var(--ink);
 }
-.numbered { counter-reset: line }
-.numbered > span { display: block; counter-increment: line }
-.numbered > span::before { content: counter(line); display: inline-block; width: 2ch; margin-right: 2ch }
-#deck .comparison { position: absolute; left: 142px; top: 237px; width: 940px }
+#deck .comparison { position: absolute; left: 142px; top: 280px; width: 940px }
 #deck .comparison :is(th, td) { height: 81px; font-size: 27px }

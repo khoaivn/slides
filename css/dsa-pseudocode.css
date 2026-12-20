@@ -1,0 +1,28 @@
+body[data-presentation] #deck .slide.dsa-content {
+  & :is(pre, pre code, .node-code, .linear-code code) {
+    font: 400 20px/1.5 var(--dsa-code-font);
+    font-variant-ligatures: none;
+    text-align: left;
+    tab-size: 2;
+  }
+  & pre.pseudocode { counter-reset: listing; white-space: pre }
+  & .dsa-line { display: block; counter-increment: listing }
+  & .dsa-line::before {
+    content: counter(listing);
+    display: inline-block;
+    width: 22px;
+    margin-right: 3px;
+    color: #086460;
+    text-align: center;
+    font-size: 15px;
+    user-select: none;
+  }
+  & :is(.syntax-keyword, .kw) { color: #6d28d9 }
+  & .syntax-variable { color: #1e40af }
+  & :is(.syntax-number, .syntax-literal, .num) { color: #92400e }
+  & .syntax-operator { color: #be123c }
+  & :is(.syntax-function, .fn) { color: #047857 }
+  & .pseudocode .katex, & .pseudocode .katex .text { font-family: KaTeX_Main, serif }
+  & .pseudocode .katex :is(.mathnormal, .mathit) { font-family: KaTeX_Math, serif }
+  & .preorder-example .pseudocode text { font-family: var(--dsa-code-font) }
+}

@@ -312,13 +312,13 @@
     const values = [34, 17, 66, null, 68, 71, null, null];
     function call(i, x, y, width, link = '') {
       const gap = i < 3 ? ' ' : '';
-      const fn = '<tspan fill="#795e26">pre_order</tspan>';
-      const arr = '<tspan fill="#001080">Arr</tspan>';
-      const num = n => `<tspan fill="#098658">${n}</tspan>`;
+      const fn = '<tspan fill="#047857">pre_order</tspan>';
+      const arr = '<tspan fill="#1e40af">Arr</tspan>';
+      const num = n => `<tspan fill="#92400e">${n}</tspan>`;
       const lines = [
         `<tspan fill="blue">void</tspan> ${fn}(<tspan fill="blue">${i}</tspan>)`,
-        `  <tspan fill="#af00db">if</tspan> (${i}${gap}&lt;${gap}Max${gap}&amp;&amp;${gap}${arr}[${i}]${gap}!=${gap}Null)`,
-        `    <tspan fill="#795e26">printf</tspan>(${arr}[${i}])`,
+        `  <tspan fill="#6d28d9">if</tspan> (${i}${gap}&lt;${gap}Max${gap}&amp;&amp;${gap}${arr}[${i}]${gap}!=${gap}Null)`,
+        `    <tspan fill="#047857">printf</tspan>(${arr}[${i}])`,
         ...[1, 2].map(offset => `    ${fn}(${num(2)} * ${i} + ${num(offset)})`)
       ];
       return `${link ? `<path d="${link}" stroke="#009688" fill="none"/>` : ''}
@@ -366,7 +366,6 @@
     </svg>`;
     const index = deck.children.length;
     const example = slide('Duyệt tiền thứ tự', 'Preorder traversal', graphic);
-    example.querySelector('h2').remove();
     example.querySelector('.tree-body').replaceWith(example.querySelector('svg'));
     const groups = example.querySelectorAll('.preorder-step');
     function reveal(count) {

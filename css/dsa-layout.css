@@ -1,0 +1,110 @@
+/* Coordinates are measured before presentation.js scales the deck. */
+body[data-presentation] #deck > .slide.dsa-content {
+  --ink: #17242e;
+  --muted: #526472;
+  --teal: #087f81;
+  --line: #d9dfdf;
+  --active: #2563eb;
+  --write: #d97706;
+  --swap: #7c3aed;
+  --success: #166534;
+  --error: #b91c1c;
+  padding: 52px 66px 44px;
+  color: var(--ink);
+  font-family: var(--dsa-text-font);
+  font-weight: 400;
+
+  & > h2 {
+    margin: 0 0 24px;
+    font-size: 40px;
+    line-height: 1.16;
+    letter-spacing: normal;
+  }
+  & > h1 {
+    position: absolute;
+    inset: 52px 66px 44px;
+    display: grid;
+    align-content: center;
+    margin: 0;
+    text-align: center;
+    font-size: 72px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  &:first-child > h1 {
+    inset: 0 66px 0;
+    transform: translateY(-54px);
+    font-size: 96px;
+    line-height: 1.18;
+  }
+  & > .authors {
+    position: absolute;
+    inset: 452px 66px auto;
+    margin: 0;
+    text-align: center;
+    font-size: 36px;
+    line-height: 1.35;
+  }
+  &:first-child:not(.long-cover) > h1 { transform: translateY(-32px) }
+  &:first-child:not(.long-cover) > .authors { top: 410px }
+  & > :is(.page, .slide-page-number) {
+    position: absolute;
+    inset: auto 24px 14px auto;
+    color: var(--muted);
+    font: 16px/1 var(--dsa-text-font);
+    pointer-events: none;
+  }
+  & :is(h3, .authors, figcaption, caption, strong, b, th, td, svg text) { font-weight: 400 }
+  & h3 { font-size: 32px; line-height: 1.2 }
+  & > p:not(.authors, .complexity-caption),
+  & :is(.sort-prose p, .intro-list, .linked-list-bullets, .linked-condition p,
+    .tree-body p, .hash-body p, .content > p, .statement, .linear-description,
+    .complexity-list, .computer-resources > p, .dsa-prose) {
+    font-size: 30px;
+    line-height: 1.35;
+  }
+  & :is(.sort-prose, .tree-body, .statement, .dsa-prose) p { margin: 0 }
+  & :is(.sort-prose, .tree-body, .statement, .dsa-prose, .content) p + p { margin-top: 20px }
+  & :is(.intro-list, .linked-list-bullets, .complexity-list, .statement, .tree-body, .dsa-prose) li {
+    font-size: 30px;
+    line-height: 1.35;
+    margin-block: 0;
+  }
+  & :is(.intro-list, .linked-list-bullets, .complexity-list, .statement, .tree-body, .dsa-prose) li + li {
+    margin-top: 12px;
+  }
+  & :is(.dsa-secondary, li li, .array-notes p, .array-notes li, .linked-condition-cases) {
+    font-size: 28px;
+    line-height: 1.35;
+  }
+  & :is(.dsa-caption, .intro-device figcaption small, .sort-prose a, .complexity-caption) {
+    font-size: 22px;
+    color: var(--muted);
+  }
+  & :is(.dsa-columns, .tree-body, .with-visual:not(.intro-algorithm)) {
+    column-gap: 40px;
+    grid-template-columns: minmax(0, var(--left, 1fr)) minmax(0, var(--right, 1fr));
+  }
+  & .dsa-columns { display: grid; align-items: center }
+  & :is(.intro-procedure, .dsa-wide-left) { --left: 1.5fr }
+  & .dsa-wide-right { --right: 1.5fr }
+  & .tree-body:has(> :only-child), & .with-visual:has(> .sort-text:empty) { grid-template-columns: 1fr }
+  & .sort-body:not(.with-visual) > .sort-text { justify-content: center }
+  & .intro-property-copy p:not(.intro-property-check) { font-size: 28px; line-height: 1.35 }
+  & .intro-property-check { font-size: 22px }
+  & :is(.dsa-illustration, .dsa-formula, .expression, .hash-body > div > .math) { text-align: center }
+  & .dsa-illustration { display: grid; place-items: center; height: 510px }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #deck .dsa-content :is(.intro-reveal, .complexity-reveal, .intro-property-copy,
+    .intro-property-visual, .ranges table, .preorder-step, .sort-reveal-number) {
+    transition: opacity 200ms ease;
+  }
+  #deck .dsa-content :is(.intro-reveal, .complexity-reveal, .intro-property-copy,
+    .intro-property-visual, .sort-reveal-number)[aria-hidden="true"],
+  .dsa-content .ranges .pending, .dsa-content .preorder-step:not(.revealed) { opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #deck .dsa-content * { transition: none; animation: none }
+}

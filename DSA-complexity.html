@@ -6,8 +6,8 @@
 <meta name="description" content="DSA — Độ phức tạp thuật toán">
 <title>DSA · Complexity</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/complexity.css?v=search-index">
+<link rel="stylesheet" href="dsa.css?v=content">
+<link rel="stylesheet" href="css/complexity.css?v=content">
 </head>
 <body data-presentation="dsa-complexity" data-math-output="mathml">
 
@@ -148,14 +148,14 @@
     <div>
       <div class="prime-call">primeCheck(<span>n</span>)</div>
     <pre class="complexity-code"><code lang="en">bool primeCheck(int n) {
-    if (n == 2 || n == 3)
-        return true;
-    if (n &lt; 3 || n % 2 == 0 || n % 3 == 0)
-        return false;
-    for (int i = 5; 1LL * i * i &lt;= n; i += 6)
-        if (n % i == 0 || n % (i + 2) == 0)
-            return false;
+  if (n == 2 || n == 3)
     return true;
+  if (n &lt; 3 || n % 2 == 0 || n % 3 == 0)
+    return false;
+  for (int i = 5; 1LL * i * i &lt;= n; i += 6)
+    if (n % i == 0 || n % (i + 2) == 0)
+      return false;
+  return true;
 }</code></pre>
     </div>
     <span class="prime-arrow" aria-hidden="true">→</span>
@@ -226,10 +226,10 @@ m = k + i;</code>
         <div data-vi="Hai vòng lặp nối tiếp">Two consecutive loops</div>
         <code lang="en" translate="no">int sum = 0;
 for (int i = 1; i &lt;= a; ++i) {
-    sum += i;
+  sum += i;
 }
 for (int j = 1; j &lt;= b; ++j) {
-    sum += j;
+  sum += j;
 }</code>
         <dl>
           <div><dt data-vi="Vòng lặp thứ nhất">First loop</dt><dd data-tex="a"></dd></div>
@@ -244,11 +244,11 @@ for (int j = 1; j &lt;= b; ++j) {
         <div data-vi="Số lần lặp theo từng nhánh">Iterations per branch</div>
         <code lang="en" translate="no">int sum = 0;
 if (x &gt; 0) {
-    for (int i = 1; i &lt;= a; ++i)
-        sum += i;
+  for (int i = 1; i &lt;= a; ++i)
+    sum += i;
 } else {
-    for (int i = 1; i &lt;= 2 * a; ++i)
-        sum += i;
+  for (int i = 1; i &lt;= 2 * a; ++i)
+    sum += i;
 }</code>
         <dl>
           <div><dt data-vi="Điều kiện đúng">Condition is true</dt><dd data-tex="a"></dd></div>
@@ -263,7 +263,7 @@ if (x &gt; 0) {
         <div data-vi="Thời gian thực hiện vòng lặp">Loop running time</div>
         <code lang="en" translate="no">int sum = 0;
 for (int i = 1; i &lt;= a; ++i) {
-    sum += i;
+  sum += i;
 }</code>
         <dl>
           <div><dt data-vi="Giá trị của biến lặp">Loop variable values</dt><dd data-tex="i = 1, 2, \ldots, a"></dd></div>
@@ -287,10 +287,10 @@ for (int i = 1; i &lt;= a; ++i) {
     <div class="search-demo">
       <h3 data-vi="Tìm kiếm tuyến tính">Linear search</h3>
       <pre class="complexity-code"><code lang="en" translate="no">int search(int Arr[], int n, int x) {
-    for (int i = 0; i &lt; n; i++)
-        if (Arr[i] == x)
-            return i;
-    return -1;
+  for (int i = 0; i &lt; n; i++)
+    if (Arr[i] == x)
+      return i;
+  return -1;
 }</code></pre>
       <div class="search-case worst">
         <span><span data-vi="Xấu nhất,">Worst case,</span> <span data-tex="x = 5"></span></span>
@@ -343,6 +343,7 @@ for (int i = 1; i &lt;= a; ++i) {
   <aside class="speaker-notes" data-vi="Nguồn: 1.1 slide Complexity.pptx, trang 9. Đồ thị minh họa xu hướng tăng, không theo tỷ lệ. Mỗi vòng lặp lồng nhau chạy n lần. Liệt kê hoán vị cần ít nhất n! lượt, và in n phần tử cho mỗi hoán vị làm tăng chi phí thêm một hệ số n.">Source: 1.1 slide Complexity.pptx, slide 9. The curves are schematic. Each nested loop runs n times. Listing permutations needs at least n! visits, and printing n entries per permutation adds a factor of n.</aside>
 </section>
 <section class="slide" data-title="Function growth" data-vi-title="Tốc độ tăng của hàm" data-time="—" data-original-slide="10">
+  <h2 data-vi="Tốc độ tăng của hàm">Function growth</h2>
   <table class="complexity-table complexity-values">
     <thead><tr><th scope="col" data-vi="Độ phức tạp">Complexity</th><th scope="col"><span data-tex="n=1">n=1</span></th><th scope="col"><span data-tex="n=10">n=10</span></th><th scope="col"><span data-tex="n=100">n=100</span></th><th scope="col"><span data-tex="n=1000">n=1000</span></th></tr></thead>
     <tbody>
@@ -381,13 +382,14 @@ for (int i = 1; i &lt;= a; ++i) {
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="js/translations.js" defer></script>
+<script src="js/dsa/layout.js?v=content" defer></script>
 <script src="presentation.js" defer></script>
 <script src="js/remote.js" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
-<script src="js/dsa/reveals.js" defer></script>
+<script src="js/dsa/reveals.js?v=content" defer></script>
 <script src="js/dsa/highlight.js?v=cpp" defer></script>
-<script src="js/dsa/complexity.js?v=search-index" defer></script>
+<script src="js/dsa/complexity.js?v=content" defer></script>
 <script src="js/dsa/top500.js" defer></script>
 <script src="dsa.js" defer></script>
 </body>

@@ -63,7 +63,7 @@
 
   @media screen {
     .complexity-reveal[aria-hidden="true"] { visibility: hidden; }
-    .complexity-reveal { transition: opacity .25s; }
+    .complexity-reveal { transition: opacity .2s; }
     .complexity-reveal[aria-hidden="true"] { opacity: 0; }
   }
 
@@ -112,7 +112,7 @@
   .complexity-columns {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    gap: 35px;
+    gap: 40px;
     align-items: start;
   }
 
@@ -139,7 +139,7 @@
 
   .prime-demo {
     display: grid;
-    grid-template-columns: 278px 52px 1fr 52px 216px;
+    grid-template-columns: 300px 48px 1fr 48px 200px;
     align-items: center;
     margin-top: 36px;
     text-align: center;
@@ -255,7 +255,7 @@
 
   .experiment-comparison {
     grid-area: 2 / 5 / 4;
-    padding: 14px 12px;
+    padding: 8px 12px;
     font-size: 22px;
     background: #eff6f4;
     border-radius: 10px;
@@ -273,29 +273,19 @@
   .experiment-comparison i { height: 24px; background: var(--teal); }
   .experiment-comparison i.half { width: 50%; }
 
-  .slide-page-number {
-    position: absolute;
-    right: 24px;
-    bottom: 14px;
-    font-size: 16px;
-    line-height: 1;
-    color: var(--muted);
-    pointer-events: none;
-  }
-
   .complexity-rules {
     position: relative;
     margin: 0;
     padding: 0;
     height: 490px;
-    font-size: 24px;
-    line-height: 1.24;
+    font-size: 28px;
+    line-height: 1.35;
     list-style: none;
   }
 
   .complexity-rules li {
     width: 44%;
-    padding: 14px 12px;
+    padding: 8px 12px;
     border-bottom: 1px solid var(--line);
     transition: none;
   }
@@ -324,7 +314,7 @@
     display: block;
     padding: 14px 18px;
     background: #eff6f4;
-    font: 21px/1.32 var(--dsa-code-font);
+    font: 20px/1.32 var(--dsa-code-font);
     white-space: pre;
   }
   .constant-examples {
@@ -367,14 +357,14 @@
     margin: 18px 0 0;
   }
 
-  .complexity-search { grid-template-columns: 33.333% 1fr; gap: 32px; }
+  .complexity-search { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 40px; }
   .notation-cases {
     align-self: stretch;
     border-right: 1px solid var(--line);
     padding-right: 24px;
   }
   #deck .notation-cases p {
-    font-size: 27px;
+    font-size: 28px;
     line-height: 1.35;
     padding: 12px;
     margin: 0 0 18px;
@@ -428,7 +418,7 @@
   .complexity-search:has(.notation-cases p:first-child:not([aria-hidden]) + p[aria-hidden]) li:last-child,
   .complexity-search:has(.notation-cases p:nth-child(2):not([aria-hidden]) + p[aria-hidden]) li:first-child,
   .complexity-search:has(.notation-cases p:last-child:not([aria-hidden])) li:nth-child(4) {
-    background: var(--teal);
+    background: var(--active);
     color: white;
   }
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -455,8 +445,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    margin-top: 28px;
-    padding: 18px 24px;
+    margin-top: 12px;
+    padding: 7px 14px;
     background: #eff6f4;
     border-left: 3px solid var(--teal);
     font-size: 21px;

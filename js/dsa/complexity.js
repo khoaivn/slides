@@ -1,14 +1,6 @@
 'use strict';
 
 (() => {
-  document.querySelectorAll('#deck > .slide').forEach((slide, index) => {
-    if (index === 0) return;
-    const number = document.createElement('span');
-    number.className = 'slide-page-number';
-    number.textContent = index + 1;
-    slide.append(number);
-  });
-
   const question = document.querySelector('#deck [data-original-slide="2"]');
   const answer = document.querySelector('#deck [data-original-slide="3"]');
   const from = question.querySelector('h2');

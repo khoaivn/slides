@@ -2,30 +2,6 @@
 
 // Sort deck.
 function initSortDeck() {
-  // Fit dense source slides within the shared 1280 × 720 canvas.
-  (() => {
-    function fitSourceContent() {
-      for (const slide of document.querySelectorAll('.sort-slide')) {
-        const body = slide.querySelector('.sort-body');
-        if (!body || !body.querySelector('.sort-text')) continue;
-        const original = slide.getAttribute('style');
-        Object.assign(slide.style, {display:'block',position:'absolute',visibility:'hidden',transform:'none'});
-        const text = body.querySelector('.sort-text');
-        for (const child of text.children) child.style.zoom = '';
-        let factor = 1;
-        for (let attempt = 0; attempt < 8; attempt++) {
-          const height = text.scrollHeight;
-          const widest = Math.max(text.clientWidth, ...Array.from(text.querySelectorAll('pre')).map(el => el.scrollWidth));
-          if (height <= body.clientHeight + 1 && widest <= text.clientWidth + 1) break;
-          factor *= Math.min(.96, body.clientHeight / height, text.clientWidth / widest);
-          for (const child of text.children) child.style.zoom = factor;
-        }
-        if (original === null) slide.removeAttribute('style'); else slide.setAttribute('style', original);
-      }
-    }
-    if (document.fonts) document.fonts.ready.then(fitSourceContent); else fitSourceContent();
-  })();
-
   // Reveal the sorted row one value at a time before advancing the deck.
   (() => {
     const example = document.querySelector('.sort-slide[data-source-slide="4"]');

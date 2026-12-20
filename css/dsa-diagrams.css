@@ -1,0 +1,36 @@
+#deck .slide.dsa-content {
+  & :is(.linked-diagram, .tree-body svg, .hash-body svg, .dsa-diagram) text {
+    font-family: var(--dsa-text-font);
+  }
+  & :is(.linked-diagram:not(.linked-flow), .dsa-diagram) text,
+  & :is(.node-value, .counting-array > span, .tree-array td, .linear-array td, .ranges td) {
+    font-size: 24px;
+  }
+  & :is(.intro-array-values td, .complexity-array li, .tree-body text.node-value) { font-size: 24px }
+  & :is(.dsa-index, .intro-array tr:last-child td, .linear-array tr:last-child td, .tree-array tr:last-child td),
+  & .complexity-array li::after { font-size: 18px }
+  & :is(.intro-array-values td, .counting-array > span, .complexity-array li) {
+    border-width: 2px;
+    border-radius: 4px;
+  }
+  & :is(.linear-array, .ranges) :is(td, th) { border: 1px solid var(--line) }
+  & .linear-array th { background: #e6f3ed; font-size: 26px }
+  & .ranges td.mid { background: #eef5ff }
+  & .tree-body .current circle { fill: #eef5ff; stroke: var(--active) }
+  & .tree-body .visited circle { fill: #e6f3ed; stroke: var(--success) }
+  & .prime-tests .complexity-reveal { color: var(--success) }
+  & :is(.linked-diagram, .dsa-diagram) :is(.link, .link-prev, rect, line, circle, path[stroke]) {
+    stroke-width: 2;
+  }
+  & :is(.linked-diagram, .dsa-diagram) rect[rx] { rx: 4px; ry: 4px }
+  & :is(.target, .ranges td.mid, .dsa-active) { color: var(--active) }
+  & .dsa-write { color: var(--write) }
+  & .dsa-swap { color: var(--swap) }
+  & .dsa-success { color: var(--success) }
+  & .dsa-error { color: var(--error) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #deck .dsa-content :is(svg text:not(.sort-reveal-number), svg rect, svg circle, td, .target, .counting-array > span) {
+    transition: color 150ms ease, background-color 150ms ease, fill 150ms ease, stroke 150ms ease;
+  }
+}

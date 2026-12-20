@@ -1,17 +1,13 @@
-#deck .cover { text-align: center }
-#deck .cover h1 { position: absolute; inset: 270px 0 auto; font-size: 96px; line-height: 1.2 }
-#deck .authors { position: absolute; inset: 410px 0 auto; font-size: 36px }
-.page { position: absolute; right: 24px; bottom: 14px; font-size: 16px; color: var(--muted) }
 /* Body coordinates follow the 960 × 540 source, scaled to the 1280 × 720 deck. */
-.content { position: absolute; inset: 161px 44px 34px; font-size: 28px; line-height: 1.28 }
-.content > p { width: 570px; margin: 10px 0 0 13px; font-size: 28px }
-.content > p + p, .expression { margin: 21px 0 0 13px }
+.content { position: absolute; inset: 122px 66px 44px; font-size: 28px; line-height: 1.28 }
+.content > p { width: 570px; margin: 0; font-size: 28px }
+.content > p + p, .expression { margin: 20px 0 0 }
 .content svg { position: absolute; display: block; fill: var(--ink); text-anchor: middle }
 .stack { left: 63px; top: 175px; width: 533px; font-size: 24px }
 .books { left: 724px; top: -2px; width: 354px }
-.queue { left: 614px; top: 7px; width: 588px; font-size: 27px }
+.queue { left: 610px; top: 7px; width: 538px; font-size: 27px }
 .people { left: 0; top: 221px; width: 1020px }
-.priority { left: 608px; top: -58px; width: 586px; font-size: 20px }
+.priority { left: 610px; top: 0; width: 538px; font-size: 20px }
 .expression { font-size: 30px }
 
 .compare {
@@ -25,7 +21,7 @@
 .compare th { text-align: center; height: 77px; font-size: 31px }
 .compare th:first-child { width: 44.75% }
 .compare p { margin: 0; font-size: 27px; line-height: 1.22 }
-.compare .name { color: #007d89 }
+.compare .name { color: var(--ink) }
 .compare tbody tr + tr td { text-align: center; vertical-align: top; padding-top: 18px }
 [data-page="4"] th:first-child { width: 50% }
 [data-page="4"] th { height: 106px }
@@ -36,20 +32,9 @@
 [data-page="12"] th:first-child { width: 47.6% }
 [data-page="12"] th { height: 61px }
 #deck pre.pseudocode {
-  font-size: var(--listing-size, 26px);
+  font-size: 20px;
   line-height: 1.5;
   white-space: pre;
   color: var(--ink);
   margin: 0;
 }
-[data-page="5"] { --listing-size: 29px }
-[data-page="6"] { --listing-size: 27px }
-[data-page="11"] { --listing-size: 23px }
-[data-page="12"] { --listing-size: 22px }
-[data-page="12"] td + td { --listing-size: 27px }
-.pseudocode .keyword { color: #af00db }
-.pseudocode .function { color: #795e26 }
-.pseudocode .variable { color: #001080 }
-.pseudocode .number { color: #098658 }
-.pseudocode .literal { color: #0000ff }
-.pseudocode .alert { color: #a31515 }

@@ -5,15 +5,15 @@
 <meta name="description" content="DSA — Cấu trúc dữ liệu và giải thuật.">
 <title>DSA-Introdution</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="dsa.css">
-<link rel="stylesheet" href="css/introduction.css">
+<link rel="stylesheet" href="dsa.css?v=content">
+<link rel="stylesheet" href="css/introduction.css?v=content">
 
 </head>
 <body data-presentation="dsa-introdution" data-math-output="mathml">
 
 <header class="toolbar"><a class="brand" href="#1" aria-label="First slide">DSA <span>Cấu trúc dữ liệu và giải thuật</span></a><div class="tools"><a id="languageToggle" class="library-link" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">EN</a><a class="library-link" href="dsa.html" title="Chọn bài thuyết trình" aria-label="Chọn bài thuyết trình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></path></svg></a><button id="remoteBtn" type="button" title="Điều khiển từ xa" aria-label="Điều khiển từ xa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/></rect><path d="M10 18h4"/></path></svg></button><button id="laserBtn" title="Laser pointer (L)" aria-pressed="false" aria-label="Laser pointer (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></path></svg></button><button id="penBtn" aria-keyshortcuts="P" title="Pen (P)" aria-pressed="false" aria-label="Pen (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4M4 16l4 4"/></path></svg></button><button id="clearInkBtn" title="Clear drawing on this slide" aria-label="Clear drawing on this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 9-10a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-7 8H9l-6-6a1 1 0 0 1 0-1Zm4-4 10 9M14 21h8"/></path></svg></button><button id="overviewBtn" title="Slide overview (O)" aria-label="Slide overview (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/></rect><rect x="14" y="3" width="7" height="7" rx="1"/></rect><rect x="3" y="14" width="7" height="7" rx="1"/></rect><rect x="14" y="14" width="7" height="7" rx="1"/></rect></svg></button><button id="notesBtn" title="Speaker notes (N)" aria-pressed="false" aria-label="Speaker notes (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v14l-5 4H4V3Zm11 18v-5h5M8 7h8M8 11h8M8 15h3"/></path></svg></button><button id="fullBtn" title="Fullscreen (F)" aria-label="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></path></svg></button></div></header>
 <main id="deck" tabindex="-1" aria-label="DSA — Cấu trúc dữ liệu và giải thuật">
-<section class="slide sort-slide cover" data-title="Cấu trúc dữ liệu và giải thuật" data-time="—" data-original-slide="1">
+<section class="slide sort-slide cover long-cover" data-title="Cấu trúc dữ liệu và giải thuật" data-time="—" data-original-slide="1">
   <h1>Cấu trúc dữ liệu và giải thuật</h1>
   <p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>
   <aside class="speaker-notes">Nguồn: 1. slide Introduction.pptx, trang 1.</aside>
@@ -232,14 +232,14 @@ https://github.com/carlosacchi/apple-silicon-bench/wiki/Scoring-Methodology#gpu-
   <h2>Chèn phần tử</h2>
   <div class="sort-body with-visual intro-procedure">
     <div class="sort-text"><pre class="sort-code pseudocode"><code>Algorithm <strong class="syntax-function">INSERT</strong><span data-tex="(A,n,x,\mathrm{pos})">(A, n, x, pos)</span>
-    for <span data-tex="i\gets n-1">i ← n − 1</span> downto <span data-tex="\mathrm{pos}">pos</span> do
-        <span data-tex="A[i+1]\gets A[i]">A[i + 1] ← A[i]</span>
-    end for
-    <span data-tex="A[\mathrm{pos}]\gets x">A[pos] ← x</span>
+  for <span data-tex="i\gets n-1">i ← n − 1</span> downto <span data-tex="\mathrm{pos}">pos</span> do
+    <span data-tex="A[i+1]\gets A[i]">A[i + 1] ← A[i]</span>
+  end for
+  <span data-tex="A[\mathrm{pos}]\gets x">A[pos] ← x</span>
 End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int n, int x, int pos){
-   for (int i = n - 1; i &gt;= pos; i--)
-       A[i + 1] = A[i];
-   A[pos] = x;
+  for (int i = n - 1; i &gt;= pos; i--)
+    A[i + 1] = A[i];
+  A[pos] = x;
 }</code></pre></div>
     <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="495 20 410 500" role="img" aria-label="Lưu đồ: Chèn phần tử">
       <defs>
@@ -278,8 +278,8 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
   <h2>Xoá phần tử</h2>
   <div class="sort-body with-visual intro-procedure">
     <div class="sort-text"><pre class="sort-code"><code>void delete(int A[], int n, int pos){
-   for (int i = pos; i &lt; n - 1; i++)
-       A[i] = A[i + 1];
+  for (int i = pos; i &lt; n - 1; i++)
+    A[i] = A[i + 1];
 }</code></pre></div>
     <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="485 13 395 435" role="img" aria-label="Lưu đồ: Xoá phần tử">
       <defs>
@@ -315,8 +315,8 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
   <h2>Duyệt</h2>
   <div class="sort-body with-visual intro-procedure">
     <div class="sort-text"><pre class="sort-code"><code>void visit(int A[], int n){
-   for (int i = 0; i &lt; n; i++)
-       printf(&quot;%d &quot;, A[i]);
+  for (int i = 0; i &lt; n; i++)
+    printf(&quot;%d &quot;, A[i]);
 }</code></pre></div>
     <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="500 25 400 485" role="img" aria-label="Lưu đồ: Duyệt">
       <defs>
@@ -352,10 +352,10 @@ End Algorithm</code></pre><pre class="sort-code"><code>void insert(int A[], int 
   <h2>Tìm kiếm</h2>
   <div class="sort-body with-visual intro-procedure">
     <div class="sort-text"><pre class="sort-code"><code>int search(int A[], int n, int x){
-   for (int i = 0; i &lt; n; i++)
-       if (A[i] == x)
-           return i;
-   return -1;
+  for (int i = 0; i &lt; n; i++)
+    if (A[i] == x)
+      return i;
+  return -1;
 }</code></pre></div>
     <div class="sort-visual"><svg class="sort-diagram intro-diagram" viewBox="475 15 425 490" role="img" aria-label="Lưu đồ: Tìm kiếm">
       <defs>
@@ -724,8 +724,8 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
     <section class="intro-property">
       <div class="intro-property-copy">
         <h3 data-vi="Tính chính xác">Correctness</h3>
-        <p data-vi="Cho kết quả đúng với mọi đầu vào hợp lệ.">Produces the correct result for every valid input.</p>
-        <p class="intro-property-check" data-vi="Máy chấm sẽ hiện đúng bao nhiêu %">Judge shows the percentage of correct results</p>
+        <p data-vi="Cho kết quả đúng với mọi đầu vào hợp lệ.">Gives the right result for every valid input.</p>
+        <p class="intro-property-check" data-vi="Máy chấm cho biết tỷ lệ kết quả đúng.">The judge reports the percentage of correct results.</p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-target" role="img" aria-label="An arrow hits the center of a target" data-vi-label="Mũi tên trúng tâm bia"><span aria-hidden="true"></span></div>
@@ -735,7 +735,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       <div class="intro-property-copy">
         <h3 data-vi="Tính hữu hạn">Finiteness</h3>
         <p data-vi="Kết thúc sau một số bước hữu hạn.">Terminates after a finite number of steps.</p>
-        <p class="intro-property-check" data-vi="Máy chấm giới hạn thời gian chạy thuật toán.">Judge limits the algorithm’s runtime.</p>
+        <p class="intro-property-check" data-vi="Máy chấm giới hạn thời gian chạy thuật toán.">The judge limits the algorithm’s runtime.</p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-finite" role="img" aria-label="A path from start through five steps to finish" data-vi-label="Lộ trình từ lúc bắt đầu qua năm bước đến khi kết thúc">
@@ -769,7 +769,7 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
       <div class="intro-property-copy">
         <h3 data-vi="Tính tổng quát">Generality</h3>
         <p data-vi="Áp dụng cho cả một lớp đầu vào hợp lệ.">Applies to an entire class of valid inputs.</p>
-        <p class="intro-property-check" data-vi="Máy chấm giới hạn bài toán một lớp input nhất định.">Judge restricts the problem to a specified class of inputs.</p>
+        <p class="intro-property-check" data-vi="Máy chấm kiểm tra một lớp đầu vào xác định.">The judge tests a specified class of inputs.</p>
       </div>
       <div class="intro-property-visual">
         <div class="intro-general">
@@ -820,12 +820,13 @@ https://www.cs.columbia.edu/~sedwards/classes/2024/4840-spring/verilog.pdf#page=
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="js/translations.js" defer></script>
+<script src="js/dsa/layout.js?v=content" defer></script>
 <script src="presentation.js" defer></script>
 <script src="js/remote.js" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
 <script src="js/dsa/highlight.js" defer></script>
-<script src="js/dsa/reveals.js" defer></script>
+<script src="js/dsa/reveals.js?v=content" defer></script>
 <script src="dsa.js" defer></script>
 </body>
 </html>

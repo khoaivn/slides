@@ -4,11 +4,6 @@
     font-family: var(--dsa-text-font);
   }
 
-  body[data-presentation="dsa-introdution"] .cover h1 {
-    top: 275px;
-    font-size: 68px;
-  }
-
   .intro-list {
     margin: 0;
     padding-left: 32px;
@@ -355,7 +350,7 @@
   .intro-pointer-link span:last-child {
     color: var(--teal);
     font-size: 52px;
-    line-height: .7;
+    line-height: 1;
   }
 
   .intro-algorithm {
@@ -691,9 +686,10 @@
 
   @media screen {
     .intro-properties {
-      min-height: 480px;
+      height: 540px;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       grid-template-rows: repeat(4, minmax(0, 1fr));
-      gap: 12px 38px;
+      gap: 12px 40px;
     }
 
     .intro-property {

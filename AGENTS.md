@@ -24,6 +24,35 @@ When a slide or its source material contains an image file, redraw the image usi
 
 In every DSA deck, use bold teal (`var(--teal)`, weight 700) only for the main title of each slide, including cover and section titles. Keep subheadings, table headers, captions and other slide text at regular weight. Use the standard dark text color for body copy. Preserve colors that convey meaning in diagrams, code and interactive simulations.
 
+# DSA simulation slides
+
+When creating or editing a DSA simulation slide, use Linked Lists for pseudocode and layout, and Sort for playback and input controls. Apply these rules in both languages. Dimensions below are CSS pixels on the 1280 × 720 slide before scaling.
+
+## Pseudocode (Linked Lists)
+
+Follow `css/linked-simulation.css`, `css/simulations.css` and `css/dsa-fonts.css`.
+
+- Use English, SF Mono 20px, 26.2px line height, 2px padding above and below each line, and 9px between lines. Consecutive single-line rows start 39.2px apart. Indent by two spaces per level.
+- Center 15px line numbers in a 22px column with a 3px gap before the code. Use `#086460` for numbers. Highlight the executing row in `#e6f3ed` and its number in white on `#08706b`.
+- Use the Linked Lists syntax colors for keywords, variables, numbers, literals, operators and functions. As an exception to the regular-weight rule, bold only the algorithm name in the declaration (700). Keep parameters and calls regular. Preserve the existing regular declaration and 8px line gaps on Linked Lists slide 42 (`double-delete-after`).
+
+## Layout (Linked Lists)
+
+Follow `DSA-linked-lists.html`, `css/linked-lists.css` and `css/linked-simulation.css`.
+
+- Align the title with the left edge of the visualization. Place the visualization above the controls on the left. Place the pseudocode on the right spanning both rows. Use 8px inner margins and 8px gaps. Size the code column to its content and give the visualization the remaining width. When code is hidden, reclaim its space.
+- Use a 1px `#d9dfdf` border, 4px corner radius and code panel padding of 12px top and bottom, 3px left and 5px right.
+- For long listings, first extend the panel down to the bottom of the controls. Only then extend upward beside the title as needed. Keep the diagram and controls in place. If the code still overflows, scroll within the panel and keep the active line visible. Avoid clipping or overlapping the title, controls or slide footer.
+
+## Playback and input controls (Sort)
+
+Follow the main Sort simulation in `assets/dsa-sort/selection-simulation/index.html` and `css/sorting-simulation.css`.
+
+- Below the visualization, place playback on the left and data entry on the right with an 8px gap. Use Reset, Previous, Play/Pause/Replay, Next, then speed, in that order. Use accessible icon buttons with localized labels.
+- Use 40px-high buttons with 6px gaps. Reset, Previous and Next are 40px wide with 20px icons. Play fills the remaining space with a minimum width of 38px and a 24px icon.
+- Show the current speed multiplier with a slider from 0.25× to 3× in 0.25× steps, initially 1×. Place the 4px progress track along the bottom of the visualization with a 14px interaction area.
+- Use 43px-high input controls. For array simulations, order them as values, Apply, item count and Random. Use 43px square buttons and count field. Adapt the fields to the algorithm while retaining the control layout.
+
 # Bilingual slide decks
 
 Keep the English and Vietnamese versions of each bilingual slide deck in sync. Apply changes to both versions in the same update and verify that slide order, content, formulas, figures, and animations match across languages.

@@ -195,7 +195,10 @@
     overflow-wrap: anywhere;
   }
 
-  #play {min-width: 68px}
+  .array-controls header :is(#previous, #play, #next) {
+    width: 63px;
+    min-width: 0;
+  }
 
   .array-controls {
     flex-wrap: wrap;
@@ -228,12 +231,6 @@
   .array-controls #play svg {
     fill: currentColor;
     stroke: none;
-  }
-
-  .array-controls header label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
   }
 
   .array-controls header select {
@@ -316,6 +313,6 @@
   @media (max-width: 360px) {
     .array-controls > header {gap: 4px}
     .array-controls > header > button {padding-inline: 5px}
-    #play {min-width: 44px}
+    .array-controls header :is(#previous, #play, #next) {width: 44px}
   }
 }

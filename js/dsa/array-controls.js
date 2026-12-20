@@ -55,7 +55,7 @@ function fitSortPseudocode(code, panel, controls) {
         requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(requiredHeight - available + rise)));
         const limit = codeBottom === undefined ? available : codeBottom - panelTop - panelChrome;
         code.style.maxHeight = Math.floor(limit) + 'px';
-        if (code.scrollHeight > code.clientHeight && code.firstElementChild) {
+        if (!code.classList.contains('sort-pseudocode') && code.scrollHeight > code.clientHeight && code.firstElementChild) {
           const row = getComputedStyle(code.firstElementChild);
           for (const property of ['line-height', 'padding-top', 'padding-bottom']) {
             code.style.setProperty('--sort-code-' + property, row.getPropertyValue(property));

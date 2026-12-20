@@ -4,20 +4,12 @@ import GoogleSignIn
 @main
 struct SlideRemoteApp: App {
   @StateObject private var remote = Remote()
-  @Environment(\.scenePhase) private var phase
 
   var body: some Scene {
     WindowGroup {
       Controller(remote: remote)
         .tint(.teal)
         .onOpenURL { _ = GIDSignIn.sharedInstance.handle($0) }
-        .task(id: remote.signedIn && phase == .active) {
-          guard remote.signedIn, phase == .active else { return }
-          await remote.observe()
-        }
-        .onChange(of: phase) { _, value in
-          if value == .background { remote.reset() }
-        }
         .onChange(of: remote.live) { _, live in UIApplication.shared.isIdleTimerDisabled = live }
     }
   }
@@ -25,6 +17,7 @@ struct SlideRemoteApp: App {
 
 struct Controller: View {
   @ObservedObject var remote: Remote
+  @Environment(\.scenePhase) private var phase
   @State private var revision = 0
   @State private var drawing = false
   @Environment(\.verticalSizeClass) private var height
@@ -38,7 +31,7 @@ struct Controller: View {
         Spacer()
         if remote.signedIn {
           Menu {
-            Button("Tải lại", systemImage: "arrow.clockwise") { revision += 1 }
+            Button("Tải lại", systemImage: "arrow.clockwise") { reconnect() }
             Menu("Màu nền") {
               Button("Trắng") { remote.background("#ffffff") }
               Button("Xám xanh") { remote.background("#f5f7fa") }
@@ -51,7 +44,7 @@ struct Controller: View {
           } label: { Image(systemName: "ellipsis.circle").font(.title2) }
         }
       }
-      if !remote.message.isEmpty {
+      if !remote.message.isEmpty && (!remote.signedIn || remote.room != nil) {
         Text(remote.message).font(.callout).foregroundStyle(.secondary)
       }
       if !remote.signedIn {
@@ -114,10 +107,25 @@ struct Controller: View {
         }.disabled(!remote.live || remote.pending != nil)
       } else {
         Spacer()
-        ProgressView("Đang chờ bài trình chiếu")
+        Image(systemName: "rectangle.on.rectangle").font(.largeTitle).foregroundStyle(.teal)
+        Text(remote.message.isEmpty ? "Đang kết nối với Firebase…" : remote.message)
+          .multilineTextAlignment(.center)
+        Button("Kết nối lại") { reconnect() }.buttonStyle(.borderedProminent)
         Spacer()
       }
     }.padding(.horizontal).padding(.vertical, compact ? 4 : 12)
+    .task(id: remote.signedIn && phase == .active ? revision : nil) {
+      guard remote.signedIn, phase == .active, !Task.isCancelled else { return }
+      await remote.observe()
+    }
+    .onChange(of: phase) { _, value in
+      if value == .background { remote.reset() }
+    }
+  }
+
+  private func reconnect() {
+    remote.reconnect()
+    revision += 1
   }
 
   private func gesture(_ size: CGSize) -> some Gesture {

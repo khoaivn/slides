@@ -37,6 +37,14 @@ struct Room: Decodable {
   let presenterAnnotation: Annotation?
   let annotation: Annotation?
 
+  static func decodeSnapshot(_ object: Any?, now: Double) throws -> Room? {
+    guard let object, !(object is NSNull) else { return nil }
+    guard JSONSerialization.isValidJSONObject(object) else { throw CocoaError(.coderReadCorrupt) }
+    let data = try JSONSerialization.data(withJSONObject: object)
+    let room = try JSONDecoder().decode(Room.self, from: data)
+    return room.expiresAt > now ? room : nil
+  }
+
   static let decks: [String: String] = [
     "dsa-search": "DSA-search", "dsa-linked-lists": "DSA-linked-lists",
     "dsa-stackqueue": "DSA-stackqueue", "dsa-tree": "DSA-tree",

@@ -61,6 +61,7 @@ final class Remote: ObservableObject {
   func logout() {
     do { try Auth.auth().signOut() } catch { message = "Không thể đăng xuất."; return }
     GIDSignIn.sharedInstance.signOut()
+    observation = UUID()
     signedIn = false
     reset()
     message = ""
@@ -88,13 +89,26 @@ final class Remote: ObservableObject {
     try await reference.child(path).setValue(object)
   }
 
+  func reconnect() {
+    observation = UUID()
+    reset()
+    message = "Đang kết nối lại với Firebase…"
+    database.goOffline()
+    database.goOnline()
+  }
+
   private func receive(_ snapshot: DataSnapshot) {
-    guard let object = snapshot.value, JSONSerialization.isValidJSONObject(object),
-          let data = try? JSONSerialization.data(withJSONObject: object),
-          let value = try? JSONDecoder().decode(Room.self, from: data),
-          value.expiresAt > Date().timeIntervalSince1970 * 1000 else {
+    let value: Room
+    do {
+      guard let current = try Room.decodeSnapshot(snapshot.value, now: Date().timeIntervalSince1970 * 1000) else {
+        reset()
+        message = "Chưa có phiên đang mở. Hãy mở trang slide và đăng nhập trên máy tính."
+        return
+      }
+      value = current
+    } catch {
       reset()
-      message = "Hãy mở bài trình chiếu trên máy tính."
+      message = "Không đọc được dữ liệu phiên. Hãy tải lại trang slide trên máy tính."
       return
     }
     if room?.sessionId != value.sessionId { reset() }
@@ -121,14 +135,17 @@ final class Remote: ObservableObject {
     observation = id
     online = false
     live = false
+    message = "Đang kết nối với Firebase…"
     let connection = database.reference(withPath: ".info/connected")
     let connectionHandle = connection.observe(.value) { [weak self] snapshot in
       guard let self, observation == id else { return }
       online = snapshot.value as? Bool == true
-      if !online {
+      if online {
+        message = "Đang nhận dữ liệu từ máy tính…"
+      } else {
         live = false
         pulse = Pulse()
-        message = "Mất kết nối. Đang thử lại…"
+        message = "Đang kết nối với Firebase. Hãy kiểm tra mạng nếu chờ lâu."
       }
     }
     defer {
@@ -137,8 +154,11 @@ final class Remote: ObservableObject {
     }
     while signedIn && !Task.isCancelled && observation == id {
       var denied = false
+      var received = false
+      let started = ProcessInfo.processInfo.systemUptime
       let handle = reference.observe(.value, with: { [weak self] snapshot in
         guard let self, observation == id, signedIn else { return }
+        received = true
         receive(snapshot)
       }, withCancel: { [weak self] _ in
         guard let self, observation == id else { return }
@@ -150,6 +170,12 @@ final class Remote: ObservableObject {
       while !denied && !Task.isCancelled && signedIn && observation == id {
         try? await Task.sleep(for: .seconds(1))
         guard observation == id, !Task.isCancelled else { break }
+        if !received && !denied && ProcessInfo.processInfo.systemUptime - started >= 12 {
+          message = online ? "Firebase chưa trả dữ liệu phiên. Đang kết nối lại…" : "Chưa kết nối được Firebase. Kiểm tra mạng trên iPhone."
+          database.goOffline()
+          database.goOnline()
+          break
+        }
         if live && !pulse.live(at: ProcessInfo.processInfo.systemUptime) {
           live = false
           message = "Đang chờ tín hiệu từ máy tính…"

@@ -34,3 +34,18 @@ for (key, file) in Room.decks {
   precondition(FileManager.default.fileExists(atPath: file + ".html"))
 }
 print("Room protocol, navigation, heartbeat and \(Room.decks.count) deck mappings OK")
+
+let emptyRoom = try Room.decodeSnapshot(NSNull(), now: 10)
+precondition(emptyRoom == nil)
+let payload: [String: Any] = [
+  "sessionId": "test", "presentation": "dsa-tree", "total": 5, "expiresAt": 100,
+  "state": ["slide": 0, "ack": "", "heartbeat": 20]
+]
+let activeRoom = try Room.decodeSnapshot(payload, now: 99)
+let expiredRoom = try Room.decodeSnapshot(payload, now: 100)
+precondition(activeRoom?.sessionId == "test" && expiredRoom == nil)
+do {
+  _ = try Room.decodeSnapshot(["state": 1], now: 1)
+  fatalError("Invalid snapshot accepted")
+} catch is DecodingError {}
+print("Active, empty, expired and invalid Firebase snapshots OK")

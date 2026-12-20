@@ -1,9 +1,75 @@
 'use strict';
 
-function initPlaybackSpeed() {
-  const speed = document.getElementById('speed');
-  const label = document.getElementById('speed-value');
-  speed.addEventListener('input', () => { label.textContent = speed.value + '×'; });
+function initSimulationControls(tick, pause, toggleCode) {
+  const $ = id => document.getElementById(id);
+  const speed = $('speed');
+  const previous = $('prev') || $('previous');
+  const lab = document.querySelector('.lab, .array-simulation');
+  const counter = document.createElement('span');
+  counter.id = 'simulation-step';
+  const error = $('error') || document.createElement('p');
+  error.id = 'error';
+  error.setAttribute('role', 'alert');
+  lab.append(counter, error);
+  document.addEventListener('input', () => { error.textContent = ''; });
+  document.addEventListener('click', event => {
+    if (event.target.closest('button')) error.textContent = '';
+  }, true);
+
+  const icons = [
+    [$('reset'), 'M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6'],
+    [previous, 'm14 6-6 6 6 6M8 12h12'],
+    [$('next'), 'm10 6 6 6-6 6M4 12h12'],
+    [$('apply') || document.querySelector('[data-accessible="apply"]'), 'M7 7h10v10M7 17 17 7']
+  ];
+  for (const [button, path] of icons) button.querySelector('path').setAttribute('d', path);
+
+  // Start a fresh interval at the new speed without advancing an extra step.
+  let timer = null;
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+  }
+  function start() {
+    stop();
+    timer = setTimeout(() => {
+      tick();
+      if (timer !== null) start();
+    }, 650 / Number(speed.value));
+  }
+  speed.oninput = () => {
+    $('speed-value').textContent = speed.value + '×';
+    if (timer !== null) start();
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+        event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
+    const key = event.key.toLowerCase();
+    if (key === ' ' && event.target.closest?.('button')) return;
+    if (key === 'arrowup') previous.click();
+    else if (key === 'arrowdown') $('next').click();
+    else if (key === ' ' && !event.repeat) $('play').click();
+    else if (key === 'c' && !event.repeat) toggleCode();
+    else if (key === '-' || key === '=') changePlaybackSpeed(key === '=' ? 1 : -1);
+    else if (key !== ' ' && key !== 'c') {
+      if (parent === window || !['arrowleft','arrowright','home','end','pageup','pagedown',
+          'n','o','f','l','p','e','v','escape'].includes(key)) return;
+      parent.postMessage({type:'presentation-key', key:event.key, code:event.code,
+        shiftKey:event.shiftKey, repeat:event.repeat}, location.origin === 'null' || location.protocol === 'file:' ? '*' : location.origin);
+    }
+    event.preventDefault();
+  });
+  return {start, stop, get playing() { return timer !== null; }};
+}
+
+function validArrayCount(field) {
+  if (field.value && field.validity.valid) return true;
+  const range = field.min + '–' + field.max;
+  document.getElementById('error').textContent = document.documentElement.lang === 'en'
+    ? 'Enter an integer in the range ' + range + '.' : 'Nhập số lượng nguyên trong khoảng ' + range + '.';
+  field.focus();
+  return false;
 }
 
 function changePlaybackSpeed(delta) {
@@ -30,6 +96,9 @@ function updateArrayPlayback(button, playing) {
 
 function updateSimulationProgress(timeline, position) {
   timeline.value = position;
+  const counter = document.getElementById('simulation-step');
+  counter.textContent = position + ' / ' + timeline.max;
+  counter.classList.toggle('complete', position === Number(timeline.max));
   timeline.style.setProperty('--simulation-progress', `${100 * position / Math.max(1, Number(timeline.max))}%`);
 }
 
@@ -53,6 +122,23 @@ function keepSortCodeLineVisible(code) {
   }
 }
 
+// Measure the actual monospace advance, including indentation in Linked Lists.
+function sizeCodeColumn(code) {
+  if (code.hidden || !code.firstElementChild) return;
+  const row = code.firstElementChild;
+  const probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;width:10ch;font:inherit';
+  row.append(probe);
+  const advance = probe.offsetWidth / 10;
+  probe.remove();
+  if (!advance) return;
+  const widths = Array.from(code.children, line => {
+    const text = line.lastElementChild;
+    return text.textContent.length * advance + (parseFloat(getComputedStyle(text).paddingInlineStart) || 0);
+  });
+  document.documentElement.style.setProperty('--listing-width', Math.ceil(Math.max(...widths) + 57) + 'px');
+}
+
 function fitSortPseudocode(code, panel, controls) {
   const root = document.documentElement;
   const localFile = location.protocol === 'file:';
@@ -66,9 +152,7 @@ function fitSortPseudocode(code, panel, controls) {
     pending = false;
     let requested = 0;
     if (!code.hidden) {
-      // Reserve the longest line plus the number gutter, panel padding and scrollbar.
-      const longest = Math.max(0, ...Array.from(code.children, row => row.lastElementChild.textContent.length));
-      root.style.setProperty('--listing-width', Math.ceil(longest * 12.1 + 57) + 'px');
+      sizeCodeColumn(code);
       const panelTop = panel.getBoundingClientRect().top;
       const controlsBottom = controls.getBoundingClientRect().bottom;
       const panelChrome = Math.max(0, panel.offsetHeight - code.offsetHeight);

@@ -53,6 +53,14 @@ Follow the main Sort simulation in `assets/dsa-sort/selection-simulation/index.h
 - Show the current speed multiplier with a slider from 0.25× to 3× in 0.25× steps, initially 1×. Place the 4px progress track along the bottom of the visualization with a 14px interaction area.
 - Use 43px-high input controls. For array simulations, order them as values, Apply, item count and Random. Use 43px square buttons and count field. Adapt the fields to the algorithm while retaining the control layout.
 
+## Simulation behavior and diagrams
+
+- Share controls, SVG icons, timing, progress, inline errors and pseudocode measurement through `js/dsa/array-controls.js` and `css/simulations.css`. Measure code with the rendered font, including indentation. Keep the existing Linked Lists slide 42 exception.
+- At 1× advance every 650 ms. Apply speed changes immediately by rescheduling the next step. Space toggles playback, Up and Down step backward and forward, C toggles code, and minus and equals adjust speed. Forward slide navigation to the deck. Preserve native keyboard handling in form fields and Space on focused buttons.
+- Pause when leaving a slide or hiding the document. Return paused at the same step. Reset returns to step zero. Replay starts from zero with the same input and speed. Show the current step / last step at bottom right above the progress track. Show localized validation errors in the visualization near the controls and clear them on correction.
+- Use regular Latin Modern Sans at 24px for primary data values in slide or SVG coordinates. Scale for dense arrays and diagrams. Use 2px outlines for nodes, connectors and arrows. Preserve diagram geometry and pointer direction.
+- Use blue (#2563eb) for active items, amber (#d97706) for pivots or writes, purple (#7c3aed) for swaps and green (#166534) for processed items, successful matches and completion. Preserve algorithm-specific distinctions such as forward and backward links. Use 150 ms eased color transitions on persistent elements and respect reduced motion.
+
 # Bilingual slide decks
 
 Keep the English and Vietnamese versions of each bilingual slide deck in sync. Apply changes to both versions in the same update and verify that slide order, content, formulas, figures, and animations match across languages.

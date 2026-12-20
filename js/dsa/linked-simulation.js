@@ -12,8 +12,6 @@ function initLinkedListSimulation() {
   const standaloneOutput = first.output === true;
   const timeline = $('timeline');
   const play = $('play');
-  initPlaybackSpeed();
-  const speed = $('speed');
   const code = $('code');
   const svg = $('graph');
   const resultPanel = $('result');
@@ -81,7 +79,7 @@ function initLinkedListSimulation() {
   let sourceCode = linkedListSourceCode[programId];
   let steps = [];
   let position = 0;
-  let timer = null;
+  const clock = initSimulationControls(tick, stop, () => toggleCode());
 
   const labels = {
     vi: {mode:'Cách gọi hàm', address:'Truyền địa chỉ head', resultHead:'Trả về head',
@@ -119,7 +117,7 @@ function initLinkedListSimulation() {
     if (steps.length) render();
   }
 
-  function updatePlay(playing = timer !== null) {
+  function updatePlay(playing = clock.playing) {
     updateArrayPlayback(play, playing);
   }
 
@@ -326,16 +324,14 @@ function initLinkedListSimulation() {
     });
     keepSortCodeLineVisible(desktopSafari ? code : codePanel);
     if (standaloneOutput) resultPanel.textContent = step.output.join(' → ');
-    timeline.value = position;
-    timeline.style.setProperty('--simulation-progress', `${position * 100 / (steps.length - 1)}%`);
+    updateSimulationProgress(timeline, position);
     $('previous').disabled = position === 0;
     $('next').disabled = position === steps.length - 1;
     updatePlay();
   }
 
   function stop() {
-    clearTimeout(timer);
-    timer = null;
+    clock.stop();
     updatePlay();
   }
 
@@ -349,16 +345,15 @@ function initLinkedListSimulation() {
     position++;
     render();
     if (position === steps.length - 1) stop();
-    else timer = setTimeout(tick, 650 / Number(speed.value));
   }
 
   function togglePlay() {
-    if (timer !== null) return stop();
+    if (clock.playing) return stop();
     if (position === steps.length - 1) {
       position = 0;
       render();
     }
-    timer = setTimeout(tick, 650 / Number(speed.value));
+    clock.start();
     updatePlay();
   }
 
@@ -435,24 +430,11 @@ function initLinkedListSimulation() {
     code.hidden = !code.hidden;
   };
   exposeRemoteSimulation({
-    timeline, code, isPlaying: () => timer !== null, seek,
+    timeline, code, isPlaying: () => clock.playing, seek,
     setPlaying: updatePlay, toggleCode
   });
 
   const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
-  document.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
-        event.target.matches('input, select, textarea') || event.target.isContentEditable) return;
-    const key = event.key.toLowerCase();
-    if (['arrowleft','arrowright','e','v','p'].includes(key) && parent !== window) {
-      parent.postMessage({type:'presentation-key', key:event.key, repeat:event.repeat}, parentOrigin);
-    } else if (key === 'arrowdown' || key === 'arrowup') seek(position + (key === 'arrowdown' ? 1 : -1));
-    else if (key === ' ' && !event.target.matches('button')) togglePlay();
-    else if (key === 'c') {
-      if (!event.repeat) toggleCode();
-    } else return;
-    event.preventDefault();
-  });
   window.addEventListener('message', event => {
     if (event.source !== parent || (parentOrigin === '*' ? !['null','file://'].includes(event.origin) : event.origin !== parentOrigin)) return;
     const {type, delta, language} = event.data ?? {};
@@ -468,7 +450,10 @@ function initLinkedListSimulation() {
       changePlaybackSpeed(delta);
     }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  new MutationObserver(() => sizeCodeColumn(code)).observe(code, {
+    childList: true, attributes: true, attributeFilter: ['hidden']
+  });
+  document.fonts.ready.then(() => sizeCodeColumn(code));
   renderCode();
   apply();
   updateLanguage();

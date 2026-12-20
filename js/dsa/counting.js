@@ -82,9 +82,7 @@ function initCountingSimulation() {
   const playButton = byId('play');
   const previous = byId('prev');
   const next = byId('next');
-  const speed = byId('speed');
   const timeline = byId('timeline');
-  initPlaybackSpeed();
   const values = byId('values');
   const countField = byId('array-count');
   values.value = input.join(', ');
@@ -96,25 +94,24 @@ function initCountingSimulation() {
     timeline.max = last;
     jump(0);
   }
-  values.oninput = () => values.setCustomValidity('');
+  byId('inputs').noValidate = true;
   byId('inputs').onsubmit = event => {
     event.preventDefault();
     const items = values.value.trim().split(/[,\s]+/);
     if (items.length < 2 || items.length > 15 || items.some(item => !/^[0-9]$/.test(item))) {
-      values.setCustomValidity(document.documentElement.lang === 'en'
-        ? 'Enter 2–15 digits separated by commas.' : 'Nhập 2–15 chữ số cách nhau bằng dấu phẩy.');
-      values.reportValidity();
+      byId('error').textContent = document.documentElement.lang === 'en'
+        ? 'Enter 2–15 digits separated by commas.' : 'Nhập 2–15 chữ số cách nhau bằng dấu phẩy.';
+      values.focus();
       return;
     }
     load(items.map(Number));
   };
   byId('random-array').onclick = () => {
-    if (!countField.reportValidity()) return;
-    values.setCustomValidity('');
+    if (!validArrayCount(countField)) return;
     load(Array.from({length: Number(countField.value)}, () => Math.floor(Math.random() * 10)));
   };
   let position = 0;
-  let timer = null;
+  const clock = initSimulationControls(tick, stop, togglePseudocode);
 
   function renderCells(target, values, active, isOutput = false) {
     target.replaceChildren(...values.map((value, cellIndex) => {
@@ -150,9 +147,8 @@ function initCountingSimulation() {
     const positionValue = cumulative ? step.count[step.j] : step.index;
     byId('vars').textContent =
       `k = ${k}   i = ${step.i ?? '—'}   j = ${step.j ?? '—'}   ${positionLabel} = ${positionValue ?? '—'}`;
-    byId('count').textContent = `${position + 1} / ${steps.length}`;
     updateSimulationProgress(timeline, position);
-    updateArrayPlayback(playButton, timer !== null);
+    updateArrayPlayback(playButton, clock.playing);
     previous.disabled = position === 0;
     next.disabled = position === last;
     lines.forEach((line, i) => {
@@ -165,8 +161,7 @@ function initCountingSimulation() {
   }
 
   function stop() {
-    clearTimeout(timer);
-    timer = null;
+    clock.stop();
     updateArrayPlayback(playButton, false);
   }
 
@@ -180,11 +175,10 @@ function initCountingSimulation() {
     position++;
     render();
     if (position === last) stop();
-    else timer = setTimeout(tick, 550 / Number(speed.value));
   }
 
   function play() {
-    if (timer !== null) {
+    if (clock.playing) {
       stop();
       return;
     }
@@ -193,7 +187,7 @@ function initCountingSimulation() {
       render();
     }
     updateArrayPlayback(playButton, true);
-    timer = setTimeout(tick, 550 / Number(speed.value));
+    clock.start();
   }
 
   function togglePseudocode() {
@@ -208,22 +202,6 @@ function initCountingSimulation() {
   timeline.oninput = () => jump(Number(timeline.value));
 
   const parentOrigin = location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin;
-  document.addEventListener('keydown', event => {
-    if (event.target.matches('input, select, textarea') || event.target.isContentEditable || event.altKey || event.ctrlKey ||
-        event.metaKey || event.isComposing) return;
-    const key = event.key.toLowerCase();
-    if (key === ' ' && event.target.matches('button')) return;
-    if (key === 'arrowup' || key === 'arrowdown') jump(position + (key === 'arrowdown' ? 1 : -1));
-    else if (key === ' ') play();
-    else if (key === 'c') {
-      if (!event.repeat) togglePseudocode();
-    } else if (['arrowleft', 'arrowright', 'e', 'v', 'p'].includes(key)) {
-      if (parent === window) return;
-      parent.postMessage({type: 'presentation-key', key: event.key, repeat: event.repeat}, parentOrigin);
-    } else return;
-    event.preventDefault();
-  });
-
   window.addEventListener('message', event => {
     if (event.source !== parent || (parentOrigin !== '*' && event.origin !== parentOrigin)) return;
     const {type, delta} = event.data ?? {};
@@ -235,11 +213,8 @@ function initCountingSimulation() {
       changePlaybackSpeed(delta);
     }
   });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
-  });
   exposeRemoteSimulation({
-    timeline, code, isPlaying: () => timer !== null, seek: jump,
+    timeline, code, isPlaying: () => clock.playing, seek: jump,
     setPlaying: playing => updateArrayPlayback(playButton, playing), toggleCode: togglePseudocode
   });
   fitSortPseudocode(code, code.parentElement, document.querySelector('.array-controls'));

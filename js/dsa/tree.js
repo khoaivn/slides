@@ -32,7 +32,7 @@
   function simulation(vi, en, algorithm) {
     const frame = document.createElement('iframe');
     frame.className = 'sort-simulation';
-    frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=demo-layout&pseudocode=open&algorithm=' + algorithm;
+    frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=demo-controls&pseudocode=open&algorithm=' + algorithm;
     frame.title = en;
     frame.dataset.viLabel = vi;
     frame.setAttribute('aria-label', en);

@@ -509,5 +509,85 @@ html[data-dsa-view] .array-simulation > #timeline {
   background-position: bottom;
   border-radius: 0 0 3px 3px;
 }
-html[data-dsa-view="counting"] #count {position: absolute; top: 12px; right: 16px}
 html[data-dsa-view="counting"] .count-arrays .value {padding-inline: 0}
+
+/* Shared presentation states. SVG sizes use the diagram's own coordinates. */
+html[data-dsa-view] {
+  --status-active: #2563eb;
+  --status-pivot: #d97706;
+  --status-done: #166534;
+  --status-swap: #7c3aed;
+  --simulation-duration: 150ms;
+}
+html[data-dsa-view] :is(.lab, .array-simulation) > #simulation-step {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fff;
+  color: #526472;
+  font: 15px/18px var(--dsa-text-font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+html[data-dsa-view] :is(.lab, .array-simulation) > #simulation-step.complete {
+  color: var(--status-done);
+  background: #e6f3ed;
+}
+html[data-dsa-view] :is(.lab, .array-simulation) > #error {
+  position: absolute;
+  inset: auto 100px 14px 8px;
+  z-index: 3;
+  margin: 0;
+  padding: 4px 8px;
+  background: #fff1f2;
+  border-radius: 4px;
+  color: #991b1b;
+  font: 16px/20px var(--dsa-text-font);
+}
+html[data-dsa-view] #error:empty {display: none}
+html[data-dsa-view] .transport button svg {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html[data-dsa-view] :is(#graph .node-value, #heap-tree .heap-value, .cells .value, #chart .bar b) {
+  font: 24px/1.1 var(--dsa-text-font);
+}
+html[data-dsa-view] #chart:has(.bar:nth-child(16)) .bar b {font-size: 16px}
+html[data-dsa-view] :is(#graph .edge, #graph .node-divider, #graph rect, .heap-node circle, .heap-edge) {
+  stroke-width: 2;
+}
+html[data-dsa-view] #graph rect.new-node {stroke: var(--status-done)}
+html[data-dsa-view] .cell.filled:not(.current) .value {border-color: var(--status-done)}
+html[data-dsa-view] .cell.current .value {border-color: var(--status-active)}
+html[data-dsa-view] :is(.heap-node circle, .heap-edge, #graph rect, .bar, .cell .value, #code .line, #code .code-line, #simulation-step) {
+  transition: background-color var(--simulation-duration) ease, color var(--simulation-duration) ease,
+    stroke var(--simulation-duration) ease, fill var(--simulation-duration) ease, border-color var(--simulation-duration) ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dsa-view] {--simulation-duration: 0ms}
+}
+
+html[data-dsa-view] :is(#chart .bar.swapped, #pushup-array b.swapped) {
+  background: var(--status-swap);
+}
+html[data-dsa-view] #chart .bar.swapped {color: var(--status-swap)}
+html[data-dsa-view] .heap-node.swapped circle {fill: var(--status-swap)}
+html[data-dsa-view] #simulation-step.swapped::before {
+  content: "Đổi chỗ · ";
+  color: var(--status-swap);
+}
+html[data-dsa-view]:lang(en) #simulation-step.swapped::before {content: "Swap · "}
+html[data-dsa-view] #pushup-array b {font: 24px/1 var(--dsa-text-font)}
+html[data-dsa-view] .merge-value {
+  font: clamp(10px, 1.9vw, 24px)/1.1 var(--dsa-text-font);
+}
+
+/* These layouts pin an output row to the bottom of the drawing. */
+html[data-dsa-view] .indexed-heap-simulation .lab,
+html[data-dsa-view] .array-simulation:has(> #result.standalone-output) {
+  padding-bottom: 38px;
+}

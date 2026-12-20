@@ -40,8 +40,11 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   code.hidden = new URLSearchParams(location.search).get('pseudocode') !== 'open';
   $('pseudocodeToggle').setAttribute('aria-expanded', String(!code.hidden));
   const currentLabel = document.querySelector('.legend .active').parentElement.lastChild;
-  const speed = $('speed');
-  let frames = [], timer, language = 'vi';
+  const clock = initSimulationControls(() => {
+    seek(Number(timeline.value) + 1);
+    if (timeline.value === timeline.max) setPlaying(false);
+  }, () => setPlaying(false), toggleCode);
+  let frames = [], language = 'vi';
   const t = (vi, en) => language === 'vi' ? vi : en;
 
   const programs = {
@@ -273,7 +276,6 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   function render() {
     const n = Number(timeline.value);
     const frame = frames[n];
-    $('step-count').textContent = n + ' / ' + timeline.max;
     $('prev').disabled = n === 0;
     $('next').disabled = n === frames.length - 1;
     updateSimulationProgress(timeline, n);
@@ -300,17 +302,13 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $(id).setAttribute('aria-label', text);
   }
   function playbackLabel() {
-    updateArrayPlayback($('play'), Boolean(timer));
+    updateArrayPlayback($('play'), clock.playing);
   }
   function setPlaying(play) {
-    clearInterval(timer);
-    timer = null;
+    clock.stop();
     if (play) {
       if (timeline.value === timeline.max) seek(0);
-      timer = setInterval(() => {
-        seek(Number(timeline.value) + 1);
-        if (timeline.value === timeline.max) setPlaying(false);
-      }, 650 / Number(speed.value));
+      clock.start();
     }
     playbackLabel();
   }
@@ -332,7 +330,6 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $('legend-pivot').textContent = t('Con đã chọn', 'Selected child');
     $('comparisons').nextElementSibling.textContent = t('SO SÁNH', 'COMPARISONS');
     $('writes').nextElementSibling.textContent = traversal ? t('ĐÃ THĂM', 'VISITED') : t('GHI', 'WRITES');
-    $('step-count').nextElementSibling.textContent = t('BƯỚC THỰC HIỆN', 'STEPS');
     $('operation').textContent = {Search:t('Tìm khóa', 'Search key'), Insert:t('Chèn khóa', 'Insert key'),
       Delete:t('Xóa khóa', 'Delete key')}[algorithm] || '';
     label('heap-tree', t('Cây nhị phân', 'Binary tree'));
@@ -373,7 +370,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const numbers = input.value.trim().split(/[,\s]+/).map(Number);
     setPlaying(false);
     if (numbers.length < 2 || numbers.length > 15 || numbers.some(v => !Number.isInteger(v) || v < 1 || v > 99)) {
-      output.textContent = t('Nhập 2–15 số nguyên từ 1 đến 99.', 'Enter 2–15 integers from 1 to 99.');
+      $('error').textContent = t('Nhập 2–15 số nguyên từ 1 đến 99.', 'Enter 2–15 integers from 1 to 99.');
       return;
     }
     if (traversal) {
@@ -389,13 +386,13 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       let i = 0;
       while (values[i] != null) {
         if (values[i] === n) {
-          output.textContent = t('Các khóa phải khác nhau.', 'Keys must be distinct.');
+          $('error').textContent = t('Các khóa phải khác nhau.', 'Keys must be distinct.');
           return;
         }
         i = 2*i + (n < values[i] ? 1 : 2);
       }
       if (i >= 31) {
-        output.textContent = t('Cây vượt quá 5 tầng. Hãy đổi thứ tự chèn.', 'Tree exceeds 5 levels. Change the insertion order.');
+        $('error').textContent = t('Cây vượt quá 5 tầng. Hãy đổi thứ tự chèn.', 'Tree exceeds 5 levels. Change the insertion order.');
         return;
       }
       values[i] = n;
@@ -408,7 +405,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     if (event.key === 'Enter') { event.preventDefault(); apply(); }
   };
   $('random-array').onclick = () => {
-    if (!count.reportValidity()) return;
+    if (!validArrayCount(count)) return;
     const pool = Array.from({length:99}, (_,i) => i+1);
     const numbers = Array.from({length:Number(count.value)}, () =>
       pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
@@ -427,15 +424,11 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     setTree(numbers);
   };
   key.onchange = () => { setPlaying(false); buildFrames(); seek(0); };
-  $('play').onclick = () => setPlaying(!timer);
+  $('play').onclick = () => setPlaying(!clock.playing);
   $('reset').onclick = () => { setPlaying(false); seek(0); };
   $('prev').onclick = () => { setPlaying(false); seek(Number(timeline.value)-1); };
   $('next').onclick = () => { setPlaying(false); seek(Number(timeline.value)+1); };
-  timeline.oninput = () => { setPlaying(false); render(); };
-  speed.oninput = () => {
-    $('speed-value').textContent = speed.value + '×';
-    if (timer) setPlaying(true);
-  };
+  timeline.oninput = () => { setPlaying(false); seek(Number(timeline.value)); };
   $('pseudocodeToggle').onclick = toggleCode;
   window.addEventListener('message', ({source, data}) => {
     if (source !== parent) return;
@@ -446,18 +439,11 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       case 'selection-pseudocode': toggleCode(); break;
       case 'selection-step': $(data.delta > 0 ? 'next' : 'prev').click(); break;
       case 'selection-speed':
-        speed.value = Number(speed.value) + Math.sign(data.delta)*0.25;
-        speed.oninput();
+        changePlaybackSpeed(Math.sign(data.delta));
     }
-  });
-  document.addEventListener('keydown', event => {
-    if (event.target.matches('select,textarea,input[type=number]') || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','c','C','-','=','Home','End','PageDown','PageUp'].includes(event.key)) return;
-    event.preventDefault();
-    parent.postMessage({type:'presentation-key', key:event.key, repeat:event.repeat}, '*');
   });
   fitSortPseudocode(code, code.closest('.panel'), controls);
   setTree(source);
   translate(language);
-  exposeRemoteSimulation({timeline, code, isPlaying: () => Boolean(timer), seek, setPlaying, toggleCode});
+  exposeRemoteSimulation({timeline, code, isPlaying: () => clock.playing, seek, setPlaying, toggleCode});
 }

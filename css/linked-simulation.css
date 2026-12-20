@@ -1,6 +1,6 @@
 @scope (html[data-dsa-view="linked-lists-simulation"]) {
   main {
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, var(--listing-width, 480px), 60%);
     column-gap: 8px;
   }
 
@@ -62,7 +62,8 @@
     grid-template-columns: 22px minmax(0, 1fr);
     column-gap: 3px;
     font: 20px/26.2px var(--dsa-code-font);
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     padding: 2px 1px 2px 4px;
   }
 

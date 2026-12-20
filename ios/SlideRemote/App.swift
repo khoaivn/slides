@@ -27,7 +27,7 @@ struct Controller: View {
   @State private var drawing = false
   @State private var optionsVisible = false
   @State private var manualRotation = false
-  @State private var notesVisible: Bool?
+  @State private var notesVisible = true
   @State private var dimmedScreen: UIScreen?
   @State private var savedBrightness: CGFloat = 0
 
@@ -106,10 +106,9 @@ struct Controller: View {
   }
 
   private func content(compact: Bool) -> some View {
-    let showNotes = notesVisible ?? !compact
     return ZStack {
       if compact, let room = remote.room {
-        landscapePanel(room, showNotes: showNotes)
+        landscapePanel(room)
       } else {
         VStack(spacing: 10) {
           HStack {
@@ -122,7 +121,7 @@ struct Controller: View {
                 .foregroundStyle(.teal)
             }
             if remote.room != nil {
-              displayButtons(compact: false, showNotes: showNotes)
+              displayButtons(compact: false)
             }
             if remote.signedIn {
               optionsMenu()
@@ -144,7 +143,7 @@ struct Controller: View {
               .clipShape(RoundedRectangle(cornerRadius: 8))
               .shadow(color: .black.opacity(0.12), radius: 5)
             HStack(spacing: 6) { toolButtons() }.disabled(!remote.live)
-            if showNotes { notes(room).frame(maxHeight: .infinity) }
+            if notesVisible { notes(room).frame(maxHeight: .infinity) }
             HStack(spacing: 10) {
               navigationButton(next: false)
               slidePicker(room)
@@ -274,13 +273,15 @@ struct Controller: View {
     }
   }
 
-  @ViewBuilder private func displayButtons(compact: Bool, showNotes: Bool, side: CGFloat = 40) -> some View {
-    Button {
-      notesVisible = !showNotes
-    } label: {
-      Image(systemName: showNotes ? "note.text" : "note")
-        .frame(width: side, height: max(44, side)).contentShape(Rectangle())
-    }.accessibilityLabel(showNotes ? "Ẩn ghi chú" : "Hiện ghi chú")
+  @ViewBuilder private func displayButtons(compact: Bool, side: CGFloat = 40) -> some View {
+    if !compact {
+      Button {
+        notesVisible.toggle()
+      } label: {
+        Image(systemName: notesVisible ? "note.text" : "note")
+          .frame(width: side, height: max(44, side)).contentShape(Rectangle())
+      }.accessibilityLabel(notesVisible ? "Ẩn ghi chú" : "Hiện ghi chú")
+    }
     Button {
       manualRotation.toggle()
     } label: {
@@ -321,17 +322,17 @@ struct Controller: View {
     }
   }
 
-  private func landscapePanel(_ room: Room, showNotes: Bool) -> some View {
+  private func landscapePanel(_ room: Room) -> some View {
     GeometryReader { bounds in
       let size = landscapePreviewSize(in: bounds.size)
       let controls = LandscapeControls(height: bounds.size.height)
       let width = bounds.size.width - size.width
-      let side = min(controls.iconRow, (width - 12) / 4)
+      let side = min(controls.iconRow, (width - 12) / 3)
       let iconSize = min(30, controls.iconRow * 0.52)
       HStack(spacing: 0) {
         VStack(spacing: controls.gap) {
           HStack(spacing: 0) {
-            displayButtons(compact: true, showNotes: showNotes, side: side)
+            displayButtons(compact: true, side: side)
             optionsMenu(side: side)
           }
           .font(.system(size: iconSize))
@@ -352,8 +353,6 @@ struct Controller: View {
           Group {
             if !remote.message.isEmpty {
               Text(remote.message).font(.caption).lineLimit(4)
-            } else if showNotes {
-              notes(room).font(.callout)
             } else {
               LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: controls.gap) {
                 toolButtons(height: controls.iconRow)

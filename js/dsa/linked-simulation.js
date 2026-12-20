@@ -52,29 +52,7 @@ function initLinkedListSimulation() {
       code.scrollTop += event.deltaY * unit;
     }, {passive: false});
   }
-  if (parent !== window && programId === 'double-delete-after') {
-    // Keep the diagram aligned while the 17-line code panel uses the title space.
-    root.classList.add('linked-code-raised', 'linked-delete-after');
-  } else if (parent !== window) {
-    let baseHeight;
-    let requestedRise = 0;
-    const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
-    const observer = new ResizeObserver(() => requestAnimationFrame(() => {
-      if (window.innerWidth < 721 || !code.classList.contains('pseudocode') || code.hidden) return;
-      const overflow = Math.max(code.scrollHeight - code.clientHeight,
-        codePanel.scrollHeight - codePanel.clientHeight);
-      if (overflow <= 0) return;
-      baseHeight ??= window.innerHeight;
-      const rise = Math.min(linkedCodeMaxRise, window.innerHeight - baseHeight + overflow + 1);
-      if (rise <= requestedRise) return;
-      requestedRise = rise;
-      root.style.setProperty('--linked-code-rise', `${rise}px`);
-      root.classList.add('linked-code-raised');
-      parent.postMessage({type:'linked-code-needs-space', rise}, targetOrigin);
-    }));
-    observer.observe(code);
-    observer.observe(codePanel);
-  }
+  root.classList.toggle('linked-delete-after', programId === 'double-delete-after');
   let program = first;
   let sourceCode = linkedListSourceCode[programId];
   let steps = [];
@@ -322,7 +300,7 @@ function initLinkedListSimulation() {
       if (i === step.line) line.setAttribute('aria-current', 'step');
       else line.removeAttribute('aria-current');
     });
-    keepSortCodeLineVisible(desktopSafari ? code : codePanel);
+    keepActiveLineVisible(code);
     if (standaloneOutput) resultPanel.textContent = step.output.join(' → ');
     updateSimulationProgress(timeline, position);
     $('previous').disabled = position === 0;
@@ -450,11 +428,8 @@ function initLinkedListSimulation() {
       changePlaybackSpeed(delta);
     }
   });
-  new MutationObserver(() => sizeCodeColumn(code)).observe(code, {
-    childList: true, attributes: true, attributeFilter: ['hidden']
-  });
-  document.fonts.ready.then(() => sizeCodeColumn(code));
   renderCode();
+  fitSimulationPanel(code);
   apply();
   updateLanguage();
   document.fonts.ready.then(() => {

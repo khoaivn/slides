@@ -283,7 +283,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $('writes').textContent = frame.writes;
     draw(frame);
     Array.from(code.children).forEach((line, i) => line.classList.toggle('highlight', frame.line === i+1));
-    keepSortCodeLineVisible(code);
+    keepActiveLineVisible(code);
     const status = {
       found: t('Đã tìm thấy', 'Found'), missing: t('Không tìm thấy', 'Not found'),
       inserted: t('Đã chèn', 'Inserted'), duplicate: t('Đã tồn tại', 'Already present'),
@@ -442,7 +442,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         changePlaybackSpeed(Math.sign(data.delta));
     }
   });
-  fitSortPseudocode(code, code.closest('.panel'), controls);
+  fitSimulationPanel(code);
   setTree(source);
   translate(language);
   exposeRemoteSimulation({timeline, code, isPlaying: () => clock.playing, seek, setPlaying, toggleCode});

@@ -172,9 +172,10 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
     top: calc(100% * 52 / 720);
     font-size: calc(100cqh * 39 / 720);
   }
-  .deletion-slide iframe {
+  html[data-dsa-view] .tree-simulation-slide.deletion-slide > iframe.sort-simulation {
+    position: absolute;
     top: calc(100% * 117.24 / 720);
-    height: calc(100% * 574 / 720);
+    height: calc(100% * 574 / 720 + var(--panel-rise, 0px));
   }
   .deletion-slide .slide-page-number {
     right: calc(100% * 24 / 1280);

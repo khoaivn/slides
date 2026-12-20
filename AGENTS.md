@@ -38,11 +38,11 @@ Follow `css/linked-simulation.css`, `css/simulations.css` and `css/dsa-fonts.css
 
 ## Layout (Linked Lists)
 
-Follow `DSA-linked-lists.html`, `css/linked-lists.css` and `css/linked-simulation.css`.
+Use `fitSimulationPanel` in `js/dsa/array-controls.js`, the shared grid in `css/simulations.css` and the slide title measurements in `js/dsa/layout.js` for every simulation.
 
-- Align the title with the left edge of the visualization. Place the visualization above the controls on the left. Place the pseudocode on the right spanning both rows. Use 8px inner margins and 8px gaps. Size the code column to its content and give the visualization the remaining width. When code is hidden, reclaim its space.
+- Align the title with the left edge of the visualization. Place the visualization above the controls on the left. Place the pseudocode on the right spanning both rows. Use 8px inner margins and 8px gaps. Measure the longest line including indentation, add 57px for the line number, padding, border and scrollbar, and clamp the width between 340px and 60% of the grid. Give the visualization the remaining width. When code is hidden, reclaim its space.
 - Use a 1px `#d9dfdf` border, 4px corner radius and code panel padding of 12px top and bottom, 3px left and 5px right.
-- For long listings, first extend the panel down to the bottom of the controls. Only then extend upward beside the title as needed. Keep the diagram and controls in place. If the code still overflows, scroll within the panel and keep the active line visible. Avoid clipping or overlapping the title, controls or slide footer.
+- Keep the panel bottom aligned with the bottom of the controls and its top aligned with the top of the visualization. For long listings, raise only the top by the measured overflow, keeping at least 8px clear of the slide top and title. Recalculate on language, viewport, content or visibility changes. Do not hardcode a slide-specific offset. Keep the diagram and controls in place. If the code still overflows, scroll within the panel and keep the active line visible. Avoid clipping or overlapping the title, controls or slide footer.
 
 ## Playback and input controls (Sort)
 

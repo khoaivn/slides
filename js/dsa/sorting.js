@@ -165,7 +165,7 @@ function initSelectionSimulation() {
   }
   if(type==='hoarePartition')bars.push(renderBoundaryIndex(s.a.length,s.arrayIndices));
   $('chart').replaceChildren(...bars);}
-  $('comparisons').textContent=s.comparisons;$('writes').textContent=mergeRanges?s.c.filter(value=>value!==null).length:s.writes;updateSimulationProgress(timeline, position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line));keepSortCodeLineVisible($('code'));}
+  $('comparisons').textContent=s.comparisons;$('writes').textContent=mergeRanges?s.c.filter(value=>value!==null).length:s.writes;updateSimulationProgress(timeline, position);$('prev').disabled=position===0;$('next').disabled=position===steps.length-1;document.querySelectorAll('.code-line').forEach(el=>el.classList.toggle('highlight',Number(el.dataset.sourceLine)===s.line));keepActiveLineVisible($('code'));}
   // Add a function heading while retaining the generator's source-line mapping.
   const pseudocodeFunctions={
    selection:'selectionSort(A, n)',
@@ -301,11 +301,11 @@ function initSelectionSimulation() {
   pseudocode.classList.add('pseudocode', 'sort-pseudocode');
   pseudocode.lang = 'en';
   pseudocode.translate = false;
-  fitSortPseudocode(pseudocode, pseudocode.closest('.panel'), controls);
+  fitSimulationPanel(pseudocode);
   pseudocodeToggle.addEventListener('click', () => {
     pseudocode.hidden = !pseudocode.hidden;
     pseudocodeToggle.setAttribute('aria-expanded', String(!pseudocode.hidden));
-    keepSortCodeLineVisible(pseudocode);
+    keepActiveLineVisible(pseudocode);
   });
 
   // Mở sẵn mã giả khi slide yêu cầu.

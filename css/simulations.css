@@ -260,31 +260,9 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
     background: transparent;
   }
 
-  main {
-    box-sizing: border-box;
-    padding-top: var(--sort-code-rise, 0px);
-  }
-
   #code {
     box-sizing: border-box;
     overflow-y: auto;
-  }
-
-  .layout > aside,
-  .sort-count-code-panel {
-    min-width: 0;
-  }
-
-  .layout > aside > .panel,
-  .sort-count-code-panel {
-    transform: translateY(calc(-1 * var(--sort-code-rise, 0px)));
-  }
-
-  .sort-count-code-panel {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: start;
-    background: white;
   }
 
   .sort-count-code-panel #code {
@@ -297,12 +275,6 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
 
   main:has(> .sort-count-code-panel > #code[hidden]) {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  @media (min-width: 721px) {
-    .layout > aside {
-      contain: size;
-    }
   }
 
   @media (max-width: 720px) {
@@ -399,31 +371,45 @@ html:is([data-dsa-view="selection"], [data-dsa-view="counting"]) :is(.lab, .arra
 }
 
 @media (min-width: 721px) {
-  html[data-dsa-view="selection"] main {
-    padding: calc(8px + var(--sort-code-rise, 0px)) 8px 8px;
+  html[data-dsa-view] body:has(.simulation-panel) {background: transparent}
+  html[data-dsa-view] main:has(.simulation-panel) {padding-top: var(--panel-rise, 0px)}
+  html[data-dsa-view="selection"] main:has(.simulation-panel) {
+    padding: calc(8px + var(--panel-rise, 0px)) 8px 8px;
   }
-  html[data-dsa-view="selection"] .layout:has(> .data-row) {
-    grid-template-columns: minmax(0, 1fr) clamp(340px, var(--listing-width, 456px), 60%);
+  html[data-dsa-view] :is(.layout, main):has(> .array-controls, > .data-row):has(.simulation-panel) {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, var(--listing-width, 480px), 60%);
     gap: 8px;
     margin: 0;
   }
-  html[data-dsa-view="counting"] main:has(#code:not([hidden])) {
-    grid-template-columns: minmax(0, 1fr) clamp(340px, var(--listing-width, 480px), 48%);
-  }
-  html[data-dsa-view="selection"] .layout:has(#code[hidden]) {
+  html[data-dsa-view] :is(.layout, main):has(> .array-controls, > .data-row):has(.simulation-panel #code[hidden]) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .layout > aside:has(#code[hidden]) {display: none}
-  .layout > aside > .panel:has(#code), .sort-count-code-panel:has(#code) {
+  html[data-dsa-view] .layout > aside:has(> .simulation-panel) {display: contents}
+  html[data-dsa-view] .simulation-panel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    contain: size;
+    margin: calc(-1 * var(--panel-rise, 0px)) 0 0;
     border: 1px solid #d9dfdf;
     border-radius: 4px;
     padding: 12px 5px 12px 3px;
+    background: white;
   }
-  #code.sort-pseudocode {
-    max-height: calc(100dvh - 42px);
+  html[data-dsa-view] .simulation-panel:has(> #code[hidden]) {display: none}
+  html[data-dsa-view] .simulation-panel > #code {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
     padding: 0;
     border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
+  html[data-dsa-view] .simulation-panel.safari-code-scroll {grid-template-rows: minmax(0, 1fr)}
+  html[data-dsa-view] .simulation-panel.safari-code-scroll > #code {overflow-y: hidden}
   .layout > .data-row:has(.transport) {
     grid-template-columns: minmax(266px, 1fr) minmax(192px, 1fr);
     gap: 8px;

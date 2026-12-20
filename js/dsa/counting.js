@@ -157,7 +157,7 @@ function initCountingSimulation() {
       if (active) line.setAttribute('aria-current', 'step');
       else line.removeAttribute('aria-current');
     });
-    keepSortCodeLineVisible(code);
+    keepActiveLineVisible(code);
   }
 
   function stop() {
@@ -217,7 +217,7 @@ function initCountingSimulation() {
     timeline, code, isPlaying: () => clock.playing, seek: jump,
     setPlaying: playing => updateArrayPlayback(playButton, playing), toggleCode: togglePseudocode
   });
-  fitSortPseudocode(code, code.parentElement, document.querySelector('.array-controls'));
+  fitSimulationPanel(code);
   render();
 }
 

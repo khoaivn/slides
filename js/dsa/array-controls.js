@@ -110,15 +110,17 @@ function setSortCellLabel(cell, value) {
   cell.append(label);
 }
 
-function keepSortCodeLineVisible(code) {
+function keepActiveLineVisible(code) {
   const activeLine = code.querySelector('.highlight, .line.active');
   if (code.hidden || !activeLine || code.scrollHeight <= code.clientHeight) return;
   const viewport = code.getBoundingClientRect();
   const line = activeLine.getBoundingClientRect();
-  if (line.bottom > viewport.top + code.clientHeight) {
-    code.scrollTop += line.bottom - viewport.top - code.clientHeight;
+  const scale = viewport.height / code.clientHeight;
+  if (!scale) return;
+  if (line.bottom > viewport.bottom) {
+    code.scrollTop += Math.ceil((line.bottom - viewport.bottom) / scale);
   } else if (line.top < viewport.top) {
-    code.scrollTop -= viewport.top - line.top;
+    code.scrollTop -= Math.ceil((viewport.top - line.top) / scale);
   }
 }
 
@@ -139,61 +141,56 @@ function sizeCodeColumn(code) {
   document.documentElement.style.setProperty('--listing-width', Math.ceil(Math.max(...widths) + 57) + 'px');
 }
 
-function fitSortPseudocode(code, panel, controls) {
+function fitSimulationPanel(code) {
   const root = document.documentElement;
-  const localFile = location.protocol === 'file:';
-  const targetOrigin = localFile ? '*' : location.origin;
+  const panel = code.parentElement;
+  const local = location.protocol === 'file:';
+  panel.classList.add('simulation-panel');
   let rise = 0;
-  let codeBottom;
-  let lastRequest = 0;
   let pending = false;
+  let lastRequest;
 
   function fit() {
     pending = false;
-    let requested = 0;
-    if (!code.hidden) {
+    let needed = 0;
+    let left = 0;
+    if (!code.hidden && code.lastElementChild && innerWidth >= 721) {
       sizeCodeColumn(code);
-      const panelTop = panel.getBoundingClientRect().top;
-      const controlsBottom = controls.getBoundingClientRect().bottom;
-      const panelChrome = Math.max(0, panel.offsetHeight - code.offsetHeight);
-      const border = code.offsetHeight - code.clientHeight;
-      const available = controlsBottom - panelTop - panelChrome;
-      if (available > 0) {
-        code.style.maxHeight = Math.floor(available) + 'px';
-        const requiredHeight = code.scrollHeight + border;
-        requested = Math.min(sortCodeMaxRise, Math.max(0, Math.ceil(requiredHeight - available + rise)));
-        const limit = codeBottom === undefined ? available : codeBottom - panelTop - panelChrome;
-        code.style.maxHeight = Math.floor(limit) + 'px';
-      } else {
-        code.style.maxHeight = '';
-      }
-      keepSortCodeLineVisible(code);
+      const rect = panel.getBoundingClientRect();
+      if (!rect.width) return;
+      const scale = rect.width / panel.offsetWidth;
+      left = rect.left / innerWidth;
+      // Measure the final rendered row, including wraps. Relative positions
+      // cancel the viewport offset and scrollTop restores the unscrolled height.
+      const bottom = code.lastElementChild.getBoundingClientRect().bottom;
+      const content = (bottom - code.getBoundingClientRect().top) / scale + code.scrollTop;
+      needed = Math.max(0, Math.ceil(content - code.clientHeight + rise));
+      keepActiveLineVisible(code);
     }
-    if (parent !== window && requested !== lastRequest) {
-      lastRequest = requested;
-      parent.postMessage({type: 'sort-code-needs-space', rise: requested}, targetOrigin);
+    const request = needed + '/' + left.toFixed(5);
+    if (parent !== window && request !== lastRequest) {
+      lastRequest = request;
+      parent.postMessage({type:'simulation-panel-size', rise:needed, left}, local ? '*' : location.origin);
     }
   }
-
   function schedule() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(fit);
+    queueMicrotask(fit);
   }
-
-  new ResizeObserver(schedule).observe(controls);
-  new MutationObserver(schedule).observe(code, {childList: true, attributes: true, attributeFilter: ['hidden']});
+  new ResizeObserver(schedule).observe(code);
+  new MutationObserver(schedule).observe(code, {childList:true, attributes:true, attributeFilter:['hidden']});
   window.addEventListener('resize', schedule);
   document.fonts.ready.then(schedule);
   window.addEventListener('message', event => {
-    const fromParent = event.source === parent &&
-      (event.origin === location.origin || (localFile && ['null', 'file://'].includes(event.origin)));
-    if (!fromParent || event.data?.type !== 'sort-code-space') return;
+    if (event.source !== parent ||
+        (event.origin !== location.origin && !(local && ['null','file://'].includes(event.origin)))) return;
+    if (event.data?.type === 'simulation-panel-measure') return schedule();
+    if (event.data?.type !== 'simulation-panel-space') return;
     const value = event.data.rise;
-    if (!Number.isFinite(value) || value < 0 || value > sortCodeMaxRise) return;
+    if (!Number.isFinite(value) || value < 0 || value > 720 || value === rise) return;
     rise = value;
-    codeBottom = Number.isFinite(event.data.bottom) ? event.data.bottom : undefined;
-    root.style.setProperty('--sort-code-rise', rise + 'px');
+    root.style.setProperty('--panel-rise', rise + 'px');
     schedule();
   });
   fit();

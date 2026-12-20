@@ -8,7 +8,6 @@ startPresentation({
   beforeStart() {
     if (sorting) {
       initSortSections();
-      initSortCodeSpace();
     }
     if (linkedLists) addLinkedListTranslations();
     initPresentationSections();

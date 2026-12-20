@@ -70,10 +70,10 @@
   .sort-simulation-slide{padding-bottom:22px}
   .sort-simulation{height:574px}
 }
-html[data-dsa-view="sort"] .sort-simulation-slide > .sort-simulation {
+html[data-dsa-view] :is(.sort-simulation-slide, .tree-simulation-slide) > .sort-simulation {
   position: relative;
-  height: calc(574px + var(--sort-code-rise, 0px) + var(--sort-code-extension, 0px));
-  margin-top: calc(-1 * var(--sort-code-rise, 0px));
+  height: calc(574px + var(--panel-rise, 0px));
+  margin-top: calc(-1 * var(--panel-rise, 0px));
   background: transparent;
 }
 /* Keep pseudocode in the DSA decks consistent with the simulations. */

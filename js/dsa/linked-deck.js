@@ -1,19 +1,6 @@
 'use strict';
 
 function initLinkedListDiagrams() {
-  const frames = [...document.querySelectorAll('#deck iframe.sort-simulation')];
-  window.addEventListener('message', event => {
-    const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
-    if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'linked-code-needs-space') return;
-    const {rise} = event.data;
-    if (!Number.isFinite(rise) || rise <= 0 || rise > linkedCodeMaxRise) return;
-    const frame = frames.find(frame => frame.contentWindow === event.source);
-    const slide = frame?.closest('.sort-simulation-slide');
-    if (!slide) return;
-    slide.classList.add('linked-code-raised');
-    slide.style.setProperty('--linked-code-rise', `${rise}px`);
-  });
-
   function centerDiagramValues() {
     document.querySelectorAll(".linked-diagram .node-value, .linked-flow text").forEach(label => centerNodeValue(label));
   }

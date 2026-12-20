@@ -85,41 +85,6 @@ function initSortDeck() {
   })();
 }
 
-function initSortCodeSpace() {
-  const frames = [...document.querySelectorAll('#deck iframe.sort-simulation')];
-  window.addEventListener('message', event => {
-    const localFile = location.protocol === 'file:' && ['null', 'file://'].includes(event.origin);
-    if ((event.origin !== location.origin && !localFile) || event.data?.type !== 'sort-code-needs-space') return;
-    const requested = event.data.rise;
-    if (!Number.isFinite(requested) || requested < 0 || requested > sortCodeMaxRise) return;
-    const frame = frames.find(candidate => candidate.contentWindow === event.source);
-    const slide = frame?.closest('.sort-simulation-slide');
-    if (!slide) return;
-
-    // Use the space beside the title only when the title stays left of the code column.
-    const title = slide.querySelector('h2');
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    const titleEnd = (range.getBoundingClientRect().right - title.getBoundingClientRect().left) /
-      (title.getBoundingClientRect().width || 1);
-    const titleGap = parseFloat(getComputedStyle(title).marginBottom) || 0;
-    const available = titleEnd < 0.6 ? sortCodeMaxRise : Math.max(0, titleGap - 2);
-    const previousRise = parseFloat(frame.style.getPropertyValue('--sort-code-rise')) || 0;
-    const previousExtension = parseFloat(frame.style.getPropertyValue('--sort-code-extension')) || 0;
-    const inset = slide.clientHeight * 0.03;
-    const topRoom = Math.max(0, frame.offsetTop + previousRise - inset);
-    const bottomRoom = Math.max(0, slide.clientHeight - inset -
-      (frame.offsetTop + frame.offsetHeight - previousExtension));
-    const rise = Math.min(requested, available, topRoom);
-    const extension = requested > 0 ? Math.floor(bottomRoom) : 0;
-    const bottom = requested > 0 ? Math.floor(slide.clientHeight - inset -
-      (frame.offsetTop + previousRise - rise)) : undefined;
-    frame.style.setProperty('--sort-code-rise', rise + 'px');
-    frame.style.setProperty('--sort-code-extension', extension + 'px');
-    event.source.postMessage({type: 'sort-code-space', rise, bottom}, localFile ? '*' : event.origin);
-  });
-}
-
 function initSortSections() {
   {
     const bar = document.querySelector('.presentation-sections');

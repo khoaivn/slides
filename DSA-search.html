@@ -6,7 +6,7 @@
 <meta name="description" content="DSA — Thuật toán tìm kiếm">
 <title>DSA · Search</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="dsa.css?v=content">
+<link rel="stylesheet" href="dsa.css?v=lessons">
 <link rel="stylesheet" href="css/search.css?v=content">
 </head>
 <body data-presentation="dsa-search" data-math-output="mathml">
@@ -95,9 +95,9 @@
       return mid
     else
       if (Arr[mid] &gt; x)
-        BinarySearch(Arr, l, mid - 1, x)
+        return BinarySearch(Arr, l, mid - 1, x)
       else
-        BinarySearch(Arr, mid + 1, r, x)
+        return BinarySearch(Arr, mid + 1, r, x)
   else
     return -1</pre>
   </section>
@@ -140,9 +140,10 @@
 <div id="remoteSetup"><label for="databaseUrl">Firebase Database URL</label><input id="databaseUrl" type="url"><button id="remoteStart">Kết nối lại</button></div>
 <div id="remoteConnection" hidden><label for="remoteLink">Liên kết dùng trên điện thoại hoặc máy tính</label><input id="remoteLink" readonly><button id="remoteCopy">Sao chép liên kết</button><a id="remoteOpen" target="_blank" rel="noopener">Mở điều khiển trên máy tính</a><button id="remoteStop">Ngắt kết nối</button></div><p id="remoteStatus" role="status"></p></div></dialog>
 <script src="js/translations.js" defer></script>
-<script src="js/dsa/highlight.js" defer></script>
-<script src="js/dsa/layout.js?v=content" defer></script>
-<script src="presentation.js?v=1" defer></script>
+<script src="js/shared/highlight.js" defer></script>
+<script src="js/shared/layout.js?v=content" defer></script>
+<script src="js/shared/code-slides.js" defer></script>
+<script src="presentation.js?v=lessons" defer></script>
 <script src="js/remote.js?v=search" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>

@@ -11,14 +11,3 @@ function syncCourseLinks() {
 document.addEventListener('presentationlanguagechange', syncCourseLinks);
 startPresentation();
 document.addEventListener('DOMContentLoaded', initSlideReveals, {once: true});
-
-// The final exercise can still have steps after the last slide is reached.
-function updateLastStep() {
-  const last = document.querySelector('#deck > .slide:last-child.active');
-  if (last) {
-    document.getElementById('nextBtn').disabled = !last.querySelector('.intro-reveal[aria-hidden="true"]');
-  }
-}
-for (const event of ['DOMContentLoaded', 'slidechange', 'presentationstepchange']) {
-  document.addEventListener(event, updateLastStep);
-}

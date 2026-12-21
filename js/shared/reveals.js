@@ -31,6 +31,17 @@ function initSlideReveals() {
     });
   }
 
+  function syncLastButton() {
+    const index = slides.length - 1;
+    const sequence = reveals.get(index);
+    if (sequence && slides[index].classList.contains('active')) {
+      document.getElementById('nextBtn').disabled = window.deckRemote.step() >= sequence.lastStep;
+    }
+  }
+  document.addEventListener('presentationstepchange', syncLastButton);
+  document.addEventListener('slidechange', syncLastButton);
+  syncLastButton();
+
   window.presentationStep = (from, to) => {
     const sequence = reveals.get(from);
     if (!sequence || Math.abs(to - from) !== 1) return false;

@@ -26,7 +26,7 @@ In every DSA and LTC deck, use bold teal (`var(--teal)`, weight 700) only for th
 
 # DSA and LTC slides outside simulations
 
-Apply these rules to both languages of every DSA and LTC deck. Simulation slides and their frames keep the simulation rules below. Use the shared styles imported by `dsa.css` and the content helpers in `js/dsa/layout.js`. Reserve deck-specific styles for subject-specific drawings and layouts.
+Apply these rules to both languages of every DSA and LTC deck. Simulation slides and their frames keep the simulation rules below. Use the shared styles imported by `css/shared/course.css` and the content helpers in `js/shared/layout.js`. Reserve deck-specific styles for subject-specific drawings and layouts.
 
 - Work on a 1280 × 720 white canvas with 52px top, 66px side and 44px bottom margins. Keep the same title origin and 24px below it. Allow 40px between columns, 20px between paragraphs and 12px between list items. Vertically center sparse content within its area. Place a single 16px page number 24px from the right and 14px from the bottom, except on the cover. Count every slide, including simulations.
 - Use a centered cover (96px title and 36px author email), centered section divider, single-column content, two columns (50/50, 40/60 or 60/40), large centered illustration, table or pseudocode layout. Allow long cover titles to wrap above the author. Do not shrink prose to fit. Reflow or split dense material in both languages.
@@ -42,7 +42,7 @@ When creating or editing a DSA or LTC simulation slide, use Linked Lists for pse
 
 ## Pseudocode (Linked Lists)
 
-Follow `css/linked-simulation.css`, `css/simulations.css` and `css/dsa-fonts.css`.
+Follow `css/linked-simulation.css`, `css/shared/simulations.css` and `css/shared/typography.css`.
 
 - Use English, SF Mono 20px, 26.2px line height, 2px padding above and below each line, and a default gap of 9px between lines. Consecutive single-line rows normally start 39.2px apart. Indent by two spaces per level.
 - Center 15px line numbers in a 22px column with a 3px gap before the code. Use `#086460` for numbers. Highlight the executing row in `#e6f3ed` and its number in white on `#08706b`.
@@ -50,7 +50,7 @@ Follow `css/linked-simulation.css`, `css/simulations.css` and `css/dsa-fonts.css
 
 ## Layout (Linked Lists)
 
-Use `fitSimulationPanel` in `js/dsa/array-controls.js`, the shared grid in `css/simulations.css` and the slide bounds in `js/dsa/layout.js` for every simulation.
+Use `fitSimulationPanel` in `js/shared/simulation-controls.js`, the shared grid in `css/shared/simulations.css` and the slide bounds in `js/shared/layout.js` for every simulation.
 
 - Align the title with the left edge of the visualization. Place the visualization above the controls on the left. Place the pseudocode on the right spanning both rows. Use 8px inner margins and 8px gaps. Measure the longest line including indentation, add 57px for the line number, padding, border and scrollbar, and clamp the width between 340px and 60% of the grid. Give the visualization the remaining width. When code is hidden, reclaim its space.
 - Use a 1px `#d9dfdf` border, 4px corner radius and code panel padding of 12px top and bottom, 3px left and 5px right.
@@ -67,7 +67,7 @@ Follow the main Sort simulation in `assets/dsa-sort/selection-simulation/index.h
 
 ## Simulation behavior and diagrams
 
-- Share controls, SVG icons, timing, progress, inline errors and pseudocode measurement through `js/dsa/array-controls.js` and `css/simulations.css`. Measure code with the rendered font, including indentation. Keep the existing Linked Lists slide 42 exception.
+- Share controls, SVG icons, timing, progress, inline errors and pseudocode measurement through `js/shared/simulation-controls.js` and `css/shared/simulations.css`. Measure code with the rendered font, including indentation. Keep the existing Linked Lists slide 42 exception.
 - At 1× advance every 650 ms. Apply speed changes immediately by rescheduling the next step. Space toggles playback, Up and Down step backward and forward, C toggles code, and minus and equals adjust speed. Forward slide navigation to the deck. Preserve native keyboard handling in form fields and Space on focused buttons.
 - Pause when leaving a slide or hiding the document. Return paused at the same step. Reset returns to step zero. Replay starts from zero with the same input and speed. Show the current step / last step at bottom right above the progress track. Show localized validation errors in the visualization near the controls and clear them on correction.
 - Use regular Latin Modern Sans at 24px for primary data values in slide or SVG coordinates. Scale for dense arrays and diagrams. Use 2px outlines for nodes, connectors and arrows. Preserve diagram geometry and pointer direction.
@@ -90,3 +90,14 @@ Before committing slide changes, run the affected slides in both Safari and Goog
 - Run transitions and animations, and test navigation and interactive controls.
 
 Fix any issues introduced by the changes and repeat the affected checks in both browsers before committing. Report which browsers and languages were tested and disclose any checks that could not be completed.
+
+
+# Shared LTC and DSA lessons
+
+- Use `LTC-<topic>.html` and `DSA-<topic>.html` with lowercase English topics. Preserve previous links, query parameters and slide hashes. Catalog cards show the course prefix and English title, Vietnamese title, then the page count.
+- Share course typography, layout, diagrams, table styles and code under `css/shared/`. Use the presentation helpers under `js/shared/` for both subjects. Keep subject-specific diagrams, examples and execution models in the course directories.
+- Preserve the wording of supplied PowerPoint material. Correct factual errors and broken code. Keep both languages aligned.
+- Display every code and pseudocode listing as a simulation, including short examples. The simulation layout takes priority over static code layouts. Show accompanying explanations and drawings before the simulation as reversible steps on the same slide. Preserve separate implementations of the same example.
+- Distinguish C, C++ and English pseudocode. Compile complete programs and verify output. Use SF Mono without line numbers for console input and output. Keep two spaces per indentation level.
+- LTC shows variable values, memory, addresses, call stacks and program output. DSA shows the data structure, algorithm state and relevant complexity. Use the shared playback and panel rules above.
+- Use numbered exercise titles or the name of the problem. Show the original 30px prompt first, then sample input and output side by side when applicable. Reveal each example, hint and solution separately. Keep answers hidden until their step.

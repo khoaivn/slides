@@ -70,3 +70,28 @@ function formula(tex) {
 }
 
 section(lesson.getAttribute('aria-label'), lesson.dataset.viLabel, true);
+
+// The prompt is visible first. Inputs, expected results and hints are separate steps.
+let exerciseNumber = 0;
+function exercise(en, vi, input, output, hint) {
+  exerciseNumber++;
+  const body = page('Exercise ' + exerciseNumber, 'Bài tập ' + exerciseNumber, [en, vi]);
+  body.classList.add('exercise');
+  if (input != null) {
+    const examples = element('div');
+    examples.className = 'dsa-columns';
+    for (const [title, label, sample] of [['Input','Đầu vào',input], ['Output','Đầu ra',output]]) {
+      const block = element('div');
+      block.className = 'intro-reveal';
+      block.append(element('h3', title, label), element('samp', sample));
+      examples.append(block);
+    }
+    body.append(examples);
+  }
+  if (hint) {
+    const note = element('p', ...hint);
+    note.className = 'intro-reveal';
+    body.append(note);
+  }
+  return body;
+}

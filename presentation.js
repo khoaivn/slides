@@ -127,7 +127,7 @@ function initPresentation() {
     }
     return false;
    }
-   const frame=slides[current]?.querySelector('iframe.sort-simulation');
+   const frame=slides[current]?.querySelector('iframe.sort-simulation:not(.reading-lesson > iframe)');
    if(editable&&(key==='p'||key==='c'))return false;
    const handled=['arrowright','arrowleft','arrowdown','arrowup','pagedown','pageup','home','end','-','=',' ','n','o','f','l','p','c','escape'].includes(key);
    if(!handled)return false;
@@ -168,7 +168,7 @@ function initPresentation() {
    if(event.data?.type!=='presentation-key')return;
    const localFile=location.protocol==='file:'&&['null','file://'].includes(event.origin);
    if(event.origin!==location.origin&&!localFile)return;
-   const frame=slides[current]?.querySelector('iframe.sort-simulation');
+   const frame=slides[current]?.querySelector('iframe.sort-simulation:not(.reading-lesson > iframe)');
    if(!frame||event.source!==frame.contentWindow)return;
    const {key,code,altKey,ctrlKey,metaKey,shiftKey,isComposing,repeat}=event.data;
    if(typeof key!=='string')return;
@@ -520,6 +520,7 @@ function initPresentationLanguage() {
 function startPresentation({beforeStart, afterStart, afterLanguage, afterMath} = {}) {
   document.body.classList.toggle('preview', new URLSearchParams(location.search).has('preview'));
   beforeStart?.();
+  window.prepareCodeSlides?.();
   const bounds = initPresentation();
   initRemote();
   afterStart?.();

@@ -1,0 +1,28 @@
+@import url("../../presentation-typography.css");
+@import url("typography.css");
+@import url("layout.css");
+@import url("tables.css");
+@import url("diagrams.css");
+@import url("code.css");
+
+@import url("code-slides.css");
+
+/* Shared course slide typography */
+@scope (html[data-dsa-view][data-page="deck"]) {
+  body[data-presentation] #deck .slide > :is(h1, h2) {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  body[data-presentation] #deck .slide :is(h3, th, .authors, .authors a,
+    .sort-table tr:first-child, .intro-device figcaption, .intro-array-values td,
+    .intro-property-example-label, .condition-number) {
+    color: var(--ink);
+  }
+
+  body[data-presentation] #deck .slide :is(h3, th, strong, b, caption, .sort-table tr,
+    .intro-array-values td, .intro-gcd-loop, .intro-property-example-label,
+    .condition-number, svg text, svg tspan) {
+    font-weight: 400;
+  }
+}

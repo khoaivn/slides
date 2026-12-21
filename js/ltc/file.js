@@ -17,10 +17,10 @@ storage.innerHTML = `<svg viewBox="0 0 1148 240" text-anchor="middle">
   <text x="576" y="220">data.txt</text><text x="947" y="220" data-vi="Ổ lưu trữ">Disk</text>
 </svg>`;
 
-page('Why save data in a file?', 'Vì sao cần lưu dữ liệu vào tệp?',
-  ['A file keeps data available after the program ends. A second program can read the same records later.', 'Tệp giữ dữ liệu sau khi chương trình kết thúc. Chương trình khác có thể đọc lại các bản ghi đó.'],
+page('Why save data in a file?', 'Tại sao cần xuất nhập qua file?',
+  ['File input and output lets us store and retrieve data over time.', 'Xuất nhập dữ liệu qua file giúp lưu trữ và truy xuất dữ liệu lâu dài.'],
   storage,
-  ['Use a text file for records you want to inspect line by line.', 'Dùng tệp văn bản khi cần xem từng dòng dữ liệu.']);
+  ['Files make it easier to process large volumes of data than manual input and output on screen.', 'File giúp làm việc với lượng dữ liệu lớn hơn so với nhập xuất thủ công qua màn hình.']);
 
 page('File operations in C', 'Thao tác với tệp trong C',
   ['The <stdio.h> functions use a FILE pointer to identify an open stream.', 'Các hàm trong <stdio.h> dùng con trỏ FILE để xác định luồng đang mở.'],
@@ -89,7 +89,7 @@ while (std::getline(in, line)) {
 }
 if (in.bad() || !in.eof()) return 1;`));
 
-page('Checking for file errors', 'Kiểm tra lỗi khi làm việc với tệp',
-  ['Before reading or writing, check that the file opened in the intended mode.', 'Trước khi đọc hoặc ghi, kiểm tra tệp đã mở thành công với đúng chế độ.'],
+page('Checking for file errors', 'Chú ý',
+  ['Check that the file opened successfully.', 'Kiểm tra file có mở thành công không.'],
   ['If a read stops, check whether the program reached the end or encountered an error.', 'Khi thao tác đọc dừng, kiểm tra xem đã hết tệp hay có lỗi.'],
   ['Close the output file and check the result. A buffered write can fail during close.', 'Đóng tệp ghi và kiểm tra kết quả. Lỗi ghi dữ liệu từ bộ đệm có thể xuất hiện khi đóng tệp.']);

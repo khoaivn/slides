@@ -1,7 +1,7 @@
 'use strict';
 
-page('What does a type determine?', 'Kiểu dữ liệu quyết định điều gì?',
-  ['A variable’s type determines which values it can store, how much space it uses and which operations apply.', 'Kiểu của biến quyết định tập giá trị có thể lưu, dung lượng bộ nhớ và các phép toán có thể thực hiện.'],
+page('What does a type determine?', 'Kiểu dữ liệu là gì?',
+  ['A data type determines the values a variable can store and how much memory it needs.', 'Kiểu dữ liệu xác định loại giá trị mà một biến có thể lưu trữ và lượng bộ nhớ cần thiết.'],
   table([[['Data', 'Dữ liệu'], ['Type', 'Kiểu'], ['Example', 'Ví dụ']],
     [['Integer', 'Số nguyên'], 'int', '42'],
     [['Floating point', 'Số thực dấu phẩy động'], 'double', '3.14'],
@@ -14,11 +14,11 @@ page('Integer types', 'Kiểu số nguyên',
     ['short', 2, '−32 768 … 32 767', 'short c = 5;'],
     ['int', 4, '−2 147 483 648 … 2 147 483 647', 'int a = -10;'],
     ['unsigned int', 4, '0 … 4 294 967 295', 'unsigned int b = 100;'],
-    ['long', 4, '−2 147 483 648 … 2 147 483 647', 'long d = 20L;'],
-    ['long long', 8, ['Signed 64-bit integer', 'Số nguyên có dấu 64 bit'], 'long long e = 50LL;']]),
+    ['long', 4, '−2 147 483 648 … 2 147 483 647', 'long d = 100000L;'],
+    ['long long', 8, ['Signed 64-bit integer', 'Số nguyên có dấu 64 bit'], 'long long e = 10000000000LL;']]),
   code('printf("%zu", sizeof(long));'));
 
-page('Floating-point precision', 'Độ chính xác của số thực',
+page('Floating-point precision', 'Kiểu số thực',
   table([[['Type', 'Kiểu'], ['Typical bytes', 'Số byte thường gặp'], ['Significant digits', 'Số chữ số có nghĩa'], ['Example', 'Ví dụ']],
     ['float', 4, '≈ 7', '3.14f'], ['double', 8, '≈ 15', '3.1415926535'],
     ['long double', '8 / 12 / 16', ['Platform dependent', 'Tùy nền tảng'], '2.718281828459L']]),
@@ -27,7 +27,7 @@ page('Floating-point precision', 'Độ chính xác của số thực',
 double b = (double)5 / 2;`),
   ['The cast happens before division. The results are 2.0 and 2.5.', 'Phép ép kiểu diễn ra trước phép chia. Hai kết quả lần lượt là 2,0 và 2,5.']);
 
-page('Characters and character codes', 'Ký tự và mã ký tự',
+page('Characters and character codes', 'Kiểu ký tự (char)',
   ['A char occupies one byte. The output format determines how printf displays its value.', 'Một biến char chiếm một byte. Định dạng quyết định cách printf hiển thị giá trị.'],
   code(`char ch = 'A';
 printf("%c\\n", ch);
@@ -48,7 +48,7 @@ for (const start of [0, 64]) {
       : ['Combine the row and column in hexadecimal. LF is 0x0A and SP is 0x20.', 'Ghép hàng và cột theo hệ thập lục phân. LF là ký tự xuống dòng 0x0A, SP là dấu cách 0x20.']);
 }
 
-page('Boolean values', 'Giá trị logic',
+page('Boolean values', 'Kiểu dữ liệu logic (bool)',
   ['A bool stores true or false. In C17, include <stdbool.h> to use these names.', 'Biến bool lưu giá trị true hoặc false. Trong C17, cần khai báo thư viện <stdbool.h> để dùng các tên này.'],
   code(`#include <stdbool.h>
 #include <stdio.h>
@@ -61,10 +61,9 @@ int main(void) {
 }`),
   ['The program prints 1 0. Use sizeof(bool) to check its size in bytes.', 'Chương trình in 1 0. Dùng sizeof(bool) để kiểm tra kích thước theo byte.']);
 
-page('Exercise on character classification', 'Bài tập phân loại ký tự',
-  ['Read one ASCII character and print exactly one of the following labels.', 'Đọc một ký tự ASCII và in đúng một trong ba nhãn sau.'],
-  table([[['Test', 'Điều kiện'], ['Input', 'Đầu vào'], ['Output', 'Đầu ra']],
-    ['A … Z', 'G', 'Uppercase'], ['a … z', 'm', 'Lowercase'], [['Otherwise', 'Còn lại'], '?', 'Other']]));
+exercise('Read a character. Print “Uppercase” for an uppercase letter, “Lowercase” for a lowercase letter and “Other” otherwise.',
+  'Nhập một ký tự, nếu đó là ký tự chữ in hoa thì in ra “Uppercase”, nếu đó là ký tự in thường thì in ra “Lowercase”, còn lại thì in ra “Other”.',
+  'G', 'Uppercase', ['Try m and ? as well.', 'Thử thêm với m và ?.']);
 
 const circle = element('div');
 circle.innerHTML = `<svg viewBox="0 0 1100 230" aria-hidden="true">
@@ -72,6 +71,10 @@ circle.innerHTML = `<svg viewBox="0 0 1100 230" aria-hidden="true">
   <path d="M550 115l76-76" stroke="currentColor" stroke-width="2"/>
   <circle cx="550" cy="115" r="4"/><text x="575" y="70">r</text>
 </svg>`;
-page('Exercise on circle area', 'Bài tập tính diện tích hình tròn',
-  ['Read a radius and print the area to two decimal places.', 'Nhập bán kính và in diện tích hình tròn với hai chữ số sau dấu phẩy.'],
-  circle, formula('S = \\pi r^2'), ['For a radius of 5, the output is 78.54.', 'Với bán kính bằng 5, kết quả là 78.54.']);
+const area = exercise('Read a radius and print the area of the circle to two decimal places.',
+  'Cho bán kính của đường tròn, hãy in ra diện tích của hình tròn (làm tròn đến 0,01).', '5', '78.54');
+circle.className = 'intro-reveal';
+area.firstChild.after(circle);
+const equation = formula('S = \\pi r^2');
+equation.classList.add('intro-reveal');
+area.append(equation);

@@ -1,6 +1,8 @@
 'use strict';
 
-page('How does a program choose its next instruction?', 'Chương trình chọn lệnh tiếp theo như thế nào?',
+page('How does a program choose its next instruction?', 'Cấu trúc điều khiển',
+  ['Control structures let a program take different actions depending on a condition.', 'Cấu trúc điều khiển giúp chương trình thực hiện các hành động khác nhau dựa trên điều kiện cụ thể.'],
+  ['The two main types are branches and loops.', 'Hai loại chính là cấu trúc rẽ nhánh (if else, switch) và cấu trúc lặp (for, while, do-while).'],
   table([[['Construct', 'Cấu trúc'], ['What happens next?', 'Lệnh nào chạy tiếp?'], ['Example', 'Ví dụ']],
     [['Sequence', 'Tuần tự'], ['Execute statements in order', 'Chạy các lệnh theo thứ tự'], 'a = 1; b = a + 2;'],
     [['Branch', 'Rẽ nhánh'], ['Choose a path', 'Chọn một nhánh'], 'if, switch'],
@@ -43,7 +45,8 @@ function flow(kind) {
   return box;
 }
 
-page('The first matching branch', 'Nhánh đầu tiên thỏa điều kiện',
+page('The first matching branch', 'Cấu trúc if else',
+  ['Classify scores as A+, A, B+, B, C+, C, D+, D or F.', 'Ví dụ phân loại điểm số A+, A, B+, B, C+, C, D+, D, F.'],
   code(`if (score >= 9) {
   puts("A+");
 } else if (score >= 8) {
@@ -51,29 +54,29 @@ page('The first matching branch', 'Nhánh đầu tiên thỏa điều kiện',
 } else {
   puts("Other");
 }`), flow('if'));
-page('Choosing a case with switch', 'Chọn nhánh bằng switch',
-  ['Each case has a constant value. A break exits the switch.', 'Mỗi case có một giá trị hằng. Lệnh break thoát khỏi switch.'],
+page('Choosing a case with switch', 'Cấu trúc switch',
+  ['The expression has an integer type. Each case has a constant value. A break exits the switch.', 'Biểu thức là dạng số nguyên. Giá trị của case là hằng số. Lệnh break thoát khỏi switch.'],
   code(`switch (choice) {
   case 1: puts("Rain"); break;
   case 2: puts("Sun"); break;
   default: puts("Unknown");
 }`), flow('switch'));
-page('When does a loop stop?', 'Khi nào vòng lặp dừng?',
-  ['A while loop checks its condition before each iteration.', 'Vòng lặp while kiểm tra điều kiện trước mỗi lượt.'],
-  flow('loop'), ['If the condition stays true, the loop needs another way to exit.', 'Nếu điều kiện luôn đúng, vòng lặp cần một cách khác để thoát.']);
+page('When does a loop stop?', 'Vòng lặp',
+  ['A loop repeats a block of statements based on a condition.', 'Vòng lặp là cấu trúc cho phép thực hiện một khối lệnh nhiều lần dựa trên điều kiện xác định.'],
+  flow('loop'), ['Identify the starting point, the stopping condition and what changes on each iteration.', 'Trong vòng lặp có 3 yếu tố. Điểm bắt đầu, điểm dừng (giá trị logic) và sự thay đổi trong mỗi vòng.']);
 
 for (const [name, source, en, vi] of [
   ['for', `for (int i = 0; i < 5; i++) {
-  printf("%d ", i);
+  printf("Vong thu %d\\n", i);
 }`, 'Initialize once, test before each iteration and increment after the body.', 'Khởi tạo một lần, kiểm tra trước mỗi lượt và tăng biến đếm sau thân vòng lặp.'],
   ['while', `int i = 0;
 while (i < 5) {
-  printf("%d ", i);
+  printf("Vong thu %d\\n", i);
   i++;
 }`, 'Starting at 5 would skip the entire body.', 'Nếu bắt đầu từ 5, chương trình bỏ qua toàn bộ thân vòng lặp.'],
   ['do … while', `int i = 0;
 do {
-  printf("%d ", i);
+  printf("Vong thu %d\\n", i);
   i++;
 } while (i < 5);`, 'The first iteration runs even if i starts at 5.', 'Ngay cả khi i bắt đầu từ 5, thân vòng lặp vẫn chạy một lần.']
 ]) {
@@ -82,14 +85,11 @@ do {
     [en, vi]);
 }
 
-page('Exercises with positive integers', 'Bài tập với số nguyên dương',
-  ['Determine whether n is prime. Test 1, 2 and 9.', 'Kiểm tra n có phải số nguyên tố hay không. Thử với 1, 2 và 9.'],
-  ['Reverse the digits of n. For example, 123 becomes 321.', 'Đảo các chữ số của n. Ví dụ, 123 thành 321.'],
-  ['Use the remainder modulo 10 to extract the last digit, then divide by 10.', 'Dùng phép chia lấy dư cho 10 để tách chữ số cuối rồi chia nguyên cho 10.']);
-
-page('Exercise with a repeating menu', 'Bài tập tạo menu lặp',
-  ['Display the menu again after each choice until the user enters 0.', 'Hiện lại menu sau mỗi lựa chọn cho đến khi người dùng nhập 0.'],
-  table([[['Choice', 'Lựa chọn'], ['Weather', 'Thời tiết'], ['Action', 'Hành động']],
-    [1, ['Rain', 'Trời mưa'], ['Bring a raincoat', 'Cần mang áo mưa']],
-    [2, ['Sun', 'Trời nắng'], ['Bring an umbrella', 'Cần mang ô']],
-    [0, '—', ['Exit', 'Thoát']], [['Other', 'Khác'], '—', ['Unknown', 'Không biết mang gì']]]));
+exercise('Write a program to compute the sum from 1 to 50.', 'Viết chương trình tính tổng từ 1 đến 50.', '1 … 50', '1275');
+exercise('Print all numbers divisible by 7 between 20 and 100.', 'Viết chương trình in ra số chia hết cho 7 trong khoảng 20 đến 100.', '20 100', '21 28 35 42 49 56 63 70 77 84 91 98');
+exercise('Read an integer. Ask again if it is less than 1 or greater than 10.', 'Viết chương trình nhập số nguyên, nếu số nguyên nhỏ hơn 1 hoặc lớn hơn 10 thì nhập lại.', '0 11 7', '7');
+exercise('Given a positive integer n, determine whether n is prime.', 'Cho một số nguyên dương n. Hãy kiểm tra xem n có phải số nguyên tố không.', '19', 'YES');
+exercise('Given a positive integer n, print its digits in reverse order.', 'Cho một số nguyên dương n. Hãy in ra số đảo ngược của số đó. Ví dụ 123 thì in ra 321.', '123', '321');
+exercise('Display a menu with 1 for rain, 2 for sun and 0 to exit. Print “Can mang ao mua” for 1 and “Can mang o” for 2. Stop on 0. Otherwise print “Khong biet mang gi”.',
+  'Viết một chương trình hiển thị một menu gồm 1. Trời mưa, 2. Trời nắng, 0. Exit. Nếu chọn 1 thì hiện “Can mang ao mua”, chọn 2 thì hiện “Can mang o”, chọn 0 thì dừng chương trình, còn không thì hiện “Khong biet mang gi”.',
+  '1 2 0', 'Can mang ao mua\nCan mang o');

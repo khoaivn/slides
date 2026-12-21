@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi" data-dsa-view="linked-lists-simulation">
+<head>
+  <meta charset="utf-8">
+  <title>Code simulation</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="../css/shared/trace.css">
+  <link rel="stylesheet" href="../css/shared/simulations.css?v=equal-buttons">
+  <link rel="stylesheet" href="../css/linked-simulation.css?v=panel-gap">
+
+</head>
+<body data-presentation="linked-lists-simulation" data-math-output="mathml">
+<main id="deck">
+  <section class="array-simulation">
+    <input id="timeline" type="range" min="0" value="0" data-accessible="timeline">
+    <nav>
+      <span id="language"></span>
+      <select id="variant" data-accessible="variant"></select>
+    </nav>
+    <div id="view">
+      <div id="prompt"></div>
+      <div id="call"></div>
+      <div id="cells"></div>
+      <div id="state"></div>
+      <div id="output" aria-live="polite"></div>
+    </div>
+  </section>
+  <aside class="linked-code-panel">
+    <div id="code" class="pseudocode" lang="en"></div>
+  </aside>
+  <div class="array-controls">
+    <header class="transport">
+      <button id="reset" type="button" data-accessible="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7z"/></svg></button>
+      <button id="previous" type="button" data-accessible="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m6-6-6 6 6 6"/></svg></button>
+      <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l14-8z"/></svg></button>
+      <button id="next" type="button" data-accessible="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></button>
+      <label class="speed" for="speed">
+        <span><span data-label="speed"></span> <b id="speed-value">1×</b></span>
+        <input id="speed" type="range" min="0.25" max="3" value="1" step="0.25" data-accessible="speed">
+      </label>
+    </header>
+    <form id="inputs">
+      <input id="values" data-accessible="values" autocomplete="off">
+      <button id="apply" type="submit" data-accessible="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M9 6h9v9"/></svg></button>
+      <input type="number" id="array-count" min="1" max="9" data-accessible="count">
+      <button id="random" type="button" data-accessible="random"><svg viewBox="0 0 24 24"><path d="M3 6h4l10 12h4m-4-4 4 4-4 4M3 18h4l3-4m4-4 3-4h4m-4-4 4 4-4 4"/></svg></button>
+    </form>
+  </div>
+  <p id="error" role="alert"></p>
+</main>
+
+<script src="../js/shared/simulation-remote.js?v=swipe" defer></script>
+<script src="../js/shared/layout.js?v=panel-gap" defer></script>
+<script src="../js/shared/simulation-controls.js?v=panel-gap" defer></script>
+<script src="katex/katex.min.js" defer></script>
+<script src="../js/shared/highlight.js" defer></script>
+<script src="../js/shared/trace-models.js" defer></script>
+<script src="../js/dsa/algorithm-traces.js" defer></script>
+<script src="../js/ltc/programming-traces.js" defer></script>
+<script src="../js/shared/trace.js" defer></script>
+</body>
+</html>

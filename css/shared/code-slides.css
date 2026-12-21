@@ -1,0 +1,30 @@
+#deck .code-slide.reading-lesson > .lesson-frame { display: none }
+@media screen {
+  body[data-presentation] #deck > .slide.code-slide:not(.reading-lesson) {
+    padding: 52px 33px 22px;
+    & > :not(h2, .lesson-frame, .slide-page-number, .page) { display: none }
+    & > h2 { margin: 0 8px 20px; font-size: 40px; line-height: 1.16 }
+    & > .lesson-frame {
+      position: absolute;
+      inset: auto 33px 24px;
+      display: block;
+      width: 1214px;
+      height: calc(574px + var(--panel-rise, 0px));
+      background: transparent;
+      border: 0;
+    }
+    & > .slide-page-number { bottom: 14px }
+  }
+}
+@media print {
+  #deck .code-slide > .lesson-frame { display: none }
+}
+
+@media screen {
+  body[data-presentation] #deck .reading-lesson :is(pre, .complexity-rules code, .intro-procedure .sort-text) { display: none }
+  #deck .reading-lesson :is(.intro-procedure, .ltc-example, .linked-node-definition, .lesson-body > .dsa-columns) {
+    grid-template-columns: 1fr;
+  }
+  #deck .reading-lesson .intro-procedure .sort-visual { grid-column: 1 / -1 }
+  #deck .reading-lesson .ltc-example { max-width: 880px; margin-inline: auto }
+}

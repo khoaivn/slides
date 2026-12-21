@@ -3,7 +3,7 @@
 function highlightPseudocode(text, isC = false){
  const keywords=new Set(['for','if','else','while','return','and','or','do','break','to','downto','Algorithm','End','end']);
  if (isC) {
-  keywords.add('bool');
+  for (const type of ['bool','char','long','unsigned','short','double','float','struct','typedef','const','case','switch','default','auto','new','delete','sizeof','class','include','define']) keywords.add(type);
   keywords.add('int');
   keywords.add('void');
  }

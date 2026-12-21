@@ -1,0 +1,71 @@
+html[data-dsa-view] body #deck {
+  height: calc(100vh - 16px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  color: #17242e;
+}
+#deck .array-simulation {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 12px 40px;
+  min-height: 0;
+}
+#deck nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+#language { margin-right: auto; color: #526472 }
+#deck #view {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  min-width: 0;
+  text-align: center;
+  font-size: 26px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#view > :empty { display: none }
+#cells, #state, #call { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center }
+#cells > span, #call > span {
+  position: relative;
+  border: 2px solid #526472;
+  border-radius: 4px;
+  padding: 6px 10px;
+  min-width: 40px;
+  font-size: 24px;
+  transition: color var(--simulation-duration) ease, border-color var(--simulation-duration) ease;
+}
+#cells > span { margin-top: 26px }
+#cells small { position: absolute; inset: -28px 0 auto; font-size: 18px; color: #526472 }
+#cells > .active, #call span:last-child { color: var(--status-active); border-color: currentColor }
+#cells > .write { color: var(--status-pivot); border-color: currentColor }
+#cells > .done { color: var(--status-done); border-color: currentColor }
+#state { column-gap: 24px }
+#output {
+  white-space: pre-wrap;
+  font: 20px/1.4 var(--dsa-code-font);
+  color: var(--status-done);
+}
+#deck #code .line .syntax-function { font-weight: 400 }
+#deck #code .line .declaration { font-weight: 700 }
+#deck #code .katex { font-size: 1em }
+#deck #inputs[hidden], #deck [hidden] { display: none }
+#deck #inputs { flex: 1 1 220px }
+#deck #array-count { padding-inline: 0 }
+#deck #array-count::-webkit-inner-spin-button { appearance: none }
+#deck .array-controls input { font-size: 17px }
+#deck #speed-value { font-weight: 400 }
+
+#deck #prompt { font-size: 28px; line-height: 1.35 }
+#deck #output:not(:empty)::before {
+  content: 'Kết quả';
+  display: block;
+  margin-bottom: 8px;
+  color: #526472;
+  font: 22px/1.2 var(--dsa-text-font);
+}
+html:lang(en) #deck #output:not(:empty)::before { content: 'Output' }

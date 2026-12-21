@@ -1,6 +1,6 @@
 # Thư viện bài thuyết trình
 
-Mở trực tiếp trang danh sách của bộ cần dùng. Các trang HTML giữ nguyên đường dẫn để liên kết cũ tiếp tục hoạt động.
+Mở trực tiếp trang danh sách của bộ cần dùng. Liên kết cũ đến Introduction và Sort được chuyển hướng trên GitHub Pages, giữ nguyên ngôn ngữ và số trang.
 
 | Bộ slide | Danh sách | CSS | JavaScript |
 | --- | --- | --- | --- |
@@ -13,7 +13,9 @@ Mở trực tiếp trang danh sách của bộ cần dùng. Các trang HTML gi�
 - `presentation.js` khởi tạo bài trình chiếu, xử lý điều hướng, chuyển ngôn ngữ và công cụ vẽ. Các trang dùng chung `presentation-typography.css`.
 - `js/translations.js` chứa từ điển dùng chung. `js/remote.js` xử lý Firebase và [điều khiển từ xa](remote.html).
 - Các bài có công thức nạp KaTeX từ `assets/katex/` trước `js/math.js`. Giữ thứ tự các thẻ `script defer` để mở bài trực tiếp mà không cần bước biên dịch.
-- `js/dsa/` tách mã trình chiếu khỏi các thuật toán và mô phỏng. Các trang mô phỏng trong `assets/` chỉ nạp mã cần cho từng loại.
+- `css/shared/course.css` và `js/shared/` dùng chung cho LTC và DSA. Các tệp trong `js/ltc/` và `js/dsa/` chứa nội dung và mô hình thực thi riêng của từng môn.
+- `js/shared/code-slides.js` mở các đoạn mã trong `assets/code-simulation.html`. Mô phỏng dùng các bước đã mô hình hóa trong `programming-traces.js` và `algorithm-traces.js`. Khi sửa ví dụ, kiểm tra lại các dòng được tô sáng, trạng thái và đầu ra tương ứng.
+- Dùng phím → để chuyển từ lý thuyết sang mô phỏng trên cùng trang. Phím ← quay lại phần giải thích. Phím cách chạy hoặc dừng, ↑ và ↓ lùi hoặc tiến một bước, C ẩn hoặc hiện mã, − và = đổi tốc độ.
 - `js/research/` có một tệp cho mỗi bài nghiên cứu. `css/` chứa phông chữ, bố cục danh sách, mô phỏng và kiểu riêng cho các bài DSA.
 - Ghi chú song ngữ cho [CSoNet 2026](NCS-Csonet2026-note.html) và [SOICT 2026](NCS-Soict2026-note.html) có thể mở riêng khi trình bày.
 - [Bản PDF tiếng Việt của SOICT 2026](NCS-Soict2026-vi.pdf) là bản xuất tĩnh.

@@ -47,13 +47,6 @@ body[data-presentation] #deck > .slide.dsa-content {
   }
   &:first-child:not(.long-cover) > h1 { transform: translateY(-32px) }
   &:first-child:not(.long-cover) > .authors { top: 410px }
-  & > :is(.page, .slide-page-number) {
-    position: absolute;
-    inset: auto 24px 14px auto;
-    color: var(--muted);
-    font: 16px/1 var(--dsa-text-font);
-    pointer-events: none;
-  }
   & :is(h3, .authors, figcaption, caption, strong, b, th, td, svg text) { font-weight: 400 }
   & h3 { font-size: 32px; line-height: 1.2 }
   & > p:not(.authors, .complexity-caption),
@@ -101,10 +94,41 @@ body[data-presentation] #deck > .slide.dsa-content {
     .intro-property-visual, .ranges table, .preorder-step, .sort-reveal-number) {
     transition: opacity 200ms ease;
   }
+}
+@media screen {
   #deck .dsa-content :is(.intro-reveal, .complexity-reveal, .intro-property-copy,
     .intro-property-visual, .sort-reveal-number)[aria-hidden="true"],
   .dsa-content .ranges .pending, .dsa-content .preorder-step:not(.revealed) { opacity: 0 }
 }
 @media (prefers-reduced-motion: reduce) {
   #deck .dsa-content * { transition: none; animation: none }
+}
+
+#deck .lesson-body {
+  height: var(--content-height);
+  align-content: center;
+  margin: 0;
+}
+.lesson-body {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#deck .lesson-body p + p { margin: 0 }
+
+#deck .dsa-content { --content-height: 553px }
+#deck .exercise samp {
+  display: block;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font: 20px/1.5 var(--dsa-code-font);
+  white-space: pre-wrap;
+}
+
+body[data-presentation] #deck > .slide > :is(.page, .slide-page-number) {
+  position: absolute;
+  inset: auto 24px 14px auto;
+  color: #526472;
+  font: 16px/1 var(--dsa-text-font);
+  pointer-events: none;
 }

@@ -48,7 +48,7 @@ struct Room: Decodable {
   static let decks: [String: String] = [
     "dsa-search": "DSA-search", "dsa-linked-lists": "DSA-linked-lists",
     "dsa-stackqueue": "DSA-stackqueue", "dsa-tree": "DSA-tree",
-    "dsa-introdution": "DSA-Introdution", "dsa-sort": "dsa-sort",
+    "dsa-introdution": "DSA-introduction", "dsa-sort": "DSA-sort",
     "ltc-operators": "LTC-operators",
     "ltc-data-types": "LTC-data-types",
     "ltc-control": "LTC-control",

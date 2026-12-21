@@ -21,17 +21,17 @@ page('Reusing a function', 'Dùng lại một hàm',
   table([['factorial(5)', 'factorial(3)', 'factorial(7)'], [120, 6, 5040]], true));
 
 page('Parts of a function', 'Các thành phần của hàm',
-  ['A function groups statements that perform a particular task.', 'Hàm tập hợp các câu lệnh để thực hiện một nhiệm vụ cụ thể.'],
+  ['A function groups statements for a specific task. It helps organize and reuse code.', 'Hàm là một khối mã thực hiện một nhiệm vụ cụ thể. Giúp tổ chức mã nguồn tốt hơn, tăng khả năng tái sử dụng.'],
   code(`int heading(void) {
   puts("Students");
   return 0;
 }`),
   table([[['Return type', 'Kiểu trả về'], ['Name', 'Tên hàm'], ['Parameters', 'Tham số'], ['Body', 'Thân hàm']],
     ['int', 'heading', ['None', 'Không có'], ['Print a heading and return 0', 'In tiêu đề rồi trả về 0']]]),
-  ['Use void as the return type when the function returns no value.', 'Dùng kiểu trả về void nếu hàm không trả về giá trị.']);
+  ['A function may take parameters or none. It may return a value or no value.', 'Hàm có thể nhận tham số hoặc không. Hàm có thể trả về giá trị hoặc không.']);
 
 page('Declaration and definition', 'Khai báo và định nghĩa hàm',
-  ['A declaration lets the compiler check the call before it sees the function body.', 'Khai báo giúp trình biên dịch kiểm tra lời gọi trước khi gặp thân hàm.'],
+  ['Declare a function first if you call it before its definition.', 'Nếu một hàm được gọi trước khi định nghĩa, bạn cần khai báo trước.'],
   code(`#include <stdio.h>
 
 int add(int a, int b);
@@ -53,7 +53,9 @@ for (const [en, vi, parameter, target, argument, result, why] of [
   ['Pass by reference in C++', 'Truyền tham chiếu trong C++', 'int &x', 'x', 'a', 100,
     ['The reference x is another name for a.', 'Tham chiếu x là tên khác của a.']]
 ]) {
-  page(en, vi, code(`void modifyValue(${parameter}) {
+  page(en, vi, code(`#include <stdio.h>
+
+void modifyValue(${parameter}) {
   ${target} = 100;
 }
 
@@ -75,9 +77,8 @@ void show(void) {
   printf("%d", count);
 }`),
   ['Inside show, the local count hides the global variable. The call prints 2.', 'Trong show, biến count cục bộ che khuất biến toàn cục. Lời gọi in 2.'],
-  ['The global count remains 1. Passing values as parameters makes dependencies easier to see.', 'Biến count toàn cục vẫn bằng 1. Truyền giá trị qua tham số giúp người đọc biết hàm cần dữ liệu nào.']);
+  ['Global variables are declared outside functions. Limit their use because changes can be difficult to track.', 'Biến toàn cục được khai báo ngoài tất cả các hàm. Hạn chế dùng biến toàn cục để tránh lỗi do khó kiểm soát được.']);
 
-page('Function exercises', 'Bài tập về hàm',
-  ['Write a function that tests whether a positive integer is prime.', 'Viết hàm kiểm tra số nguyên dương có phải số nguyên tố hay không.'],
-  ['Write a function that returns the digits of a positive integer in reverse order.', 'Viết hàm trả về số đảo ngược của một số nguyên dương.'],
-  ['Write functions for the greatest common divisor and least common multiple of two integers.', 'Viết các hàm tính ước chung lớn nhất và bội chung nhỏ nhất của hai số nguyên.']);
+exercise('Given a positive integer n, determine whether it is prime.', 'Cho một số nguyên dương n. Hãy kiểm tra xem n có phải số nguyên tố không.', '21', 'NO');
+exercise('Given a positive integer n, print the reversed integer.', 'Cho một số nguyên dương n. Hãy in số nguyên đảo ngược của số n.', '123', '321');
+exercise('Given integers a and b, print their GCD and LCM.', 'Cho hai số nguyên a và b. Hãy in ra GCD và LCM của hai số nguyên đó.', '12 18', '6 36');

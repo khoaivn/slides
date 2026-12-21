@@ -1,16 +1,10 @@
-@import url("dsa.css");
+@import url("css/shared/course.css");
 
-#deck .lesson-body, #deck .ltc-slide > :is(.ltc-list, .ltc-syllabus, .ltc-example, .ltc-editorial, .ltc-environment, .ltc-process, pre) {
-  height: 553px;
+#deck .ltc-slide > :is(.ltc-list, .ltc-syllabus, .ltc-example, .ltc-editorial, .ltc-environment, .ltc-process, pre) {
+  height: var(--content-height);
   align-content: center;
   margin: 0;
 }
-.lesson-body {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: minmax(0, 1fr);
-}
-#deck .lesson-body p + p { margin: 0 }
 #deck pre { margin: 0; justify-self: center }
 #deck .ltc-code-slide pre { width: fit-content; margin: auto }
 #deck .ltc-slide p:not(.authors), #deck .ltc-list li, #deck .ltc-syllabus a {
@@ -52,9 +46,7 @@
 .ltc-process strong { font-size: 32px }
 .ltc-environment { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px }
 .ltc-environment h3 { margin-bottom: 20px }
-@media screen {
-  #deck .intro-reveal[aria-hidden="true"] { opacity: 0; pointer-events: none }
-}
+
 .lesson-body svg { width: 100%; font: 24px var(--dsa-text-font); fill: var(--ink) }
 .lesson-body .layers { display: flex; justify-content: space-evenly }
 #deck .layers td { font-size: 24px }

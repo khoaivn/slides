@@ -1,12 +1,27 @@
 'use strict';
 
-page('What does an operator do?', 'Toán tử dùng để làm gì?',
-  ['An operator acts on one or more values. In 3 + 7, the operands are 3 and 7.', 'Toán tử thực hiện phép tính trên một hoặc nhiều giá trị. Trong 3 + 7, hai toán hạng là 3 và 7.'],
+page('What does an operator do?', 'Toán tử là gì?',
+  ['Operators are symbols that perform operations on data.', 'Toán tử là các ký hiệu dùng để thực hiện các phép toán trên dữ liệu.'],
   table([['+', '−', '×', '÷'], ['3 + 7', '3 - 7', '3 * 7', '3 / 7'], [10, -4, 21, 0]], true),
   ['Both operands are integers. Division discards the fractional part.', 'Cả hai toán hạng đều là số nguyên nên phép chia bỏ phần thập phân.']);
 
-function operations(en, vi, rows, ...rest) {
-  page(en, vi, table([[['Operator', 'Toán tử'], ['Meaning', 'Ý nghĩa'], ['Expression', 'Biểu thức'], ['Result', 'Kết quả']], ...rows]), ...rest);
+page('Operator groups in C', 'Các nhóm toán tử trong C',
+  ['C operators fall into the following main groups.', 'Trong C, toán tử được chia thành các nhóm chính sau.'],
+  table([[['Group', 'Nhóm'], ['Operators', 'Toán tử']],
+    [['Arithmetic', 'Toán tử số học'], '+  -  *  /  %'],
+    [['Relational', 'Toán tử quan hệ'], '==  !=  >  <  >=  <='],
+    [['Logical', 'Toán tử logic'], '&&  ||  !'],
+    [['Assignment', 'Toán tử gán'], '=  +=  -=  *=  /=  %='],
+    [['Bitwise', 'Toán tử bitwise'], '&  |  ^  ~  <<  >>'],
+    [['Increment and decrement', 'Toán tử tăng giảm'], '++  --'],
+    [['Conditional', 'Toán tử điều kiện'], '?:'],
+    [['Pointer', 'Toán tử con trỏ'], '*  &']]));
+
+function operations(en, vi, rows, source, ...rest) {
+  const pair = element('div');
+  pair.className = 'dsa-columns dsa-wide-left';
+  pair.append(table([[['Operator', 'Toán tử'], ['Meaning', 'Ý nghĩa'], ['Expression', 'Biểu thức'], ['Result', 'Kết quả']], ...rows]), code(source));
+  page(en, vi, pair, ...rest);
 }
 
 operations('Arithmetic', 'Toán tử số học', [
@@ -15,7 +30,13 @@ operations('Arithmetic', 'Toán tử số học', [
   ['*', ['Multiplication', 'Nhân'], '3 * 7', 21],
   ['/', ['Integer division', 'Chia nguyên'], '3 / 7', 0],
   ['%', ['Remainder', 'Chia lấy dư'], '3 % 7', 3]
-], ['For positive integers, the remainder is smaller than the divisor. The divisor must be nonzero.', 'Với số nguyên dương, số dư nhỏ hơn số chia. Số chia phải khác 0.']);
+], `int a = 3;
+int b = 7;
+int sum = a + b;
+int sub = a - b;
+int mul = a * b;
+int div = a / b;
+int mod = a % b;`, ['For positive integers, the remainder is smaller than the divisor. The divisor must be nonzero.', 'Với số nguyên dương, số dư nhỏ hơn số chia. Số chia phải khác 0.']);
 
 operations('Comparisons', 'Toán tử quan hệ', [
   ['==', ['Equal', 'Bằng'], '4 == 7', 0],
@@ -24,32 +45,49 @@ operations('Comparisons', 'Toán tử quan hệ', [
   ['<', ['Less than', 'Nhỏ hơn'], '4 < 7', 1],
   ['>=', ['At least', 'Lớn hơn hoặc bằng'], '4 >= 7', 0],
   ['<=', ['At most', 'Nhỏ hơn hoặc bằng'], '4 <= 7', 1]
-], ['In C, a true comparison yields 1 and a false comparison yields 0.', 'Trong C, phép so sánh đúng cho kết quả 1, sai cho kết quả 0.']);
+], `int a = 4;
+int b = 7;
+if (a != b) {
+  printf("a != b");
+}`, ['In C, a true comparison yields 1 and a false comparison yields 0.', 'Trong C, phép so sánh đúng cho kết quả 1, sai cho kết quả 0.']);
 
 operations('Assignment', 'Toán tử gán', [
   ['=', 'x = 10', 'x = 10', 10],
   ...['+', '-', '*', '/', '%'].map((op, i) => [op + '=', 'x = x ' + op + ' 3', 'x ' + op + '= 3', [13, 7, 30, 3, 1][i]])
-], ['Each row starts with x equal to 10. What happens if you run these two statements in sequence?', 'Mỗi dòng trong bảng bắt đầu với x bằng 10. Nếu chạy liên tiếp hai lệnh dưới đây thì x bằng bao nhiêu?'],
-code(`x += 5;
-x *= 2;`), ['The value changes from 10 to 15 and then to 30.', 'Giá trị tăng từ 10 lên 15 rồi nhân đôi thành 30.']);
+], `int x = 10;
+x += 5;
+x *= 2;
+printf("%d", x);`, ['Each row starts with x equal to 10. What does the program print?', 'Mỗi dòng trong bảng bắt đầu với x bằng 10. Chương trình in ra giá trị nào?'],
+  ['The value changes from 10 to 15 and then to 30.', 'Giá trị tăng từ 10 lên 15 rồi nhân đôi thành 30.']);
 
 operations('Logical operators', 'Toán tử logic', [
   ['&&', ['Both conditions hold', 'Cả hai điều kiện đúng'], '5 > 3 && 3 > 0', 1],
   ['||', ['At least one holds', 'Ít nhất một điều kiện đúng'], '5 < 3 || 3 > 0', 1],
   ['!', ['Negation', 'Phủ định'], '!(5 > 3)', 0]
-], ['The second test runs only if n is even.', 'Chương trình chỉ kiểm tra điều kiện thứ hai khi n chẵn.'],
+], `int a = 6;
+int b = 7;
+if (a > 5 && b < 10) {
+  printf("OK");
+}`, ['Check whether a number is even or odd.', 'Kiểm tra số chẵn hay lẻ.'],
 code(`if (n % 2 == 0 && n > 0) {
   puts("Positive even number");
 }`));
 
-operations('Bitwise operators', 'Toán tử trên bit', [
+operations('Bitwise operators', 'Toán tử bitwise', [
   ['&', ['Both bits set', 'Cả hai bit bằng 1'], '5 & 3', 1],
   ['|', ['At least one bit set', 'Ít nhất một bit bằng 1'], '5 | 3', 7],
   ['^', ['Different bits', 'Hai bit khác nhau'], '5 ^ 3', 6],
   ['~', ['Invert all bits', 'Đảo mọi bit'], '~5', -6],
   ['<<', ['Shift left', 'Dịch trái'], '5 << 2', 20],
   ['>>', ['Shift right', 'Dịch phải'], '5 >> 2', 1]
-], ['The example uses two’s complement. Compare 0101 and 0011 one bit at a time.', 'Ví dụ dùng biểu diễn bù hai. Hãy so sánh từng cặp bit của 0101 và 0011.']);
+], `int a = 5;
+int b = 3;
+int c = a & b;
+int d = a | b;
+int e = a ^ b;
+int f = ~a;
+int g = a << 2;
+int h = a >> 2;`, ['The example uses two’s complement. Compare 0101 and 0011 one bit at a time.', 'Ví dụ dùng biểu diễn bù hai. Hãy so sánh từng cặp bit của 0101 và 0011.']);
 
 page('Shifting the bits of 5', 'Dịch các bit của số 5',
   table([[['Expression', 'Biểu thức'], 7, 6, 5, 4, 3, 2, 1, 0, ['Value', 'Giá trị']],
@@ -70,8 +108,11 @@ page('Operator precedence', 'Thứ tự ưu tiên của toán tử',
   code(`int a = 2 + 3 * 4;    // 14
 int b = (2 + 3) * 4;  // 20`));
 
-page('Exercises', 'Bài tập',
-  ['Given three birth years, print YES if the first two match and the third differs. Otherwise print NO.', 'Nhập ba năm sinh. In YES nếu hai người đầu sinh cùng năm và người thứ ba sinh khác năm. Ngược lại, in NO.'],
-  ['Read the ages of a father and two children. Print YES if he was at least 20 at both births, or NO otherwise.', 'Nhập tuổi bố và hai con. In YES nếu bố đủ 20 tuổi khi từng người con ra đời, ngược lại in NO.'],
-  ['Print the tens digit of an integer.', 'In chữ số hàng chục của một số nguyên.'],
-  ['Swap two integers without an extra variable.', 'Hoán đổi hai số nguyên mà không dùng biến phụ.']);
+exercise('Given three positive integers a, b and c, the birth years of X, Y and Z, print YES if X and Y were born in the same year and Z in a different year. Otherwise print NO.',
+  'Cho bộ ba số nguyên dương a, b, c trong đó a là năm sinh của bạn X, b là năm sinh của Y, c là năm sinh của bạn Z. Nếu X, Y sinh cùng năm và khác năm với Z thì in ra “YES”, nếu không in ra “NO”.',
+  '2005 2005 2006', 'YES');
+exercise('Given three positive integers a, b and c, print YES if they can be the ages of a father and his two children. He was at least 20 when each child was born. Otherwise print NO.',
+  'Cho bộ ba số nguyên dương a, b, c. Nếu a là số tuổi của bố (bố đủ 20 tuổi mới có con), b là tuổi của con thứ nhất, c là tuổi của con thứ hai thì in ra “YES”, nếu không in ra “NO”.',
+  '38 20 12', 'NO');
+exercise('Given an integer a, print its tens digit.', 'Cho một số nguyên a. Hãy in ra chữ số hàng chục của a.', '123', '2');
+exercise('Swap two integers a and b without another variable.', 'Cho hai số nguyên a và b. Không dùng thêm biến nữa hãy hoán đổi giá trị a và b.', '3 7', '7 3');

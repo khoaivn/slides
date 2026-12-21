@@ -111,7 +111,7 @@ function prepareDsaContent() {
             row.classList.add('dsa-error');
             row.append(line);
           } else {
-            const tokens = highlightPseudocode(line);
+            const tokens = highlightPseudocode(line, document.documentElement.dataset.dsaView === 'ltc');
             for (const token of tokens) {
               if (token.textContent === 'NULL') token.className = 'syntax-literal';
             }

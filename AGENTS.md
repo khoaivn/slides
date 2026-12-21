@@ -20,13 +20,13 @@ Use exactly two spaces per indentation level for all code and pseudocode display
 
 When a slide or its source material contains an image file, redraw the image using HTML, CSS and JavaScript. Inline SVG generated in the page is suitable for diagrams. Preserve the original content, labels and relationships, and translate labels in bilingual decks. Keep the drawing editable in code and avoid embedding image files or encoded copies of them.
 
-# DSA slide titles
+# DSA and LTC slide titles
 
-In every DSA deck, use bold teal (`var(--teal)`, weight 700) only for the main title of each slide, including cover and section titles. Keep subheadings, table headers, captions and other slide text at regular weight. Use the standard dark text color for body copy. Preserve colors that convey meaning in diagrams, code and interactive simulations.
+In every DSA and LTC deck, use bold teal (`var(--teal)`, weight 700) only for the main title of each slide, including cover and section titles. Keep subheadings, table headers, captions and other slide text at regular weight. Use the standard dark text color for body copy. Preserve colors that convey meaning in diagrams, code and interactive simulations.
 
-# DSA slides outside simulations
+# DSA and LTC slides outside simulations
 
-Apply these rules to both languages of every DSA deck. Simulation slides and their frames keep the simulation rules below. Use the shared styles imported by `dsa.css` and the content helpers in `js/dsa/layout.js`. Reserve deck-specific styles for subject-specific drawings and layouts.
+Apply these rules to both languages of every DSA and LTC deck. Simulation slides and their frames keep the simulation rules below. Use the shared styles imported by `dsa.css` and the content helpers in `js/dsa/layout.js`. Reserve deck-specific styles for subject-specific drawings and layouts.
 
 - Work on a 1280 × 720 white canvas with 52px top, 66px side and 44px bottom margins. Keep the same title origin and 24px below it. Allow 40px between columns, 20px between paragraphs and 12px between list items. Vertically center sparse content within its area. Place a single 16px page number 24px from the right and 14px from the bottom, except on the cover. Count every slide, including simulations.
 - Use a centered cover (96px title and 36px author email), centered section divider, single-column content, two columns (50/50, 40/60 or 60/40), large centered illustration, table or pseudocode layout. Allow long cover titles to wrap above the author. Do not shrink prose to fit. Reflow or split dense material in both languages.
@@ -36,9 +36,9 @@ Apply these rules to both languages of every DSA deck. Simulation slides and the
 - Center standalone formulas. Use English pseudocode with two-space indentation, 20px SF Mono, Linked Lists syntax colors and a 22px column of centered 15px line numbers with a 3px gap. Keep KaTeX Main and Math for embedded formulas.
 - Reveal meaningful groups in teaching order, with reversible steps. Reserve their positions to avoid shifting visible content. Use 200ms reveals and 150ms eased color changes, respecting reduced motion. Preserve the slide and step when switching languages. Synchronize order, examples, layout, drawings, formulas and steps.
 
-# DSA simulation slides
+# DSA and LTC simulation slides
 
-When creating or editing a DSA simulation slide, use Linked Lists for pseudocode and layout, and Sort for playback and input controls. Apply these rules in both languages. Dimensions below are CSS pixels on the 1280 × 720 slide before scaling.
+When creating or editing a DSA or LTC simulation slide, use Linked Lists for pseudocode and layout, and Sort for playback and input controls. Apply these rules in both languages. Dimensions below are CSS pixels on the 1280 × 720 slide before scaling.
 
 ## Pseudocode (Linked Lists)
 

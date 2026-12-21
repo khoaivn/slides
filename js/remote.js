@@ -83,6 +83,17 @@ async function initRemote() {
    }
    const DEFAULT_DATABASE='https://slides-35d62-default-rtdb.asia-southeast1.firebasedatabase.app';
    const PRESENTATIONS={'dsa-hash':{path:'DSA-hash.html',title:'DSA · Hash'},'dsa-search':{path:'DSA-search.html',title:'DSA · Search'},'dsa-stackqueue':{path:'DSA-stackqueue.html',title:'DSA · Stack & Queue'},'dsa-tree':{path:'DSA-tree.html',title:'DSA · Tree'},'ncs-fairim':{path:'NCS-fairIM.html',title:'fairIM'},'ncs-soict':{path:'NCS-Soict2026.html',title:'SOICT 2026'},'dsa-introdution':{path:'DSA-Introdution.html',title:'DSA · Introduction'},'dsa-sort':{path:'dsa-sort.html',title:'DSA · Sort'},'dsa-complexity':{path:'DSA-complexity.html',title:'DSA · Complexity'},'dsa-linked-lists':{path:'DSA-linked-lists.html',title:'DSA · Linked Lists'},csonet:{path:'NCS-Csonet2026.html',title:'CSoNet 2026'},'ltc-introduction':{path:'LTC-introduction.html',title:'Lập trình C/C++'}};
+   Object.assign(PRESENTATIONS, {
+     'ltc-operators': {path:'LTC-operators.html', title:'LTC · Operators'},
+     'ltc-data-types': {path:'LTC-data-types.html', title:'LTC · Basic data types'},
+     'ltc-control': {path:'LTC-control.html', title:'LTC · Control flow'},
+     'ltc-arrays': {path:'LTC-arrays.html', title:'LTC · Arrays and strings'},
+     'ltc-arrays-2': {path:'LTC-arrays-2.html', title:'LTC · Arrays and strings (version 2)'},
+     'ltc-pointers': {path:'LTC-pointers.html', title:'LTC · Pointers'},
+     'ltc-functions': {path:'LTC-functions.html', title:'LTC · Functions'},
+     'ltc-struct': {path:'LTC-struct.html', title:'LTC · Structures'},
+     'ltc-file': {path:'LTC-file.html', title:'LTC · File input and output'},
+   });
    let loadedPresentation=null,loadedPreviewUrl='';
    const FIXED_ROOM='464f25357d6c0340eca766a44c6824ce';
    const controller = document.body.dataset.remote === 'controller';

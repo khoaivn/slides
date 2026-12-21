@@ -49,6 +49,15 @@ struct Room: Decodable {
     "dsa-search": "DSA-search", "dsa-linked-lists": "DSA-linked-lists",
     "dsa-stackqueue": "DSA-stackqueue", "dsa-tree": "DSA-tree",
     "dsa-introdution": "DSA-Introdution", "dsa-sort": "dsa-sort",
+    "ltc-operators": "LTC-operators",
+    "ltc-data-types": "LTC-data-types",
+    "ltc-control": "LTC-control",
+    "ltc-arrays": "LTC-arrays",
+    "ltc-arrays-2": "LTC-arrays-2",
+    "ltc-pointers": "LTC-pointers",
+    "ltc-functions": "LTC-functions",
+    "ltc-struct": "LTC-struct",
+    "ltc-file": "LTC-file",
     "dsa-complexity": "DSA-complexity", "ltc-introduction": "LTC-introduction",
     "ncs-fairim": "NCS-fairIM", "ncs-soict": "NCS-Soict2026", "csonet": "NCS-Csonet2026"
   ]

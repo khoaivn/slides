@@ -1,244 +1,64 @@
-@import url("presentation-typography.css");
+@import url("dsa.css");
 
-/* Layouts use the shared presentation type, colors and 1280 × 720 canvas. */
-.ltc-slide .eyebrow {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 25px;
+#deck .lesson-body, #deck .ltc-slide > :is(.ltc-list, .ltc-syllabus, .ltc-example, .ltc-editorial, .ltc-environment, .ltc-process, pre) {
+  height: 553px;
+  align-content: center;
+  margin: 0;
 }
-
-.ltc-slide .eyebrow span {
-  font-size: 12px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 1px;
+.lesson-body {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
 }
-
-.ltc-slide h2 {
-  font-size: 42px;
-  margin-bottom: 32px;
+#deck .lesson-body p + p { margin: 0 }
+#deck pre { margin: 0; justify-self: center }
+#deck .ltc-code-slide pre { width: fit-content; margin: auto }
+#deck .ltc-slide p:not(.authors), #deck .ltc-list li, #deck .ltc-syllabus a {
+  font-size: 30px;
+  line-height: 1.35;
 }
-
-.ltc-slide p {
-  font-size: 26px;
-  line-height: 1.5;
-}
-
-.ltc-slide .ltc-list {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  counter-reset: item;
-}
-
-.ltc-list li {
-  position: relative;
-  font-size: 27px;
-  line-height: 1.45;
-  padding: 20px 0 20px 52px;
-  border-bottom: 1px solid var(--line);
-  counter-increment: item;
-}
-
-.ltc-list li:before {
-  content: counter(item, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 25px;
-  color: var(--teal);
-  font-size: 17px;
-}
-
-.ltc-cover h1 {
-  font-size: 72px;
-  margin-top: 70px;
-  line-height: 1.08;
-}
-
-.ltc-cover .authors {
-  margin-top: 36px;
-  font-size: 25px;
-}
-
-.ltc-syllabus {
+.ltc-list { margin: 20px 0 0; padding-left: 36px }
+.ltc-list li + li { margin-top: 12px }
+.ltc-syllabus, .ltc-example, .ltc-editorial {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 70px;
-  margin-top: 34px;
+  gap: 0 40px;
+  align-items: center;
 }
-
+.ltc-editorial { grid-template-columns: 3fr 2fr }
 .ltc-syllabus a {
   display: flex;
-  gap: 25px;
-  padding: 22px 0;
+  gap: 20px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 29px;
   text-decoration: none;
   color: var(--ink);
 }
-
-.ltc-syllabus a:hover {
-  color: var(--teal);
-}
-
-.ltc-syllabus a span {
-  font-size: 17px;
-  color: var(--teal);
-  padding-top: 6px;
-}
-
-.ltc-slide .footnote {
-  font-size: 18px;
-}
-
-.ltc-editorial {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 55px;
-  align-items: center;
-  margin-top: 10px;
-}
-
-.ltc-editorial > div > p + p {
-  margin-top: 28px;
-}
-
-.ltc-illustration {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-}
-
-.ltc-editorial .ltc-list li {
-  font-size: 25px;
-}
-
-.ltc-example {
-  display: grid;
-  grid-template-columns: 1fr 1.05fr;
-  gap: 40px;
-}
-
-.ltc-example .ltc-list li {
-  font-size: 23px;
-  padding: 12px 0 12px 40px;
-}
-
-.ltc-example .ltc-list li:before {
-  top: 17px;
-}
-
-.ltc-problem {
-  color: var(--teal);
-  font-size: 26px !important;
-  margin-bottom: 8px !important;
-}
-
-.ltc-people {
-  display: flex;
-  gap: 25px;
-  margin-top: 20px;
-  align-items: center;
-}
-
-.ltc-code {
-  margin: 0;
-  padding: 26px 24px;
-  background: #edf1ef;
-  border-left: 3px solid var(--teal);
-  color: var(--ink);
-  font: 19px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  white-space: pre;
-  tab-size: 4;
-  overflow: hidden;
-}
-
-.ltc-code code {
-  font: inherit;
-}
-
-.ltc-code-slide .ltc-code {
-  font-size: 19px;
-  line-height: 1.5;
-  padding: 25px 28px;
-}
-
-.ltc-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 65px;
-  table-layout: fixed;
-}
-
-.ltc-table th {
-  color: var(--teal);
-  text-align: left;
-  font-size: 30px;
-  padding: 18px 25px 25px 0;
-  border-bottom: 2px solid var(--ink);
-  font-weight: 600;
-}
-
-.ltc-table td {
-  font-size: 27px;
-  line-height: 1.45;
-  padding: 27px 32px 27px 0;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-
-.ltc-table th + th,
-.ltc-table td + td {
-  padding-left: 30px;
-}
-
+.ltc-syllabus a:hover { color: var(--active) }
+.ltc-syllabus a span:first-child { font-size: 18px; color: var(--muted) }
+.ltc-editorial p + p { margin-top: 20px }
+.ltc-illustration { display: grid; place-items: center }
+.ltc-people { display: flex; gap: 25px; margin-top: 20px; align-items: center }
+.ltc-table { width: 100%; margin-top: 125px; table-layout: fixed }
 .ltc-process {
+  display: flex;
+  align-items: center;
+  gap: 40px;
   list-style: none;
   padding: 0;
-  margin: 115px 0 0;
-  display: flex;
-  gap: 36px;
 }
-
-.ltc-process li {
-  flex: 1;
-  border-top: 2px solid var(--teal);
-  padding-top: 25px;
+.ltc-process li { flex: 1; border-top: 2px solid var(--line); padding-top: 20px }
+.ltc-process span { display: block; font-size: 18px; margin-bottom: 20px }
+.ltc-process strong { font-size: 32px }
+.ltc-environment { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px }
+.ltc-environment h3 { margin-bottom: 20px }
+@media screen {
+  #deck .intro-reveal[aria-hidden="true"] { opacity: 0; pointer-events: none }
 }
-
-.ltc-process span {
-  display: block;
-  color: var(--teal);
-  font-size: 20px;
-  margin-bottom: 24px;
-}
-
-.ltc-process strong {
-  font-size: 34px;
-  font-weight: 500;
-}
-
-.ltc-environment {
-  display: grid;
-  grid-template-columns: 1.25fr 1.25fr .6fr;
-  gap: 38px;
-  margin-top: 48px;
-}
-
-.ltc-environment > div {
-  border-top: 2px solid var(--teal);
-  padding-top: 25px;
-}
-
-.ltc-environment h3 {
-  font-size: 32px;
-  color: var(--teal);
-  margin-bottom: 24px;
-}
-
-.ltc-environment p {
-  font-size: 23px;
-}
+.lesson-body svg { width: 100%; font: 24px var(--dsa-text-font); fill: var(--ink) }
+.lesson-body .layers { display: flex; justify-content: space-evenly }
+#deck .layers td { font-size: 24px }
+#deck .layers .selected { color: var(--active); background: #eef5ff }
 
 /* Illustrations built from HTML shapes and shared slide colors. */
 .ltc-person {
@@ -327,7 +147,6 @@
     radial-gradient(circle at 39px 21px, #f3cc75 4px, transparent 5px),
     radial-gradient(circle at 55px 21px, #92d7cb 4px, transparent 5px),
     linear-gradient(#364e61 42px, #25374c 42px);
-  box-shadow: 0 12px 28px rgb(37 55 76 / 16%);
 }
 
 .ltc-code-lines {
@@ -385,7 +204,7 @@
   box-shadow: 0 0 0 8px #236d63;
   color: #fff;
   font-size: 50px;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 .ltc-language {
@@ -399,7 +218,7 @@
   background: linear-gradient(150deg, #568f97 0 46%, #236d63 46% 69%, #214e55 69%);
   color: #fff;
   font-size: 112px;
-  font-weight: bold;
+  font-weight: 400;
   line-height: 1;
 }
 
@@ -439,7 +258,7 @@
     linear-gradient(#e2f0ed 55%, #236d63 55%);
   color: #fff;
   font-size: 28px;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 .ltc-compiler-art {
@@ -484,7 +303,7 @@
   background: #236d63;
   color: #fff;
   font-size: 22px;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 .ltc-compiler-badge + .ltc-compiler-badge {

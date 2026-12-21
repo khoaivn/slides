@@ -5,7 +5,10 @@
   main { max-width: 980px; margin: 0 auto; padding: clamp(32px, 8vw, 80px) 24px; }
   h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.15; margin: 20px 0 32px; }
   ul { display: grid; gap: 16px; list-style: none; margin: 0 0 32px; padding: 0; }
-  .presentation { display: block; padding: 22px 24px; border: 1px solid #d9dfdf; border-radius: 12px; color: inherit; text-decoration: none; }
+  @media (min-width: 768px) {
+    ul:has(> li + li) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .presentation { display: block; height: 100%; overflow-wrap: anywhere; padding: 22px 24px; border: 1px solid #d9dfdf; border-radius: 12px; color: inherit; text-decoration: none; }
   .presentation:hover { background: #eaf1ed; }
   .presentation strong { font-size: 22px; }
   .presentation p { margin: 8px 0; color: #586c78; line-height: 1.5; }

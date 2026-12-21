@@ -446,54 +446,77 @@ body[data-remote="controller"] #remoteNotes {
   white-space: pre-line;
 }
 
-/* The right rail stays outside the scaled canvas, including on rotated phones. */
+/* A narrow hit area reveals the tools without resizing the slide. */
 @media screen {
-  html[data-page="deck"] body[data-presentation]:not(.preview) {
-    --tool-size: clamp(28px, calc((var(--presentation-viewport-height, 100dvh) - 58px) / 9), 38px);
-    --rail: calc(var(--tool-size) + 12px);
-    background: white;
-  }
-  html[data-page="deck"] body[data-presentation]:not(.preview) #deck {
-    width: calc(100% - var(--rail));
-  }
   html[data-page="deck"] body[data-presentation]:not(.preview) .toolbar {
+    --tool-size: clamp(32px, calc((var(--presentation-viewport-height, 100dvh) - 66px) / 9), 57px);
     position: fixed;
     inset: 0 0 var(--section-bar-height, 4px) auto;
     display: flex;
-    justify-content: center;
-    width: var(--rail);
+    justify-content: flex-end;
+    width: 10px;
     height: auto;
     padding: 0;
     background: transparent;
     border: 0;
     box-shadow: none;
+    opacity: 1;
     z-index: 15;
-    overflow-y: auto;
-    scrollbar-width: none;
+
+    & .tools {
+      flex: none;
+      flex-flow: column nowrap;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(6px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    &:is(:hover, :has(:focus-visible)) .tools {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    & #languageToggle { --accent: #0369a1 }
+    & .library-link:not(#languageToggle) { --accent: #087f81 }
+    & #remoteBtn { --accent: #7c3aed }
+    & #laserBtn { --accent: #e11d48 }
+    & #penBtn { --accent: #2563eb }
+    & #clearInkBtn { --accent: #c2410c }
+    & #overviewBtn { --accent: #4f46e5 }
+    & #notesBtn { --accent: #a16207 }
+    & #fullBtn { --accent: #047857 }
+    & .tools :is(button, a) {
+      flex: none;
+      width: var(--tool-size);
+      height: var(--tool-size);
+      border: none;
+      border-radius: 14px;
+      padding: 0;
+      color: var(--accent);
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, white), #fffffff2 75%);
+      text-decoration: none;
+      font: 500 21px/1 system-ui, sans-serif;
+      transition: box-shadow 150ms ease;
+    }
+    & .tools svg {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 1px 4px color-mix(in srgb, var(--accent) 38%, transparent));
+    }
+    & .tools :is(button, a):is(:hover, :focus-visible, [aria-pressed="true"]) {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 44%, transparent);
+    }
+    @media (hover: none) {
+      width: 16px;
+      &:focus-within .tools { opacity: 1; pointer-events: auto; transform: none }
+    }
   }
-  html[data-page="deck"] .toolbar .tools {
-    flex-flow: column nowrap;
-    gap: 4px;
-    margin-block: auto;
-  }
-  html[data-page="deck"] .toolbar .tools :is(button, a) {
-    width: var(--tool-size);
-    height: var(--tool-size);
-    border: none;
-    border-radius: 9px;
-    padding: 0;
-    color: #334955;
-    text-decoration: none;
-    font: 500 14px/1 system-ui, sans-serif;
-    transition: background-color 150ms ease, color 150ms ease;
-  }
-  html[data-page="deck"] .toolbar .tools :is(button, a):is(:hover, :focus-visible) {
-    color: #086460;
-    background: #e6f3ed;
-  }
-  html[data-page="deck"] .toolbar .tools button[aria-pressed="true"] {
-    background: #087f81;
-    color: white;
-  }
-  html[data-page="deck"] body[data-presentation] #notesPanel { right: calc(var(--rail) + 6px) }
 }

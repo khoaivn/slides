@@ -482,15 +482,15 @@ body[data-remote="controller"] #remoteNotes {
       pointer-events: auto;
       transform: none;
     }
-    & #languageToggle { --accent: #0369a1 }
-    & .library-link:not(#languageToggle) { --accent: #087f81 }
-    & #remoteBtn { --accent: #7c3aed }
-    & #laserBtn { --accent: #e11d48 }
-    & #penBtn { --accent: #2563eb }
-    & #clearInkBtn { --accent: #c2410c }
-    & #overviewBtn { --accent: #4f46e5 }
-    & #notesBtn { --accent: #a16207 }
-    & #fullBtn { --accent: #047857 }
+    & #languageToggle { --accent: #426e88 }
+    & .library-link:not(#languageToggle) { --accent: #357977 }
+    & #remoteBtn { --accent: #8064a1 }
+    & #laserBtn { --accent: #b45369 }
+    & #penBtn { --accent: #486fa7 }
+    & #clearInkBtn { --accent: #a75f42 }
+    & #overviewBtn { --accent: #6769a3 }
+    & #notesBtn { --accent: #916d34 }
+    & #fullBtn { --accent: #387b61 }
     & .tools :is(button, a) {
       flex: none;
       width: var(--tool-size);
@@ -499,20 +499,25 @@ body[data-remote="controller"] #remoteNotes {
       border-radius: 14px;
       padding: 0;
       color: var(--accent);
-      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, white), #fffffff2 75%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 5%, white), #fffffff2 75%);
       text-decoration: none;
       font: 500 21px/1 system-ui, sans-serif;
-      transition: box-shadow 150ms ease;
+      transition: background-color 150ms ease, box-shadow 150ms ease;
     }
     & .tools svg {
       width: 30px;
       height: 30px;
-      filter: drop-shadow(0 1px 4px color-mix(in srgb, var(--accent) 38%, transparent));
+      filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--accent) 14%, transparent));
     }
-    & .tools :is(button, a):is(:hover, :focus-visible, [aria-pressed="true"]) {
+    & .tools :is(button, a):is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--accent) 13%, white);
+      color: var(--accent);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+    & .tools button[aria-pressed="true"] {
       background: var(--accent);
       color: white;
-      box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 44%, transparent);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
     }
     @media (hover: none) {
       width: 16px;

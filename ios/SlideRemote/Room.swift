@@ -9,6 +9,12 @@ struct HostState: Decodable {
     (try? JSONSerialization.jsonObject(with: Data(ack.utf8)) as? [Any]) ?? [ack]
   }
 
+  // The presenter packs playback into bit 0 of its simulation state.
+  var simulationPlaying: Bool? {
+    guard let state = fields.dropFirst(3).first as? Int else { return nil }
+    return state & 1 == 1
+  }
+
   var commandID: String { fields.first as? String ?? "" }
   var step: Int { fields.dropFirst().first as? Int ?? 0 }
 }
@@ -145,7 +151,7 @@ func landscapePreviewSize(in available: CGSize) -> CGSize {
   return CGSize(width: height * ratio, height: height)
 }
 
-// Six rows: display controls, picker, two tool rows and two navigation rows.
+// Six rows: display controls, picker, two tool rows, playback and slide navigation.
 struct LandscapeControls {
   let gap: CGFloat
   let iconRow: CGFloat

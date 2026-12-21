@@ -13,7 +13,10 @@ precondition(r.state.commandID == "+test" && r.state.step == 2)
 precondition(r.preview?.absoluteString == "https://khoaivn.github.io/slides/NCS-fairIM.html?preview=1&v=first")
 precondition(r.command("", target: 15) == nil && r.command("", target: -1) == nil)
 precondition(r.command("", target: 0)?.slide == 0)
-for prefix in ["+", "-", "!p:", ""] {
+precondition(r.state.simulationPlaying == false)
+precondition(HostState(slide: 0, ack: "[\"id\",0,\"en\",7]", heartbeat: 0).simulationPlaying == true)
+precondition(HostState(slide: 0, ack: "[\"id\",0,\"vi\"]", heartbeat: 0).simulationPlaying == nil)
+for prefix in ["+", "-", "!b:", "!p:", "!n:", ""] {
   let command = r.command(prefix)!
   precondition(command.id.hasPrefix(prefix) && command.id.count <= 64 && command.slide == 14)
   let json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(command)) as! [String: Any]
@@ -29,6 +32,7 @@ precondition(!pulse.live(at: 17))
 pulse.receive(try snapshot("second", 125), now: 18)
 precondition(!pulse.live(at: 18))
 let source = try String(contentsOfFile: "js/remote.js", encoding: .utf8)
+  .replacingOccurrences(of: ": {path:", with: ":{path:")
 for (key, file) in Room.decks {
   precondition(source.contains("'\(key)':{path:'\(file).html'") || source.contains("\(key):{path:'\(file).html'"))
   precondition(FileManager.default.fileExists(atPath: file + ".html"))

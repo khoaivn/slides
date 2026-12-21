@@ -368,8 +368,20 @@ struct Controller: View {
             }
           }
           .frame(height: controls.iconRow * 2 + controls.gap)
-          navigationButton(next: false, height: controls.navigationRow)
-          navigationButton(next: true, height: controls.navigationRow)
+          let playing = room.state.simulationPlaying
+          HStack(spacing: controls.gap) {
+            playbackButton("!b:", "backward.end.fill", "Bước trước")
+            playbackButton("!p:", playing == true ? "pause.fill" : "play.fill",
+                           playing == true ? "Tạm dừng mô phỏng" : "Chạy mô phỏng")
+            playbackButton("!n:", "forward.end.fill", "Bước tiếp theo")
+          }
+          .font(.system(size: min(iconSize, side * 0.5)))
+          .frame(height: controls.navigationRow)
+          .disabled(!remote.live || remote.pending != nil || playing == nil)
+          HStack(spacing: controls.gap) {
+            navigationButton(next: false, height: controls.navigationRow)
+            navigationButton(next: true, height: controls.navigationRow)
+          }
         }
         .padding(.horizontal, 6)
         .padding(.top, 6)
@@ -400,6 +412,16 @@ struct Controller: View {
       Image(systemName: "eraser").frame(maxWidth: .infinity, minHeight: height)
         .contentShape(Rectangle())
     }.accessibilityLabel("Xóa nét vẽ")
+  }
+
+  private func playbackButton(_ command: String, _ icon: String, _ label: String) -> some View {
+    Button { remote.send(command) } label: {
+      Image(systemName: icon)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+        .contentShape(Rectangle())
+    }
+    .accessibilityLabel(label)
   }
 
   private func navigationButton(next: Bool, height: CGFloat = 64) -> some View {

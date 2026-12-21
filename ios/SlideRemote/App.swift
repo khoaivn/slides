@@ -43,14 +43,14 @@ struct Controller: View {
       let compact = landscape != manualRotation
       let fullHeight = compact && remote.room != nil
       let insets = geometry.safeAreaInsets
-      // Keep the controls clear of the notch. With a manual 90° rotation,
-      // the preview's right edge is the physical bottom of the phone.
+      // After a manual 90° rotation the physical top becomes the left edge.
+      let left = fullHeight && landscape ? insets.leading : 0
       let right = fullHeight && landscape ? insets.trailing : 0
-      let top = fullHeight && landscape ? insets.top : 0
+      let top = fullHeight ? insets.top : 0
       let bottom = fullHeight ? insets.bottom : 0
-      let width = size.width + right
+      let width = size.width + left + right
       let height = size.height + top + bottom
-      content(compact: compact)
+      content(compact: compact, leadingInset: manualRotation ? top : left)
         .frame(width: manualRotation ? height : width,
                height: manualRotation ? width : height)
         .accessibilityHidden(optionsVisible)
@@ -58,7 +58,7 @@ struct Controller: View {
           if optionsVisible && remote.signedIn { optionsPanel(horizontal: compact) }
         }
         .rotationEffect(.degrees(manualRotation ? (landscape ? -90 : 90) : 0))
-        .position(x: width / 2, y: height / 2 - top)
+        .position(x: width / 2 - left, y: height / 2 - top)
         .onChange(of: landscape) { manualRotation = false }
         .allowsHitTesting(!blackScreen)
         .accessibilityHidden(blackScreen)
@@ -111,10 +111,10 @@ struct Controller: View {
       (remote.live ? "Đã kết nối" : "Chưa kết nối"))
   }
 
-  private func content(compact: Bool) -> some View {
+  private func content(compact: Bool, leadingInset: CGFloat) -> some View {
     return ZStack {
       if compact, let room = remote.room {
-        landscapePanel(room)
+        landscapePanel(room, leadingInset: leadingInset)
       } else {
         VStack(spacing: 10) {
           HStack {
@@ -217,11 +217,11 @@ struct Controller: View {
     }.disabled(!remote.live || remote.pending != nil)
   }
 
-  private func optionsMenu(side: CGFloat = 40) -> some View {
+  private func optionsMenu(side: CGFloat = 40, rowHeight: CGFloat? = nil) -> some View {
     Button { optionsVisible = true } label: {
       Image(systemName: "ellipsis.circle")
         .font(.system(size: min(28, side * 0.62)))
-        .frame(width: side, height: max(44, side))
+        .frame(width: side, height: rowHeight ?? max(44, side))
         .contentShape(Rectangle())
     }.accessibilityLabel("Tùy chọn")
   }
@@ -279,23 +279,23 @@ struct Controller: View {
     }
   }
 
-  @ViewBuilder private func displayButtons(compact: Bool, side: CGFloat = 40) -> some View {
+  @ViewBuilder private func displayButtons(compact: Bool, side: CGFloat = 40, rowHeight: CGFloat? = nil) -> some View {
     if !compact {
       Button {
         notesVisible.toggle()
       } label: {
         Image(systemName: notesVisible ? "note.text" : "note")
-          .frame(width: side, height: max(44, side)).contentShape(Rectangle())
+          .frame(width: side, height: rowHeight ?? max(44, side)).contentShape(Rectangle())
       }.accessibilityLabel(notesVisible ? "Ẩn ghi chú" : "Hiện ghi chú")
     }
     Button {
       manualRotation.toggle()
     } label: {
-      Image(systemName: "rotate.right").frame(width: side, height: max(44, side)).contentShape(Rectangle())
+      Image(systemName: "rotate.right").frame(width: side, height: rowHeight ?? max(44, side)).contentShape(Rectangle())
     }.accessibilityLabel(compact ? "Xoay dọc" : "Xoay ngang")
     Button { enterBlackScreen() } label: {
       Image(systemName: "moon.fill")
-        .frame(width: side, height: max(44, side)).contentShape(Rectangle())
+        .frame(width: side, height: rowHeight ?? max(44, side)).contentShape(Rectangle())
     }
     .disabled(!remote.live)
     .accessibilityLabel("Màn hình đen")
@@ -328,23 +328,23 @@ struct Controller: View {
     }
   }
 
-  private func landscapePanel(_ room: Room) -> some View {
+  private func landscapePanel(_ room: Room, leadingInset: CGFloat) -> some View {
     GeometryReader { bounds in
       let size = landscapePreviewSize(in: bounds.size)
       let controls = LandscapeControls(height: bounds.size.height)
       let width = bounds.size.width - size.width
-      let side = min(controls.iconRow, (width - 12) / 3)
+      let side = (width - 6) / 3
       let iconSize = min(30, controls.iconRow * 0.52)
       HStack(spacing: 0) {
         VStack(spacing: controls.gap) {
           HStack(spacing: 0) {
-            displayButtons(compact: true, side: side)
-            optionsMenu(side: side)
+            displayButtons(compact: true, side: side, rowHeight: controls.iconRow)
+            optionsMenu(side: side, rowHeight: controls.iconRow)
           }
           .font(.system(size: iconSize))
           .frame(maxWidth: .infinity, minHeight: controls.iconRow, maxHeight: controls.iconRow)
           HStack(spacing: 4) {
-            connectionDot
+            connectionDot.padding(.leading, leadingInset / 2)
             slidePicker(room)
             if let direction = volume.direction {
               Image(systemName: direction == "-" ? "arrow.left" : "arrow.right")
@@ -358,10 +358,10 @@ struct Controller: View {
           .background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
           Group {
             if !remote.message.isEmpty {
-              Text(remote.message).font(.caption).lineLimit(4)
+              Text(remote.message).font(.caption).lineLimit(4).padding(.leading, leadingInset)
             } else {
               LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: controls.gap) {
-                toolButtons(height: controls.iconRow)
+                toolButtons(height: controls.iconRow, leadingInset: leadingInset)
               }
               .font(.system(size: iconSize))
               .disabled(!remote.live)
@@ -383,7 +383,7 @@ struct Controller: View {
             navigationButton(next: true, height: controls.navigationRow)
           }
         }
-        .padding(.horizontal, 6)
+        .padding(.trailing, 6)
         .padding(.top, 6)
         .padding(.bottom, controls.padding - 6)
         .frame(width: width)
@@ -394,12 +394,13 @@ struct Controller: View {
     }
   }
 
-  @ViewBuilder private func toolButtons(height: CGFloat = 40) -> some View {
+  @ViewBuilder private func toolButtons(height: CGFloat = 40, leadingInset: CGFloat = 0) -> some View {
     let icons = ["hand.draw", "scope", "pencil"]
     let labels = ["Vuốt", "Laser", "Bút"]
     ForEach(icons.indices, id: \.self) { index in
       Button { remote.tool = index } label: {
         Image(systemName: icons[index])
+          .padding(.leading, index.isMultiple(of: 2) ? leadingInset : 0)
           .frame(maxWidth: .infinity, minHeight: height)
           .background(remote.tool == index ? Color.teal.opacity(0.22) : .clear,
                       in: RoundedRectangle(cornerRadius: 10))

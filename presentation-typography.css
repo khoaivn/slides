@@ -20,13 +20,8 @@
   #deck{padding:0}
 
   /* Presentation actions reveal in the lower-left corner. */
-  .toolbar{display:flex;position:fixed;left:12px;bottom:16px;height:auto;padding:10px;z-index:15;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 16px #142b3b20;opacity:0;transition:opacity .18s ease}
   .toolbar .brand{display:none}
-  .toolbar .tools{opacity:1;pointer-events:auto;gap:6px}
-  .toolbar:hover,.toolbar:focus-within{opacity:1}
-  .toolbar .tools button{font-size:12px;padding:8px 10px}
-  @media(hover:none){.toolbar{opacity:1}}
-  @media(prefers-reduced-motion:reduce){.toolbar{transition:none}}
+  .toolbar .tools{opacity:1;pointer-events:auto}
   @media print{.toolbar{display:none!important}}
 
   #annotationCanvas{position:fixed;z-index:5;pointer-events:none;touch-action:none}
@@ -103,7 +98,7 @@
       opacity: 1;
     }
 
-    :scope.presentation-immersive :is(.progress, .toolbar .tools > :not(#fullBtn)) {
+    :scope.presentation-immersive .progress {
       display: none;
     }
   }
@@ -449,4 +444,56 @@ body[data-presentation] #deck .pseudocode :is(h1, h2, h3, p, li) {
 body[data-presentation="ncs-soict"] #noteText,
 body[data-remote="controller"] #remoteNotes {
   white-space: pre-line;
+}
+
+/* The right rail stays outside the scaled canvas, including on rotated phones. */
+@media screen {
+  html[data-page="deck"] body[data-presentation]:not(.preview) {
+    --tool-size: clamp(28px, calc((var(--presentation-viewport-height, 100dvh) - 58px) / 9), 38px);
+    --rail: calc(var(--tool-size) + 12px);
+    background: white;
+  }
+  html[data-page="deck"] body[data-presentation]:not(.preview) #deck {
+    width: calc(100% - var(--rail));
+  }
+  html[data-page="deck"] body[data-presentation]:not(.preview) .toolbar {
+    position: fixed;
+    inset: 0 0 var(--section-bar-height, 4px) auto;
+    display: flex;
+    justify-content: center;
+    width: var(--rail);
+    height: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    z-index: 15;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  html[data-page="deck"] .toolbar .tools {
+    flex-flow: column nowrap;
+    gap: 4px;
+    margin-block: auto;
+  }
+  html[data-page="deck"] .toolbar .tools :is(button, a) {
+    width: var(--tool-size);
+    height: var(--tool-size);
+    border: none;
+    border-radius: 9px;
+    padding: 0;
+    color: #334955;
+    text-decoration: none;
+    font: 500 14px/1 system-ui, sans-serif;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  html[data-page="deck"] .toolbar .tools :is(button, a):is(:hover, :focus-visible) {
+    color: #086460;
+    background: #e6f3ed;
+  }
+  html[data-page="deck"] .toolbar .tools button[aria-pressed="true"] {
+    background: #087f81;
+    color: white;
+  }
+  html[data-page="deck"] body[data-presentation] #notesPanel { right: calc(var(--rail) + 6px) }
 }

@@ -1,6 +1,30 @@
 'use strict';
 
+// Replace the artwork only. Each deck keeps its localized labels and shortcuts.
+function renderPresentationTools() {
+  const icons = {
+    '.library-link:not(#languageToggle)': 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+    '#remoteBtn': 'M8 2.5h8A2.5 2.5 0 0 1 18.5 5v14a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 19V5A2.5 2.5 0 0 1 8 2.5ZM10 5h4m-3 13.5h2',
+    '#laserBtn': 'M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+    '#penBtn': 'm3 21 1.3-5.3L16.6 3.4a2.83 2.83 0 0 1 4 4L8.3 19.7 3 21Zm11-15 4 4M4.3 15.7l4 4',
+    '#clearInkBtn': 'm3.2 12.8 9.6-9.6a2 2 0 0 1 2.8 0l5.2 5.2a2 2 0 0 1 0 2.8L11 21H8.6l-5.4-5.4a2 2 0 0 1 0-2.8ZM7 9l8 8m-4 4h10',
+    '#overviewBtn': [3,14].flatMap(x => [3,14].map(y =>
+      `M${x+1.5} ${y}h4q1.5 0 1.5 1.5v4q0 1.5-1.5 1.5h-4Q${x} ${y+7} ${x} ${y+5.5}v-4q0-1.5 1.5-1.5Z`
+    )).join(' '),
+    '#notesBtn': 'M5 3h14q2 0 2 2v9l-7 7H5q-2 0-2-2V5q0-2 2-2Zm9 18v-5q0-2 2-2h5M7.5 8h9m-9 4h4',
+    '#fullBtn': 'M3 9V5q0-2 2-2h4m6 0h4q2 0 2 2v4m0 6v4q0 2-2 2h-4m-6 0H5q-2 0-2-2v-4'
+  };
+  for (const [selector, path] of Object.entries(icons)) {
+    const button = document.querySelector('.toolbar .tools ' + selector);
+    if (!button) continue;
+    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="${path}"/></svg>`;
+  }
+}
+
 function initPresentation() {
+  renderPresentationTools();
   const slides=[...document.querySelectorAll('.slide')];
   const $=id=>document.getElementById(id);
   let current=0,lastFocus=null,presentationStepIndex=0;

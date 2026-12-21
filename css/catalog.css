@@ -12,7 +12,7 @@
   .presentation:hover { background: #eaf1ed; }
   .presentation strong { font-size: 22px; }
   .presentation p { margin: 8px 0; color: #586c78; line-height: 1.5; }
-  .presentation span, .catalog-link { color: #087f81; }
+  .presentation span { color: #087f81; }
   a:focus-visible { outline: 3px solid #b47925; outline-offset: 4px; }
 }
 

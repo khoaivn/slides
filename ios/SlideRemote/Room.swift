@@ -53,7 +53,6 @@ struct Room: Decodable {
     "ltc-data-types": "LTC-data-types",
     "ltc-control": "LTC-control",
     "ltc-arrays": "LTC-arrays",
-    "ltc-arrays-2": "LTC-arrays-2",
     "ltc-pointers": "LTC-pointers",
     "ltc-functions": "LTC-functions",
     "ltc-struct": "LTC-struct",

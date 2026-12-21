@@ -13,7 +13,7 @@ if (document.documentElement.dataset.page === "redirect") {
     'ncs-soict':'NCS-Soict2026.html',
     'ncs-soict.html':'NCS-Soict2026.html',
     'ncs-soict-note.html':'NCS-Soict2026-note.html',
-    'ltc-arrays-2.html':'LTC-arrays-2.html',
+    'ltc-arrays-2.html':'LTC-arrays.html',
     'ltc-arrays.html':'LTC-arrays.html',
     'ltc-control.html':'LTC-control.html',
     'ltc-data-types.html':'LTC-data-types.html',

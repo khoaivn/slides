@@ -88,7 +88,6 @@ async function initRemote() {
      'ltc-data-types': {path:'LTC-data-types.html', title:'LTC · Basic data types'},
      'ltc-control': {path:'LTC-control.html', title:'LTC · Control flow'},
      'ltc-arrays': {path:'LTC-arrays.html', title:'LTC · Arrays and strings'},
-     'ltc-arrays-2': {path:'LTC-arrays-2.html', title:'LTC · Arrays and strings (version 2)'},
      'ltc-pointers': {path:'LTC-pointers.html', title:'LTC · Pointers'},
      'ltc-functions': {path:'LTC-functions.html', title:'LTC · Functions'},
      'ltc-struct': {path:'LTC-struct.html', title:'LTC · Structures'},

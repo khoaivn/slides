@@ -58,7 +58,7 @@
   const index = label('Chỉ số', 'Index');
   const key = label('Khóa', 'Key');
   const hash = label('Giá trị băm', 'Hash value');
-  slide('Bảng băm', 'Hash');
+  slide('Băm', 'Hash');
   slide('Tra số điện thoại theo tên', 'Looking up a phone number',
     p('Làm thế nào để tìm nhanh số điện thoại của Sandra Dee trong một danh bạ lớn?',
       'How can we quickly find Sandra Dee’s number in a large directory?') +

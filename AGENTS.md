@@ -61,7 +61,7 @@ Use `fitSimulationPanel` in `js/dsa/array-controls.js`, the shared grid in `css/
 Follow the main Sort simulation in `assets/dsa-sort/selection-simulation/index.html` and `css/sorting-simulation.css`.
 
 - Below the visualization, place playback on the left and data entry on the right with an 8px gap. Use Reset, Previous, Play/Pause/Replay, Next, then speed, in that order. Use accessible icon buttons with localized labels.
-- Use 40px-high buttons with 6px gaps. Reset, Previous and Next are 40px wide with 20px icons. Play fills the remaining space with a minimum width of 38px and a 24px icon.
+- Use 40px-high buttons with 6px gaps. Keep Reset 40px wide. After reserving space for Reset, speed and gaps, divide the remaining width equally among Previous, Play/Pause/Replay and Next. Keep all three widths equal in every state, in both languages and with pseudocode shown or hidden. Use 20px icons for Reset, Previous and Next and a 24px icon for Play/Pause/Replay.
 - Show the current speed multiplier with a slider from 0.25× to 3× in 0.25× steps, initially 1×. Place the 4px progress track along the bottom of the visualization with a 14px interaction area.
 - Use 43px-high input controls. For array simulations, order them as values, Apply, item count and Random. Use 43px square buttons and count field. Adapt the fields to the algorithm while retaining the control layout.
 

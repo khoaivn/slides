@@ -390,16 +390,6 @@
     padding: 0;
   }
 
-  .layout > .data-row .transport button:not(#play) {
-    flex: 0 0 var(--transport-button-size);
-    min-width: 0;
-  }
-
-  .layout > .data-row .transport #play {
-    flex: 1;
-    min-width: 38px;
-  }
-
   .layout:has(> .data-row) #chart:not(.insertion-chart) {
     height: 220px;
   }

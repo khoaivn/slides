@@ -43,16 +43,22 @@ struct Controller: View {
       let compact = landscape != manualRotation
       let fullHeight = compact && remote.room != nil
       let insets = geometry.safeAreaInsets
-      let extra = fullHeight && landscape ? insets.top + insets.bottom : 0
+      // Keep the controls clear of the notch. With a manual 90° rotation,
+      // the preview's right edge is the physical bottom of the phone.
+      let right = fullHeight && landscape ? insets.trailing : 0
+      let top = fullHeight && landscape ? insets.top : 0
+      let bottom = fullHeight ? insets.bottom : 0
+      let width = size.width + right
+      let height = size.height + top + bottom
       content(compact: compact)
-        .frame(width: manualRotation ? size.height : size.width,
-               height: manualRotation ? size.width : size.height + extra)
+        .frame(width: manualRotation ? height : width,
+               height: manualRotation ? width : height)
         .accessibilityHidden(optionsVisible)
         .overlay {
           if optionsVisible && remote.signedIn { optionsPanel(horizontal: compact) }
         }
         .rotationEffect(.degrees(manualRotation ? (landscape ? -90 : 90) : 0))
-        .position(x: size.width / 2, y: (size.height + extra) / 2 - (extra > 0 ? insets.top : 0))
+        .position(x: width / 2, y: height / 2 - top)
         .onChange(of: landscape) { manualRotation = false }
         .allowsHitTesting(!blackScreen)
         .accessibilityHidden(blackScreen)

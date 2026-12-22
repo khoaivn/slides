@@ -34,7 +34,6 @@ body[data-presentation] #deck > .slide.dsa-content {
   &:first-child > h1 {
     inset: 0 66px 0;
     transform: translateY(-54px);
-    font-size: 96px;
     line-height: 1.18;
   }
   & > .authors {

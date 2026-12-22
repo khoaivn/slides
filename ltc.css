@@ -312,23 +312,29 @@
     & h2 span {
       display: inline-block;
       white-space: nowrap;
-      --start-y: 237px;
-      --approach-y: 0px;
-      animation: question-title 1.2s ease-in-out 5s backwards;
+      --start-y: 231px;
+      --start-color: var(--teal);
+      animation:
+        question-size 1.25s ease-in-out 5s backwards,
+        question-rise 1.55s ease-in-out 5s backwards;
     }
     & h2 span + span {
-      --start-y: 333px;
-      --approach-y: 54px;
+      --start-y: 339px;
+      --start-color: var(--active);
+      animation-delay: 5s, 5.25s;
     }
     & .lesson-body {
-      animation: question-example 200ms ease 6.2s backwards;
+      animation: question-example 200ms ease 6.8s backwards;
     }
   }
 }
-@keyframes question-title {
-  from { transform: translate(var(--start-x), var(--start-y)) scale(1.8) }
-  75% { transform: translate(0, var(--approach-y)) }
-  to { transform: translate(0, 0) }
+@keyframes question-size {
+  from { transform: translateX(var(--start-x)) scale(1.8); color: var(--start-color) }
+  to { transform: translateX(0) scale(1); color: var(--teal) }
+}
+@keyframes question-rise {
+  from { translate: 0 var(--start-y) }
+  to { translate: 0 0 }
 }
 @keyframes question-example {
   from { opacity: 0; visibility: hidden }

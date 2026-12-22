@@ -335,12 +335,11 @@
 }
 
 .ai-reasons {
-  grid-template-columns: 3fr 2fr;
+  grid-template-columns: 1fr 1fr;
   column-gap: 40px;
   align-items: center;
 }
-.ai-reasons ol {
-  counter-reset: reason;
+.ai-reasons ul {
   display: grid;
   gap: 12px;
   margin: 0;
@@ -349,25 +348,12 @@
   font-size: 28px;
   line-height: 1.35;
 }
-.ai-reasons li {
-  counter-increment: reason;
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  align-items: center;
-  padding-right: 8px;
-}
-.ai-reasons li::before {
-  content: counter(reason);
-  color: var(--teal);
-  font-size: 24px;
-  text-align: center;
-}
+.ai-reasons li { padding: 5px 8px }
+.ai-reasons li > span:first-child { color: var(--teal) }
 .ai-reasons li[aria-current="true"] { background: #e6f3ed }
-.ai-examples, .ai-examples > div {
-  display: grid;
-  gap: 20px;
-}
+.ai-examples, .ai-examples > div { display: grid }
 .ai-examples > div {
+  gap: 40px;
   grid-area: 1 / 1;
   align-self: center;
 }

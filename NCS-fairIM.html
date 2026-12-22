@@ -21,6 +21,10 @@
 .report :is(th,td){padding:10px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .report :is(th,td):first-child{text-align:left}
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
+#deck .ic{gap:18px;height:540px}
+#deck .ic p{font-size:28px}
+#deck .ic :is(th,td){font-size:26px;font-weight:400;color:inherit;text-align:left}
+#deck .ic :is(th,td):nth-child(2){width:35%;text-align:center}
 .report .eq{text-align:center;font-size:31px}
 #deck .rr-graph{display:flex;align-items:center;justify-content:center;gap:14px;height:88px;padding-top:30px;font-size:36px}
 .rr-graph .arc{position:relative;width:180px;height:0;border-top:3px solid var(--teal)}
@@ -641,6 +645,31 @@
       <span class="slide-page-number">13</span>
       <aside class="speaker-notes"><span data-vi="Trong ví dụ ở slide 6, cả hai lần đều chọn đích C và cung B đến C đều hoạt động. Khi seed đổi từ 2 sang 4, A phủ thêm mẫu này. Trên nhiều mẫu, số mẫu mỗi đỉnh phủ có thể thay đổi, dẫn đến lựa chọn đỉnh nguồn khác. Seed lớn hơn không bảo đảm ảnh hưởng cao hơn. Năm lần chạy cho phép đánh giá sơ bộ độ ổn định với thời gian tính toán có hạn.">In the example on slide 6, both draws select C and the edge from B to C is live in both cases. A covers this sample only with seed 4. Across many samples, coverage counts can shift and change which vertices FairIM selects. A larger seed does not guarantee higher influence. Five runs give an initial stability check within a limited runtime.</span> (fairIM, Makefile 21–26, alg.cpp 14–28, 449–478, 766, 784, 864)</aside>
     </section>
+    <section class="slide" data-title="Edge probabilities in Independent Cascade (IC)" data-time="1:00" data-section="experiment">
+      <h2><span data-vi="Xác suất trong mô hình lan truyền độc lập (IC)">Edge probabilities in Independent Cascade (IC)</span></h2>
+      <div class="report ic">
+        <p><span data-vi="Các đỉnh nguồn hoạt động từ đầu. Mỗi đỉnh vừa hoạt động có một lần thử độc lập để kích hoạt từng đỉnh kề chưa hoạt động theo cung đi ra, với xác suất">Seeds start active. Each newly active vertex gets one independent chance to activate each inactive outgoing neighbor with probability</span> <span data-tex="p_{uv}"></span>.</p>
+        <p><span data-vi="Với mỗi đỉnh có cung đi vào, FairIM phân bổ tổng xác suất">For each vertex with incoming arcs, FairIM splits a total of</span> <span data-tex="q\in\{0.6,1.0\}"></span> <span data-vi="cho các cung đó.">among those arcs.</span></p>
+        <table>
+          <thead><tr><th data-vi="Cách gán">Method</th><th data-vi="Xác suất trên mỗi cung">Probability per arc</th><th data-vi="Đặc điểm">Effect</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Equal</td>
+              <td data-tex="p_{uv}=\dfrac{q}{\deg^-(v)}"></td>
+              <td data-vi="Các cung vào cùng một đỉnh có xác suất bằng nhau. Càng nhiều cung vào, mỗi cung càng nhận ít.">Incoming arcs share equally. More incoming arcs mean a smaller share for each.</td>
+            </tr>
+            <tr>
+              <td>Heterogeneous</td>
+              <td data-tex="p_{uv}=q\,\dfrac{\deg^+(u)+1}{\sum_{w\to v}(\deg^+(w)+1)}"></td>
+              <td data-vi="Với cùng đỉnh đích, bậc ra của đỉnh xuất phát càng lớn thì xác suất càng cao.">Among arcs entering the same vertex, those from vertices with higher out-degree get a larger share.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p data-vi="Ví dụ với tổng 0,6 và hai cung từ hai đỉnh có bậc ra 1 và 3, Equal gán 0,3 và 0,3. Heterogeneous gán 0,2 và 0,4.">For a total of 0.6 and two incoming arcs from vertices with out-degrees 1 and 3, Equal assigns 0.3 and 0.3. Heterogeneous assigns 0.2 and 0.4.</p>
+      </div>
+      <span class="slide-page-number">14</span>
+      <aside class="speaker-notes"><span data-vi="Đỉnh đã hoạt động giữ nguyên trạng thái. Quá trình dừng khi không có đỉnh mới hoạt động. Nếu cả hai đỉnh cùng thử, xác suất kích hoạt thành công là 0,51 với Equal và 0,52 với Heterogeneous.">Active vertices stay active. The cascade ends when no new vertices activate. If both vertices try, the probability of at least one success is 0.51 for Equal and 0.52 for Heterogeneous.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>
+    </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>
       <div class="report">
@@ -656,7 +685,7 @@
         </table>
         <p><span data-vi="Mỗi cấu hình ghi tổng xác suất đi vào mỗi đỉnh. Bảng so sánh ảnh hưởng ròng trung bình trên mẫu độc lập và ghi hệ số được chứng nhận.">The setting gives total incoming probability per vertex. The table compares mean net influence on fresh samples and lists the certified coefficients.</span></p>
       </div>
-      <span class="slide-page-number">14</span>
+      <span class="slide-page-number">15</span>
       <aside class="speaker-notes"><span data-vi="Con số là tổng xác suất đi vào. Các cung đi vào chia đều tổng này hoặc chia theo tỷ lệ với bậc ra của đỉnh xuất phát cộng một. Hệ số cơ sở là 0,40.">The number gives total incoming probability. Incoming arcs share it equally or in proportion to one plus the source’s out-degree. The base coefficient is 0.40.</span> (Pham et al., §8.1, Table 1)</aside>
     </section>
     <section class="slide" data-title="All 25 main runs stopped before the cap" data-time="0:50" data-section="experiment">
@@ -674,7 +703,7 @@
         </table>
         <p><span data-vi="YouTube đạt yêu cầu ngay lần kiểm tra đầu ở cả hai cấu hình. DBLP cần hai hoặc ba lần kiểm tra. Thời gian và bộ nhớ cực đại là trung vị của năm lần chạy.">YouTube passed the first check in both settings. DBLP needed two or three checks. Time and peak memory are medians over five runs.</span></p>
       </div>
-      <span class="slide-page-number">15</span>
+      <span class="slide-page-number">16</span>
       <aside class="speaker-notes"><span data-vi="Thời gian tính từ lúc đọc đồ thị đã xử lý đến khi chứng nhận, không tính chuyển đổi dữ liệu thô và đánh giá cuối. Thử nghiệm dùng một tiến trình C++20 trên AMD EPYC 9V74.">Timing includes reading the prepared graph through certification. It excludes raw data conversion and final evaluation. Tests used one C++20 process on an AMD EPYC 9V74.</span> (Pham et al., §8.2, Table 1)</aside>
     </section>
     <section class="slide" data-title="Higher costs reduced recruitment on YouTube" data-time="0:50" data-section="experiment">
@@ -691,7 +720,7 @@
         </table>
         <p><span data-vi="Khi chi phí tăng 16 lần, cả năm lần chạy đều thỏa mọi hạn ngạch và đạt hệ số 0,60. Với cùng số đỉnh nguồn từng nhóm, phương pháp theo bậc đạt trung bình 53.910.">At 16× cost, every run met all quotas and certified 0.60. The degree baseline averaged 53,910 with the same group counts.</span></p>
       </div>
-      <span class="slide-page-number">16</span>
+      <span class="slide-page-number">17</span>
       <aside class="speaker-notes"><span data-vi="Cả mười lần chạy bổ sung đều dừng ngay lần kiểm tra đầu. Tổng số đỉnh nguồn tối thiểu là 128.">All ten additional runs stopped at the first check. The minimum across groups was 128 seeds.</span> (Pham et al., §8.2)</aside>
     </section>
     <section class="slide" data-title="What the experiments establish" data-time="0:50" data-section="conclusion">
@@ -701,7 +730,7 @@
         <p><span data-vi="Ở mức chi phí gốc, cả hai phương pháp đều chọn đủ mức tối đa ở từng nhóm. Chênh lệch ảnh hưởng ròng trung bình vì thế đến từ việc chọn đỉnh nào.">At baseline costs, both methods filled every group. ScaleFairRR’s higher mean net influence therefore came from which vertices it chose.</span></p>
         <p><span data-vi="Thử nghiệm phân nhóm theo bậc và dùng chi phí mô phỏng. Cần đánh giá thêm khi phân nhóm theo nhân khẩu học hoặc dùng chi phí tuyển chọn thực tế.">The tests used degree groups and modeled costs. They leave open how the methods compare with demographic groups or actual recruitment prices.</span></p>
       </div>
-      <span class="slide-page-number">17</span>
+      <span class="slide-page-number">18</span>
       <aside class="speaker-notes"><span data-vi="Các đợt lan truyền lớn có thể làm tăng chi phí duyệt ngược. Thời gian đo được phản ánh việc dừng sớm trên hai mạng này.">Large cascades can make reverse searches more expensive. The measured times reflect early stopping on these two networks.</span> (Pham et al., §§8–9)</aside>
     </section>
   </main>
@@ -728,7 +757,7 @@
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
     <a href="#12" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#17" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#18" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

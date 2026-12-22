@@ -21,8 +21,8 @@
 .report :is(th,td){padding:10px 10px;text-align:right;border-bottom:1px solid var(--line)}
 .report :is(th,td):first-child{text-align:left}
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
-#deck .ic{gap:18px;height:540px}
-.ic-demo{display:grid;grid-template-columns:620px 1fr;gap:26px;align-items:center}
+#deck .ic{display:grid;grid-template-columns:620px 1fr;gap:48px;height:540px;align-items:center}
+.ic-demo{display:grid;gap:28px;text-align:center}
 .ic-demo svg{width:100%;font-size:24px;text-anchor:middle}
 .ic-demo circle{stroke:currentColor;stroke-width:2;fill:white}
 .ic-demo .on circle{fill:#166534;stroke:#166534}
@@ -33,11 +33,12 @@
 .ic-demo .trial path{stroke-dasharray:12 6;animation:ic-flow .6s linear infinite}
 @keyframes ic-flow{to{stroke-dashoffset:-36}}
 @media(prefers-reduced-motion:reduce){.ic-demo .trial path{animation:none}}
-#deck .ic-demo p{font-size:26px;min-height:110px}
+#deck .ic-demo p{font-size:26px;min-height:118px;text-wrap:balance}
 #deck .ic-demo button{font:inherit;font-size:22px;color:var(--teal);background:white;border:1px solid currentColor;border-radius:4px;padding:5px 14px;cursor:pointer}
 #deck .ic-demo button:disabled{opacity:.4;cursor:default}
-#deck .ic :is(th,td){font-size:26px;font-weight:400;color:inherit;text-align:left}
-#deck .ic :is(th,td):nth-child(2){width:35%;text-align:center}
+#deck .ic dl{margin:0;text-align:center;font-size:32px}
+#deck .ic dd{margin:20px 0 0}
+#deck .ic dd + dt{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
 .report .eq{text-align:center;font-size:31px}
 #deck .rr-graph{display:flex;align-items:center;justify-content:center;gap:14px;height:88px;padding-top:30px;font-size:36px}
 .rr-graph .arc{position:relative;width:180px;height:0;border-top:3px solid var(--teal)}
@@ -676,21 +677,12 @@
             <button type="button" data-vi="Tiếp">Next</button>
           </div>
         </div>
-        <table>
-          <thead><tr><th data-vi="Cách gán">Method</th><th data-vi="Xác suất trên mỗi cung">Probability per arc</th><th data-vi="Đặc điểm">Effect</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Equal</td>
-              <td data-tex="p_{uv}=\dfrac{q}{\deg^-(v)}"></td>
-              <td data-vi="Các cung vào cùng một đỉnh có xác suất bằng nhau. Càng nhiều cung vào, mỗi cung càng nhận ít.">Incoming arcs share equally. More incoming arcs mean a smaller share for each.</td>
-            </tr>
-            <tr>
-              <td>Heterogeneous</td>
-              <td data-tex="p_{uv}=q\,\dfrac{\deg^+(u)+1}{\sum_{w\to v}(\deg^+(w)+1)}"></td>
-              <td data-vi="Với cùng đỉnh đích, bậc ra của đỉnh xuất phát càng lớn thì xác suất càng cao.">Among arcs entering the same vertex, those from vertices with higher out-degree get a larger share.</td>
-            </tr>
-          </tbody>
-        </table>
+        <dl>
+          <dt>Equal</dt>
+          <dd data-tex="p_{uv}=\dfrac{q}{\deg^-(v)}"></dd>
+          <dt>Heterogeneous</dt>
+          <dd data-tex="p_{uv}=q\,\dfrac{\deg^+(u)+1}{\sum_{w\to v}(\deg^+(w)+1)}"></dd>
+        </dl>
       </div>
       <span class="slide-page-number">14</span>
       <aside class="speaker-notes"><span data-vi="Mô phỏng dùng Equal với tổng xác suất vào q bằng 0,6. Mỗi đỉnh mới hoạt động chỉ thử một lần trên mỗi cung đến đỉnh chưa hoạt động. Các phép thử độc lập.">The example uses Equal with total incoming probability q of 0.6. Each newly active vertex tries once per outgoing arc to an inactive neighbor. Trials are independent.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>

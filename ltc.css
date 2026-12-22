@@ -312,19 +312,19 @@
     & h2 span {
       display: inline-block;
       white-space: nowrap;
-      --start-y: 231px;
+      --start-y: 219px;
       --start-color: var(--teal);
       animation:
-        question-size 1.25s ease-in-out 5s backwards,
-        question-rise 1.55s ease-in-out 5s backwards;
+        question-size 1.25s ease-in-out 10s backwards,
+        question-rise 1.55s ease-in-out 10s backwards;
     }
     & h2 span + span {
-      --start-y: 339px;
+      --start-y: 351px;
       --start-color: var(--active);
-      animation-delay: 5s, 5.25s;
+      animation-delay: 10s, 10.25s;
     }
     & .lesson-body {
-      animation: question-example 200ms ease 6.8s backwards;
+      animation: question-example 200ms ease 11.8s backwards;
     }
   }
 }

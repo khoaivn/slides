@@ -20,17 +20,19 @@
   align-items: center;
 }
 .ltc-editorial { grid-template-columns: 3fr 2fr }
+.ltc-syllabus { grid-template-rows: repeat(4, 1fr) }
 .ltc-syllabus a {
   align-items: center;
   display: flex;
   gap: 20px;
-  padding: 16px 0;
+  align-self: stretch;
+  padding-inline: 24px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: var(--ink);
 }
 .ltc-syllabus a:hover { color: var(--active) }
-.ltc-syllabus a span:first-child { font-size: 18px; color: var(--teal) }
+.ltc-syllabus a span:first-child { font-size: 24px; color: var(--teal) }
 .ltc-editorial p + p { margin-top: 20px }
 .ltc-illustration { display: grid; place-items: center }
 .ltc-people { display: flex; gap: 25px; margin-top: 20px; align-items: center }

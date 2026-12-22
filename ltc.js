@@ -27,9 +27,19 @@ if (question) {
   }
   document.addEventListener('slidechange', centerQuestion);
   document.addEventListener('presentationlanguagechange', centerQuestion);
-  document.addEventListener('presentationstepchange', () => {
-    if (question.classList.contains('active')) question.classList.add('answered');
-  });
+  const reasons = question.querySelectorAll('.ai-reasons li');
+  const examples = question.querySelectorAll('.ai-examples > div');
+  function syncExample() {
+    const step = question.classList.contains('active') ? window.deckRemote.step() : 0;
+    if (step > 0) question.classList.add('answered');
+    reasons.forEach((reason, index) => {
+      const current = index + 1 === step;
+      reason.setAttribute('aria-current', String(current));
+      examples[index].setAttribute('aria-hidden', String(!current));
+    });
+  }
+  document.addEventListener('presentationstepchange', syncExample);
+  document.addEventListener('slidechange', syncExample);
   centerQuestion();
   document.fonts.ready.then(centerQuestion);
 }

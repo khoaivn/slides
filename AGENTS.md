@@ -4,6 +4,8 @@ After completing and verifying changes requested by the user in this repository,
 
 # Slide typography
 
+When the user says “màu xanh” without specifying a shade, use the slide title color (var(--teal), #087f81).
+
 Use these fonts across all slide decks:
 
 - Slide titles, subheadings, and body text use Latin Modern Sans. Use bold only for slide titles. Keep subheadings and all other slide text at regular weight.

@@ -30,7 +30,7 @@
   color: var(--ink);
 }
 .ltc-syllabus a:hover { color: var(--active) }
-.ltc-syllabus a span:first-child { font-size: 18px; color: var(--active) }
+.ltc-syllabus a span:first-child { font-size: 18px; color: var(--teal) }
 .ltc-editorial p + p { margin-top: 20px }
 .ltc-illustration { display: grid; place-items: center }
 .ltc-people { display: flex; gap: 25px; margin-top: 20px; align-items: center }

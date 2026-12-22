@@ -55,8 +55,6 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
 #deck .seed-runs table{border-collapse:collapse;width:100%;font-size:27px}
 #deck .seed-runs :is(th,td){padding:12px 0;text-align:center;font-weight:400;border-bottom:1px solid var(--line)}
 #deck .seed-runs th{color:var(--teal)}
-#deck .seed-runs .summary{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-#deck .seed-runs h3{font-size:29px;font-weight:400;color:var(--teal);margin:0 0 10px}
 .slide-page-number{position:absolute;bottom:16px;right:25px;color:var(--muted);font-size:18px}
 #deck .formulation{display:grid;grid-template-columns:52% 1fr;gap:22px 24px;margin-top:28px}
 #deck .formulation p{font-size:27px;line-height:1.3;margin:9px 0}
@@ -647,16 +645,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
             </tr>
           </tbody>
         </table>
-        <div class="summary">
-          <div>
-            <h3 data-vi="Vì sao chỉ đổi seed?">Why change only the seed?</h3>
-            <p data-vi="Giữ nguyên đồ thị, xác suất truyền, chi phí và hạn ngạch giúp tách tác động của việc lấy mẫu khỏi tác động của cấu hình.">Keeping the graph, transmission probabilities, costs and quotas fixed isolates the effect of sampling.</p>
-          </div>
-          <div>
-            <h3 data-vi="So sánh 5 lần chạy">Comparing five runs</h3>
-            <p><span data-vi="Với">With</span> <span data-tex="s\in\{1,2,3,4,5\}"></span>, <span data-vi="ta tính ảnh hưởng ròng trung bình và xem kết quả dao động bao nhiêu giữa các lần chạy.">we compute mean net influence and check how much it varies across runs.</span></p>
-          </div>
-        </div>
+        <p data-vi="Mỗi bộ dữ liệu sẽ chạy với 5 giá trị random seed 1, 2, 3, 4 và 5.">We will run each dataset with five random seeds, 1, 2, 3, 4 and 5.</p>
       </div>
       <span class="slide-page-number">13</span>
       <aside class="speaker-notes"><span data-vi="Trong ví dụ ở slide 12, cả hai lần đều chọn đích C và cung B đến C đều hoạt động. Khi seed đổi từ 2 sang 4, A phủ thêm mẫu này. Trên nhiều mẫu, số mẫu mỗi đỉnh phủ có thể thay đổi, dẫn đến lựa chọn đỉnh nguồn khác. Seed lớn hơn không bảo đảm ảnh hưởng cao hơn. Năm lần chạy cho phép đánh giá sơ bộ độ ổn định với thời gian tính toán có hạn.">In the example on slide 12, both draws select C and the edge from B to C is live in both cases. A covers this sample only with seed 4. Across many samples, coverage counts can shift and change which vertices FairIM selects. A larger seed does not guarantee higher influence. Five runs give an initial stability check within a limited runtime.</span> (fairIM, Makefile 21–26, alg.cpp 14–28, 449–478, 766, 784, 864)</aside>

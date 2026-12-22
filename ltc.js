@@ -11,3 +11,25 @@ function syncCourseLinks() {
 document.addEventListener('presentationlanguagechange', syncCourseLinks);
 startPresentation();
 document.addEventListener('DOMContentLoaded', initSlideReveals, {once: true});
+
+const question = document.querySelector('.ai-question');
+if (question) {
+  const lines = question.querySelectorAll('h2 span');
+  function centerQuestion() {
+    if (!question.classList.contains('active')) {
+      question.classList.remove('answered');
+      return;
+    }
+    for (const line of lines) {
+      const x = (question.clientWidth - line.offsetWidth) / 2 - line.offsetLeft;
+      line.style.setProperty('--start-x', x + 'px');
+    }
+  }
+  document.addEventListener('slidechange', centerQuestion);
+  document.addEventListener('presentationlanguagechange', centerQuestion);
+  document.addEventListener('presentationstepchange', () => {
+    if (question.classList.contains('active')) question.classList.add('answered');
+  });
+  centerQuestion();
+  document.fonts.ready.then(centerQuestion);
+}

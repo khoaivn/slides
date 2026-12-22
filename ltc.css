@@ -306,3 +306,31 @@
   left: auto;
   background: #356798;
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ai-question.active:not(.answered) {
+    & h2 span {
+      display: inline-block;
+      white-space: nowrap;
+      --start-y: 237px;
+      --approach-y: 0px;
+      animation: question-title 1.2s ease-in-out 5s backwards;
+    }
+    & h2 span + span {
+      --start-y: 333px;
+      --approach-y: 54px;
+    }
+    & .lesson-body {
+      animation: question-example 200ms ease 6.2s backwards;
+    }
+  }
+}
+@keyframes question-title {
+  from { transform: translate(var(--start-x), var(--start-y)) scale(1.8) }
+  75% { transform: translate(0, var(--approach-y)) }
+  to { transform: translate(0, 0) }
+}
+@keyframes question-example {
+  from { opacity: 0; visibility: hidden }
+  to { opacity: 1; visibility: visible }
+}

@@ -339,7 +339,7 @@
   column-gap: 40px;
   align-items: center;
 }
-.ai-reasons ul {
+.ai-reasons > ul {
   display: grid;
   gap: 12px;
   margin: 0;
@@ -348,9 +348,9 @@
   font-size: 28px;
   line-height: 1.35;
 }
-.ai-reasons li { padding: 5px 8px }
-.ai-reasons li > span:first-child { color: var(--teal) }
-.ai-reasons li[aria-current="true"] { background: #e6f3ed }
+.ai-reasons > ul > li { padding: 5px 8px }
+.ai-reasons > ul > li > span:first-child { color: var(--teal) }
+.ai-reasons > ul > li[aria-current="true"] { background: #e6f3ed }
 .ai-examples, .ai-examples > div { display: grid }
 .ai-examples > div {
   gap: 40px;
@@ -376,3 +376,67 @@
   text-align: center;
 }
 .ai-division .math { white-space: nowrap }
+
+.ai-examples > .student-tasks {
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 20px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.student-tasks :is(h3, h4, li) {
+  position: relative;
+  margin: 0;
+  padding: 10px 4px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 400;
+}
+.student-tasks h3 {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding-inline: 18px;
+  border-color: var(--teal);
+}
+.student-tasks h4 {
+  background: #e6f3ed;
+  font-size: inherit;
+}
+.student-tasks ul {
+  margin: 0;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+.student-tasks li { margin-top: 20px }
+.student-tasks :is(h3, h4, li)::before {
+  content: "";
+  position: absolute;
+  border-color: var(--muted);
+  border-style: solid;
+  border-width: 0 0 0 2px;
+}
+.student-tasks h3::before {
+  left: calc(50% - 1px);
+  top: 100%;
+  height: 26px;
+}
+.student-tasks h4::before {
+  bottom: 100%;
+  left: calc(50% - 1px);
+  width: calc(50% + 13px);
+  height: 25px;
+  border-top-width: 2px;
+}
+.student-tasks > div:last-child h4::before {
+  left: auto;
+  right: calc(50% - 1px);
+  border-width: 2px 2px 0 0;
+}
+.student-tasks li::before {
+  right: 100%;
+  bottom: calc(50% - 1px);
+  width: 14px;
+  height: calc(100% + 22px);
+  border-bottom-width: 2px;
+}
+.student-tasks li:first-child::before { height: calc(50% + 22px) }

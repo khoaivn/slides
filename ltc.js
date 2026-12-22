@@ -27,7 +27,7 @@ if (question) {
   }
   document.addEventListener('slidechange', centerQuestion);
   document.addEventListener('presentationlanguagechange', centerQuestion);
-  const reasons = question.querySelectorAll('.ai-reasons li');
+  const reasons = question.querySelectorAll('.ai-reasons > ul > li');
   const examples = question.querySelectorAll('.ai-examples > div');
   function syncExample() {
     const step = question.classList.contains('active') ? window.deckRemote.step() : 0;

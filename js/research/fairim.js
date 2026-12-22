@@ -82,7 +82,7 @@ function initCascade() {
     ['Round 2. B and C each try to activate D independently, each with a 30% chance.', 'Lượt 2. B và C thử kích hoạt D một cách độc lập. Mỗi lần thử có xác suất thành công 30%.'],
     ['B fails, but C succeeds. One success is enough to activate D.', 'B thất bại, C thành công. Chỉ cần một lần thành công là D hoạt động.'],
     ['Round 3. D has one chance to activate E. It succeeds if the random draw is below 0.6.', 'Lượt 3. D chỉ thử kích hoạt E một lần. D thành công nếu số ngẫu nhiên nhỏ hơn 0,6.'],
-    ['D draws 0.83 and fails. No new vertex becomes active, so the cascade stops.', 'D rút được 0,83 nên thất bại. Không có đỉnh mới hoạt động, quá trình lan truyền dừng lại.']
+    ['', '']
   ];
   const last = captions.length - 1;
   let step = 0;

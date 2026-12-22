@@ -37,8 +37,10 @@
 #deck .ic-demo button{font:inherit;font-size:22px;color:var(--teal);background:white;border:1px solid currentColor;border-radius:4px;padding:5px 14px;cursor:pointer}
 #deck .ic-demo button:disabled{opacity:.4;cursor:default}
 #deck .ic dl{margin:0;text-align:center;font-size:32px}
-#deck .ic dd{margin:20px 0 0}
-#deck .ic dd + dt{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}
+#deck .ic dd{margin:14px 0 0}
+#deck .ic dd + dd{font-size:26px}
+html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
+#deck .ic dd + dt{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 .report .eq{text-align:center;font-size:31px}
 #deck .rr-graph{display:flex;align-items:center;justify-content:center;gap:14px;height:88px;padding-top:30px;font-size:36px}
 .rr-graph .arc{position:relative;width:180px;height:0;border-top:3px solid var(--teal)}
@@ -679,13 +681,21 @@
         </div>
         <dl>
           <dt>Equal</dt>
-          <dd data-tex="p_{uv}=\dfrac{q}{\deg^-(v)}"></dd>
+          <dd data-tex="p_{uv}=\dfrac{\lambda}{\deg^-(v)}"></dd>
+          <dd>
+            <span lang="vi" data-tex="\lambda\in\{0{,}6\,;\,1{,}0\}"></span>
+            <span lang="en" data-tex="\lambda\in\{0.6,\,1.0\}"></span>
+          </dd>
           <dt>Heterogeneous</dt>
-          <dd data-tex="p_{uv}=q\,\dfrac{\deg^+(u)+1}{\sum_{w\to v}(\deg^+(w)+1)}"></dd>
+          <dd data-tex="p_{uv}=\lambda\,\dfrac{\deg^+(u)+1}{\sum_{w\to v}(\deg^+(w)+1)}"></dd>
+          <dd>
+            <span lang="vi" data-tex="\lambda=0{,}6"></span>
+            <span lang="en" data-tex="\lambda=0.6"></span>
+          </dd>
         </dl>
       </div>
       <span class="slide-page-number">14</span>
-      <aside class="speaker-notes"><span data-vi="Mô phỏng dùng Equal với tổng xác suất vào q bằng 0,6. Mỗi đỉnh mới hoạt động chỉ thử một lần trên mỗi cung đến đỉnh chưa hoạt động. Các phép thử độc lập.">The example uses Equal with total incoming probability q of 0.6. Each newly active vertex tries once per outgoing arc to an inactive neighbor. Trials are independent.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>
+      <aside class="speaker-notes"><span data-vi="Mô phỏng dùng Equal với tổng xác suất vào λ bằng 0,6. Mỗi đỉnh mới hoạt động chỉ thử một lần trên mỗi cung đến đỉnh chưa hoạt động. Các phép thử độc lập.">The example uses Equal with total incoming probability λ of 0.6. Each newly active vertex tries once per outgoing arc to an inactive neighbor. Trials are independent.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>

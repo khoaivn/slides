@@ -31,21 +31,22 @@ body[data-presentation] #deck > .slide.dsa-content {
     line-height: 1.2;
     text-wrap: balance;
   }
-  &:first-child > h1 {
-    inset: 0 66px 0;
-    transform: translateY(-54px);
-    line-height: 1.18;
+  &:first-child:has(> .authors) {
+    padding-block: 0;
+    align-content: center;
+
+    & > h1 {
+      position: static;
+      line-height: 1.18;
+    }
+    & > .authors {
+      position: static;
+      margin: 36px 0 0;
+      text-align: center;
+      font-size: 36px;
+      line-height: 1.35;
+    }
   }
-  & > .authors {
-    position: absolute;
-    inset: 452px 66px auto;
-    margin: 0;
-    text-align: center;
-    font-size: 36px;
-    line-height: 1.35;
-  }
-  &:first-child:not(.long-cover) > h1 { transform: translateY(-32px) }
-  &:first-child:not(.long-cover) > .authors { top: 410px }
   & :is(h3, .authors, figcaption, caption, strong, b, th, td, svg text) { font-weight: 400 }
   & h3 { font-size: 32px; line-height: 1.2 }
   & > p:not(.authors, .complexity-caption),

@@ -395,33 +395,6 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
       <span class="slide-page-number">5</span>
       <aside class="speaker-notes"><span data-vi="Mỗi lần gọi uniform() lấy 53 bit cao của số nguyên 64 bit tiếp theo rồi chia cho 2 mũ 53. Ví dụ tiếp theo dùng hai cung mà FairIM kiểm tra trực tiếp.">Each uniform() call divides the top 53 bits of the next 64-bit integer by 2 to the power of 53. The example uses two edges that FairIM tests directly.</span> (fairIM, alg.cpp 14–28, 449–478, 486–491)</aside>
     </section>
-    <section class="slide" data-title="Two random seeds, one target and two RR sets" data-time="0:45" data-section="key-idea">
-      <h2><span data-vi="Cùng đỉnh đích, hai random seed cho hai tập RR">Two random seeds, one target and two RR sets</span></h2>
-      <div class="report rr-draws">
-        <div class="eq draw-formula" data-tex="s\in\{2,4\},\quad x_0=\mathrm{Init}(s,\mathrm{TRAIN},0),\quad (v,x_1)=\mathrm{Target}(x_0),\quad v=C"></div>
-        <div class="eq rr-graph">
-          <span data-tex="A"></span>
-          <span class="arc" data-tex="p=0.6"></span>
-          <span data-tex="C"></span>
-          <span class="arc reverse" data-tex="p=0.5"></span>
-          <span data-tex="B"></span>
-        </div>
-        <div class="eq draw-formula" data-tex="(X_i,x_{i+1})=\mathrm{Next64}(x_i),\qquad X_i\in\{0,\ldots,2^{64}-1\},\quad i=1,2"></div>
-        <div class="eq draw-formula" data-tex="\displaystyle r_i=\frac{\lfloor X_i/2^{11}\rfloor}{2^{53}}=\frac{X_i\gg 11}{2^{53}}\in[0,1)"></div>
-        <div class="eq draw-formula" data-tex="\displaystyle s=2\quad\Rightarrow\quad X_1=13605333223953491309\quad\Rightarrow\quad r_1=\frac{6643229113258540}{2^{53}}\approx0.7375"></div>
-        <table>
-          <thead>
-            <tr><th>Random seed</th><th data-tex="A\to C"></th><th data-tex="B\to C"></th><th data-vi="Tập RR">RR set</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>2</td><td style="color:var(--red)" data-tex="r_1\approx 0.7375\ge 0.6"></td><td style="color:var(--teal)" data-tex="r_2\approx 0.3437&lt;0.5"></td><td data-tex="\{B,C\}"></td></tr>
-            <tr><td>4</td><td style="color:var(--teal)" data-tex="r_1\approx 0.4440&lt;0.6"></td><td style="color:var(--teal)" data-tex="r_2\approx 0.0755&lt;0.5"></td><td data-tex="\{A,B,C\}"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <span class="slide-page-number">6</span>
-      <aside class="speaker-notes"><span data-vi="Target chọn đỉnh đích và trả về trạng thái mới. Next64 sinh số nguyên 64 bit và cập nhật trạng thái bộ sinh. Dịch phải 11 bit để giữ 53 bit cao nhất. Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Target draws the target and returns the updated state. Next64 produces a 64-bit integer and advances the generator. Shifting right by 11 keeps the top 53 bits. Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
-    </section>
     <section class="slide" data-title="The ScaleFairRR algorithm" data-time="0:30" data-section="key-idea">
       <div class="algorithm-flow">
         <svg class="algorithm-links" viewBox="0 0 1148 600" role="img"
@@ -484,7 +457,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           </div>
         </div>
       </div>
-      <span class="slide-page-number">7</span>
+      <span class="slide-page-number">6</span>
       <aside class="speaker-notes"><span data-vi="Bắt đầu với quy tắc chọn của QuotaGreedy ở góc trên bên trái.">Start with the QuotaGreedy selection rule at the top left.</span></aside>
     </section>
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
@@ -513,7 +486,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           <p><span data-vi="Trong">Of the</span> <span data-tex="u_i"></span> <span data-vi="lượt chọn, tối đa">selections, at most</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="lượt dành cho phần tử giả. Khi loại chúng, còn ít nhất">can be dummies. Removing them leaves at least</span> <span data-tex="\ell_i"></span> <span data-vi="và nhiều nhất">and at most</span> <span data-tex="u_i"></span> <span data-vi="đỉnh thực.">real seeds.</span></p>
         </div>
       </div>
-      <span class="slide-page-number">8</span>
+      <span class="slide-page-number">7</span>
       <aside class="speaker-notes"><span data-vi="QuotaGreedy áp dụng cho hàm lợi ích đơn điệu. Ví dụ, nếu một nhóm cần từ 1 đến 3 đỉnh, ta thêm 2 phần tử giả. Sau 3 lượt chọn, ít nhất 1 đỉnh thực phải được chọn dù điểm âm. Với mọi tập khả thi Y, Định lý 1 cho">QuotaGreedy applies to a monotone benefit function. For a group requiring one to three seeds, add two dummies. Three selections must include at least one real seed, even if its score is negative. For any feasible set Y, Theorem 1 gives</span> <span data-tex="f(S)-d(S)\ge\tfrac12 f(Y)-d(Y)"></span>. (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
     <section class="slide" data-title="Algorithm 2 – IndexedFairGreedy" data-time="0:50" data-section="key-idea">
@@ -549,7 +522,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           <p><span data-vi="Với ">With </span><span data-tex="I"></span><span data-vi=" lượt xuất hiện của các đỉnh trong các tập RR, thời gian là "> total vertex occurrences in RR sets, time is </span><span data-tex="O(n\log(n+1)+T+I)"></span><span data-vi=" và bộ nhớ là "> and space is </span><span data-tex="O(n+T+I)"></span>.</p>
         </div>
       </div>
-      <span class="slide-page-number">9</span>
+      <span class="slide-page-number">8</span>
       <aside class="speaker-notes"><span data-vi="Hai cách chọn cho kết quả trùng nhau trên 160 bộ thử nhỏ.">Direct scans matched the indexed implementation on 160 small instances.</span> (Pham et al., §5, Theorem 2)</aside>
     </section>
     <section class="slide" data-title="Algorithm 3 – ScaleFairRR" data-time="0:50" data-section="key-idea">
@@ -588,7 +561,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           </div>
         </div>
       </div>
-      <span class="slide-page-number">10</span>
+      <span class="slide-page-number">9</span>
       <aside class="speaker-notes"><span data-vi="Kiểm tra thành công khi cận dưới đạt hoặc vượt cận trên. Số mẫu kiểm định mỗi lần bằng số mẫu huấn luyện.">The test passes when the lower bound reaches the upper bound. Each validation batch has as many draws as the training sample.</span> (Pham et al., §6, Algorithm 3)</aside>
     </section>
     <section class="slide" data-title="What the certificate guarantees" data-time="0:50" data-section="key-idea">
@@ -599,7 +572,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         <p><span data-vi="Trong thực nghiệm, hệ số cơ sở là 0,40. Hệ số chỉ nhân với độ lan truyền kỳ vọng. Chi phí của phương án đối chiếu vẫn được trừ toàn bộ.">The base coefficient is 0.40 in these experiments. It scales expected spread while the full cost of the alternative is deducted.</span></p>
         <p><span data-vi="Với độ chính xác cố định và xác suất lỗi nhỏ theo nghịch đảo đa thức, thời gian kỳ vọng gần tuyến tính nếu tổng xác suất đi vào mỗi đỉnh không vượt quá một hằng số nhỏ hơn 1.">For fixed accuracy and polynomially small failure probability, expected time is near-linear if every vertex’s incoming probabilities sum to at most a fixed constant below one.</span></p>
       </div>
-      <span class="slide-page-number">11</span>
+      <span class="slide-page-number">10</span>
       <aside class="speaker-notes"><span data-vi="Với mô hình lan truyền tổng quát, thời gian chạy phụ thuộc vào số đỉnh mà các lượt duyệt ngược đi qua.">For arbitrary cascades, runtime depends on how many vertices reverse searches visit.</span> (Pham et al., §§6–7, Theorems 3–5)</aside>
     </section>
     <section class="slide" data-title="A comparison with equal group counts" data-time="0:50" data-section="experiment">
@@ -616,8 +589,35 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         <div class="eq" data-tex="c_v=0.65+0.25\lfloor\sqrt{\deg^+(v)}\rfloor,\qquad \eta=1/9,\quad\delta=0.05"></div>
         <p><span data-vi="Mỗi lần chạy dùng chung 500.000 mẫu RR mới để đánh giá hai phương pháp. Mỗi cấu hình có năm lần chạy độc lập.">Each run evaluates both methods on the same 500,000 fresh RR samples. Each setting has five independent runs.</span></p>
       </div>
-      <span class="slide-page-number">12</span>
+      <span class="slide-page-number">11</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
+    </section>
+    <section class="slide" data-title="Two random seeds, one target and two RR sets" data-time="0:45" data-section="experiment">
+      <h2><span data-vi="Cùng đỉnh đích, hai random seed cho hai tập RR">Two random seeds, one target and two RR sets</span></h2>
+      <div class="report rr-draws">
+        <div class="eq draw-formula" data-tex="s\in\{2,4\},\quad x_0=\mathrm{Init}(s,\mathrm{TRAIN},0),\quad (v,x_1)=\mathrm{Target}(x_0),\quad v=C"></div>
+        <div class="eq rr-graph">
+          <span data-tex="A"></span>
+          <span class="arc" data-tex="p=0.6"></span>
+          <span data-tex="C"></span>
+          <span class="arc reverse" data-tex="p=0.5"></span>
+          <span data-tex="B"></span>
+        </div>
+        <div class="eq draw-formula" data-tex="(X_i,x_{i+1})=\mathrm{Next64}(x_i),\qquad X_i\in\{0,\ldots,2^{64}-1\},\quad i=1,2"></div>
+        <div class="eq draw-formula" data-tex="\displaystyle r_i=\frac{\lfloor X_i/2^{11}\rfloor}{2^{53}}=\frac{X_i\gg 11}{2^{53}}\in[0,1)"></div>
+        <div class="eq draw-formula" data-tex="\displaystyle s=2\quad\Rightarrow\quad X_1=13605333223953491309\quad\Rightarrow\quad r_1=\frac{6643229113258540}{2^{53}}\approx0.7375"></div>
+        <table>
+          <thead>
+            <tr><th>Random seed</th><th data-tex="A\to C"></th><th data-tex="B\to C"></th><th data-vi="Tập RR">RR set</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2</td><td style="color:var(--red)" data-tex="r_1\approx 0.7375\ge 0.6"></td><td style="color:var(--teal)" data-tex="r_2\approx 0.3437&lt;0.5"></td><td data-tex="\{B,C\}"></td></tr>
+            <tr><td>4</td><td style="color:var(--teal)" data-tex="r_1\approx 0.4440&lt;0.6"></td><td style="color:var(--teal)" data-tex="r_2\approx 0.0755&lt;0.5"></td><td data-tex="\{A,B,C\}"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="slide-page-number">12</span>
+      <aside class="speaker-notes"><span data-vi="Target chọn đỉnh đích và trả về trạng thái mới. Next64 sinh số nguyên 64 bit và cập nhật trạng thái bộ sinh. Dịch phải 11 bit để giữ 53 bit cao nhất. Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Target draws the target and returns the updated state. Next64 produces a 64-bit integer and advances the generator. Shifting right by 11 keeps the top 53 bits. Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
     </section>
     <section class="slide" data-title="Why vary the random seed in FairIM?" data-time="0:45" data-section="experiment">
       <h2><span data-vi="Vì sao thay đổi random seed trong FairIM?">Why vary the random seed in FairIM?</span></h2>
@@ -659,7 +659,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         </div>
       </div>
       <span class="slide-page-number">13</span>
-      <aside class="speaker-notes"><span data-vi="Trong ví dụ ở slide 6, cả hai lần đều chọn đích C và cung B đến C đều hoạt động. Khi seed đổi từ 2 sang 4, A phủ thêm mẫu này. Trên nhiều mẫu, số mẫu mỗi đỉnh phủ có thể thay đổi, dẫn đến lựa chọn đỉnh nguồn khác. Seed lớn hơn không bảo đảm ảnh hưởng cao hơn. Năm lần chạy cho phép đánh giá sơ bộ độ ổn định với thời gian tính toán có hạn.">In the example on slide 6, both draws select C and the edge from B to C is live in both cases. A covers this sample only with seed 4. Across many samples, coverage counts can shift and change which vertices FairIM selects. A larger seed does not guarantee higher influence. Five runs give an initial stability check within a limited runtime.</span> (fairIM, Makefile 21–26, alg.cpp 14–28, 449–478, 766, 784, 864)</aside>
+      <aside class="speaker-notes"><span data-vi="Trong ví dụ ở slide 12, cả hai lần đều chọn đích C và cung B đến C đều hoạt động. Khi seed đổi từ 2 sang 4, A phủ thêm mẫu này. Trên nhiều mẫu, số mẫu mỗi đỉnh phủ có thể thay đổi, dẫn đến lựa chọn đỉnh nguồn khác. Seed lớn hơn không bảo đảm ảnh hưởng cao hơn. Năm lần chạy cho phép đánh giá sơ bộ độ ổn định với thời gian tính toán có hạn.">In the example on slide 12, both draws select C and the edge from B to C is live in both cases. A covers this sample only with seed 4. Across many samples, coverage counts can shift and change which vertices FairIM selects. A larger seed does not guarantee higher influence. Five runs give an initial stability check within a limited runtime.</span> (fairIM, Makefile 21–26, alg.cpp 14–28, 449–478, 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="Independent Cascade (IC) Model" data-time="1:00" data-section="experiment">
       <h2><span data-vi="Mô hình lan truyền độc lập (IC)">Independent Cascade (IC) Model</span></h2>
@@ -789,7 +789,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
-    <a href="#12" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#11" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
     <a href="#18" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>

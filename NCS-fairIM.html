@@ -22,7 +22,20 @@
 .report :is(th,td):first-child{text-align:left}
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
 #deck .ic{gap:18px;height:540px}
-#deck .ic p{font-size:28px}
+.ic-demo{display:grid;grid-template-columns:620px 1fr;gap:26px;align-items:center}
+.ic-demo svg{width:100%;font-size:24px;text-anchor:middle}
+.ic-demo circle{stroke:currentColor;stroke-width:2;fill:white}
+.ic-demo .on circle{fill:#166534;stroke:#166534}
+.ic-demo .on text{fill:white}
+.ic-demo .trial{color:#2563eb}
+.ic-demo .hit{color:#166534}
+.ic-demo .miss{color:#b91c1c;stroke-dasharray:8 5}
+.ic-demo .trial path{stroke-dasharray:12 6;animation:ic-flow .6s linear infinite}
+@keyframes ic-flow{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){.ic-demo .trial path{animation:none}}
+#deck .ic-demo p{font-size:26px;min-height:110px}
+#deck .ic-demo button{font:inherit;font-size:22px;color:var(--teal);background:white;border:1px solid currentColor;border-radius:4px;padding:5px 14px;cursor:pointer}
+#deck .ic-demo button:disabled{opacity:.4;cursor:default}
 #deck .ic :is(th,td){font-size:26px;font-weight:400;color:inherit;text-align:left}
 #deck .ic :is(th,td):nth-child(2){width:35%;text-align:center}
 .report .eq{text-align:center;font-size:31px}
@@ -648,8 +661,21 @@
     <section class="slide" data-title="Edge probabilities in Independent Cascade (IC)" data-time="1:00" data-section="experiment">
       <h2><span data-vi="Xác suất trong mô hình lan truyền độc lập (IC)">Edge probabilities in Independent Cascade (IC)</span></h2>
       <div class="report ic">
-        <p><span data-vi="Các đỉnh nguồn hoạt động từ đầu. Mỗi đỉnh vừa hoạt động có một lần thử độc lập để kích hoạt từng đỉnh kề chưa hoạt động theo cung đi ra, với xác suất">Seeds start active. Each newly active vertex gets one independent chance to activate each inactive outgoing neighbor with probability</span> <span data-tex="p_{uv}"></span>.</p>
-        <p><span data-vi="Với mỗi đỉnh có cung đi vào, FairIM phân bổ tổng xác suất">For each vertex with incoming arcs, FairIM splits a total of</span> <span data-tex="q\in\{0.6,1.0\}"></span> <span data-vi="cho các cung đó.">among those arcs.</span></p>
+        <div class="ic-demo">
+          <svg viewBox="0 0 620 220" aria-hidden="true">
+            <defs>
+              <marker id="ic-tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0 0L10 5L0 10Z" fill="#526472"/>
+              </marker>
+            </defs>
+          </svg>
+          <div>
+            <p aria-live="polite"></p>
+            <button type="button" data-vi="Lùi">Back</button>
+            <button type="button"></button>
+            <button type="button" data-vi="Tiếp">Next</button>
+          </div>
+        </div>
         <table>
           <thead><tr><th data-vi="Cách gán">Method</th><th data-vi="Xác suất trên mỗi cung">Probability per arc</th><th data-vi="Đặc điểm">Effect</th></tr></thead>
           <tbody>
@@ -665,10 +691,9 @@
             </tr>
           </tbody>
         </table>
-        <p data-vi="Ví dụ với tổng 0,6 và hai cung từ hai đỉnh có bậc ra 1 và 3, Equal gán 0,3 và 0,3. Heterogeneous gán 0,2 và 0,4.">For a total of 0.6 and two incoming arcs from vertices with out-degrees 1 and 3, Equal assigns 0.3 and 0.3. Heterogeneous assigns 0.2 and 0.4.</p>
       </div>
       <span class="slide-page-number">14</span>
-      <aside class="speaker-notes"><span data-vi="Đỉnh đã hoạt động giữ nguyên trạng thái. Quá trình dừng khi không có đỉnh mới hoạt động. Nếu cả hai đỉnh cùng thử, xác suất kích hoạt thành công là 0,51 với Equal và 0,52 với Heterogeneous.">Active vertices stay active. The cascade ends when no new vertices activate. If both vertices try, the probability of at least one success is 0.51 for Equal and 0.52 for Heterogeneous.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>
+      <aside class="speaker-notes"><span data-vi="Mô phỏng dùng Equal với tổng xác suất vào q bằng 0,6. Mỗi đỉnh mới hoạt động chỉ thử một lần trên mỗi cung đến đỉnh chưa hoạt động. Các phép thử độc lập.">The example uses Equal with total incoming probability q of 0.6. Each newly active vertex tries once per outgoing arc to an inactive neighbor. Trials are independent.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
       <h2><span data-vi="ScaleFairRR đạt ảnh hưởng ròng cao hơn">ScaleFairRR had higher mean net influence</span></h2>

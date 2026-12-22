@@ -619,8 +619,8 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
       <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Target chọn đỉnh đích và trả về trạng thái mới. Next64 sinh số nguyên 64 bit và cập nhật trạng thái bộ sinh. Dịch phải 11 bit để giữ 53 bit cao nhất. Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Target draws the target and returns the updated state. Next64 produces a 64-bit integer and advances the generator. Shifting right by 11 keeps the top 53 bits. Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
     </section>
-    <section class="slide" data-title="Why vary the random seed in FairIM?" data-time="0:45" data-section="experiment">
-      <h2><span data-vi="Vì sao thay đổi random seed trong FairIM?">Why vary the random seed in FairIM?</span></h2>
+    <section class="slide" data-title="random seed" data-time="0:45" data-section="experiment">
+      <h2><span data-vi="random seed">random seed</span></h2>
       <div class="seed-runs">
         <p data-vi="FairIM dùng các mẫu RR để ước lượng ảnh hưởng và chọn đỉnh nguồn. Dùng lại cùng seed với cùng cấu hình sẽ tái tạo các mẫu cũ. Đổi seed giúp kiểm tra xem kết quả có ổn định khi lấy mẫu lại hay không.">FairIM uses RR samples to estimate influence and select seed vertices. Reusing the same seed with the same settings reproduces the samples. Changing the seed tests whether the results hold up across different samples.</p>
         <table>

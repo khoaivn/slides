@@ -458,6 +458,69 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
       <span class="slide-page-number">6</span>
       <aside class="speaker-notes"><span data-vi="Bắt đầu với quy tắc chọn của QuotaGreedy ở góc trên bên trái.">Start with the QuotaGreedy selection rule at the top left.</span></aside>
     </section>
+    <section class="slide" data-title="ScaleFairRR with quota stopping" data-time="0:30" data-section="key-idea">
+      <div class="algorithm-flow">
+        <svg class="algorithm-links" viewBox="0 0 1148 600" role="img"
+          aria-label="Algorithm 3 calls Algorithm 2, which uses the selection rule from Algorithm 1."
+          data-vi-label="Thuật toán 3 gọi Thuật toán 2. Thuật toán 2 áp dụng quy tắc chọn của Thuật toán 1.">
+          <defs>
+            <marker id="quota-flow-tip" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto">
+              <path fill="currentColor" d="M0 1L11 6L0 11Z"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path d="M603 355H596Q586 355 586 345V262Q586 252 576 252H470" marker-end="url(#quota-flow-tip)"/>
+            <path d="M625 265H586"/>
+            <path d="M34 493H-10Q-22 493 -22 481V39Q-22 27 -10 27H-3" stroke-dasharray="8 6" marker-end="url(#quota-flow-tip)"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="625" cy="265" r="4"/>
+            <circle cx="603" cy="355" r="4"/>
+            <circle cx="34" cy="493" r="4"/>
+          </g>
+        </svg>
+        <div>
+          <h3><span data-vi="Thuật toán 1">Algorithm 1</span> · QuotaGreedy</h3>
+          <div class="pseudocode" lang="en" translate="no">
+            <div style="--indent:0"><span data-tex="k_i=|S\cap C_i|,\quad s^*=\max_{v\in C_i\setminus S}s(v)"></span></div>
+            <div style="--indent:0"><b>if</b> <span data-tex="k_i&lt;\ell_i"></span> <b>and</b> <span data-tex="s^*\le 0"></span> <b>then</b> <span data-tex="stop\gets true"></span></div>
+            <div style="--indent:0"><b>if</b> <span data-tex="k_i=u_i"></span> <b>and</b> <span data-tex="s^*>0"></span> <b>then</b> <span data-tex="stop\gets true"></span></div>
+            <div style="--indent:0"><b>select</b> <b>iff</b> <span data-tex="k_i&lt;u_i\land(k_i&lt;\ell_i\lor s^*>0)"></span></div>
+          </div>
+        </div>
+        <div>
+          <h3><span data-vi="Thuật toán 2">Algorithm 2</span> · IndexedFairGreedy</h3>
+          <div class="pseudocode" lang="en" translate="no">
+            <div style="--indent:0"><span data-tex="S\gets\varnothing,\quad stop\gets false,\quad T\gets|\mathcal R|"></span></div>
+            <div style="--indent:0"><span data-tex="I_v\gets\{R\in\mathcal R:v\in R\}"></span></div>
+            <div style="--indent:0"><span data-tex="s(v)=n|I_v|/T-2d_v"></span></div>
+            <div style="--indent:0"><b>for</b> <span data-tex="i=1,\ldots,K"></span></div>
+            <div style="--indent:1"><b>while</b> <span data-tex="C_i\setminus S\ne\varnothing"></span></div>
+            <div style="--indent:2"><span data-tex="v\gets\arg\max_{w\in C_i\setminus S}s(w)"></span></div>
+            <div style="--indent:2"><b>apply</b> QuotaGreedy <b>and update</b> <span data-tex="stop"></span></div>
+            <div style="--indent:2"><b>if</b> QuotaGreedy rejects <span data-tex="v"></span> <b>then break</b></div>
+            <div style="--indent:2"><span data-tex="S\gets S\cup\{v\},\quad I_w\gets I_w\setminus I_v\ (\forall w)"></span></div>
+            <div style="--indent:0"><b>return</b> <span data-tex="(S,stop)"></span></div>
+          </div>
+        </div>
+        <div>
+          <h3><span data-vi="Thuật toán 3 (sửa đổi)">Algorithm 3 (modified)</span> · ScaleFairRR</h3>
+          <div class="pseudocode" lang="en" translate="no">
+            <div style="--indent:0"><span data-tex="d\gets c/(1-\varepsilon),\quad\mathcal R\gets\varnothing"></span></div>
+            <div style="--indent:0"><b>for</b> <span data-tex="T\in(\lceil n/4\rceil,n,4n,16n),\ T&lt;N"></span></div>
+            <div style="--indent:1"><span data-tex="\mathcal R\gets\mathrm{Extend}(\mathcal R,T)"></span></div>
+            <div style="--indent:1"><span data-tex="(S,stop)\gets\mathrm{IndexedFairGreedy}(\mathcal R,d)"></span></div>
+            <div style="--indent:1"><b>if</b> <span data-tex="stop"></span> <b>then return</b> <span data-tex="S"></span></div>
+            <div style="--indent:0"><span data-tex="\mathcal R\gets\mathrm{Extend}(\mathcal R,N)"></span></div>
+            <div style="--indent:0"><span data-tex="(S,stop)\gets\mathrm{IndexedFairGreedy}(\mathcal R,d)"></span></div>
+            <div style="--indent:0"><b>return</b> <span data-tex="S"></span></div>
+          </div>
+        </div>
+      </div>
+      <span class="slide-page-number">7</span>
+      <aside class="speaker-notes"><span data-vi="Khi phát hiện lần đầu, đặt stop thành true và giữ cờ này đến hết vòng. Chỉ dừng tăng T sau khi mọi nhóm đều đủ từ 8 đến 128 đỉnh. Biến thể này bỏ kiểm định LB và UB nên không chứng nhận hệ số α.">Keep the flag set after the first attempted violation. Complete every group within its quotas before returning. This variant skips the LB and UB test and reports no certified alpha.</span></aside>
+    </section>
+
     <section class="slide" data-title="Algorithm 1 – QuotaGreedy" data-time="0:50" data-section="key-idea">
       <div class="quota-example">
         <div class="opfsa-code pseudocode" style="--code-size:24px" lang="en" translate="no">
@@ -484,7 +547,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           <p><span data-vi="Trong">Of the</span> <span data-tex="u_i"></span> <span data-vi="lượt chọn, tối đa">selections, at most</span> <span data-tex="u_i-\ell_i"></span> <span data-vi="lượt dành cho phần tử giả. Khi loại chúng, còn ít nhất">can be dummies. Removing them leaves at least</span> <span data-tex="\ell_i"></span> <span data-vi="và nhiều nhất">and at most</span> <span data-tex="u_i"></span> <span data-vi="đỉnh thực.">real seeds.</span></p>
         </div>
       </div>
-      <span class="slide-page-number">7</span>
+      <span class="slide-page-number">8</span>
       <aside class="speaker-notes"><span data-vi="QuotaGreedy áp dụng cho hàm lợi ích đơn điệu. Ví dụ, nếu một nhóm cần từ 1 đến 3 đỉnh, ta thêm 2 phần tử giả. Sau 3 lượt chọn, ít nhất 1 đỉnh thực phải được chọn dù điểm âm. Với mọi tập khả thi Y, Định lý 1 cho">QuotaGreedy applies to a monotone benefit function. For a group requiring one to three seeds, add two dummies. Three selections must include at least one real seed, even if its score is negative. For any feasible set Y, Theorem 1 gives</span> <span data-tex="f(S)-d(S)\ge\tfrac12 f(Y)-d(Y)"></span>. (Pham et al., §4, Algorithm 1, Theorem 1)</aside>
     </section>
     <section class="slide" data-title="Algorithm 2 – IndexedFairGreedy" data-time="0:50" data-section="key-idea">
@@ -520,7 +583,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           <p><span data-vi="Với ">With </span><span data-tex="I"></span><span data-vi=" lượt xuất hiện của các đỉnh trong các tập RR, thời gian là "> total vertex occurrences in RR sets, time is </span><span data-tex="O(n\log(n+1)+T+I)"></span><span data-vi=" và bộ nhớ là "> and space is </span><span data-tex="O(n+T+I)"></span>.</p>
         </div>
       </div>
-      <span class="slide-page-number">8</span>
+      <span class="slide-page-number">9</span>
       <aside class="speaker-notes"><span data-vi="Hai cách chọn cho kết quả trùng nhau trên 160 bộ thử nhỏ.">Direct scans matched the indexed implementation on 160 small instances.</span> (Pham et al., §5, Theorem 2)</aside>
     </section>
     <section class="slide" data-title="Algorithm 3 – ScaleFairRR" data-time="0:50" data-section="key-idea">
@@ -559,7 +622,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           </div>
         </div>
       </div>
-      <span class="slide-page-number">9</span>
+      <span class="slide-page-number">10</span>
       <aside class="speaker-notes"><span data-vi="Kiểm tra thành công khi cận dưới đạt hoặc vượt cận trên. Số mẫu kiểm định mỗi lần bằng số mẫu huấn luyện.">The test passes when the lower bound reaches the upper bound. Each validation batch has as many draws as the training sample.</span> (Pham et al., §6, Algorithm 3)</aside>
     </section>
     <section class="slide" data-title="What the certificate guarantees" data-time="0:50" data-section="key-idea">
@@ -570,7 +633,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         <p><span data-vi="Trong thực nghiệm, hệ số cơ sở là 0,40. Hệ số chỉ nhân với độ lan truyền kỳ vọng. Chi phí của phương án đối chiếu vẫn được trừ toàn bộ.">The base coefficient is 0.40 in these experiments. It scales expected spread while the full cost of the alternative is deducted.</span></p>
         <p><span data-vi="Với độ chính xác cố định và xác suất lỗi nhỏ theo nghịch đảo đa thức, thời gian kỳ vọng gần tuyến tính nếu tổng xác suất đi vào mỗi đỉnh không vượt quá một hằng số nhỏ hơn 1.">For fixed accuracy and polynomially small failure probability, expected time is near-linear if every vertex’s incoming probabilities sum to at most a fixed constant below one.</span></p>
       </div>
-      <span class="slide-page-number">10</span>
+      <span class="slide-page-number">11</span>
       <aside class="speaker-notes"><span data-vi="Với mô hình lan truyền tổng quát, thời gian chạy phụ thuộc vào số đỉnh mà các lượt duyệt ngược đi qua.">For arbitrary cascades, runtime depends on how many vertices reverse searches visit.</span> (Pham et al., §§6–7, Theorems 3–5)</aside>
     </section>
     <section class="slide" data-title="A comparison with equal group counts" data-time="0:50" data-section="experiment">
@@ -587,7 +650,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         <div class="eq" data-tex="c_v=0.65+0.25\lfloor\sqrt{\deg^+(v)}\rfloor,\qquad \eta=1/9,\quad\delta=0.05"></div>
         <p><span data-vi="Mỗi lần chạy dùng chung 500.000 mẫu RR mới để đánh giá hai phương pháp. Mỗi cấu hình có năm lần chạy độc lập.">Each run evaluates both methods on the same 500,000 fresh RR samples. Each setting has five independent runs.</span></p>
       </div>
-      <span class="slide-page-number">11</span>
+      <span class="slide-page-number">12</span>
       <aside class="speaker-notes"><span data-vi="Các nhóm phản ánh cấu trúc mạng. Chi phí và xác suất truyền do mô hình quy định.">The groups describe network structure. Costs and transmission probabilities come from the model.</span> (Pham et al., §8.1)</aside>
     </section>
     <section class="slide" data-title="Computing r from a random seed" data-time="0:45" data-section="experiment">
@@ -614,7 +677,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           </tbody>
         </table>
       </div>
-      <span class="slide-page-number">12</span>
+      <span class="slide-page-number">13</span>
       <aside class="speaker-notes"><span data-vi="Target chọn đỉnh đích và trả về trạng thái mới. Next64 sinh số nguyên 64 bit và cập nhật trạng thái bộ sinh. Dịch phải 11 bit để giữ 53 bit cao nhất. Ví dụ dùng mã đỉnh C = 0, A = 1, B = 2. Sau khi chọn đích, xét cung từ A trước rồi từ B. Bảng làm tròn đến bốn chữ số thập phân.">Target draws the target and returns the updated state. Next64 produces a 64-bit integer and advances the generator. Shifting right by 11 keeps the top 53 bits. Vertex IDs are C = 0, A = 1 and B = 2. After the target draw, test the edge from A first, then B. Values are rounded to four decimal places.</span> (fairIM, alg.cpp, fairSampleRng, FAIR_TRAIN, row 0, C++ libc++)</aside>
     </section>
     <section class="slide" data-title="random seed" data-time="0:45" data-section="experiment">
@@ -647,7 +710,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         </table>
         <p data-vi="Mỗi bộ dữ liệu sẽ chạy với 5 giá trị random seed 1, 2, 3, 4 và 5.">We will run each dataset with five random seeds, 1, 2, 3, 4 and 5.</p>
       </div>
-      <span class="slide-page-number">13</span>
+      <span class="slide-page-number">14</span>
       <aside class="speaker-notes"><span data-vi="Trong ví dụ ở slide 12, cả hai lần đều chọn đích C và cung B đến C đều hoạt động. Khi seed đổi từ 2 sang 4, A phủ thêm mẫu này. Trên nhiều mẫu, số mẫu mỗi đỉnh phủ có thể thay đổi, dẫn đến lựa chọn đỉnh nguồn khác. Seed lớn hơn không bảo đảm ảnh hưởng cao hơn. Năm lần chạy cho phép đánh giá sơ bộ độ ổn định với thời gian tính toán có hạn.">In the example on slide 12, both draws select C and the edge from B to C is live in both cases. A covers this sample only with seed 4. Across many samples, coverage counts can shift and change which vertices FairIM selects. A larger seed does not guarantee higher influence. Five runs give an initial stability check within a limited runtime.</span> (fairIM, Makefile 21–26, alg.cpp 14–28, 449–478, 766, 784, 864)</aside>
     </section>
     <section class="slide" data-title="Independent Cascade (IC) Model" data-time="1:00" data-section="experiment">
@@ -689,7 +752,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           </dd>
         </dl>
       </div>
-      <span class="slide-page-number">14</span>
+      <span class="slide-page-number">15</span>
       <aside class="speaker-notes"><span data-vi="Mô phỏng dùng Equal với tổng xác suất vào λ bằng 0,6. Mỗi đỉnh mới hoạt động chỉ thử một lần trên mỗi cung đến đỉnh chưa hoạt động. Các phép thử độc lập.">The example uses Equal with total incoming probability λ of 0.6. Each newly active vertex tries once per outgoing arc to an inactive neighbor. Trials are independent.</span> (Pham et al., §8.1. Kempe, Kleinberg &amp; Tardos, 2003, §2, https://web.cs.ucla.edu/~yzsun/classes/2014Spring_CS7280/Papers/Diffusion/p137-kempe.pdf)</aside>
     </section>
     <section class="slide" data-title="ScaleFairRR had higher mean net influence" data-time="0:50" data-section="experiment">
@@ -707,7 +770,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         </table>
         <p><span data-vi="Mỗi cấu hình ghi tổng xác suất đi vào mỗi đỉnh. Bảng so sánh ảnh hưởng ròng trung bình trên mẫu độc lập và ghi hệ số được chứng nhận.">The setting gives total incoming probability per vertex. The table compares mean net influence on fresh samples and lists the certified coefficients.</span></p>
       </div>
-      <span class="slide-page-number">15</span>
+      <span class="slide-page-number">16</span>
       <aside class="speaker-notes"><span data-vi="Con số là tổng xác suất đi vào. Các cung đi vào chia đều tổng này hoặc chia theo tỷ lệ với bậc ra của đỉnh xuất phát cộng một. Hệ số cơ sở là 0,40.">The number gives total incoming probability. Incoming arcs share it equally or in proportion to one plus the source’s out-degree. The base coefficient is 0.40.</span> (Pham et al., §8.1, Table 1)</aside>
     </section>
     <section class="slide" data-title="All 25 main runs stopped before the cap" data-time="0:50" data-section="experiment">
@@ -725,7 +788,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         </table>
         <p><span data-vi="YouTube đạt yêu cầu ngay lần kiểm tra đầu ở cả hai cấu hình. DBLP cần hai hoặc ba lần kiểm tra. Thời gian và bộ nhớ cực đại là trung vị của năm lần chạy.">YouTube passed the first check in both settings. DBLP needed two or three checks. Time and peak memory are medians over five runs.</span></p>
       </div>
-      <span class="slide-page-number">16</span>
+      <span class="slide-page-number">17</span>
       <aside class="speaker-notes"><span data-vi="Thời gian tính từ lúc đọc đồ thị đã xử lý đến khi chứng nhận, không tính chuyển đổi dữ liệu thô và đánh giá cuối. Thử nghiệm dùng một tiến trình C++20 trên AMD EPYC 9V74.">Timing includes reading the prepared graph through certification. It excludes raw data conversion and final evaluation. Tests used one C++20 process on an AMD EPYC 9V74.</span> (Pham et al., §8.2, Table 1)</aside>
     </section>
     <section class="slide" data-title="Higher costs reduced recruitment on YouTube" data-time="0:50" data-section="experiment">
@@ -742,7 +805,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         </table>
         <p><span data-vi="Khi chi phí tăng 16 lần, cả năm lần chạy đều thỏa mọi hạn ngạch và đạt hệ số 0,60. Với cùng số đỉnh nguồn từng nhóm, phương pháp theo bậc đạt trung bình 53.910.">At 16× cost, every run met all quotas and certified 0.60. The degree baseline averaged 53,910 with the same group counts.</span></p>
       </div>
-      <span class="slide-page-number">17</span>
+      <span class="slide-page-number">18</span>
       <aside class="speaker-notes"><span data-vi="Cả mười lần chạy bổ sung đều dừng ngay lần kiểm tra đầu. Tổng số đỉnh nguồn tối thiểu là 128.">All ten additional runs stopped at the first check. The minimum across groups was 128 seeds.</span> (Pham et al., §8.2)</aside>
     </section>
     <section class="slide" data-title="What the experiments establish" data-time="0:50" data-section="conclusion">
@@ -752,7 +815,7 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
         <p><span data-vi="Ở mức chi phí gốc, cả hai phương pháp đều chọn đủ mức tối đa ở từng nhóm. Chênh lệch ảnh hưởng ròng trung bình vì thế đến từ việc chọn đỉnh nào.">At baseline costs, both methods filled every group. ScaleFairRR’s higher mean net influence therefore came from which vertices it chose.</span></p>
         <p><span data-vi="Thử nghiệm phân nhóm theo bậc và dùng chi phí mô phỏng. Cần đánh giá thêm khi phân nhóm theo nhân khẩu học hoặc dùng chi phí tuyển chọn thực tế.">The tests used degree groups and modeled costs. They leave open how the methods compare with demographic groups or actual recruitment prices.</span></p>
       </div>
-      <span class="slide-page-number">18</span>
+      <span class="slide-page-number">19</span>
       <aside class="speaker-notes"><span data-vi="Các đợt lan truyền lớn có thể làm tăng chi phí duyệt ngược. Thời gian đo được phản ánh việc dừng sớm trên hai mạng này.">Large cascades can make reverse searches more expensive. The measured times reflect early stopping on these two networks.</span> (Pham et al., §§8–9)</aside>
     </section>
   </main>
@@ -778,8 +841,8 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
     <a href="#1" data-section="introduction" data-vi="Giới thiệu">Introduction</a>
     <a href="#3" data-section="problem" data-vi="Bài toán">Problem</a>
     <a href="#4" data-section="key-idea" data-vi="Thuật toán">Algorithm</a>
-    <a href="#11" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
-    <a href="#18" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
+    <a href="#12" data-section="experiment" data-vi="Thực nghiệm">Experiment</a>
+    <a href="#19" data-section="conclusion" data-vi="Kết luận">Conclusion</a>
   </nav>
   <canvas id="annotationCanvas" aria-label="Slide annotations"></canvas>
   <div id="laserPointer" hidden aria-hidden="true"></div>

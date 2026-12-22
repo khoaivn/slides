@@ -23,7 +23,7 @@
 .report th,.report strong,.report td:last-child{color:var(--teal);font-weight:bold}
 #deck .ic{display:grid;grid-template-columns:620px 1fr;gap:48px;height:540px;align-items:center}
 .ic-demo{display:grid;gap:28px;text-align:center}
-.ic-demo svg{width:100%;font-size:24px;text-anchor:middle}
+.ic-demo > svg{width:100%;font-size:24px;text-anchor:middle}
 .ic-demo circle{stroke:currentColor;stroke-width:2;fill:white}
 .ic-demo .on circle{fill:#166534;stroke:#166534}
 .ic-demo .on text{fill:white}
@@ -34,7 +34,7 @@
 @keyframes ic-flow{to{stroke-dashoffset:-36}}
 @media(prefers-reduced-motion:reduce){.ic-demo .trial path{animation:none}}
 #deck .ic-demo p{font-size:26px;min-height:118px;text-wrap:balance}
-#deck .ic-demo button{font:inherit;font-size:22px;color:var(--teal);background:white;border:1px solid currentColor;border-radius:4px;padding:5px 14px;cursor:pointer}
+#deck .ic-demo button{display:inline-grid;place-items:center;vertical-align:middle;width:64px;height:40px;padding:0;color:var(--teal);background:white;border:1px solid currentColor;border-radius:4px;cursor:pointer}
 #deck .ic-demo button:disabled{opacity:.4;cursor:default}
 #deck .ic dl{margin:0;text-align:center;font-size:32px}
 #deck .ic dd{margin:14px 0 0}
@@ -674,9 +674,15 @@ html:lang(vi) .ic [lang="en"],html:lang(en) .ic [lang="vi"]{display:none}
           </svg>
           <div>
             <p aria-live="polite"></p>
-            <button type="button" data-vi="Lùi">Back</button>
-            <button type="button"></button>
-            <button type="button" data-vi="Tiếp">Next</button>
+            <button type="button">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6M8 12h12"/></svg>
+            </button>
+            <button type="button">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg>
+            </button>
+            <button type="button">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6M4 12h12"/></svg>
+            </button>
           </div>
         </div>
         <dl>

@@ -66,7 +66,7 @@ function drawNeighborhood(slide) {
 function initCascade() {
   const demo = document.querySelector('.ic-demo');
   const slide = demo.closest('.slide');
-  const svg = demo.querySelector('svg');
+  const svg = demo.querySelector(':scope > svg');
   const [back, play, next] = demo.querySelectorAll('button');
   const points = {A:[45,110], B:[223,40], C:[223,180], D:[401,110], E:[575,110]};
   // A fixed sample makes replay and backward steps deterministic.
@@ -115,8 +115,15 @@ function initCascade() {
     demo.querySelector('p').textContent = captions[step][vi ? 1 : 0];
     back.disabled = step === 0;
     next.disabled = step === last;
-    play.textContent = playing ? (vi ? 'Tạm dừng' : 'Pause') :
+    const action = playing ? (vi ? 'Tạm dừng' : 'Pause') :
       step === last ? (vi ? 'Phát lại' : 'Replay') : (vi ? 'Phát' : 'Play');
+    for (const [button, label] of [[back, vi ? 'Lùi' : 'Back'], [play, action], [next, vi ? 'Tiếp' : 'Next']]) {
+      button.title = label;
+      button.setAttribute('aria-label', label);
+    }
+    const icon = playing ? 'M8 5v14M16 5v14' :
+      step === last ? 'M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6' : 'M6 4l13 8-13 8Z';
+    play.querySelector('path').setAttribute('d', icon);
     if (playing && slide.classList.contains('active') && !document.hidden) {
       timer = setTimeout(() => move(1, true), 3200);
     }

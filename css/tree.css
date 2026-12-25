@@ -122,22 +122,6 @@ body[data-presentation] #deck .slide.tree-simulation-slide h2 { margin-bottom: 2
 .org-group { background: #c7edf6 }
 html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
 
-.preorder-example {
-  position: absolute;
-  inset: 122px 66px 44px;
-  width: 1148px;
-  height: 554px;
-  font-family: var(--dsa-text-font);
-}
-.preorder-example .pseudocode text {
-  font: 12px var(--dsa-code-font);
-  white-space: pre;
-}
-.preorder-result { font-size: 24px; fill: #009688; text-anchor: middle }
-@media screen {
-  .preorder-step:not(.revealed) { visibility: hidden }
-}
-
 .tree-body > div:has(> .array-notes) {
   display: grid;
   grid-template-columns: 1fr calc(100% / 3);

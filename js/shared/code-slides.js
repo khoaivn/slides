@@ -9,15 +9,6 @@ function prepareCodeSlides() {
   for (const slide of slides) {
     if (slide.hasAttribute('data-static-code') || slide.querySelector('iframe')) continue;
     const listings = [...slide.querySelectorAll('pre, code:not(pre code)')];
-    if (slide.querySelector('.preorder-example')) {
-      const traversal = document.createElement('pre');
-      traversal.textContent = `void pre_order(i)
-  if (i < Max && Arr[i] != Null)
-    printf(Arr[i])
-    pre_order(2 * i + 1)
-    pre_order(2 * i + 2)`;
-      listings.push(traversal);
-    }
     if (!listings.length) continue;
     const programs = listings.map(node => {
       const source = node.cloneNode(true);
@@ -35,7 +26,7 @@ function prepareCodeSlides() {
     for (const listing of listings) listing.classList.remove('intro-reveal');
     const first = slide.querySelector('.lesson-body > :not(pre)');
     first?.classList.remove('intro-reveal');
-    if (hasTheory && !slide.querySelector('.preorder-example')) {
+    if (hasTheory) {
       slide.addEventListener('click', event => {
         if (!slide.classList.contains('reading-lesson') || event.target.closest('a, button, input')) return;
         event.stopImmediatePropagation();

@@ -24,5 +24,4 @@ body[data-presentation] #deck .slide.dsa-content {
   & :is(.syntax-function, .fn) { color: #047857 }
   & .pseudocode .katex, & .pseudocode .katex .text { font-family: KaTeX_Main, serif }
   & .pseudocode .katex :is(.mathnormal, .mathit) { font-family: KaTeX_Math, serif }
-  & .preorder-example .pseudocode text { font-family: var(--dsa-code-font) }
 }

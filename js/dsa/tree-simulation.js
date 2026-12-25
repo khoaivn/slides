@@ -161,13 +161,15 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     }
 
     function promote(i, child) {
-      if (values[child] == null) {
-        values[i] = null;
-        return;
+      // The old and new subtree overlap. Read from a snapshot and clear vacated slots.
+      const before = values.slice();
+      function move(to, from) {
+        if (before[to] == null && before[from] == null) return;
+        values[to] = before[from] ?? null;
+        move(2*to + 1, 2*from + 1);
+        move(2*to + 2, 2*from + 2);
       }
-      values[i] = values[child];
-      promote(2*i+1, 2*child+1);
-      promote(2*i+2, 2*child+2);
+      move(i, child);
     }
     function remove(i) {
       step(1, i);
@@ -323,7 +325,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $('operation').textContent = {Search:t('Tìm khóa', 'Search key'), Insert:t('Chèn khóa', 'Insert key'),
       Delete:t('Xóa khóa', 'Delete key')}[algorithm] || '';
     label('heap-tree', t('Cây nhị phân', 'Binary tree'));
-    label('array', traversal ? t('Giá trị theo tầng', 'Level-order values') : t('Thứ tự chèn khóa', 'Key insertion order'));
+    label('array', traversal ? t('Giá trị theo tầng', 'Level-order values') : t('Thứ tự chèn hoặc mảng theo tầng có -1 là ô trống', 'Insertion order or level-order array with -1 for empty slots'));
     label('array-count', t('Số lượng', 'Count'));
     label('apply', t('Áp dụng mảng', 'Apply array'));
     label('random-array', t('Sinh ngẫu nhiên', 'Randomize'));
@@ -339,11 +341,23 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
 
   const input = $('array');
   const count = $('array-count');
-  function setTree(values) {
+  function inorderSlots(values) {
+    const slots = [];
+    function visit(i) {
+      if (values[i] == null) return;
+      visit(2*i + 1);
+      slots.push(i);
+      visit(2*i + 2);
+    }
+    visit(0);
+    return slots;
+  }
+
+  function setTree(values, indexed = traversal) {
     source = values;
     const numbers = values.filter(v => v != null);
     $('error').textContent = '';
-    const entries = traversal ? values.map(v => v ?? -1) : numbers;
+    const entries = indexed ? values.map(v => v ?? -1) : numbers;
     input.value = entries.join(', ');
     count.value = entries.length;
     if (!traversal) {
@@ -361,7 +375,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   function apply() {
     const numbers = input.value.trim().split(/[,\s]+/).map(Number);
     setPlaying(false);
-    if (traversal) {
+    if (traversal || numbers.includes(-1)) {
       const valid = numbers.length >= 2 && numbers.length <= 15 && numbers.every((v, i) =>
         v === -1 ? i > 0 : Number.isInteger(v) && v >= 1 && v <= 99 &&
           (i === 0 || numbers[Math.floor((i - 1) / 2)] !== -1));
@@ -371,7 +385,16 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
           'Enter 2–15 slots (1–99, -1 for empty). The root and each node’s parent must exist.');
         return;
       }
-      setTree(numbers.map(v => v === -1 ? null : v));
+      const values = numbers.map(v => v === -1 ? null : v);
+      if (!traversal) {
+        const keys = inorderSlots(values).map(i => values[i]);
+        if (keys.some((v, i) => i > 0 && v <= keys[i - 1])) {
+          $('error').textContent = t('Các khóa phải khác nhau và đúng thứ tự BST.',
+            'Keys must be distinct and follow BST ordering.');
+          return;
+        }
+      }
+      setTree(values, true);
       return;
     }
     if (numbers.length < 2 || numbers.length > 15 || numbers.some(v => !Number.isInteger(v) || v < 1 || v > 99)) {
@@ -406,7 +429,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const pool = Array.from({length:99}, (_,i) => i+1);
     const numbers = Array.from({length:Number(count.value)}, () =>
       pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
-    if (traversal && numbers.length > 2) {
+    if (numbers.length > 2) {
       // Keep one child of the root and leave at least one slot empty.
       const keep = 1 + Math.floor(Math.random() * 2);
       const empty = keep === 1 ? 2 : 1;
@@ -419,18 +442,11 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       }
     }
     if (!traversal) {
-      // Assign sorted keys in inorder to generate a complete search tree.
-      const sorted = numbers.slice().sort((a,b) => a-b);
-      let next = 0;
-      function fill(i) {
-        if (i >= numbers.length) return;
-        fill(2*i+1);
-        numbers[i] = sorted[next++];
-        fill(2*i+2);
-      }
-      fill(0);
+      // Assign keys in ascending order without filling empty slots.
+      const sorted = numbers.filter(v => v != null).sort((a,b) => a-b);
+      inorderSlots(numbers).forEach((slot, i) => { numbers[slot] = sorted[i]; });
     }
-    setTree(numbers);
+    setTree(numbers, true);
   };
   key.onchange = () => { setPlaying(false); buildFrames(); seek(0); };
   $('play').onclick = () => setPlaying(!clock.playing);

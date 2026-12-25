@@ -23,10 +23,12 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   }
   document.title = algorithm;
   $('heap-view').hidden = false;
+  const showIndices = !traversal && algorithm !== 'Delete';
   const array = $('pushup-array');
   if (traversal) array.replaceWith(output);
   else {
-    array.hidden = false;
+    if (showIndices) array.hidden = false;
+    else array.remove();
     const target = algorithm === 'Delete' ? '.lab-head' : '.lab';
     document.querySelector(target).append($('tree-parameters'));
     document.querySelector('.lab').append(output);
@@ -248,11 +250,11 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
           edges += `<line class="heap-edge" x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`;
         }
         const value = frame.values[i];
-        nodes += `<g class="heap-node"><title>${traversal ? value : `A[${index}] = ${value}`}</title>
+        nodes += `<g class="heap-node"><title>${showIndices ? `A[${index}] = ${value}` : value}</title>
           <circle cx="${x}" cy="${y}" r="22"/>
           <text class="heap-value" x="${x}" y="${y+5}" text-anchor="middle">${value}</text>
-          ${traversal ? '' : `<text class="heap-index" x="${x}" y="${y+36}" text-anchor="middle">${index}</text>`}</g>`;
-        if (traversal) return;
+          ${showIndices ? `<text class="heap-index" x="${x}" y="${y+36}" text-anchor="middle">${index}</text>` : ''}</g>`;
+        if (!showIndices) return;
         const cell = document.createElement('li');
         const number = document.createElement('b');
         setSortCellLabel(number, value);
@@ -262,7 +264,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         cells.push(cell);
       });
       svg.innerHTML = edges + nodes;
-      if (!traversal) array.replaceChildren(...cells);
+      if (showIndices) array.replaceChildren(...cells);
       svg.dataset.values = signature;
     }
     const nodes = svg.querySelectorAll('g');
@@ -271,7 +273,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         i === frame.child ? 'pivot' :
         frame.path.includes(i) || (i === frame.index && frame.status && frame.status !== 'null') ? 'done' : '';
       nodes[index].setAttribute('class', 'heap-node ' + (state === 'done' ? 'found' : state));
-      if (!traversal) array.children[index].firstChild.className = state;
+      if (showIndices) array.children[index].firstChild.className = state;
     });
   }
 

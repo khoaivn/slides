@@ -3,6 +3,7 @@
 function initTreeSimulation(algorithm, {controls, timeline}) {
   const $ = id => document.getElementById(id);
   const visitAt = ['Preorder', 'Inorder', 'Postorder'].indexOf(algorithm);
+  const preorder = algorithm === 'Preorder';
   const traversal = visitAt >= 0;
   let source = traversal ? treeExamples.binary :
     algorithm === 'Delete' ? treeExamples.deletion : treeExamples.bst;
@@ -352,8 +353,10 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   function setTree(values) {
     source = values;
     const numbers = values.filter(v => v != null);
-    input.value = numbers.join(', ');
-    count.value = numbers.length;
+    $('error').textContent = '';
+    const entries = preorder ? values.map(v => v ?? -1) : numbers;
+    input.value = entries.join(', ');
+    count.value = entries.length;
     if (!traversal) {
       const preferred = Number(key.value) || {Search:50, Insert:45, Delete:66}[algorithm];
       const options = algorithm === 'Delete' ? numbers.slice().sort((a,b) => a-b) :
@@ -369,6 +372,19 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   function apply() {
     const numbers = input.value.trim().split(/[,\s]+/).map(Number);
     setPlaying(false);
+    if (preorder) {
+      const valid = numbers.length >= 2 && numbers.length <= 15 && numbers.every((v, i) =>
+        v === -1 ? i > 0 : Number.isInteger(v) && v >= 1 && v <= 99 &&
+          (i === 0 || numbers[Math.floor((i - 1) / 2)] !== -1));
+      if (!valid) {
+        $('error').textContent = t(
+          'Nhập 2–15 ô (1–99, -1 là trống). Gốc và cha của mỗi nút phải có giá trị.',
+          'Enter 2–15 slots (1–99, -1 for empty). The root and each node’s parent must exist.');
+        return;
+      }
+      setTree(numbers.map(v => v === -1 ? null : v));
+      return;
+    }
     if (numbers.length < 2 || numbers.length > 15 || numbers.some(v => !Number.isInteger(v) || v < 1 || v > 99)) {
       $('error').textContent = t('Nhập 2–15 số nguyên từ 1 đến 99.', 'Enter 2–15 integers from 1 to 99.');
       return;
@@ -409,6 +425,18 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const pool = Array.from({length:99}, (_,i) => i+1);
     const numbers = Array.from({length:Number(count.value)}, () =>
       pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
+    if (preorder && numbers.length > 2) {
+      // Keep one child of the root and leave at least one slot empty.
+      const keep = 1 + Math.floor(Math.random() * 2);
+      const empty = keep === 1 ? 2 : 1;
+      const gap = empty + Math.floor(Math.random() * (numbers.length - empty));
+      for (let i = 1; i < numbers.length; i++) {
+        const parent = Math.floor((i - 1) / 2);
+        if (i === gap || numbers[parent] == null || (i !== keep && Math.random() < 0.2)) {
+          numbers[i] = null;
+        }
+      }
+    }
     if (!traversal) {
       // Assign sorted keys in inorder to generate a complete search tree.
       const sorted = numbers.slice().sort((a,b) => a-b);

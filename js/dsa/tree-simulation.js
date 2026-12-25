@@ -330,6 +330,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $('legend-pivot').textContent = t('Con đã chọn', 'Selected child');
     $('comparisons').nextElementSibling.textContent = t('SO SÁNH', 'COMPARISONS');
     $('writes').nextElementSibling.textContent = traversal ? t('ĐÃ THĂM', 'VISITED') : t('GHI', 'WRITES');
+    if (algorithm === 'Delete') $('simulation-step').nextElementSibling.textContent = t('BƯỚC', 'STEP');
     $('operation').textContent = {Search:t('Tìm khóa', 'Search key'), Insert:t('Chèn khóa', 'Insert key'),
       Delete:t('Xóa khóa', 'Delete key')}[algorithm] || '';
     label('heap-tree', t('Cây nhị phân', 'Binary tree'));
@@ -461,6 +462,12 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         changePlaybackSpeed(Math.sign(data.delta));
     }
   });
+  if (algorithm === 'Delete') {
+    const steps = document.createElement('div');
+    steps.innerHTML = '<b id="simulation-step"></b><span></span>';
+    $('simulation-step').remove();
+    document.querySelector('.stats').append(steps);
+  }
   fitSimulationPanel(code);
   setTree(source);
   translate(language);

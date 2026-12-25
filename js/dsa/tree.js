@@ -33,7 +33,7 @@
     const frame = document.createElement('iframe');
     frame.className = 'sort-simulation';
     frame.src = 'assets/dsa-sort/selection-simulation/index.html?v=panel-gap&pseudocode=open&algorithm=' + algorithm;
-    frame.title = en;
+    if (algorithm !== 'Delete') frame.title = en;
     frame.dataset.viLabel = vi;
     frame.setAttribute('aria-label', en);
     return slide(vi, en, frame);

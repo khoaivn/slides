@@ -266,14 +266,14 @@
     const centers = [570, 300, 840, 120, 480, null, 1020, null, null, 350, 610, null, null, 900];
     const nodes = values.map((value, i) => {
       if (value == null) return '';
-      const y = 62 + 132 * Math.floor(Math.log2(i + 1));
+      const y = 63 + 158 * Math.floor(Math.log2(i + 1));
       const fields = [-1, 1].map(side => {
         const child = 2 * i + (side < 0 ? 1 : 2);
         const x = side * 68;
         if (values[child] == null) return `<text x="${x}" y="8">NULL</text>`;
         const dx = centers[child] - centers[i];
         return `<circle cx="${x}" cy="0" r="4" style="fill:var(--teal)"/>
-          <path d="M${x} 0 V34 C${x} 66 ${dx} 66 ${dx} 102"
+          <path d="M${x} 0 V34 C${x} 81 ${dx} 81 ${dx} 128"
             fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#node-arrow)"/>`;
       }).join('');
       return `<g transform="translate(${centers[i]} ${y})">
@@ -285,7 +285,7 @@
         <text y="8">${value}</text>${fields}
       </g>`;
     }).join('');
-    return `<svg class="dsa-diagram" viewBox="0 0 1140 490">
+    return `<svg class="dsa-diagram" viewBox="0 0 1140 603">
       <defs>
         <marker id="node-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
           <path d="M0 0L6 3L0 6Z" fill="var(--teal)"/>
@@ -318,7 +318,8 @@
   slide('Cây nhị phân', 'Binary trees',
     `<p><span data-vi="Trong cây nhị phân, mỗi nút có tối đa hai nút con,">Each node in a binary tree has at most two children,</span><br>
       <span data-vi="gồm một nút con trái và một nút con phải.">one on the left and one on the right.</span></p>`, binaryTree);
-  slide('Lưu trữ bằng con trỏ', 'Pointer representation',
+  const pointerTitle = ['Lưu trữ bằng con trỏ', 'Pointer representation'];
+  slide(...pointerTitle,
     `<pre class="node-code" translate="no"><code lang="en"><span class="syntax-keyword">typedef</span> <span class="syntax-keyword">struct</span> <span class="syntax-type">Node</span> {
   <span class="syntax-keyword">struct</span> <span class="syntax-type">Node</span> <span class="syntax-operator">*</span><span class="syntax-variable">left</span>;
   <span class="syntax-keyword">int</span> <span class="syntax-variable">value</span>;
@@ -338,8 +339,8 @@
       <text x="450" y="106">NULL</text>
     </svg>`).dataset.staticCode = '';
 
-  slide('Lưu trữ cây nhị phân bằng con trỏ', 'Pointer representation of a binary tree',
-    pointerTree(binaryValues));
+  slide(...pointerTitle, pointerTree(binaryValues), binaryTree)
+    .querySelector('.tree-body').classList.add('dsa-wide-left');
 
   sourcePage = 12;
   slide('Lưu trữ bằng mảng', 'Array representation',

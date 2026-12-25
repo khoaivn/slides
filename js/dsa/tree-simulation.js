@@ -280,12 +280,9 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       inserted: t('Đã chèn', 'Inserted'), duplicate: t('Đã tồn tại', 'Already present'),
       deleted: t('Đã xóa', 'Deleted')
     };
-    const sequence = traversal ? frame.result : frame.path.map(i => source[i]);
-    if (algorithm === 'Delete') sequence.length = 0;
-    if (frame.status === 'inserted') sequence.push(Number(key.value));
     currentLabel.textContent = frame.status === 'null' ? t('Con trống', 'Null child') : t('Đang xét', 'Current');
     const message = status[frame.status];
-    output.textContent = [sequence.join(' → '), message && message + ' ' + key.value].filter(Boolean).join('   ·   ');
+    output.textContent = traversal ? frame.result.join(' → ') : (message ? message + ' ' + key.value : '');
   }
 
   function label(id, text) {

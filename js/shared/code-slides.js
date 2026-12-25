@@ -7,7 +7,7 @@ function prepareCodeSlides() {
   const slides = [...document.querySelectorAll('#deck > .slide')];
   const deck = document.body.dataset.presentation;
   for (const slide of slides) {
-    if (slide.querySelector('iframe')) continue;
+    if (slide.hasAttribute('data-static-code') || slide.querySelector('iframe')) continue;
     const listings = [...slide.querySelectorAll('pre, code:not(pre code)')];
     if (slide.querySelector('.preorder-example')) {
       const traversal = document.createElement('pre');

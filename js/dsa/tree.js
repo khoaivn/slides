@@ -286,11 +286,20 @@
   <span class="syntax-keyword">struct</span> <span class="syntax-type">Node</span> <span class="syntax-operator">*</span><span class="syntax-variable">left</span>;
   <span class="syntax-keyword">int</span> <span class="syntax-variable">value</span>;
   <span class="syntax-keyword">struct</span> <span class="syntax-type">Node</span> <span class="syntax-operator">*</span><span class="syntax-variable">right</span>;
-} <span class="syntax-type">Node</span>;</code></pre>
-    <table class="node-fields" translate="no">
-      <thead><tr><th>left</th><th>value</th><th>right</th></tr></thead>
-      <tbody><tr><td>NULL</td><td>11</td><td>NULL</td></tr></tbody>
-    </table>`, diagram(binaryValues, [10]));
+} <span class="syntax-type">Node</span>;</code></pre>`,
+    `<svg class="node-fields" viewBox="0 0 540 150" role="img" aria-label="Node: left NULL, value 11, right NULL">
+      <text x="90" y="34">left</text>
+      <text x="270" y="34">value</text>
+      <text x="450" y="34">right</text>
+      <rect x="180" y="54" width="180" height="88" fill="#e6f3ed"/>
+      <g fill="none" stroke="var(--ink)" stroke-width="2">
+        <rect x="1" y="54" width="538" height="88" rx="4"/>
+        <path d="M180 54v88 M360 54v88"/>
+      </g>
+      <text x="90" y="106">NULL</text>
+      <text x="270" y="106">11</text>
+      <text x="450" y="106">NULL</text>
+    </svg>`).dataset.staticCode = '';
 
   sourcePage = 12;
   slide('Lưu trữ bằng mảng', 'Array representation',

@@ -74,7 +74,7 @@ body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
   border-radius: 4px;
   background: white;
   padding: 20px 24px;
-  margin: 0 0 48px;
+  margin: 0;
   font: 24px/1.55 var(--dsa-code-font);
 }
 .node-code code, .node-code span { font: inherit }
@@ -82,16 +82,7 @@ body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
 .node-code .syntax-type { color: #047857 }
 .node-code .syntax-variable { color: #1e40af }
 .node-code .syntax-operator { color: #be123c }
-.node-fields {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  text-align: center;
-  font-size: 25px;
-}
-.node-fields th { padding-bottom: 8px }
-.node-fields td { padding: 12px; border: 2px solid var(--teal) }
-.node-fields td:nth-child(2) { background: #9ddcd4 }
+
 
 body[data-presentation] #deck .slide.tree-simulation-slide { --teal: #147672; --ink: #17242e; padding-inline: 33px; padding-bottom: 22px }
 body[data-presentation] #deck .slide.tree-simulation-slide h2 { margin-bottom: 20px; letter-spacing: -.015em }

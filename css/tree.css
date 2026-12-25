@@ -39,7 +39,7 @@
 .tree-body .pseudocode { margin-block: 18px }
 .tree-body .bst-cost { margin-left: 46px }
 .tree-body .bst-cost,
-.slide:is([data-source-slide="11"], [data-source-slide="12"], [data-source-slide="27"]) .tree-body > div {
+.slide:is([data-source-slide="12"], [data-source-slide="27"]) .tree-body > div {
   display: grid;
   grid-template-columns: max-content auto;
   gap: 22px 35px;

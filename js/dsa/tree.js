@@ -261,6 +261,43 @@
     return `<svg viewBox="0 0 560 360">${cells}${arcs}</svg>`;
   }
 
+  function pointerTree(values) {
+    // Positions follow the array indices, including gaps for missing children.
+    const centers = [570, 300, 840, 120, 480, null, 1020, null, null, 350, 610, null, null, 900];
+    const nodes = values.map((value, i) => {
+      if (value == null) return '';
+      const y = 62 + 132 * Math.floor(Math.log2(i + 1));
+      const fields = [-1, 1].map(side => {
+        const child = 2 * i + (side < 0 ? 1 : 2);
+        const x = side * 68;
+        if (values[child] == null) return `<text x="${x}" y="8">NULL</text>`;
+        const dx = centers[child] - centers[i];
+        return `<circle cx="${x}" cy="0" r="4" style="fill:var(--teal)"/>
+          <path d="M${x} 0 V34 C${x} 66 ${dx} 66 ${dx} 102"
+            fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#node-arrow)"/>`;
+      }).join('');
+      return `<g transform="translate(${centers[i]} ${y})">
+        <rect x="-28" y="-24" width="56" height="48" fill="#e6f3ed"/>
+        <g fill="none" stroke="var(--ink)" stroke-width="2">
+          <rect x="-108" y="-24" width="216" height="48" rx="4"/>
+          <path d="M-28 -24v48 M28 -24v48"/>
+        </g>
+        <text y="8">${value}</text>${fields}
+      </g>`;
+    }).join('');
+    return `<svg class="dsa-diagram" viewBox="0 0 1140 490">
+      <defs>
+        <marker id="node-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0 0L6 3L0 6Z" fill="var(--teal)"/>
+        </marker>
+      </defs>
+      <text x="502" y="24">left</text>
+      <text x="570" y="24">value</text>
+      <text x="638" y="24">right</text>
+      ${nodes}
+    </svg>`;
+  }
+
   const binaryValues = treeExamples.binary;
   const binaryTree = diagram(binaryValues);
 
@@ -300,6 +337,9 @@
       <text x="270" y="106">11</text>
       <text x="450" y="106">NULL</text>
     </svg>`).dataset.staticCode = '';
+
+  slide('Lưu trữ cây nhị phân bằng con trỏ', 'Pointer representation of a binary tree',
+    pointerTree(binaryValues));
 
   sourcePage = 12;
   slide('Lưu trữ bằng mảng', 'Array representation',

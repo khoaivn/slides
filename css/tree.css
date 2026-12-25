@@ -184,3 +184,15 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
 @media (prefers-reduced-motion: reduce) {
   .preorder-step { transition: none }
 }
+
+.deletion-example .tree-body > div {
+  display: grid;
+  gap: 20px;
+}
+.deletion-example ul { margin: 12px 0 0 }
+.deletion-example :is([data-from], [data-until]) { transition: opacity 200ms ease }
+.deletion-example [data-from]:is(line, g):not(.is-hidden) { transition-delay: 200ms }
+.deletion-example .is-hidden { opacity: 0 }
+@media (prefers-reduced-motion: reduce) {
+  .deletion-example :is([data-from], [data-until]) { transition: none }
+}

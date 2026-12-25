@@ -418,18 +418,23 @@
       <rect x="110.88" y="555.94" width="738.24" height="43" rx="7.3" stroke="black" fill="none"/>
       ${steps.map(content => `<g class="preorder-step">${content}</g>`).join('')}
     </svg>`;
-    const index = deck.children.length;
     const example = slide('Duyệt tiền thứ tự', 'Preorder traversal', graphic);
     example.querySelector('h2').hidden = true;
     example.querySelector('.tree-body').replaceWith(example.querySelector('svg'));
     const groups = example.querySelectorAll('.preorder-step');
-    function reveal(count) {
+    registerSteps(example, groups.length, count => {
       groups.forEach((group, n) => group.classList.toggle('revealed', n < count));
-    }
+    });
+  }
+
+  function registerSteps(example, total, reveal) {
+    const index = Array.from(deck.children).indexOf(example);
+    const previous = window.presentationStep;
     window.presentationStep = (from, to) => {
-      if (from !== index || Math.abs(to - from) !== 1) return false;
+      if (from !== index) return previous?.(from, to);
+      if (Math.abs(to - from) !== 1) return false;
       const count = window.deckRemote.step() + to - from;
-      if (count < 0 || count > groups.length) return false;
+      if (count < 0 || count > total) return false;
       reveal(count);
       return true;
     };
@@ -437,6 +442,7 @@
     document.addEventListener('slidechange', () => {
       if (!example.classList.contains('active')) reveal(0);
     });
+    reveal(0);
   }
 
   simulation('Duyệt tiền thứ tự', 'Preorder traversal', 'Preorder');
@@ -461,13 +467,57 @@
   simulation('Chèn nút vào cây tìm kiếm', 'Binary search tree insertion', 'Insert');
   slide(...buildTitle,
     '<p>45, 47, 36, 31, 29, 48, 9, 73, 32, 46</p><p>34, 47, 50, 11, 87, 85, 91, 71, 32</p>');
-  const deletion = treeExamples.deletion;
-  slide(...buildTitle,
-    p('Xóa nút lá', 'Delete a leaf') +
-    p('Xóa nút có một con', 'Delete a node with one child') +
-    p('Xóa nút có hai con', 'Delete a node with two children') +
-    '<ul><li data-vi="Nút trái nhất của cây con phải">Leftmost node in the right subtree</li>' +
-    '<li data-vi="Nút phải nhất của cây con trái">Rightmost node in the left subtree</li></ul>', diagram(deletion));
+  function deletionExample() {
+    // Keep the original positions as links change on PowerPoint slide 25.
+    const points = {
+      34: [203, 39], 17: [62, 137], 66: [332, 137],
+      25: [112, 240], 50: [246, 240], 71: [439, 240],
+      45: [166, 343], 56: [293, 343], 68: [391, 343],
+      94: [516, 343], 70: [422, 449]
+    };
+    function edge(parent, child, timing = '') {
+      const [x, y] = points[parent];
+      const [a, b] = points[child];
+      return `<line x1="${x}" y1="${y + 29}" x2="${a}" y2="${b - 29}" ${timing}/>`;
+    }
+    function node(value, timing = '', position = value) {
+      const [x, y] = points[position];
+      return `<g transform="translate(${x} ${y})" ${timing}>
+        <circle r="29"/><text class="node-value" y="8">${value}</text>
+      </g>`;
+    }
+    const tree = `<svg viewBox="0 0 560 490">
+      ${edge(34, 17, 'data-until="5"')}${edge(17, 25, 'data-until="5"')}
+      ${edge(34, 25, 'data-from="5"')}
+      ${edge(34, 66)}${edge(66, 50)}${edge(66, 71)}
+      ${edge(50, 45, 'data-until="2"')}${edge(50, 56)}${edge(71, 94)}
+      ${edge(71, 68, 'data-until="9"')}${edge(68, 70, 'data-until="9"')}
+      ${edge(71, 70, 'data-from="9"')}
+      ${[34, 25, 50, 56, 71, 94, 70].map(value => node(value)).join('')}
+      ${node(45, 'data-until="2"')}${node(17, 'data-until="4"')}
+      ${node(66, 'data-until="7"')}${node(68, 'data-from="7"', 66)}
+      ${node(68, 'data-until="8"')}
+    </svg>`;
+    const example = slide(...buildTitle,
+      `<div data-from="1">${p('Xoá nút lá', 'Delete a leaf')}</div>
+      <div data-from="3">${p('Xoá nút có một con', 'Delete a node with one child')}</div>
+      <div data-from="6">
+        ${p('Xoá nút có hai con', 'Delete a node with two children')}
+        <ul>
+          <li data-vi="Nút trái nhất của nhánh bên phải">Leftmost node in the right subtree</li>
+          <li data-vi="Nút phải nhất của nhánh bên trái">Rightmost node in the left subtree</li>
+        </ul>
+      </div>`, tree);
+    example.classList.add('deletion-example');
+    const parts = example.querySelectorAll('[data-from], [data-until]');
+    registerSteps(example, 9, count => {
+      for (const part of parts) {
+        const {from, until} = part.dataset;
+        part.classList.toggle('is-hidden', from ? count < Number(from) : count >= Number(until));
+      }
+    });
+  }
+  deletionExample();
   simulation('Xóa nút', 'Node deletion', 'Delete');
   slide('So sánh độ phức tạp', 'Time complexity comparison',
     p('Tìm kiếm tuần tự', 'Linear search') + math('O(n)') +

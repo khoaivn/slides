@@ -27,7 +27,9 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   if (traversal) array.replaceWith(output);
   else {
     array.hidden = false;
-    document.querySelector('.lab').append($('tree-parameters'), output);
+    const target = algorithm === 'Delete' ? '.lab-head' : '.lab';
+    document.querySelector(target).append($('tree-parameters'));
+    document.querySelector('.lab').append(output);
   }
   document.querySelector('.heap-output').hidden = true;
   $('array-count').max = 15;

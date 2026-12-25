@@ -108,11 +108,12 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const target = Number(key.value);
     frames = [];
     let comparisons = 0, writes = 0;
+    let originalSlots;
     function step(line, index, status = '', child = -1) {
       const text = programs[algorithm][line - 1]?.trim() || '';
       if (/^(if |else if |while )/i.test(text)) comparisons++;
       if (traversal ? text === 'Visit(node)' : algorithm === 'Delete' ? [3,5,10].includes(line) : status === 'inserted') writes++;
-      frames.push({line, index, child, comparisons, writes, values: values.slice(), path: path.slice(), result: result.slice(), status});
+      frames.push({line, index, child, comparisons, writes, originalSlots, values: values.slice(), path: path.slice(), result: result.slice(), status});
     }
     function walk(i) {
       if (values[i] == null) return;
@@ -163,9 +164,12 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     function promote(i, child) {
       // The old and new subtree overlap. Read from a snapshot and clear vacated slots.
       const before = values.slice();
+      // Promotion changes array indices, but the child and its descendants stay put.
+      originalSlots = before.map((_, slot) => slot);
       function move(to, from) {
         if (before[to] == null && before[from] == null) return;
         values[to] = before[from] ?? null;
+        originalSlots[to] = from;
         move(2*to + 1, 2*from + 1);
         move(2*to + 2, 2*from + 2);
       }
@@ -214,10 +218,13 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const svg = $('heap-tree');
     const slots = [];
     frame.values.forEach((v, i) => { if (v != null) slots.push(i); });
-    const levels = Math.floor(Math.log2(slots.at(-1) + 1)) + 1;
+    // Keep the initial coordinate system even when the last level disappears.
+    const layout = algorithm === 'Delete' ? source : frame.values;
+    const occupied = layout === frame.values ? slots : layout.flatMap((v, i) => v == null ? [] : [i]);
+    const levels = Math.floor(Math.log2(occupied.at(-1) + 1)) + 1;
     const points = [];
     if (levels <= 4) {
-      for (const i of slots) {
+      for (const i of occupied) {
         const level = Math.floor(Math.log2(i + 1));
         points[i] = [(i + 1.5 - 2 ** level) * 600 / 2 ** level, 36 + level * 80];
       }
@@ -225,9 +232,9 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       // For deeper, sparse trees, allocate one horizontal position per node.
       let rank = 0;
       function place(i, depth) {
-        if (frame.values[i] == null) return;
+        if (layout[i] == null) return;
         place(2*i+1, depth+1);
-        points[i] = [(rank++ + .5) * 720 / slots.length, 36 + depth * 80];
+        points[i] = [(rank++ + .5) * 720 / occupied.length, 36 + depth * 80];
         place(2*i+2, depth+1);
       }
       place(0, 0);
@@ -237,13 +244,14 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     }
     const width = levels <= 4 ? 600 : 720;
     svg.setAttribute('viewBox', `0 0 ${width} ${levels*80+24}`);
-    const signature = frame.values.join(',');
+    const position = i => points[frame.originalSlots?.[i] ?? i];
+    const signature = layout.join(',') + ':' + frame.values.join(',');
     if (svg.dataset.values !== signature) {
       let edges = '', nodes = '';
       slots.forEach(i => {
-        const [x,y] = points[i];
+        const [x,y] = position(i);
         if (i) {
-          const [a,b] = points[Math.floor((i-1)/2)];
+          const [a,b] = position(Math.floor((i-1)/2));
           edges += `<line class="heap-edge" x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`;
         }
         const value = frame.values[i];

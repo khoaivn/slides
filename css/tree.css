@@ -164,3 +164,23 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
     font-size: calc(100cqh * 16 / 720);
   }
 }
+
+.preorder-example {
+  position: absolute;
+  inset: 6px 8px;
+  width: 1264px;
+  height: 708px;
+  font-family: var(--dsa-text-font);
+}
+.preorder-example .pseudocode text {
+  font: 12px var(--dsa-code-font);
+  white-space: pre;
+}
+.preorder-result { font-size: 22px; fill: #009688; text-anchor: middle }
+@media screen {
+  .preorder-step { opacity: 0; transition: opacity 200ms ease }
+  .preorder-step.revealed { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preorder-step { transition: none }
+}

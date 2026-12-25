@@ -281,7 +281,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
       deleted: t('Đã xóa', 'Deleted')
     };
     const sequence = traversal ? frame.result : frame.path.map(i => source[i]);
-    if (algorithm === 'Delete' && frame.status === 'deleted') sequence.length = 0;
+    if (algorithm === 'Delete') sequence.length = 0;
     if (frame.status === 'inserted') sequence.push(Number(key.value));
     currentLabel.textContent = frame.status === 'null' ? t('Con trống', 'Null child') : t('Đang xét', 'Current');
     const message = status[frame.status];

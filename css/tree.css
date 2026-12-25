@@ -135,30 +135,30 @@ html[lang="en"] .org-unit:not(.org-root,.org-staff) { font-size: 15px }
 .array-notes ul { margin: 4px 0 0; padding-left: 1.3em }
 
 @media screen {
-  /* Avoid raster scaling the embedded deletion simulation in WebKit. */
-  body[data-presentation] #deck .slide.deletion-slide {
+  /* Avoid raster scaling the embedded BST simulations in WebKit. */
+  body[data-presentation] #deck .slide.bst-operation-slide {
     transform: none !important;
     container-type: size;
     width: 100%;
     height: 100%;
     padding: 0;
   }
-  .deletion-slide :is(h2, iframe) {
+  .bst-operation-slide :is(h2, iframe) {
     position: absolute;
     left: calc(100% * 33 / 1280);
     width: calc(100% * 1214 / 1280);
   }
-  body[data-presentation] #deck .deletion-slide h2 {
+  body[data-presentation] #deck .bst-operation-slide h2 {
     left: calc(100% * 41 / 1280);
     top: calc(100% * 52 / 720);
     font-size: calc(100cqh * 39 / 720);
   }
-  html[data-dsa-view] .tree-simulation-slide.deletion-slide > iframe.sort-simulation {
+  html[data-dsa-view] .tree-simulation-slide.bst-operation-slide > iframe.sort-simulation {
     position: absolute;
     top: calc(100% * 117.24 / 720);
     height: calc(100% * 574 / 720 + var(--panel-rise, 0px));
   }
-  .deletion-slide .slide-page-number {
+  .bst-operation-slide .slide-page-number {
     right: calc(100% * 24 / 1280);
     bottom: calc(100% * 14 / 720);
     font-size: calc(100cqh * 16 / 720);

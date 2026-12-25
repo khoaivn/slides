@@ -102,6 +102,6 @@ html[data-dsa-view] :is(.sort-simulation-slide, .tree-simulation-slide) > .sort-
 }
 
 body[data-presentation="dsa-sort"] .sort-simulation-slide > h2,
-body[data-presentation="dsa-tree"] .tree-simulation-slide:not(.deletion-slide) > h2 {
+body[data-presentation="dsa-tree"] .tree-simulation-slide:not(.bst-operation-slide) > h2 {
   margin-inline-start: 8px;
 }

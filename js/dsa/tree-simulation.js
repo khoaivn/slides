@@ -9,28 +9,25 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   const key = $('key');
   const code = $('code');
   const output = $('tree-result');
-  if (algorithm === 'Delete' && window !== window.top) {
+  if (!traversal && window !== window.top) {
     // Keep the iframe at display resolution. Zoom only its inner layout.
     const main = document.querySelector('main');
-    function fitDeletion() {
+    function fitBst() {
       if (!innerWidth || !innerHeight) return;
       const scale = Math.min(innerWidth / 1214, innerHeight / 574);
       main.style.zoom = scale;
       main.style.minHeight = Math.floor(innerHeight / scale) + 'px';
     }
-    window.addEventListener('resize', fitDeletion);
-    fitDeletion();
+    window.addEventListener('resize', fitBst);
+    fitBst();
   }
   document.title = algorithm;
   $('heap-view').hidden = false;
-  const showIndices = !traversal && algorithm !== 'Delete';
   const array = $('pushup-array');
   if (traversal) array.replaceWith(output);
   else {
-    if (showIndices) array.hidden = false;
-    else array.remove();
-    const target = algorithm === 'Delete' ? '.lab-head' : '.lab';
-    document.querySelector(target).append($('tree-parameters'));
+    array.remove();
+    document.querySelector('.lab-head').append($('tree-parameters'));
     document.querySelector('.lab').append(output);
   }
   document.querySelector('.heap-output').hidden = true;
@@ -211,7 +208,6 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     timeline.max = frames.length - 1;
   }
 
-  // Compact level-order indices keep the array and sparse tree in sync.
   function draw(frame) {
     const svg = $('heap-tree');
     const slots = [];
@@ -242,29 +238,19 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const signature = frame.values.join(',');
     if (svg.dataset.values !== signature) {
       let edges = '', nodes = '';
-      const cells = [];
-      slots.forEach((i, index) => {
+      slots.forEach(i => {
         const [x,y] = points[i];
         if (i) {
           const [a,b] = points[Math.floor((i-1)/2)];
           edges += `<line class="heap-edge" x1="${a}" y1="${b}" x2="${x}" y2="${y}"/>`;
         }
         const value = frame.values[i];
-        nodes += `<g class="heap-node"><title>${showIndices ? `A[${index}] = ${value}` : value}</title>
+        nodes += `<g class="heap-node"><title>${value}</title>
           <circle cx="${x}" cy="${y}" r="22"/>
           <text class="heap-value" x="${x}" y="${y+5}" text-anchor="middle">${value}</text>
-          ${showIndices ? `<text class="heap-index" x="${x}" y="${y+36}" text-anchor="middle">${index}</text>` : ''}</g>`;
-        if (!showIndices) return;
-        const cell = document.createElement('li');
-        const number = document.createElement('b');
-        setSortCellLabel(number, value);
-        const label = document.createElement('small');
-        label.textContent = index;
-        cell.append(number, label);
-        cells.push(cell);
+        </g>`;
       });
       svg.innerHTML = edges + nodes;
-      if (showIndices) array.replaceChildren(...cells);
       svg.dataset.values = signature;
     }
     const nodes = svg.querySelectorAll('g');
@@ -273,7 +259,6 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         i === frame.child ? 'pivot' :
         frame.path.includes(i) || (i === frame.index && frame.status && frame.status !== 'null') ? 'done' : '';
       nodes[index].setAttribute('class', 'heap-node ' + (state === 'done' ? 'found' : state));
-      if (showIndices) array.children[index].firstChild.className = state;
     });
   }
 
@@ -334,7 +319,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     $('legend-pivot').textContent = t('Con đã chọn', 'Selected child');
     $('comparisons').nextElementSibling.textContent = t('SO SÁNH', 'COMPARISONS');
     $('writes').nextElementSibling.textContent = traversal ? t('ĐÃ THĂM', 'VISITED') : t('GHI', 'WRITES');
-    if (algorithm === 'Delete') $('simulation-step').nextElementSibling.textContent = t('BƯỚC', 'STEP');
+    if (!traversal) $('simulation-step').nextElementSibling.textContent = t('BƯỚC', 'STEP');
     $('operation').textContent = {Search:t('Tìm khóa', 'Search key'), Insert:t('Chèn khóa', 'Insert key'),
       Delete:t('Xóa khóa', 'Delete key')}[algorithm] || '';
     label('heap-tree', t('Cây nhị phân', 'Binary tree'));
@@ -466,7 +451,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
         changePlaybackSpeed(Math.sign(data.delta));
     }
   });
-  if (algorithm === 'Delete') {
+  if (!traversal) {
     const steps = document.createElement('div');
     steps.innerHTML = '<b id="simulation-step"></b><span></span>';
     $('simulation-step').remove();

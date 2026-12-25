@@ -263,37 +263,37 @@
 
   function pointerTree(values) {
     // Positions follow the array indices, including gaps for missing children.
-    const centers = [570, 300, 840, 120, 480, null, 1020, null, null, 350, 610, null, null, 900];
+    const centers = [570, 300, 840, 130, 480, null, 1010, null, null, 320, 600, null, null, 890];
     const nodes = values.map((value, i) => {
       if (value == null) return '';
-      const y = 63 + 158 * Math.floor(Math.log2(i + 1));
+      const y = 92 + 232 * Math.floor(Math.log2(i + 1));
       const fields = [-1, 1].map(side => {
         const child = 2 * i + (side < 0 ? 1 : 2);
-        const x = side * 68;
-        if (values[child] == null) return `<text x="${x}" y="8">NULL</text>`;
+        const x = side * 78;
+        if (values[child] == null) return `<text x="${x}" y="10">NULL</text>`;
         const dx = centers[child] - centers[i];
-        return `<circle cx="${x}" cy="0" r="4" style="fill:var(--teal)"/>
-          <path d="M${x} 0 V34 C${x} 81 ${dx} 81 ${dx} 128"
-            fill="none" stroke="var(--teal)" stroke-width="2" marker-end="url(#node-arrow)"/>`;
+        return `<circle cx="${x}" cy="0" r="6" style="fill:var(--teal)"/>
+          <path d="M${x} 0 V50 C${x} 120 ${dx} 120 ${dx} 190"
+            fill="none" stroke="var(--teal)" stroke-width="3" marker-end="url(#node-arrow)"/>`;
       }).join('');
       return `<g transform="translate(${centers[i]} ${y})">
-        <rect x="-28" y="-24" width="56" height="48" fill="#e6f3ed"/>
-        <g fill="none" stroke="var(--ink)" stroke-width="2">
-          <rect x="-108" y="-24" width="216" height="48" rx="4"/>
-          <path d="M-28 -24v48 M28 -24v48"/>
+        <rect x="-32" y="-38" width="64" height="76" fill="#e6f3ed"/>
+        <g fill="none" stroke="var(--ink)" stroke-width="3">
+          <rect x="-124" y="-38" width="248" height="76" rx="4"/>
+          <path d="M-32 -38v76 M32 -38v76"/>
         </g>
-        <text y="8">${value}</text>${fields}
+        <text y="10">${value}</text>${fields}
       </g>`;
     }).join('');
-    return `<svg class="dsa-diagram" viewBox="0 0 1140 603">
+    return `<svg class="pointer-tree" viewBox="0 0 1140 838">
       <defs>
         <marker id="node-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
           <path d="M0 0L6 3L0 6Z" fill="var(--teal)"/>
         </marker>
       </defs>
-      <text x="502" y="24">left</text>
-      <text x="570" y="24">value</text>
-      <text x="638" y="24">right</text>
+      <text x="492" y="32">left</text>
+      <text x="570" y="32">value</text>
+      <text x="648" y="32">right</text>
       ${nodes}
     </svg>`;
   }

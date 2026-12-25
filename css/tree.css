@@ -69,6 +69,8 @@ body[data-presentation] #deck .slide.tree-cover h1 { letter-spacing: -.015em }
   pointer-events: none;
 }
 
+.tree-body .pointer-tree text { font-size: 30px }
+
 .node-code {
   border: 1px solid var(--line);
   border-radius: 4px;

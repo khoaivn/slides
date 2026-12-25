@@ -3,7 +3,6 @@
 function initTreeSimulation(algorithm, {controls, timeline}) {
   const $ = id => document.getElementById(id);
   const visitAt = ['Preorder', 'Inorder', 'Postorder'].indexOf(algorithm);
-  const preorder = algorithm === 'Preorder';
   const traversal = visitAt >= 0;
   let source = traversal ? treeExamples.binary :
     algorithm === 'Delete' ? treeExamples.deletion : treeExamples.bst;
@@ -354,7 +353,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     source = values;
     const numbers = values.filter(v => v != null);
     $('error').textContent = '';
-    const entries = preorder ? values.map(v => v ?? -1) : numbers;
+    const entries = traversal ? values.map(v => v ?? -1) : numbers;
     input.value = entries.join(', ');
     count.value = entries.length;
     if (!traversal) {
@@ -372,7 +371,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
   function apply() {
     const numbers = input.value.trim().split(/[,\s]+/).map(Number);
     setPlaying(false);
-    if (preorder) {
+    if (traversal) {
       const valid = numbers.length >= 2 && numbers.length <= 15 && numbers.every((v, i) =>
         v === -1 ? i > 0 : Number.isInteger(v) && v >= 1 && v <= 99 &&
           (i === 0 || numbers[Math.floor((i - 1) / 2)] !== -1));
@@ -387,14 +386,6 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     }
     if (numbers.length < 2 || numbers.length > 15 || numbers.some(v => !Number.isInteger(v) || v < 1 || v > 99)) {
       $('error').textContent = t('Nhập 2–15 số nguyên từ 1 đến 99.', 'Enter 2–15 integers from 1 to 99.');
-      return;
-    }
-    if (traversal) {
-      // Preserve the example's missing children when editing its values.
-      let next = 0;
-      const shape = treeExamples.binary;
-      setTree(numbers.length === shape.filter(v => v != null).length ?
-        shape.map(v => v == null ? null : numbers[next++]) : numbers);
       return;
     }
     const values = [];
@@ -425,7 +416,7 @@ function initTreeSimulation(algorithm, {controls, timeline}) {
     const pool = Array.from({length:99}, (_,i) => i+1);
     const numbers = Array.from({length:Number(count.value)}, () =>
       pool.splice(Math.floor(Math.random()*pool.length), 1)[0]);
-    if (preorder && numbers.length > 2) {
+    if (traversal && numbers.length > 2) {
       // Keep one child of the root and leave at least one slot empty.
       const keep = 1 + Math.floor(Math.random() * 2);
       const empty = keep === 1 ? 2 : 1;

@@ -1,6 +1,2 @@
 title: Phạm Trung Dũng
-defaults:
-  - scope:
-      path: "README.md"
-    values:
-      lang: vi
+lang: en

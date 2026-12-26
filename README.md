@@ -1,17 +1,17 @@
 # Phạm Trung Dũng
 
-**Tiếng Việt** · [English](https://khoaivn.github.io/khoai/en.html)
+[Tiếng Việt](https://khoaivn.github.io/khoai/vi.html) · **English**
 
-Xin chào! Tôi là Phạm Trung Dũng. Tôi xây dựng bài giảng về lập trình C/C++, cấu trúc dữ liệu và giải thuật. Các bài giảng có bản tiếng Việt và tiếng Anh, với ví dụ và mô phỏng tương tác để người học theo dõi từng bước thực thi.
+Hello! I’m Phạm Trung Dũng. I create lessons on C/C++ programming, data structures, and algorithms. Each lesson is available in Vietnamese and English, with examples and interactive simulations that let learners follow the execution step by step.
 
-Tôi quan tâm đến thiết kế thuật toán cho các bài toán tối ưu có ràng buộc công bằng, như tối đa hóa ảnh hưởng trên mạng và tối đa hóa hàm k-dưới mô-đun trên luồng dữ liệu.
+My research focuses on designing algorithms for optimization problems with fairness constraints. Examples include influence maximization in networks and streaming algorithms for k-submodular maximization.
 
-## Bài giảng và nghiên cứu
+## Teaching and research
 
-- **Lập trình C/C++** — Từ kiểu dữ liệu và cấu trúc điều khiển đến mảng, hàm, con trỏ, cấu trúc và tệp. [Xem bài giảng](https://khoaivn.github.io/khoai/ltc.html)
-- **Cấu trúc dữ liệu và giải thuật** — Phân tích độ phức tạp, tìm kiếm, sắp xếp, danh sách liên kết, ngăn xếp, hàng đợi, cây và bảng băm. [Xem bài giảng](https://khoaivn.github.io/khoai/dsa.html)
-- **Nghiên cứu** — Các bài trình bày về thuật toán tối ưu và ràng buộc công bằng. [Xem bài trình bày](https://khoaivn.github.io/khoai/research.html)
+- **C/C++ programming** — Data types, control flow, arrays, functions, pointers, structures, and file handling. [Browse lessons](https://khoaivn.github.io/khoai/ltc.html)
+- **Data structures and algorithms** — Complexity analysis, searching, sorting, linked lists, stacks, queues, trees, and hash tables. [Browse lessons](https://khoaivn.github.io/khoai/dsa.html)
+- **Research** — Presentations on optimization algorithms and fairness constraints. [Browse presentations](https://khoaivn.github.io/khoai/research.html)
 
-## Liên hệ
+## Contact
 
 [dung.phamtrung@phenikaa-uni.edu.vn](mailto:dung.phamtrung@phenikaa-uni.edu.vn)

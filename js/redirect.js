@@ -2,7 +2,7 @@
 
 if (document.documentElement.dataset.page === 'redirect') {
   const pages = [
-    'index.html', 'en.html', 'remote.html', 'research.html', 'ltc.html', 'dsa.html',
+    'index.html', 'en.html', 'vi.html', 'remote.html', 'research.html', 'ltc.html', 'dsa.html',
     'DSA-introduction.html', 'DSA-sort.html', 'DSA-complexity.html',
     'DSA-linked-lists.html', 'DSA-search.html', 'DSA-stackqueue.html',
     'DSA-tree.html', 'DSA-hash.html',

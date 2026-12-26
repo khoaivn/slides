@@ -43,39 +43,45 @@
 #deck .comparison { position: absolute; left: 142px; top: 280px; width: 940px }
 #deck .comparison :is(th, td) { height: 81px; font-size: 27px }
 
-#deck .search-problem .statement { top: 124px; font-size: 30px; line-height: 1.35; }
-.search-example {
+.search-columns {
   position: absolute;
-  inset: 240px 66px auto;
+  inset: 124px 66px 44px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 2fr 3fr;
+  gap: 40px;
   align-items: center;
 }
+#deck .search-columns .statement {
+  position: static;
+  font-size: 30px;
+  line-height: 1.35;
+}
+.search-example {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 20px;
+}
 .search-query {
-  grid-column: 2;
   display: flex;
   align-items: center;
   gap: 10px;
   color: #2563eb;
   font-size: 30px;
 }
-.search-result { justify-self: end; color: #166534; font-size: 24px; }
+.search-result { color: #166534; font-size: 24px; }
 .search-cells {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px 12px;
-  margin-top: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 .search-car {
-  display: grid;
-  justify-items: center;
+  padding: 6px 2px;
   border: 2px solid transparent;
   border-radius: 4px;
-  font-size: 24px;
-  line-height: 26px;
 }
-.search-car svg { width: 156px; height: 60px; }
+.search-car svg { display: block; width: 100%; }
 .found .match {
   background: #e6f3ed;
   border-color: #166534;

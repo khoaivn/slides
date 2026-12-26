@@ -71,7 +71,7 @@
       <path d="M8 37H16M144 37H152" stroke="white" stroke-width="4"/>
       ${[33, 128].map(x => `<circle cx="${x}" cy="46" r="12" fill="#243747"/>
         <circle cx="${x}" cy="46" r="6" fill="#dce5ec" stroke="#526472" stroke-width="2"/>`).join('')}
-    </svg><span>${type}</span>`;
+    </svg>`;
     cells.append(car);
   }
 

@@ -7,7 +7,7 @@
 <title>DSA · Search</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css?v=lessons">
-<link rel="stylesheet" href="css/search.css?v=cars">
+<link rel="stylesheet" href="css/search.css?v=car-columns">
 </head>
 <body data-presentation="dsa-search" data-math-output="mathml">
 
@@ -19,20 +19,22 @@
   </section>
   <section class="slide search-problem">
     <h2 data-vi="Bài toán">Problem</h2>
-    <div class="statement">
-      <p><span data-vi="Cho một danh sách gồm n phần tử">Given a list of n elements</span> – <em data-vi="Không gian tìm kiếm">Search space</em></p>
-      <p><span data-vi="Tìm các phần tử thoả mãn">Find the elements that satisfy a</span> <em data-vi="điều kiện logic">logical condition</em></p>
-    </div>
-    <div class="search-example">
-      <div class="search-query">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="14" cy="14" r="11"/>
-          <path d="M22 22L33 33" stroke-linecap="round"/>
-        </svg>
-        <span data-vi="Tìm tất cả xe SUV màu đỏ">Find all red SUVs</span>
+    <div class="search-columns">
+      <div class="statement">
+        <p><span data-vi="Cho một danh sách gồm n phần tử">Given a list of n elements</span> – <em data-vi="Không gian tìm kiếm">Search space</em></p>
+        <p><span data-vi="Tìm các phần tử thoả mãn">Find the elements that satisfy a</span> <em data-vi="điều kiện logic">logical condition</em></p>
       </div>
-      <span class="search-result" data-vi="Tìm thấy 3 xe">3 cars found</span>
-      <div class="search-cells"></div>
+      <div class="search-example">
+        <div class="search-query">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="14" cy="14" r="11"/>
+            <path d="M22 22L33 33" stroke-linecap="round"/>
+          </svg>
+          <span data-vi="Tìm tất cả xe SUV màu đỏ">Find all red SUVs</span>
+        </div>
+        <span class="search-result" data-vi="Tìm thấy 3 xe">3 cars found</span>
+        <div class="search-cells"></div>
+      </div>
     </div>
   </section>
   <section class="slide linear">
@@ -153,6 +155,6 @@
 <script src="js/remote.js?v=search" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
-<script src="js/dsa/search.js?v=cars" defer></script>
+<script src="js/dsa/search.js?v=car-columns" defer></script>
 </body>
 </html>

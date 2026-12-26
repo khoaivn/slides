@@ -33,7 +33,19 @@
   const linear = document.querySelector('.linear');
   const binary = document.querySelector('.binary');
   const target = linear.querySelector('.target');
+  const problem = document.querySelector('.search-problem');
+  const cells = problem.querySelector('.search-cells');
+  linear.querySelectorAll('tr:first-child td').forEach((value, index) => {
+    const cell = document.createElement('div');
+    cell.innerHTML = `<small>${index}</small><span>${value.textContent}</span>`;
+    if (value.textContent === target.textContent) cell.className = 'match';
+    cells.append(cell);
+  });
+
   const steps = new Map([
+    [problem, {last: 1, show(step) {
+      problem.classList.toggle('found', step === 1);
+    }}],
     [linear, {last: 5, show(step) {
       target.classList.toggle('scanning', step > 0);
       target.style.setProperty('--column', step);

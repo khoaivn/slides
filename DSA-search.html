@@ -7,7 +7,7 @@
 <title>DSA · Search</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="dsa.css?v=lessons">
-<link rel="stylesheet" href="css/search.css?v=content">
+<link rel="stylesheet" href="css/search.css?v=example">
 </head>
 <body data-presentation="dsa-search" data-math-output="mathml">
 
@@ -17,16 +17,27 @@
     <h1 data-vi="Thuật toán tìm kiếm">Search algorithm</h1>
     <p class="authors">dung.phamtrung@phenikaa-uni.edu.vn</p>
   </section>
-  <section class="slide">
+  <section class="slide search-problem">
     <h2 data-vi="Bài toán">Problem</h2>
     <div class="statement">
       <p><span data-vi="Cho một danh sách gồm n phần tử">Given a list of n elements</span> – <em data-vi="Không gian tìm kiếm">Search space</em></p>
       <p><span data-vi="Tìm các phần tử thoả mãn">Find the elements that satisfy a</span> <em data-vi="điều kiện logic">logical condition</em></p>
-      <p data-vi="Điều kiện logic có thể là:">The logical condition may be:</p>
-      <ul>
-        <li data-vi="Có giá trị bằng X cho trước">The value equals a given X</li>
-        <li data-vi="Có giá trị lớn hơn X cho trước">The value is greater than a given X</li>
-      </ul>
+    </div>
+    <div class="search-example">
+      <div class="search-query">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="14" cy="14" r="11"/>
+          <path d="M22 22L33 33" stroke-linecap="round"/>
+        </svg>
+        <span data-vi="Tìm giá trị 19">Find the value 19</span>
+      </div>
+      <div class="search-cells"></div>
+      <div class="search-result">
+        <svg width="24" height="44" viewBox="0 0 24 44" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+          <path d="M12 43V3M3 12L12 3L21 12"/>
+        </svg>
+        <span data-vi="Tìm thấy ở chỉ số 4">Found at index 4</span>
+      </div>
     </div>
   </section>
   <section class="slide linear">
@@ -147,6 +158,6 @@
 <script src="js/remote.js?v=search" defer></script>
 <script src="assets/katex/katex.min.js" defer></script>
 <script src="js/math.js" defer></script>
-<script src="js/dsa/search.js?v=content" defer></script>
+<script src="js/dsa/search.js?v=example" defer></script>
 </body>
 </html>

@@ -42,3 +42,59 @@
 }
 #deck .comparison { position: absolute; left: 142px; top: 280px; width: 940px }
 #deck .comparison :is(th, td) { height: 81px; font-size: 27px }
+
+#deck .search-problem .statement { font-size: 30px; line-height: 1.35; }
+.search-example {
+  position: absolute;
+  top: 335px;
+  left: 160px;
+  width: 960px;
+  text-align: center;
+}
+.search-query {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #2563eb;
+  font-size: 30px;
+}
+.search-example, .search-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: 8px;
+}
+.search-query, .search-cells { grid-column: 1 / -1; }
+.search-cells {
+  margin-top: 24px;
+}
+.search-cells small { font-size: 18px; color: #526472; }
+.search-cells span {
+  display: block;
+  margin-top: 6px;
+  border: 2px solid #526472;
+  border-radius: 4px;
+  font-size: 24px;
+  line-height: 72px;
+}
+.found .match span {
+  background: #e6f3ed;
+  border-color: #166534;
+  color: #166534;
+}
+.search-result {
+  margin: 8px 0 0;
+  grid-column: 5;
+  justify-self: center;
+  width: max-content;
+  color: #166534;
+  font-size: 24px;
+}
+.search-result svg { display: block; margin: 0 auto 6px; }
+@media screen {
+  .search-problem:not(.found) .search-result { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .search-result { transition: opacity 200ms ease; }
+  .search-cells span { transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+}

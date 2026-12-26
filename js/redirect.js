@@ -31,13 +31,20 @@ if (document.documentElement.dataset.page === 'redirect') {
     try {
       key = decodeURIComponent(location.pathname.slice(base.length)).toLowerCase();
     } catch {
-      // Leave malformed addresses on the error page.
+      // An invalid escape has no usable page name. Fall back to the home page.
     }
     if (key.endsWith('/')) key += 'index.html';
     if (!key.includes('.')) key += '.html';
     const target = aliases.get(key) || pages.find(page => page.toLowerCase() === key);
-    if (target && base + target !== location.pathname) {
-      location.replace(base + target + location.search + location.hash);
+    const parents = new Map([
+      ['dsa', 'dsa.html'],
+      ['ltc', 'ltc.html'],
+      ['ncs', 'research.html']
+    ]);
+    const prefix = key.split(/[-/]/, 1)[0];
+    const path = base + (target ?? parents.get(prefix) ?? '');
+    if (path !== location.pathname) {
+      location.replace(target ? path + location.search + location.hash : path);
     }
   }
 }

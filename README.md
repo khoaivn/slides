@@ -1,5 +1,7 @@
 # Phạm Trung Dũng
 
+**Tiếng Việt** · [English](https://khoaivn.github.io/khoai/en.html)
+
 Xin chào! Tôi là Phạm Trung Dũng. Tôi xây dựng bài giảng về lập trình C/C++, cấu trúc dữ liệu và giải thuật. Các bài giảng có bản tiếng Việt và tiếng Anh, với ví dụ và mô phỏng tương tác để người học theo dõi từng bước thực thi.
 
 Tôi quan tâm đến thiết kế thuật toán cho các bài toán tối ưu có ràng buộc công bằng, như tối đa hóa ảnh hưởng trên mạng và tối đa hóa hàm k-dưới mô-đun trên luồng dữ liệu.

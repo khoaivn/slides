@@ -10,7 +10,7 @@ func snapshot(_ session: String, _ heartbeat: Int) throws -> Room {
 
 let r = try snapshot("first", 123)
 precondition(r.state.commandID == "+test" && r.state.step == 2)
-precondition(r.preview?.absoluteString == "https://khoaivn.github.io/slides/NCS-fairIM.html?preview=1&v=first")
+precondition(r.preview?.absoluteString == "https://khoaivn.github.io/khoai/NCS-fairIM.html?preview=1&v=first")
 precondition(r.command("", target: 15) == nil && r.command("", target: -1) == nil)
 precondition(r.command("", target: 0)?.slide == 0)
 precondition(r.state.simulationPlaying == false)

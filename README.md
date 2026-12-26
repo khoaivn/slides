@@ -6,9 +6,9 @@ Tôi quan tâm đến thiết kế thuật toán cho các bài toán tối ưu c
 
 ## Bài giảng và nghiên cứu
 
-- **Lập trình C/C++** — Từ kiểu dữ liệu và cấu trúc điều khiển đến mảng, hàm, con trỏ, cấu trúc và tệp. [Xem bài giảng](https://khoaivn.github.io/slides/ltc.html)
-- **Cấu trúc dữ liệu và giải thuật** — Phân tích độ phức tạp, tìm kiếm, sắp xếp, danh sách liên kết, ngăn xếp, hàng đợi, cây và bảng băm. [Xem bài giảng](https://khoaivn.github.io/slides/dsa.html)
-- **Nghiên cứu** — Các bài trình bày về thuật toán tối ưu và ràng buộc công bằng. [Xem bài trình bày](https://khoaivn.github.io/slides/research.html)
+- **Lập trình C/C++** — Từ kiểu dữ liệu và cấu trúc điều khiển đến mảng, hàm, con trỏ, cấu trúc và tệp. [Xem bài giảng](https://khoaivn.github.io/khoai/ltc.html)
+- **Cấu trúc dữ liệu và giải thuật** — Phân tích độ phức tạp, tìm kiếm, sắp xếp, danh sách liên kết, ngăn xếp, hàng đợi, cây và bảng băm. [Xem bài giảng](https://khoaivn.github.io/khoai/dsa.html)
+- **Nghiên cứu** — Các bài trình bày về thuật toán tối ưu và ràng buộc công bằng. [Xem bài trình bày](https://khoaivn.github.io/khoai/research.html)
 
 ## Liên hệ
 

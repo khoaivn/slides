@@ -2,7 +2,7 @@
 
 Ứng dụng SwiftUI cho iPhone có [hướng dẫn cài đặt riêng](ios/README.md). App iOS và trang web dùng Firebase Realtime Database SDK để nhận lệnh, trạng thái, màu nền và nét vẽ ngay khi dữ liệu thay đổi. Máy tính vẫn gửi tín hiệu mỗi giây để điện thoại phát hiện mất kết nối. Khi cập nhật, hãy build và cài lại app iOS rồi tải lại trang trình chiếu.
 
-Link cố định: https://khoaivn.github.io/slides/remote.html
+Link cố định: https://khoaivn.github.io/khoai/remote.html
 
 Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc và điều khiển phòng. Việc kiểm tra tài khoản nằm trong Firebase Realtime Database Rules, không chỉ ở giao diện. Người khác vẫn có thể mở trang đăng nhập hoặc trang slide công khai, nhưng không được đọc phòng, gửi lệnh, Laser/Pen hoặc thay trạng thái phiên.
 
@@ -10,7 +10,7 @@ Chỉ tài khoản Google **dung.phamtrung@phenikaa-uni.edu.vn** được đọc
 
 1. Mở project **slides** trong Firebase Console.
 2. Vào **Security → Authentication → Get started**. Trong **Sign-in method**, bật **Google**, chọn support email của bạn rồi Save.
-3. Vào **Authentication → Settings → Authorized domains**, thêm `khoaivn.github.io` (chỉ tên miền, không có `https://` hay `/slides`).
+3. Vào **Authentication → Settings → Authorized domains**, thêm `khoaivn.github.io` (chỉ tên miền, không có `https://` hay `/khoai`).
 4. Vào **Settings → Project settings → General → Your apps**. Nếu chưa có app Web, chọn icon **</>**, đặt tên app (ví dụ `slides-remote`), đăng ký app; không cần Firebase Hosting. Sao chép `firebaseConfig` trong phần SDK setup.
 5. Điền các giá trị cấu hình Web vào `js/remote.js`. `apiKey` của Firebase Web là cấu hình công khai, không phải private key. Không đưa service account hay private key vào website.
 6. Trong **Realtime Database → Rules**, thay nội dung bằng toàn bộ `firebase.rules.json` mới và nhấn **Publish**. File này dành cho database riêng của slide; nếu dùng chung với ứng dụng khác, cần hợp nhất Rules cẩn thận.

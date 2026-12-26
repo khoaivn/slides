@@ -52,7 +52,7 @@ struct Room: Decodable {
   }
 
   static let decks: [String: String] = [
-    "dsa-search": "DSA-search", "dsa-linked-lists": "DSA-linked-lists",
+    "dsa-hash": "DSA-hash", "dsa-search": "DSA-search", "dsa-linked-lists": "DSA-linked-lists",
     "dsa-stackqueue": "DSA-stackqueue", "dsa-tree": "DSA-tree",
     "dsa-introdution": "DSA-introduction", "dsa-sort": "DSA-sort",
     "ltc-operators": "LTC-operators",
@@ -69,7 +69,7 @@ struct Room: Decodable {
 
   var preview: URL? {
     guard let name = Self.decks[presentation] else { return nil }
-    var url = URLComponents(string: "https://khoaivn.github.io/slides/\(name).html")!
+    var url = URLComponents(string: "https://khoaivn.github.io/khoai/\(name).html")!
     url.queryItems = [URLQueryItem(name: "preview", value: "1"), URLQueryItem(name: "v", value: sessionId)]
     return url.url
   }

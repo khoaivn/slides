@@ -1,49 +1,43 @@
 'use strict';
 
-if (document.documentElement.dataset.page === "redirect") {
-  (() => {
-   const canonical={
-    'ncs-csonet2026.html':'NCS-Csonet2026.html',
-    'ncs-csonet2026-note.html':'NCS-Csonet2026-note.html',
-    'ncs-fairim':'NCS-fairIM.html',
-    'ncs-fairim.html':'NCS-fairIM.html',
-    'ncs-soict2026':'NCS-Soict2026.html',
-    'ncs-soict2026.html':'NCS-Soict2026.html',
-    'ncs-soict2026-note.html':'NCS-Soict2026-note.html',
-    'ncs-soict':'NCS-Soict2026.html',
-    'ncs-soict.html':'NCS-Soict2026.html',
-    'ncs-soict-note.html':'NCS-Soict2026-note.html',
-    'ltc-arrays-2.html':'LTC-arrays.html',
-    'ltc-arrays.html':'LTC-arrays.html',
-    'ltc-control.html':'LTC-control.html',
-    'ltc-data-types.html':'LTC-data-types.html',
-    'ltc-file.html':'LTC-file.html',
-    'ltc-functions.html':'LTC-functions.html',
-    'ltc-operators.html':'LTC-operators.html',
-    'ltc-pointers.html':'LTC-pointers.html',
-    'ltc-struct.html':'LTC-struct.html',
-    'ltc-introduction.html':'LTC-introduction.html',
-    'dsa-introduction.html':'DSA-introduction.html',
-    'dsa-sort.html':'DSA-sort.html',
-    'dsa-complexity':'DSA-complexity.html',
-    'dsa-complexity.html':'DSA-complexity.html',
-    'dsa-linked-lists':'DSA-linked-lists.html',
-    'dsa-linked-lists.html':'DSA-linked-lists.html',
-    'dsa-introdution':'DSA-introduction.html',
-    'dsa-introdution.html':'DSA-introduction.html',
-    'remote.html':'remote.html',
-    'research.html':'research.html',
-    'research-list.html':'research.html',
-    'ltc.html':'ltc.html',
-    'ltc-list.html':'ltc.html',
-    'dsa.html':'dsa.html',
-    'dsa-list.html':'dsa.html'
-   };
-   let filename='';
-   try{filename=decodeURIComponent(location.pathname.split('/').pop()).toLowerCase();}catch{}
-   const target=Object.hasOwn(canonical,filename)?canonical[filename]:null;
-   if(!target)return;
-   const path='/slides/'+target;
-   if(path!==location.pathname)location.replace(path+location.search+location.hash);
-  })();
+if (document.documentElement.dataset.page === 'redirect') {
+  const pages = [
+    'index.html', 'en.html', 'remote.html', 'research.html', 'ltc.html', 'dsa.html',
+    'DSA-introduction.html', 'DSA-sort.html', 'DSA-complexity.html',
+    'DSA-linked-lists.html', 'DSA-search.html', 'DSA-stackqueue.html',
+    'DSA-tree.html', 'DSA-hash.html',
+    'LTC-arrays.html', 'LTC-control.html', 'LTC-data-types.html', 'LTC-file.html',
+    'LTC-functions.html', 'LTC-operators.html', 'LTC-pointers.html',
+    'LTC-struct.html', 'LTC-introduction.html',
+    'NCS-Csonet2026.html', 'NCS-Csonet2026-note.html', 'NCS-fairIM.html',
+    'NCS-Soict2026.html', 'NCS-Soict2026-note.html', 'NCS-Soict2026-vi.pdf',
+    'assets/code-simulation.html', 'assets/dsa-linked-lists/simulation.html',
+    'assets/dsa-sort/counting-simulation/index.html',
+    'assets/dsa-sort/selection-simulation/index.html'
+  ];
+  const aliases = new Map([
+    ['ncs-soict.html', 'NCS-Soict2026.html'],
+    ['ncs-soict-note.html', 'NCS-Soict2026-note.html'],
+    ['ltc-arrays-2.html', 'LTC-arrays.html'],
+    ['dsa-introdution.html', 'DSA-introduction.html'],
+    ['research-list.html', 'research.html'],
+    ['ltc-list.html', 'ltc.html'],
+    ['dsa-list.html', 'dsa.html']
+  ]);
+
+  const base = '/khoai/';
+  if (location.pathname.startsWith(base)) {
+    let key = '';
+    try {
+      key = decodeURIComponent(location.pathname.slice(base.length)).toLowerCase();
+    } catch {
+      // Leave malformed addresses on the error page.
+    }
+    if (key.endsWith('/')) key += 'index.html';
+    if (!key.includes('.')) key += '.html';
+    const target = aliases.get(key) || pages.find(page => page.toLowerCase() === key);
+    if (target && base + target !== location.pathname) {
+      location.replace(base + target + location.search + location.hash);
+    }
+  }
 }
